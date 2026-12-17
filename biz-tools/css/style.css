@@ -1158,3 +1158,7 @@ body.modal-open { overflow: hidden; }
   }
   .sheet:last-child { break-after: auto; page-break-after: auto; }
 }
+
+/* ── 애드센스 승인 전에는 빈 광고 자리(AD 박스)를 보이지 않게 합니다.
+   광고를 켤 때는 이 규칙 두 줄을 지우면 원래 자리 표시가 다시 나타납니다. ── */
+.ad-slot { display: none; }
