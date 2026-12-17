@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /_tools/
+
+Sitemap: https://kme17951-art.github.io/saju-2027/sitemap.xml

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 도구함 — 사주·돈 계산기·연말정산·견적서 | 로그인 없이 바로</title>
+<meta name="description" content="회원가입 없이 바로 쓰는 한국형 생활 도구 4가지. 2027 정미년 신년운세 사주, 주휴수당·퇴직금·실업급여 돈 계산기, 2026 인생 연말정산, 1분 견적서 PDF와 고객 리뷰 답변 생성기.">
+<meta name="keywords" content="사주, 신년운세, 만세력, 주휴수당 계산기, 퇴직금 계산기, 실업급여 계산기, 연말정산, 견적서 양식, 리뷰 답변">
+<link rel="canonical" href="https://kme17951-art.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="무료 도구함 — 로그인 없이 바로 쓰는 생활 도구 4종">
+<meta property="og:description" content="2027 신년운세 사주 · 한국인 돈 계산기 · 2026 인생 연말정산 · 1분 견적서·리뷰 답글. 전부 무료, 설치 없이 브라우저에서.">
+<meta property="og:url" content="https://kme17951-art.github.io/">
+<meta property="og:image" content="https://kme17951-art.github.io/year-end-2026/assets/og.png">
+<meta property="og:site_name" content="무료 도구함">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="무료 도구함 — 로그인 없이 바로 쓰는 생활 도구 4종">
+<meta name="twitter:description" content="2027 신년운세 사주 · 한국인 돈 계산기 · 2026 인생 연말정산 · 1분 견적서·리뷰 답글.">
+<meta name="twitter:image" content="https://kme17951-art.github.io/year-end-2026/assets/og.png">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317150f'/%3E%3Cpath d='M20 44V20h6v18h18v6z' fill='%23f7f4ed'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "무료 도구함",
+  "url": "https://kme17951-art.github.io/",
+  "inLanguage": "ko-KR",
+  "description": "로그인 없이 바로 쓰는 한국형 생활 도구 4종 모음",
+  "hasPart": [
+    {"@type": "WebApplication", "name": "정미 사주 — 2027 신년운세", "url": "https://kme17951-art.github.io/saju-2027/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}},
+    {"@type": "WebApplication", "name": "한국인 돈 계산기", "url": "https://kme17951-art.github.io/money-calc/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}},
+    {"@type": "WebApplication", "name": "2026 인생 연말정산", "url": "https://kme17951-art.github.io/year-end-2026/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}},
+    {"@type": "WebApplication", "name": "1분 사무실 — 견적서·리뷰 답변", "url": "https://kme17951-art.github.io/biz-tools/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}
+  ]
+}
+</script>
+<style>
+  :root{
+    --paper:#f7f4ed; --paper2:#fffdf8; --ink:#17150f; --ink2:#4a4438; --muted:#7c7466;
+    --line:#e3dccd; --line2:#efe9dc;
+    --gold:#b08a4f; --blue:#1d4ed8; --orange:#e2542c; --teal:#1f6f63; --mint:#0e9f6e;
+    --radius:20px;
+    --shadow:0 1px 2px rgba(24,20,12,.04), 0 18px 40px -24px rgba(24,20,12,.35);
+    --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink); font-family:var(--font);
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(1100px 520px at 50% -240px, #fffdf6 0%, rgba(255,253,246,0) 70%);
+  }
+  a{color:inherit}
+  .wrap{width:100%; max-width:1040px; margin:0 auto; padding:0 20px}
+
+  /* header */
+  header.top{padding:22px 0 0}
+  .top-inner{display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:-.02em; text-decoration:none}
+  .brand .mark{width:34px; height:34px; border-radius:10px; background:var(--ink); color:#fdfbf4;
+    display:grid; place-items:center; font-size:17px; font-weight:800}
+  .brand small{display:block; font-size:11px; font-weight:600; color:var(--muted); letter-spacing:.08em}
+  .top-note{font-size:12.5px; color:var(--muted)}
+
+  /* hero */
+  .hero{padding:52px 0 8px; text-align:center}
+  .hero .eyebrow{display:inline-block; font-size:12px; font-weight:700; letter-spacing:.14em; color:var(--gold);
+    border:1px solid var(--line); background:var(--paper2); padding:6px 12px; border-radius:999px}
+  .hero h1{margin:18px 0 0; font-size:clamp(30px,5.4vw,46px); line-height:1.22; letter-spacing:-.035em; font-weight:800}
+  .hero h1 em{font-style:normal; background:linear-gradient(transparent 62%, #f2e3c2 62%)}
+  .hero p.lead{margin:16px auto 0; max-width:620px; color:var(--ink2); font-size:clamp(14.5px,2.2vw,16.5px)}
+  .hero .facts{margin:22px 0 0; display:flex; flex-wrap:wrap; gap:8px 10px; justify-content:center}
+  .fact{font-size:12.5px; font-weight:600; color:var(--ink2); background:var(--paper2); border:1px solid var(--line2);
+    padding:7px 12px; border-radius:999px}
+  .fact b{color:var(--ink)}
+
+  /* cards */
+  main{padding:38px 0 10px}
+  .grid{display:grid; gap:16px; grid-template-columns:repeat(2, minmax(0,1fr))}
+  @media (max-width:760px){ .grid{grid-template-columns:1fr} }
+
+  .card{
+    position:relative; display:flex; flex-direction:column; gap:14px;
+    background:var(--paper2); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px 22px 20px; box-shadow:var(--shadow); text-decoration:none;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .card:hover, .card:focus-visible{transform:translateY(-3px); border-color:#d7cdb8;
+    box-shadow:0 2px 3px rgba(24,20,12,.05), 0 26px 50px -26px rgba(24,20,12,.45); outline:none}
+  .card:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
+  .card-top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+  .ico{width:44px; height:44px; border-radius:13px; display:grid; place-items:center; flex:0 0 auto}
+  .ico svg{width:23px; height:23px; display:block}
+  .tag{font-size:11.5px; font-weight:700; letter-spacing:.02em; padding:5px 10px; border-radius:999px; white-space:nowrap}
+  .card h2{margin:0; font-size:20px; letter-spacing:-.02em; font-weight:800; line-height:1.35}
+  .card p{margin:0; color:var(--ink2); font-size:14px}
+  .bullets{margin:2px 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:6px}
+  .bullets li{font-size:12px; font-weight:600; color:var(--muted); background:#f4efe4; border-radius:8px; padding:4px 8px}
+  .go{margin-top:auto; padding-top:6px; display:flex; align-items:center; justify-content:space-between; gap:10px;
+    font-size:13.5px; font-weight:800; color:var(--ink)}
+  .go .arrow{transition:transform .18s ease}
+  .card:hover .go .arrow{transform:translateX(4px)}
+  .url{font-size:11.5px; color:var(--muted); font-weight:600; letter-spacing:.01em}
+
+  .c-saju{--acc:#b08a4f; --acc-soft:#f6eedd}
+  .c-money{--acc:#1d4ed8; --acc-soft:#e9efff}
+  .c-year{--acc:#e2542c; --acc-soft:#fbe9e1}
+  .c-biz{--acc:#0e9f6e; --acc-soft:#e7f8f1}
+  .card .ico{background:var(--acc-soft); color:var(--acc)}
+  .card .tag{background:var(--acc-soft); color:var(--acc)}
+  .card .go{color:var(--acc)}
+
+  /* how */
+  section.how{margin:44px 0 0; padding:26px 24px; border:1px dashed var(--line); border-radius:var(--radius);
+    background:rgba(255,253,248,.55)}
+  section.how h2{margin:0 0 14px; font-size:15px; letter-spacing:.02em; color:var(--ink)}
+  .steps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+  @media (max-width:760px){ .steps{grid-template-columns:1fr} }
+  .step{font-size:13.5px; color:var(--ink2)}
+  .step b{display:block; color:var(--ink); font-size:13.5px; margin-bottom:3px}
+  .step span.num{display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%;
+    background:var(--ink); color:#fdfbf4; font-size:11.5px; font-weight:800; margin-right:6px; vertical-align:1px}
+
+  /* footer */
+  footer{margin-top:46px; padding:26px 0 40px; border-top:1px solid var(--line2); color:var(--muted); font-size:12.5px}
+  .foot-inner{display:flex; flex-wrap:wrap; gap:14px 26px; align-items:flex-start; justify-content:space-between}
+  footer p{margin:0; max-width:660px}
+  footer nav{display:flex; flex-wrap:wrap; gap:6px 16px}
+  footer a{color:var(--ink2); text-decoration:none; border-bottom:1px solid transparent}
+  footer a:hover{border-bottom-color:var(--line)}
+  .disclosure{margin-top:14px; font-size:11.5px; color:#948b7a}
+
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="./">
+      <span class="mark" aria-hidden="true">도</span>
+      <span>무료 도구함<small>FREE TOOLBOX</small></span>
+    </a>
+    <span class="top-note">회원가입 없이 · 설치 없이 · 무료</span>
+  </div>
+</header>
+
+<div class="hero wrap">
+  <span class="eyebrow">2027 신년 준비 · 생활 도구 4종</span>
+  <h1>필요할 때 바로 꺼내 쓰는<br><em>한국형 생활 도구</em> 네 가지</h1>
+  <p class="lead">사주 풀이부터 주휴수당 계산, 연말정산 영수증, 견적서 PDF까지.
+    모두 브라우저에서 바로 돌아가고, 입력한 정보는 서버로 보내지 않습니다.</p>
+  <div class="facts">
+    <span class="fact"><b>4</b>개 도구</span>
+    <span class="fact"><b>0</b>원 · 전부 무료</span>
+    <span class="fact">로그인 <b>없음</b></span>
+    <span class="fact">휴대폰·PC <b>모두</b> 지원</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="grid">
+
+    <a class="card c-saju" href="saju-2027/">
+      <div class="card-top">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 4.5 4.5 0 0 0 0-9 4.5 4.5 0 0 1 0-9z"/>
+          </svg>
+        </span>
+        <span class="tag">운세 · 사주</span>
+      </div>
+      <h2>정미 사주 — 2027 신년운세</h2>
+      <p>생년월일시로 만세력을 계산해 사주팔자 8글자, 오행 분포, 십성과 2027 정미년 재물·연애·직업운을 풀이합니다.</p>
+      <ul class="bullets"><li>입춘·절기 반영</li><li>2027 월별 운세</li><li>결과 카드 저장</li></ul>
+      <div class="go"><span>내 사주 보기</span><span class="url">/saju-2027/ <span class="arrow" aria-hidden="true">→</span></span></div>
+    </a>
+
+    <a class="card c-money" href="money-calc/">
+      <div class="card-top">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 18.5h8"/>
+          </svg>
+        </span>
+        <span class="tag">돈 · 급여</span>
+      </div>
+      <h2>한국인 돈 계산기</h2>
+      <p>2026년 최저임금 10,320원 기준 주휴수당, 퇴직금, 실업급여, 대출 이자, 이사·청소 견적을 법령 공식 그대로 계산합니다.</p>
+      <ul class="bullets"><li>계산기 5종</li><li>2026년 기준</li><li>근거 조문 표시</li></ul>
+      <div class="go"><span>계산해 보기</span><span class="url">/money-calc/ <span class="arrow" aria-hidden="true">→</span></span></div>
+    </a>
+
+    <a class="card c-year" href="year-end-2026/">
+      <div class="card-top">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2.5h12v19l-6-3.2-6 3.2z"/><path d="M9.5 8h5M9.5 11.5h5"/>
+          </svg>
+        </span>
+        <span class="tag">연말 · 기록</span>
+      </div>
+      <h2>2026 인생 연말정산</h2>
+      <p>올해 어디에 얼마를 썼는지 10문항 1분이면 정리됩니다. 결과는 ‘2026 인생 연말정산 영수증’과 2027 신년 키워드 카드로.</p>
+      <ul class="bullets"><li>10문항 · 1분</li><li>영수증 카드 저장</li><li>공유 링크</li></ul>
+      <div class="go"><span>내 1년 정산하기</span><span class="url">/year-end-2026/ <span class="arrow" aria-hidden="true">→</span></span></div>
+    </a>
+
+    <a class="card c-biz" href="biz-tools/">
+      <div class="card-top">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 3.5h9l5 5v12H5z"/><path d="M14 3.5v5h5"/><path d="M8.5 13h7M8.5 16.5h4"/>
+          </svg>
+        </span>
+        <span class="tag">사업 · 소상공인</span>
+      </div>
+      <h2>1분 사무실 — 견적서 · 리뷰 답변</h2>
+      <p>사업자 정보와 품목만 넣으면 A4 견적서·거래명세서가 완성됩니다. 배달·네이버 리뷰 답글은 별점만 고르면 3초에 3가지.</p>
+      <ul class="bullets"><li>PDF · PNG 저장</li><li>부가세 포함/별도</li><li>리뷰 답글 3종</li></ul>
+      <div class="go"><span>견적서 만들기</span><span class="url">/biz-tools/ <span class="arrow" aria-hidden="true">→</span></span></div>
+    </a>
+
+  </div>
+
+  <section class="how">
+    <h2>이렇게 쓰세요</h2>
+    <div class="steps">
+      <div class="step"><b><span class="num">1</span>고르기</b>위에서 필요한 도구를 누르면 바로 열립니다. 앱 설치나 회원가입이 없습니다.</div>
+      <div class="step"><b><span class="num">2</span>입력하기</b>화면의 칸만 채우면 결과가 즉시 계산됩니다. 입력값은 브라우저 안에서만 쓰입니다.</div>
+      <div class="step"><b><span class="num">3</span>저장하기</b>결과는 이미지·PDF로 저장하거나 링크로 공유할 수 있습니다.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <p>© 2026 무료 도구함. 각 도구는 참고용이며, 법적·의료적 판단의 근거로 사용할 수 없습니다.
+        계산 결과와 운세 풀이는 스스로 판단하는 데 도움을 주는 자료입니다.</p>
+      <nav aria-label="도구별 개인정보처리방침">
+        <a href="saju-2027/privacy.html">사주 개인정보</a>
+        <a href="money-calc/privacy.html">계산기 개인정보</a>
+        <a href="year-end-2026/privacy.html">연말정산 개인정보</a>
+        <a href="biz-tools/privacy.html">사무실 개인정보</a>
+      </nav>
+    </div>
+    <p class="disclosure">일부 도구의 추천 영역에는 제휴 링크가 포함되어 있으며, 이를 통한 신청 시 일정액의 수수료를 받을 수 있습니다. (표시된 곳에 #광고 안내)</p>
+  </div>
+</footer>
+
+</body>
+</html>

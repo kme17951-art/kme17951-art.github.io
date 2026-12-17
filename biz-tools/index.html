@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1분 견적서 PDF &amp; 고객 리뷰 답변 생성기 — 소상공인 무료 도구 | 1분 사무실</title>
+<meta name="description" content="사업자 정보와 품목만 넣으면 A4 견적서·거래명세서가 1분 만에 완성됩니다. 인쇄·PDF·PNG로 바로 저장하고, 배달·네이버 리뷰에 붙일 사장님 답글은 별점·키워드만 고르면 3초에 3가지로 나옵니다. 회원가입 없이 무료.">
+<meta name="keywords" content="견적서 양식, 무료 견적서, 견적서 pdf, 거래명세서 양식, 부가세 계산, 리뷰 답글, 사장님 답글, 배달 리뷰 답변, 네이버 리뷰 답글, 소상공인 무료 도구">
+<meta name="author" content="미니멀페이퍼">
+<meta name="theme-color" content="#F3F5F9">
+<link rel="canonical" href="https://kme17951-art.github.io/biz-tools/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="1분 사무실">
+<meta property="og:title" content="1분 견적서 PDF &amp; 리뷰 답변 생성기 — 사장님 무료 도구">
+<meta property="og:description" content="견적서는 1분, 리뷰 답글은 3초. A4 견적서·거래명세서를 인쇄·PDF·PNG로 저장하고, 리뷰 답글 3종을 바로 복사하세요. 회원가입 없이 무료.">
+<meta property="og:url" content="https://kme17951-art.github.io/biz-tools/">
+<meta property="og:image" content="https://kme17951-art.github.io/biz-tools/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="1분 견적서 PDF &amp; 리뷰 답변 생성기">
+<meta name="twitter:description" content="견적서 1분, 리뷰 답글 3초. 소상공인용 무료 사무 도구.">
+<meta name="twitter:image" content="https://kme17951-art.github.io/biz-tools/assets/og.png">
+
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<link rel="stylesheet" href="./css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "1분 사무실 — 견적서·리뷰 답변 생성기",
+  "url": "https://kme17951-art.github.io/biz-tools/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "description": "소상공인·1인 사업자용 무료 도구. A4 견적서·거래명세서를 만들어 인쇄·PDF·PNG로 저장하고, 별점·키워드·톤만 고르면 리뷰 답글 3종이 나옵니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "미니멀페이퍼" },
+  "featureList": ["견적서·거래명세서 작성", "부가세 자동 계산", "A4 인쇄 및 PDF 저장", "PNG 이미지 저장", "리뷰 답글 3종 생성"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "견적서의 부가세 포함과 별도는 어떻게 다른가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "별도는 단가에 부가세 10%를 더해 합계를 냅니다. 포함은 입력한 단가에 부가세가 이미 들어 있다고 보고 합계에서 공급가액과 부가세를 나눠 표시합니다. 화면에서 토글만 바꾸면 금액이 즉시 다시 계산됩니다." } },
+    { "@type": "Question", "name": "만든 견적서는 어디에 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "서버로 전송되지 않습니다. 입력값은 이용자 브라우저의 로컬 저장소에만 남고, 화면의 '입력값 비우기'나 브라우저 사이트 데이터 삭제로 지울 수 있습니다." } },
+    { "@type": "Question", "name": "PDF는 어떻게 저장하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "'인쇄 · PDF 저장' 버튼을 누르고 인쇄 대상에서 'PDF로 저장'을 고르면 A4 크기로 저장됩니다. 카카오톡으로 바로 보내려면 'PNG 저장'을 쓰면 됩니다." } },
+    { "@type": "Question", "name": "거래명세서로도 쓸 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "문서 종류에서 '거래명세서'를 고르면 제목과 항목이 바뀌고 유효기간 칸이 사라집니다. 세금계산서·전자세금계산서 같은 법정 서식은 아니므로 국세청 홈택스 발급이 필요합니다." } },
+    { "@type": "Question", "name": "리뷰 답글은 그대로 써도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "바로 붙여넣어도 되지만, 매장 이름과 실제 사정에 맞게 한두 문장 고치는 편이 좋습니다. 특히 보상·환불을 약속하는 문구는 실제로 지킬 수 있는 범위로 바꿔 주세요." } },
+    { "@type": "Question", "name": "품목이 많으면 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A4 한 장에 들어가는 만큼 자동으로 나누고, 넘치면 2장째로 이어집니다. 화면에 표시되는 장 수만큼 인쇄 페이지와 PNG 파일이 만들어집니다." } }
+  ]
+}
+</script>
+<!--
+  Google AdSense: 승인되면 아래 주석을 풀고 ca-pub-… 값과 광고 단위 ID를 넣으세요.
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  광고를 넣을 자리는 .ad-slot 안의 <ins class="adsbygoogle"> 입니다. 상세 방법은 README.md 참고.
+-->
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./" aria-label="1분 사무실 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+      </span>
+      1분 사무실
+      <span class="brand-sub">견적서 · 리뷰답글</span>
+    </a>
+    <nav class="topbar-nav" aria-label="바로가기">
+      <a class="nav-hide-sm" href="#tool-quote">견적서</a>
+      <a class="nav-hide-sm" href="#tool-review">리뷰 답글</a>
+      <a class="nav-hide-sm" href="#faq">자주 묻는 질문</a>
+      <span class="badge-free">무료 · 가입 없음</span>
+    </nav>
+  </div>
+</header>
+
+<section class="site-hero">
+  <div class="wrap">
+    <p class="hero-eyebrow"><span class="dot"></span>FOR 소상공인 · 1인 사업자 · 프리랜서</p>
+    <h1>견적서는 <em>1분</em>, 리뷰 답글은 <em>3초</em>.</h1>
+    <p class="hero-lead">
+      사업자 정보와 품목만 넣으면 A4 견적서가 완성됩니다.
+      인쇄·PDF·이미지로 바로 보내고, 배달·네이버 리뷰에 붙일 사장님 답글은 별점과 키워드만 고르면 3가지로 나옵니다.
+    </p>
+    <ul class="hero-chips">
+      <li>입력값 서버 전송 없음</li>
+      <li>부가세 자동 계산</li>
+      <li>회원가입 없음</li>
+      <li>휴대폰에서도 사용</li>
+    </ul>
+  </div>
+</section>
+
+<div class="tabs">
+  <div class="wrap">
+    <div class="tabs-in" role="tablist" aria-label="도구 선택">
+      <button type="button" class="tab-btn is-active" role="tab" data-tab="quote" aria-selected="true" aria-controls="panel-quote" id="tab-quote">
+        <span class="num" aria-hidden="true">1</span> 견적서 만들기
+      </button>
+      <button type="button" class="tab-btn" role="tab" data-tab="review" aria-selected="false" aria-controls="panel-review" id="tab-review" tabindex="-1">
+        <span class="num" aria-hidden="true">2</span> 리뷰 답글 만들기
+      </button>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <div class="wrap">
+
+    <!-- ══════════════════ ① 견적서 ══════════════════ -->
+    <section class="panel is-active" id="panel-quote" role="tabpanel" aria-labelledby="tab-quote" tabindex="0">
+      <div class="tool-grid" id="tool-quote">
+
+        <!-- 입력 -->
+        <form class="card form-card" id="quote-form" autocomplete="off" onsubmit="return false;">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">견적서 정보</h2>
+              <p class="card-sub">처음 열면 청소·홈케어 예시가 채워져 있습니다. 내 정보로 바꿔 쓰세요.</p>
+            </div>
+          </div>
+          <div class="card-body">
+
+            <div class="form-section" style="margin-top:0;">
+              <p class="sec-title"><span class="n">1</span> 문서 · 빠른 샘플</p>
+              <div class="seg" role="group" aria-label="문서 종류">
+                <label><input type="radio" name="doc-type" value="quote" checked><span>견적서</span></label>
+                <label><input type="radio" name="doc-type" value="invoice"><span>거래명세서</span></label>
+              </div>
+              <div class="grid grid-2" style="margin-top:10px;">
+                <label class="field"><span id="number-label">견적번호</span><input type="text" id="number" value=""></label>
+                <label class="field"><span>작성일</span><input type="date" id="date"></label>
+              </div>
+              <div class="grid grid-2" id="validity-row" style="margin-top:10px;">
+                <label class="field"><span>유효기간</span><input type="date" id="valid-until"></label>
+                <div class="field" style="align-self:end;">
+                  <span class="hint" style="margin:0 0 8px;">견적서에만 표시됩니다.</span>
+                </div>
+              </div>
+              <div class="samples" style="margin-top:12px;">
+                <button type="button" class="sample-btn" data-template="cleaning">
+                  <span class="s-emoji" aria-hidden="true">🧽</span>
+                  <span class="s-label">청소·홈케어</span>
+                  <span class="s-hint">입주청소 · 에어컨</span>
+                </button>
+                <button type="button" class="sample-btn" data-template="design">
+                  <span class="s-emoji" aria-hidden="true">🎨</span>
+                  <span class="s-label">디자인·외주</span>
+                  <span class="s-hint">상세페이지 · 원고</span>
+                </button>
+                <button type="button" class="sample-btn" data-template="moving">
+                  <span class="s-emoji" aria-hidden="true">🚚</span>
+                  <span class="s-label">용달·이사</span>
+                  <span class="s-hint">원룸 · 사무실</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <p class="sec-title"><span class="n">2</span> 공급자 (내 사업자)</p>
+              <div class="grid grid-2">
+                <label class="field"><span>상호</span><input type="text" id="s-name" placeholder="예: 클린 홈케어"></label>
+                <label class="field"><span>대표자</span><input type="text" id="s-ceo" placeholder="예: 김정우"></label>
+              </div>
+              <div class="grid grid-2" style="margin-top:10px;">
+                <label class="field"><span>사업자등록번호</span><input type="text" id="s-bizno" placeholder="123-45-67890" inputmode="numeric"></label>
+                <label class="field"><span>연락처</span><input type="text" id="s-phone" placeholder="010-0000-0000" inputmode="tel"></label>
+              </div>
+              <label class="field" style="margin-top:10px;"><span>이메일 (선택)</span><input type="text" id="s-email" placeholder="help@example.com"></label>
+              <label class="field" style="margin-top:10px;"><span>주소</span><input type="text" id="s-address" placeholder="서울 마포구 …"></label>
+              <label class="field" style="margin-top:10px;"><span>입금 계좌</span><input type="text" id="s-bank" placeholder="국민은행 000-000-000000 (예금주)"></label>
+            </div>
+
+            <div class="form-section">
+              <p class="sec-title"><span class="n">3</span> 공급받는자 (고객)</p>
+              <div class="grid grid-2">
+                <label class="field"><span>상호 · 이름</span><input type="text" id="c-name" placeholder="예: 박서연 (개인)"></label>
+                <label class="field"><span>담당자</span><input type="text" id="c-contact" placeholder="예: 정민수 팀장"></label>
+              </div>
+              <div class="grid grid-2" style="margin-top:10px;">
+                <label class="field"><span>연락처</span><input type="text" id="c-phone" placeholder="010-0000-0000" inputmode="tel"></label>
+                <label class="field"><span>주소</span><input type="text" id="c-address" placeholder="현장 주소"></label>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <p class="sec-title"><span class="n">4</span> 품목 · 금액</p>
+              <div class="items-head">
+                <span class="hint" style="font-size:11.5px;color:var(--muted);">금액은 수량 × 단가로 자동 계산됩니다.</span>
+              </div>
+              <div id="item-list"></div>
+              <button type="button" class="add-btn" data-act="add">＋ 품목 추가</button>
+
+              <div class="field" style="margin-top:14px;">
+                <span>부가세</span>
+                <div class="seg" role="group" aria-label="부가세 방식">
+                  <label><input type="radio" name="vat-mode" value="exclude" checked><span>별도 (10% 추가)</span></label>
+                  <label><input type="radio" name="vat-mode" value="include"><span>포함</span></label>
+                </div>
+                <span class="hint" id="vat-hint">단가에 부가세가 별도로 붙습니다. 합계 = 공급가액 + 부가세(10%).</span>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <p class="sec-title"><span class="n">5</span> 비고 · 특이사항</p>
+              <label class="field">
+                <textarea id="notes" maxlength="300" placeholder="예: 착수금 50% 입금 후 작업 시작 / 작업일 3일 전까지 일정 변경 가능"></textarea>
+                <span class="hint">문서에는 4줄까지 표시됩니다. 결제 조건·일정·추가 비용 기준을 적어 두면 분쟁이 줄어듭니다.</span>
+              </label>
+            </div>
+
+            <div class="form-foot">
+              <span>입력값은 이 브라우저에만 저장됩니다.</span>
+              <button type="button" class="link-btn" id="reset-btn">입력값 비우기</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- 미리보기 -->
+        <div class="card preview-card">
+          <div class="preview-bar">
+            <div>
+              <span class="preview-title">A4 미리보기</span>
+              <span class="preview-meta" id="page-count">1장</span>
+            </div>
+            <div class="preview-totals">
+              <span>공급가액 <b id="tot-supply">0원</b></span>
+              <span>부가세 <b id="tot-vat">0원</b></span>
+              <span class="total">합계 <b id="tot-total">0원</b></span>
+            </div>
+            <div class="preview-actions">
+              <button type="button" class="btn btn-primary js-print">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+                인쇄 · PDF 저장
+              </button>
+              <button type="button" class="btn js-png">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+                PNG 저장
+              </button>
+            </div>
+          </div>
+          <div class="preview-scroll" id="preview-scroll">
+            <div id="sheet-preview"><div class="sheet-stack" id="sheet-stack"></div></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════ ② 리뷰 답글 ══════════════════ -->
+    <section class="panel" id="panel-review" role="tabpanel" aria-labelledby="tab-review" tabindex="0" hidden>
+      <div class="review-layout" id="tool-review">
+
+        <form class="card" id="review-form" autocomplete="off" onsubmit="return false;">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">리뷰 정보</h2>
+              <p class="card-sub">별점 → 업종 → 키워드 → 톤 순서로 고르면 답글이 바로 바뀝니다.</p>
+            </div>
+          </div>
+          <div class="card-body">
+
+            <div class="form-section" style="margin-top:0;">
+              <p class="sec-title"><span class="n">1</span> 고객이 준 별점</p>
+              <div style="display:flex;align-items:center;flex-wrap:wrap;">
+                <div class="stars" id="stars" role="group" aria-label="별점 선택">
+                  <button type="button" class="star is-on" data-rating="5" aria-label="5점">★</button>
+                  <button type="button" class="star" data-rating="4" aria-label="4점">★</button>
+                  <button type="button" class="star" data-rating="3" aria-label="3점">★</button>
+                  <button type="button" class="star" data-rating="2" aria-label="2점">★</button>
+                  <button type="button" class="star" data-rating="1" aria-label="1점">★</button>
+                </div>
+                <span class="rating-label" id="rating-label">5점 · 아주 만족</span>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <p class="sec-title"><span class="n">2</span> 업종</p>
+              <div class="pills">
+                <button type="button" class="ind-pill is-on" data-industry="cafe" aria-pressed="true">☕ 카페·음식점</button>
+                <button type="button" class="ind-pill" data-industry="service" aria-pressed="false">🧼 청소·서비스</button>
+                <button type="button" class="ind-pill" data-industry="shop" aria-pressed="false">📦 온라인몰</button>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <p class="sec-title"><span class="n">3</span> 리뷰 키워드 <span style="font-weight:600;color:var(--muted);">(최대 4개)</span></p>
+              <div class="chips" id="kw-list"></div>
+              <span class="hint" style="display:block;margin-top:8px;font-size:11.5px;color:var(--muted);">점선 칩은 개선·불만 키워드입니다. 1~2점 리뷰에는 개선 키워드를 골라 주세요.</span>
+            </div>
+
+            <div class="form-section">
+              <p class="sec-title"><span class="n">4</span> 말투</p>
+              <div class="pills">
+                <button type="button" class="tone-pill is-on" data-tone="polite" aria-pressed="true">정중<span class="t-hint">무난하고 정석</span></button>
+                <button type="button" class="tone-pill" data-tone="witty" aria-pressed="false">유쾌<span class="t-hint">단골 만드는 말투</span></button>
+                <button type="button" class="tone-pill" data-tone="sorry" aria-pressed="false">사과·보상<span class="t-hint">1~3점 대응</span></button>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <p class="sec-title"><span class="n">5</span> 매장 이름 (선택)</p>
+              <label class="field">
+                <input type="text" id="shop-name" placeholder="예: 온기커피 성수점" maxlength="30">
+                <span class="hint">넣으면 답글에 그대로 들어갑니다. 비우면 "저희 매장/업체/스토어"로 나옵니다.</span>
+              </label>
+            </div>
+
+            <div class="form-foot">
+              <span>고객 실명·연락처는 답글에 쓰지 마세요.</span>
+              <button type="button" class="link-btn" id="regen-btn">다른 표현으로 다시</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">사장님 답글 3가지</h2>
+              <p class="card-sub">마음에 드는 것을 복사해 리뷰 답글창에 붙여넣으세요.</p>
+            </div>
+            <button type="button" class="btn" id="regen-btn-top" style="margin-left:auto;">다시 만들기</button>
+          </div>
+          <div class="card-body">
+            <div class="reply-list" id="reply-list"></div>
+            <p class="review-note">
+              <b>그대로 쓰기 전에 확인하세요.</b> ① 매장 이름·메뉴·서비스명은 실제와 맞게, ② 보상·환불 약속은 지킬 수 있는 범위로,
+              ③ 고객 개인정보(실명·연락처·주문번호)는 답글에 남기지 마세요. 개인정보가 필요한 확인은 채널 메시지로 유도하는 편이 안전합니다.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 광고 슬롯 (애드센스 승인 후 활성화) -->
+    <div class="ad-slot" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" aria-label="광고">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <div class="ad-placeholder">광고 영역입니다.</div>
+    </div>
+
+    <!-- 제휴 · 외주 -->
+    <section class="promo" id="promo">
+      <div class="cta-band">
+        <div class="cta-main">
+          <p class="cta-kicker">DESIGN &amp; DOCUMENT</p>
+          <h2>견적서는 만들었는데, 상세페이지·PPT는 손이 안 갈 때</h2>
+          <p>미니멀페이퍼(@미니멀페이퍼)가 상세 기획·디자인, PPT 제안서, 블로그 원고를 대신 만들어 드립니다. 5,000원대 원고부터 시작합니다.</p>
+          <div class="cta-actions">
+            <a class="btn btn-white" href="https://kmong.com/gig/929820" target="_blank" rel="noopener noreferrer">PPT·제안서 보기 (19,000원~)</a>
+            <a class="btn" href="https://kmong.com/gig/929697" target="_blank" rel="noopener noreferrer">상세페이지 외주 (44,000원~)</a>
+            <a class="btn" href="https://www.jaenung.net/@%EB%AF%B8%EB%8B%88%EB%A9%80%ED%8E%98%EC%9D%B4%ED%8D%BC" target="_blank" rel="noopener noreferrer">재능넷 프로필</a>
+          </div>
+        </div>
+        <div class="cta-side">
+          <a class="partner-card" href="https://poery.me/t8hhnvl9vq" target="_blank" rel="noopener noreferrer sponsored">
+            <span class="partner-top">
+              <span class="partner-badge ad">광고</span>
+              <span class="partner-title">가게 정리, 철거·원상복구 무료 견적</span>
+            </span>
+            <span class="partner-desc">폐업 철거부터 원상복구까지 무료 방문 견적으로 확인해 보세요. 지원금 서류 안내도 함께 받을 수 있습니다.</span>
+            <span class="partner-note">서울·경기·인천 지역 상담 가능</span>
+          </a>
+          <a class="partner-card" href="https://poery.me/t8hhq3efv5" target="_blank" rel="noopener noreferrer sponsored">
+            <span class="partner-top">
+              <span class="partner-badge ad">광고</span>
+              <span class="partner-title">원룸·소형 이사, 사진으로 견적</span>
+            </span>
+            <span class="partner-desc">용달이사 참 잘하는집 — 짐 사진 몇 장으로 약 10분 만에 견적을 안내받는 방식입니다.</span>
+            <span class="partner-note">이사일·짐 양에 따라 금액이 달라질 수 있습니다</span>
+          </a>
+        </div>
+      </div>
+      <p class="disclosure">
+        <strong>광고·제휴 고지</strong> — 위 '광고' 표시가 있는 두 링크는 텐핑 소문내기 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+        링크를 통한 상담·결제는 해당 사업자와 이루어지며, 이 사이트는 견적·상담 내용에 관여하지 않습니다.
+        크몽·재능넷 링크는 운영자(미니멀페이퍼)의 외주 상품 페이지입니다.
+      </p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <h2>자주 묻는 질문</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>부가세 '포함'과 '별도'는 어떻게 다른가요?</summary>
+          <p>별도는 단가에 10%를 더해 합계를 냅니다(공급가액 200,000 → 부가세 20,000 → 합계 220,000). 포함은 입력한 단가에 부가세가 이미 들어 있다고 보고 합계에서 나눕니다(합계 220,000 → 공급가액 200,000 · 부가세 20,000). 토글을 바꾸면 문서가 바로 다시 계산됩니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>만든 견적서는 어디에 저장되나요?</summary>
+          <p>서버로 보내지 않습니다. 입력값은 지금 쓰는 브라우저의 로컬 저장소에만 남고, '입력값 비우기'를 누르거나 브라우저의 사이트 데이터를 지우면 사라집니다. 공용 PC에서는 사용 후 비워 주세요.</p>
+        </details>
+        <details class="faq-item">
+          <summary>PDF는 어떻게 저장하나요?</summary>
+          <p>'인쇄 · PDF 저장'을 누르고 인쇄 대화상자의 대상에서 'PDF로 저장'을 고르면 A4 크기 PDF가 만들어집니다. 카카오톡·문자로 바로 보낼 때는 'PNG 저장'이 더 빠릅니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>거래명세서로도 쓸 수 있나요?</summary>
+          <p>문서 종류에서 '거래명세서'를 고르면 제목이 바뀌고 유효기간 칸이 사라집니다. 다만 세금계산서·전자세금계산서 같은 법정 서식은 아니므로, 세금 신고용 발급은 홈택스에서 하셔야 합니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>리뷰 답글, 그대로 써도 되나요?</summary>
+          <p>바로 붙여넣어도 되지만 매장 이름과 실제 사정에 맞게 한두 문장 고치는 편이 자연스럽습니다. 특히 보상·환불을 약속하는 문구는 실제로 지킬 수 있는 범위로 바꿔 주세요.</p>
+        </details>
+        <details class="faq-item">
+          <summary>품목이 많으면 어떻게 되나요?</summary>
+          <p>A4 한 장에 들어가는 만큼 나누고 넘치면 2장째로 이어집니다. 화면에 표시되는 장 수만큼 인쇄 페이지와 PNG 파일이 만들어집니다.</p>
+        </details>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <p class="footer-brand">1분 사무실</p>
+        <p class="footer-desc">소상공인·1인 사업자를 위한 무료 사무 도구. 견적서·거래명세서 작성과 리뷰 답글 문장을 브라우저 안에서만 처리하며, 어떤 입력값도 서버로 보내지 않습니다.</p>
+      </div>
+      <div class="footer-links">
+        <button type="button" data-modal="modal-privacy">개인정보처리방침</button>
+        <button type="button" data-modal="modal-terms">이용약관</button>
+        <a class="btn" href="https://kmong.com/@%EB%AF%B8%EB%8B%88%EB%A9%80%ED%8E%98%EC%9D%B4%ED%8D%BC" target="_blank" rel="noopener noreferrer" style="font-size:12.5px;padding:7px 12px;">문의 · 크몽 메시지</a>
+      </div>
+    </div>
+    <p class="footer-bottom">
+      ⓒ 2026 미니멀페이퍼. 본 도구는 세무·법률 자문이 아니며, 계산 결과와 답글 문장의 실제 사용에 대한 판단은 이용자에게 있습니다.
+      광고·제휴 링크에는 대가성 표시를 하고 있습니다.
+    </p>
+  </div>
+</footer>
+
+<!-- 모바일 고정 버튼 -->
+<div class="mobile-actions">
+  <button type="button" class="btn js-png">PNG 저장</button>
+  <button type="button" class="btn btn-primary js-print">인쇄 · PDF 저장</button>
+</div>
+
+<!-- 개인정보처리방침 -->
+<div class="modal" id="modal-privacy" role="dialog" aria-modal="true" aria-labelledby="privacy-title" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="privacy-title">개인정보처리방침</h2>
+      <button type="button" class="modal-close" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body legal">
+      <p>1분 사무실(이하 "서비스")은 이용자의 개인정보를 소중히 다루며, 아래와 같이 처리 방침을 안내합니다. 시행일: 2026년 12월 17일.</p>
+
+      <h3>1. 수집하지 않는 정보</h3>
+      <p>이 서비스는 회원가입·로그인이 없습니다. 견적서에 입력한 상호, 사업자등록번호, 연락처, 주소, 계좌번호, 품목·금액, 리뷰 답글에 입력한 내용은 <strong>서버로 전송되지 않으며 운영자가 수집·열람하지 않습니다.</strong> 모든 계산과 문서 생성은 이용자의 브라우저 안에서만 이루어집니다.</p>
+
+      <h3>2. 브라우저 저장(로컬 저장소)</h3>
+      <p>입력값을 잃지 않도록 이용자의 브라우저 localStorage에 저장합니다. 이 값은 이용자의 기기에만 남고, 서버·운영자와 공유되지 않습니다. 삭제 방법은 6항을 참고하세요.</p>
+
+      <h3>3. 쿠키 및 제3자 서비스</h3>
+      <ul>
+        <li><strong>광고</strong>: 서비스에는 Google AdSense 광고가 게재될 수 있습니다. Google과 그 파트너는 쿠키를 사용해 이용자의 관심에 기반한 광고를 표시할 수 있습니다. 맞춤 광고는 Google 광고 설정(adssettings.google.com)에서 끌 수 있습니다.</li>
+        <li><strong>제휴 링크</strong>: 텐핑(poery.me), 크몽, 재능넷 링크가 포함되어 있습니다. 링크를 누르면 해당 사업자의 쿠키·추적 기술이 적용될 수 있고, 그때의 개인정보 처리는 각 사업자의 방침을 따릅니다.</li>
+        <li><strong>대가성 고지</strong>: 제휴 링크를 통해 상담·결제가 이루어지면 운영자가 일정액의 수수료를 받을 수 있으며, 해당 사실은 링크가 있는 곳에 표시합니다.</li>
+      </ul>
+
+      <h3>4. 개인정보의 제3자 제공</h3>
+      <p>운영자는 이용자의 개인정보를 수집하지 않으므로 제3자에게 제공하지 않습니다.</p>
+
+      <h3>5. 아동의 개인정보</h3>
+      <p>이 서비스는 사업자·성인 이용자를 대상으로 하며, 만 14세 미만 아동의 개인정보를 목적으로 하지 않습니다.</p>
+
+      <h3>6. 이용자의 권리와 삭제 방법</h3>
+      <ul>
+        <li>화면의 '입력값 비우기' 버튼을 누르면 저장된 견적서 입력값이 삭제됩니다.</li>
+        <li>브라우저 설정 → 인터넷 기록·사이트 데이터 삭제에서 이 사이트의 데이터를 지울 수 있습니다.</li>
+        <li>광고 쿠키는 Google 광고 설정에서 관리할 수 있습니다.</li>
+      </ul>
+
+      <h3>7. 보유 기간</h3>
+      <p>운영자는 개인정보를 보관하지 않습니다. 브라우저에 저장된 입력값은 이용자가 직접 삭제할 때까지 기기에 남습니다.</p>
+
+      <h3>8. 문의</h3>
+      <p>개인정보 관련 문의는 크몽 프로필(@미니멀페이퍼) 메시지로 받고 있습니다.</p>
+
+      <h3>9. 변경 안내</h3>
+      <p>본 방침이 바뀌면 이 페이지에 변경 내용과 시행일을 게시합니다.</p>
+
+      <p class="meta">시행일 2026년 12월 17일 · 전체 페이지: <a href="./privacy.html">privacy.html</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- 이용약관 -->
+<div class="modal" id="modal-terms" role="dialog" aria-modal="true" aria-labelledby="terms-title" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="terms-title">이용약관</h2>
+      <button type="button" class="modal-close" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body legal">
+      <h3>제1조 (목적)</h3>
+      <p>본 약관은 1분 사무실(이하 "서비스")이 제공하는 무료 문서·문구 도구의 이용 조건을 정합니다.</p>
+
+      <h3>제2조 (서비스 내용)</h3>
+      <ol>
+        <li>견적서·거래명세서 작성, 부가세 계산, A4 인쇄·PDF·PNG 저장 기능</li>
+        <li>별점·업종·키워드·톤에 따른 리뷰 답글 문장 생성 기능</li>
+        <li>서비스는 무료이며 회원가입이 필요하지 않습니다. 운영자는 사전 고지 후 기능을 변경·중단할 수 있습니다.</li>
+      </ol>
+
+      <h3>제3조 (이용자의 책임)</h3>
+      <ol>
+        <li>입력값의 정확성과 산출물의 실제 사용(금액, 계약 조건, 세금 신고)에 대한 최종 확인은 이용자의 책임입니다.</li>
+        <li>본 서비스는 세금계산서·전자세금계산서 등 법정 서식 발급 기능이 아니며, 세무·법률 자문을 제공하지 않습니다.</li>
+        <li>리뷰 답글은 예시 문장입니다. 실제 게시 전 사실관계를 확인해야 하며, 보상·환불을 약속하는 문구는 이행 가능한 범위로 수정해야 합니다.</li>
+      </ol>
+
+      <h3>제4조 (계산 기준)</h3>
+      <p>부가세는 10%로 계산하며 1원 단위 반올림합니다. 거래 관행이나 세무 신고 목적의 금액은 세무 전문가의 확인을 권장합니다.</p>
+
+      <h3>제5조 (금지행위)</h3>
+      <ul>
+        <li>타인의 사업자 정보를 도용해 견적서를 발행하는 행위</li>
+        <li>허위·기만 목적의 견적서 작성 또는 리뷰 답글 게시</li>
+        <li>서비스의 코드·문장 데이터를 복제해 유사 서비스를 운영하는 행위</li>
+      </ul>
+
+      <h3>제6조 (지식재산권)</h3>
+      <p>화면 디자인, 문장 데이터, 코드에 대한 권리는 운영자에게 있습니다. 이용자가 작성한 견적서·거래명세서의 내용은 이용자에게 귀속됩니다.</p>
+
+      <h3>제7조 (광고 및 제휴)</h3>
+      <p>서비스에는 광고 및 제휴 링크가 포함되며, 제휴 링크를 통한 거래 시 운영자가 수수료를 받을 수 있습니다. 해당 링크에는 '광고' 표시와 대가성 문구를 기재합니다.</p>
+
+      <h3>제8조 (책임의 한계)</h3>
+      <p>서비스는 무료로 제공되며, 브라우저 데이터 삭제·기기 변경·서비스 중단 등으로 입력값이 사라지거나 산출물이 손실된 경우 운영자는 법령이 허용하는 범위에서 책임을 지지 않습니다.</p>
+
+      <h3>제9조 (준거법)</h3>
+      <p>본 약관은 대한민국 법률에 따릅니다.</p>
+
+      <p class="meta">시행일 2026년 12월 17일 · 전체 페이지: <a href="./terms.html">terms.html</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./js/data.js"></script>
+<script src="./js/quote.js"></script>
+<script src="./js/review.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>
