@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 연봉 실수령액·프리랜서 3.3%·부가세 계산기 — 3초 계산 | 번제로</title>
+<meta name="description" content="2027년 4대보험 요율(국민연금 5.0%·건강보험 3.595%·장기요양 13.9%·고용보험 0.9%)과 근로소득 간이세액표로 연봉·월급 실수령액을 3초에 계산합니다. 2026년과 2027년 나란히 비교, 비과세 식대·부양가족 반영, 프리랜서 3.3% 원천징수 세전↔세후 역산, 부가세 10% 별도/포함 분리와 간이과세자 업종별 부가가치율까지. 회원가입 없이 무료.">
+<meta name="keywords" content="연봉 실수령액 계산기, 2027 실수령액, 월급 실수령액, 4대보험 요율 2027, 국민연금 5%, 건강보험 3.595%, 장기요양 13.9%, 비과세 식대, 간이세액표, 프리랜서 3.3%, 원천징수 3.3%, 세후 역산, 부가세 계산기, 부가세 별도 포함, 공급가액, 간이과세자 부가가치율, VAT 10%">
+<meta name="author" content="번제로 (번거로움 ZERO)">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="copyright" content="© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="연봉·세금 계산">
+<link rel="canonical" href="https://kme17951-art.github.io/salary-tax/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="번제로 (번거로움 ZERO)">
+<meta property="og:title" content="2027 연봉 실수령액 계산기 — 내 월급, 통장에 얼마 들어올까?">
+<meta property="og:description" content="2027년 4대보험 요율과 간이세액표로 월 실수령액을 3초에. 2026 vs 2027 비교, 프리랜서 3.3% 역산, 부가세 10% 분리까지.">
+<meta property="og:url" content="https://kme17951-art.github.io/salary-tax/">
+<meta property="og:image" content="https://kme17951-art.github.io/salary-tax/assets/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 연봉 실수령액·3.3%·부가세 계산기 — 3초 계산">
+<meta name="twitter:description" content="2027년 4대보험 요율(국민연금 5.0%·장기요양 13.9%)과 간이세액표로 월 실수령액을 바로. 프리랜서 3.3% 역산, 부가세 10% 별도/포함 분리.">
+<meta name="twitter:image" content="https://kme17951-art.github.io/salary-tax/assets/og.png">
+
+<link rel="icon" type="image/png" sizes="64x64" href="assets/pwa/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/icon-192.png">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2027 연봉 실수령액·프리랜서 3.3%·부가세 계산기 — 번제로",
+  "url": "https://kme17951-art.github.io/salary-tax/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "description": "2027년 4대보험 요율(국민연금 5.0%, 건강보험 3.595%, 장기요양 13.9%, 고용보험 0.9%)과 근로소득 간이세액표(소득세법 시행령 별표 2)로 연봉·월급 실수령액을 계산하고 2026년과 비교하는 무료 도구. 프리랜서 3.3% 원천징수 세전·세후 역산과 부가세 10% 별도/포함 분리, 간이과세자 업종별 부가가치율 참고표를 포함한다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "번제로 (번거로움 ZERO)" },
+  "featureList": [
+    "2026 vs 2027 4대보험 비교 토글 — 국민연금 4.75%→5.0%, 장기요양 13.14%→13.9%",
+    "연봉·월급 입력, 비과세 식대(월 20만 원), 공제대상가족 수·8~20세 자녀 반영",
+    "월 실수령액 한글 금액과 4대보험·소득세·지방소득세 공제 내역 1줄씩 표시",
+    "프리랜서 3.3% 원천징수 계산 — 계약금액→실수령액, 실수령액→청구금액 역산",
+    "부가세 10% 별도/포함 분리 계산과 결과 복사, 간이과세자 업종별 부가가치율 참고"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "2026년과 2027년 실수령액은 얼마나 달라지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2027년 1월분 급여부터 국민연금 근로자 부담률이 4.75%에서 5.0%로 오르고, 장기요양보험료율은 건강보험료의 13.14%에서 13.9%로 오릅니다. 건강보험료율은 7.19%로 동결됩니다. 월급여 300만 원 기준으로 국민연금 7,500원, 장기요양 약 819원 등 월 8,300원 안팎이 더 빠지고, 고용보험은 현행 0.9%로 계산하며 1.0% 인상안은 2026년 12월 18일 기준 공포 전입니다." } } },
+    { "@type": "Question", "name": "비과세 식대는 얼마까지 세금을 떼지 않나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "회사가 현금으로 지급하는 식대는 월 20만 원까지 비과세(소득세법 제12조)입니다. 급여명세서에서 식대 20만 원이 비과세라면 4대보험과 소득세는 식대를 뺀 금액을 기준으로 계산합니다. 계산기의 비과세 식대 칸에는 20만 원까지 입력할 수 있고, 초과분은 과세됩니다." } } },
+    { "@type": "Question", "name": "간이세액표는 무엇이고 2027년에도 그대로 쓰나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "간이세액표(소득세법 시행령 별표 2)는 회사가 매달 급여에서 미리 떼는 소득세를 월급여액과 공제대상가족 수로 정해 둔 국세청 표입니다. 2026년 2월 27일 개정된 표가 2027년 1월 기준으로도 적용되며, 2027년 1~2월은 현행 표 그대로, 새 표는 통상 2월 말 개정되어 3월 1일 이후 원천징수분부터 적용됩니다. 계산기는 2026년 개정 표를 그대로 씁니다." } } },
+    { "@type": "Question", "name": "프리랜서 3.3%를 떼면 세금은 끝인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 3.3%(소득세 3% + 지방소득세 0.3%)는 사업소득을 지급할 때 상대가 미리 떼어 내는 원천징수 최소 세금입니다. 다음 해 5월 종합소득세 신고 때 소득과 경비율(또는 장부)에 따라 다시 계산해 더 낼 수도, 돌려받을 수도 있습니다. 사업소득 연 3,000만 원 이상(프리랜서 인적용역 등 일부 제외)은 장부 작성 대상이고, 부가세는 별도로 부가세 계산기에서 확인하세요." } } },
+    { "@type": "Question", "name": "통장에 딱 300만 원 받으려면 얼마를 청구해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "세전 청구금액 = 받고 싶은 금액 ÷ 0.967입니다. 300만 원 ÷ 0.967 ≒ 3,102,370원을 청구하면 소득세 93,070원과 지방소득세 9,300원(합계 102,370원)이 빠지고 통장에 3,000,000원이 들어옵니다." } } },
+    { "@type": "Question", "name": "부가세 별도와 포함은 어떻게 다른가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "부가세 별도는 공급가액에 10%의 부가세를 더해 청구하는 방식입니다. 공급가액 3,000,000원이면 부가세 300,000원, 합계 3,300,000원입니다. 부가세 포함은 표시한 금액이 이미 부가세를 포함한 합계금액이므로 합계 ÷ 1.1(또는 합계 ÷ 11 = 부가세)로 공급가액과 부가세를 나눕니다." } } },
+    { "@type": "Question", "name": "간이과세자는 부가세를 얼마나 내나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "간이과세자는 (1년 공급대가 × 업종별 부가가치율 × 10%)에서 세금계산서·카드 매입액의 0.5% 등 공제세액을 뺀 금액을 냅니다. 업종별 부가가치율은 소매·음식점 15%, 제조·농림어업 20%, 숙박 25%, 건설·운수·정보통신·기타 서비스 30%, 금융·보험·전문서비스·부동산임대 등 40%입니다. 연 공급대가 4,800만 원 미만은 납부의무가 면제되고, 1억 400만 원 이상이면 다음 해 7월 1일부터 일반과세자로 전환됩니다." } } },
+    { "@type": "Question", "name": "이 계산 결과만 믿고 급여·세금 신고를 해도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "참고용 모의 계산입니다. 실제 급여명세서는 회사마다 끝수 처리, 상여금·성과급, 중도입사, 식대 비과세 운영이 달라 몇천 원 차이가 날 수 있습니다. 프리랜서 세금은 경비율·장부에 따라 달라지고, 부가세는 매입세액·신용카드 발행 공제·면세 매출 등에 따라 달라지므로 홈택스나 세무사에게 최종 확인하세요." } } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../" aria-label="번제로 홈">
+      <img class="brand-mark" src="../assets/logo.svg" alt="" width="30" height="30">
+      <span class="brand-text">번제로<small>번거로움 ZERO</small></span>
+    </a>
+    <nav class="topbar-nav" aria-label="이동">
+      <a href="../">도구함</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">💰 연봉 실수령액 · 3.3% · 부가세 계산기</span>
+    <h1>2027 내 월급,<br><em>통장에 얼마 들어올까?</em></h1>
+    <p class="lead">연봉·월급·비과세 식대·부양가족 수만 넣으면 <b>2027년 4대보험·소득세</b>를 반영한 <b>월 실수령액</b>이 3초에 나와요. <b>2026년과 2027년</b>을 나란히 비교하고, 프리랜서 <b>3.3% 원천징수 (소득세 3% + 지방소득세 0.3%)</b> 세전↔세후 역산, <b>부가세 10%</b> 별도/포함 분리까지 한 화면에.<br>어려운 세금 용어는 전부 괄호로 풀어 썼어요.</p>
+    <div class="facts" aria-label="도구 요약">
+      <span class="fact">2026 vs 2027 <b>비교 토글</b></span>
+      <span class="fact">4대보험·소득세 <b>1줄씩</b></span>
+      <span class="fact">프리랜서 <b>3.3% 역산</b></span>
+      <span class="fact">부가세 <b>10%</b></span>
+      <span class="fact">로그인 <b>없음</b> · 무료</span>
+    </div>
+  </section>
+
+  <nav class="mode-tabs" role="tablist" aria-label="계산기 종류">
+    <button type="button" class="mode-tab" role="tab" id="tab-salary" aria-selected="true" aria-controls="panel-salary" data-tab="salary" data-gc="salarytax_tab_salary" data-gc-title="탭 → 연봉·월급 실수령액">
+      👔 연봉·월급 실수령액
+      <small>2026 vs 2027 비교</small>
+    </button>
+    <button type="button" class="mode-tab" role="tab" id="tab-free" aria-selected="false" aria-controls="panel-free" tabindex="-1" data-tab="free" data-gc="salarytax_tab_free" data-gc-title="탭 → 프리랜서 3.3%">
+      💻 프리랜서 3.3%
+      <small>세전 ↔ 세후 역산</small>
+    </button>
+    <button type="button" class="mode-tab" role="tab" id="tab-vat" aria-selected="false" aria-controls="panel-vat" tabindex="-1" data-tab="vat" data-gc="salarytax_tab_vat" data-gc-title="탭 → 부가세 VAT 10%">
+      🧾 부가세 10%
+      <small>별도 · 포함 분리</small>
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       탭 1 — 👔 연봉·월급 실수령액
+       ===================================================================== -->
+  <div id="panel-salary" role="tabpanel" aria-labelledby="tab-salary">
+
+    <section class="card step" aria-labelledby="s1-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="s1-title">연봉(월급)과 가족 수를 알려 주세요</h2>
+          <p class="step-sub"><b>세전 급여</b>란? 세금과 4대보험을 떼기 전, 계약서에 적힌 약속된 월급·연봉이에요. <b>비과세 식대</b>처럼 세금을 떼지 않는 돈은 빼고 계산해요.</p>
+        </div>
+      </div>
+
+      <div class="seg seg-2" id="year-seg" role="group" aria-label="기준 연도 선택">
+        <button type="button" class="seg-btn seg-sm year-btn" data-year="2026" aria-pressed="false" data-gc="salarytax_year_2026" data-gc-title="연도 → 2026년">
+          <b>2026년 요율</b>
+          <span>국민연금 4.75% · 장기요양 13.14%</span>
+        </button>
+        <button type="button" class="seg-btn seg-sm year-btn" data-year="2027" aria-pressed="true" data-gc="salarytax_year_2027" data-gc-title="연도 → 2027년">
+          <b>2027년 요율 (1월분부터)</b>
+          <span>국민연금 5.0% · 장기요양 13.9%</span>
+        </button>
+      </div>
+
+      <div class="field-block">
+        <div class="seg seg-2" id="inmode-seg" role="group" aria-label="입력 방식">
+          <button type="button" class="seg-btn seg-sm inmode-btn" data-inmode="annual" aria-pressed="true" data-gc="salarytax_mode_annual" data-gc-title="입력 → 연봉">
+            <b>연봉으로 입력</b>
+            <span>1년 계약 연봉 (세전)</span>
+          </button>
+          <button type="button" class="seg-btn seg-sm inmode-btn" data-inmode="monthly" aria-pressed="false" data-gc="salarytax_mode_monthly" data-gc-title="입력 → 월급">
+            <b>월급으로 입력</b>
+            <span>한 달 세전 급여</span>
+          </button>
+        </div>
+
+        <div class="amount-field amt-main">
+          <label for="s-amount" id="s-amount-label">연봉 (세전) <span id="s-amount-sub">1년 동안 받는 계약 연봉 · 12개월로 나눠 월급을 계산해요</span></label>
+          <div class="amt-input-wrap">
+            <input type="text" id="s-amount" inputmode="numeric" autocomplete="off" placeholder="예: 50000000" maxlength="13" aria-describedby="s-amount-kr s-meal-help">
+            <span class="won" aria-hidden="true">원</span>
+          </div>
+          <p class="kor-amt" id="s-amount-kr" aria-live="polite">한글 금액: 영 원</p>
+          <div class="chip-row" role="group" aria-label="빠른 금액 선택">
+            <button type="button" class="chip" data-amt-annual="30000000" data-amt-monthly="2500000" data-gc="salarytax_amt_3000" data-gc-title="연봉 3,000만">3,000만</button>
+            <button type="button" class="chip" data-amt-annual="40000000" data-amt-monthly="3333330" data-gc="salarytax_amt_4000" data-gc-title="연봉 4,000만">4,000만</button>
+            <button type="button" class="chip" data-amt-annual="50000000" data-amt-monthly="4166670" data-gc="salarytax_amt_5000" data-gc-title="연봉 5,000만">5,000만</button>
+            <button type="button" class="chip" data-amt-annual="60000000" data-amt-monthly="5000000" data-gc="salarytax_amt_6000" data-gc-title="연봉 6,000만">6,000만</button>
+            <button type="button" class="chip" data-amt-annual="80000000" data-amt-monthly="6666670" data-gc="salarytax_amt_8000" data-gc-title="연봉 8,000만">8,000만</button>
+            <button type="button" class="chip" data-amt-annual="100000000" data-amt-monthly="8333330" data-gc="salarytax_amt_10000" data-gc-title="연봉 1억">1억</button>
+          </div>
+          <p class="field-note" id="s-inmode-note">연봉을 넣으면 12로 나눠 월급여로 계산해요. 상여금·성과급이 따로 있으면 빼고 입력하는 게 더 정확해요.</p>
+        </div>
+      </div>
+
+      <div class="amount-field" style="margin-top:12px">
+        <label for="s-meal">비과세 식대 (월) <span>급여 중 세금·4대보험을 떼지 않는 식대 · 법으로 월 20만 원까지 비과세</span></label>
+        <p class="af-help">회사가 현금으로 주는 식대는 <b>월 20만 원까지</b> 소득세·4대보험 비과세예요. 식대가 없거나 전액 과세라면 0을 넣으세요. 20만 원을 넘겨 적으면 초과분은 과세돼요.</p>
+        <div class="amt-input-wrap">
+          <input type="text" id="s-meal" inputmode="numeric" autocomplete="off" placeholder="0" maxlength="9" value="200000" aria-describedby="s-meal-kr">
+          <span class="won" aria-hidden="true">원</span>
+        </div>
+        <p class="kor-amt" id="s-meal-kr" aria-live="polite">한글 금액: 영 원</p>
+        <div class="chip-row" role="group" aria-label="식대 빠른 선택">
+          <button type="button" class="chip" data-meal="0" data-gc="salarytax_meal_0" data-gc-title="식대 0원">식대 없음 (0원)</button>
+          <button type="button" class="chip" data-meal="100000" data-gc="salarytax_meal_10" data-gc-title="식대 10만">10만 원</button>
+          <button type="button" class="chip" data-meal="200000" data-gc="salarytax_meal_20" data-gc-title="식대 20만">20만 원</button>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <h3 class="fb-title">공제대상가족 수 <span>(본인 포함 · 간이세액표의 열이 되는 숫자)</span></h3>
+        <div class="stepper-grid">
+          <div class="stepper">
+            <label>공제대상가족 수 <span>본인 1명 + 배우자·자녀·부모님 등 (1명당 연 150만 원 기본공제)</span></label>
+            <div class="step-ctl">
+              <button type="button" class="step-btn" data-step="family" data-dir="-1" aria-label="공제대상가족 수 줄이기">−</button>
+              <span class="step-val"><span id="v-family">1</span><span class="step-unit">명</span></span>
+              <button type="button" class="step-btn" data-step="family" data-dir="1" aria-label="공제대상가족 수 늘리기">+</button>
+            </div>
+          </div>
+          <div class="stepper">
+            <label>8~20세 자녀 수 <span>간이세액표에서 자녀세액공제(1명 20,830원)를 추가로 빼요</span></label>
+            <div class="step-ctl">
+              <button type="button" class="step-btn" data-step="children" data-dir="-1" aria-label="8~20세 자녀 수 줄이기">−</button>
+              <span class="step-val"><span id="v-children">0</span><span class="step-unit">명</span></span>
+              <button type="button" class="step-btn" data-step="children" data-dir="1" aria-label="8~20세 자녀 수 늘리기">+</button>
+            </div>
+          </div>
+        </div>
+        <p class="field-note"><b>공제대상가족 수</b>는 본인을 1명으로 세고, 배우자(소득금액 100만 원 이하)·자녀·만 60세 이상 부모님 등 기본공제 대상자를 더해요. 간이세액표의 공제대상가족 수를 산정할 때 <b>본인과 배우자도 각각 1명</b>으로 봅니다. <b>8~20세 자녀</b>는 가족 수에 이미 들어 있고, 자녀 수만 따로 넣으면 세액에서 1명 20,830원 · 2명 45,830원 · 셋째부터 1명당 33,330원을 더 빼요.</p>
+      </div>
+    </section>
+
+    <section class="card result-card" id="res-card" aria-labelledby="s2-title" aria-live="polite">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h2 id="s2-title">월 실수령액</h2>
+          <p class="step-sub" id="s2-sub">2027년 요율 · 4대보험과 소득세·지방소득세를 뺀 통장에 들어오는 돈</p>
+        </div>
+      </div>
+
+      <p class="result-empty" id="s-res-empty" hidden><b>연봉이나 월급을 먼저 넣어 주세요.</b> 위 1번 칸에 세전 급여를 넣으면 이 자리에 월 실수령액과 공제 내역이 바로 나타나요.</p>
+
+      <div id="s-res-body">
+        <div class="result-hero">
+          <div class="res-badge-row">
+            <span class="rh-label" id="s-badge">2027년 · 월 실수령액</span>
+            <span class="rh-label rh-sub" id="s-payday">세전 월급여 4,166,670원 기준</span>
+          </div>
+          <span class="rh-amount" id="s-net">0<small>원</small></span>
+          <p class="rh-korean" id="s-net-word">영 원</p>
+          <p class="rh-oneline" id="s-oneline"></p>
+        </div>
+
+        <div class="res-total" aria-label="실수령액 요약">
+          <div><span>연 실수령액 <small>(×12개월)</small></span><b id="s-net-year">0원</b></div>
+          <div><span>월 공제 합계 <small>(보험+세금)</small></span><b id="s-ded-total">0원</b></div>
+          <div><span>2027년과 차이 <small>(같은 급여)</small></span><b id="s-diff">0원</b></div>
+        </div>
+
+        <div class="bd-list" aria-label="공제 내역 1줄씩">
+          <h3 class="bd-title">공제 내역 — 한 줄씩 투명하게</h3>
+          <div class="bd-row is-head"><div class="bd-l"><b>세전 월급여</b><em>계약 월급 (통장 입금 전)</em></div><b id="bd-gross">0원</b></div>
+          <div class="bd-row is-minus" id="bd-meal-row"><div class="bd-l"><b>비과세 식대</b><em id="bd-meal-note">월 20만 원까지 비과세 (세금·4대보험 제외)</em></div><b id="bd-meal">−0원</b></div>
+          <div class="bd-row is-sum"><div class="bd-l"><b>과세 월급여</b><em id="bd-taxable-note">4대보험·소득세를 매기는 기준 금액</em></div><b id="bd-taxable">0원</b></div>
+          <div class="bd-row is-group"><div class="bd-l"><b>🏛️ 국민연금</b><em id="bd-nps-note">기준소득월액 × 5.0% (2026년 4.75%)</em></div><b id="bd-nps">−0원</b></div>
+          <div class="bd-row is-group"><div class="bd-l"><b>🏥 건강보험</b><em id="bd-health-note">과세 월급여 × 3.595% (7.19%의 절반)</em></div><b id="bd-health">−0원</b></div>
+          <div class="bd-row is-group"><div class="bd-l"><b>🦷 장기요양보험</b><em id="bd-ltc-note">건강보험료 × 13.9% (2026년 13.14%)</em></div><b id="bd-ltc">−0원</b></div>
+          <div class="bd-row is-group"><div class="bd-l"><b>💼 고용보험</b><em id="bd-employ-note">과세 월급여 × 0.9% (실업급여분의 절반)</em></div><b id="bd-employ">−0원</b></div>
+          <div class="bd-row is-group"><div class="bd-l"><b>🧾 소득세</b><em id="bd-tax-note">근로소득 간이세액표 · 공제대상가족 1명</em></div><b id="bd-tax">−0원</b></div>
+          <div class="bd-row is-group"><div class="bd-l"><b>🏙️ 지방소득세</b><em id="bd-local-note">소득세 × 10%</em></div><b id="bd-local">−0원</b></div>
+          <div class="bd-row is-total"><div class="bd-l"><b>공제 합계</b><em>4대보험 + 소득세 + 지방소득세</em></div><b id="bd-total">−0원</b></div>
+          <div class="bd-row is-final"><div class="bd-l"><b>월 실수령액</b><em>세전 월급여 − 공제 합계</em></div><b id="bd-net">0원</b></div>
+        </div>
+
+        <div class="cmp-box" aria-live="polite">
+          <h3>📊 2026년 vs 2027년 — 같은 급여라면?</h3>
+          <div class="cmp-grid">
+            <div class="cmp-cell" id="cmp-cell-2026"><span>2026년 월 실수령액</span><b id="cmp-2026">0원</b><small>국민연금 4.75% · 장기요양 13.14%</small></div>
+            <div class="cmp-cell" id="cmp-cell-2027"><span>2027년 월 실수령액</span><b id="cmp-2027">0원</b><small>국민연금 5.0% · 장기요양 13.9%</small></div>
+          </div>
+          <p class="cmp-diff" id="cmp-diff">2027년에는 2026년보다 월 0원 달라져요.</p>
+          <p class="cmp-note" id="cmp-emp-note"></p>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn primary" id="s-copy" data-gc="salarytax_copy_salary" data-gc-title="실수령액 결과 복사">📋 결과 복사하기</button>
+          <button type="button" class="btn" id="s-reset" data-gc="salarytax_reset" data-gc-title="입력 비우기">↺ 입력 비우기</button>
+        </div>
+        <p class="res-note">이 금액은 <b>참고용 모의 계산</b>이에요. 실제 급여명세서는 회사마다 원 단위 끝수 처리·상여금·중도입사·식대 운영이 달라 몇천 원 차이가 날 수 있어요. 연말정산(다음 해 2월)에서 더 내거나 돌려받아요.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="rate-title">
+      <h2 id="rate-title" class="sec-h2">📋 2026년 vs 2027년 4대보험 요율 (근로자 부담분)</h2>
+      <div class="law-table-wrap">
+        <table class="law-table">
+          <thead>
+            <tr><th>항목</th><th>2026년</th><th>2027년 (1월분부터)</th><th>계산 방법</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>국민연금</td><td>4.75%</td><td><b>5.0%</b> (인상 확정)</td><td>기준소득월액(41만~659만 원) × 요율, 10원 미만 절사</td></tr>
+            <tr><td>건강보험</td><td>3.595%</td><td>3.595% (동결)</td><td>과세 월급여 × 요율(총 7.19%의 절반)</td></tr>
+            <tr><td>장기요양보험</td><td>건강보험료의 13.14%</td><td><b>건강보험료의 13.9%</b></td><td>건강보험료 × 비율 (소득 대비 0.9448% → 0.9994%)</td></tr>
+            <tr><td>고용보험</td><td>0.9%</td><td>0.9% (현행 · 1.0% 인상안은 공포 전)</td><td>과세 월급여 × 0.9% (실업급여 1.8%의 절반)</td></tr>
+            <tr><td>소득세</td><td colspan="2">근로소득 간이세액표 (2026. 2. 27. 개정 표 그대로)</td><td>과세 월급여·공제대상가족 수로 표에서 찾고 8~20세 자녀 차감</td></tr>
+            <tr><td>지방소득세</td><td colspan="2">소득세의 10%</td><td>원천징수 소득세 × 10%, 10원 미만 절사</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source">근거: 국민연금법 제88조·부칙(2025. 3. 20. 개정, 2026년 4.75% → 2027년 5.0% 단계 인상), 국민건강보험법 시행령 제44조(7.19%, 2026. 9. 8. 건강보험정책심의위원회 동결), 노인장기요양보험법 제9조·시행령 제4조(2026년 0.9448% → 2027년 0.9994%, 2026. 10. 30. 장기요양위원회 의결), 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 제13조·시행령 제12조(실업급여 1.8%·근로자 0.9%, 2026. 12. 18. 기준 공포 전), 소득세법 시행령 별표 2(근로소득 간이세액표, 2026. 2. 27. 개정), 지방세법 제103조의13.</p>
+    </section>
+
+  </div><!-- /panel-salary -->
+
+  <!-- =====================================================================
+       탭 2 — 💻 프리랜서 3.3% 계산기
+       ===================================================================== -->
+  <div id="panel-free" role="tabpanel" aria-labelledby="tab-free" hidden>
+
+    <section class="card step" aria-labelledby="f1-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="f1-title">프리랜서 원천징수 3.3% — 세전↔세후 3초 계산</h2>
+          <p class="step-sub"><b>원천징수</b>란? 돈을 주는 쪽이 세금을 미리 떼어 나라에 대신 내는 것. 프리랜서(인적용역 사업소득)에게 용역비를 줄 때는 <b>소득세 3% + 지방소득세 0.3% = 3.3%</b>를 떼요.</p>
+        </div>
+      </div>
+
+      <div class="seg seg-2" id="free-dir-seg" role="group" aria-label="계산 방향">
+        <button type="button" class="seg-btn seg-sm dir-btn" data-dir="toNet" aria-pressed="true" data-gc="salarytax_free_tonet" data-gc-title="3.3% → 계약금액에서 실수령액">
+          <b>계약금액 → 실수령액</b>
+          <span>세전 금액을 넣으면 떼이는 세금과 받을 돈</span>
+        </button>
+        <button type="button" class="seg-btn seg-sm dir-btn" data-dir="toGross" aria-pressed="false" data-gc="salarytax_free_togross" data-gc-title="3.3% → 실수령액에서 청구금액">
+          <b>실수령액 → 청구금액</b>
+          <span>통장에 딱 받고 싶은 금액에서 거꾸로 역산</span>
+        </button>
+      </div>
+
+      <div class="amount-field amt-main">
+        <label for="f-amount" id="f-label">계약금액 (세전) <span id="f-sublabel">용역 계약서에 적힌 돈 · 3.3%를 떼기 전 금액</span></label>
+        <div class="amt-input-wrap">
+          <input type="text" id="f-amount" inputmode="numeric" autocomplete="off" placeholder="예: 3000000" maxlength="13" value="3000000" aria-describedby="f-amount-kr">
+          <span class="won" aria-hidden="true">원</span>
+        </div>
+        <p class="kor-amt" id="f-amount-kr" aria-live="polite">한글 금액: 영 원</p>
+        <div class="chip-row" role="group" aria-label="빠른 금액 선택">
+          <button type="button" class="chip" data-famt="1000000" data-gc="salarytax_free_100" data-gc-title="3.3% 100만">100만</button>
+          <button type="button" class="chip" data-famt="2000000" data-gc="salarytax_free_200" data-gc-title="3.3% 200만">200만</button>
+          <button type="button" class="chip" data-famt="3000000" data-gc="salarytax_free_300" data-gc-title="3.3% 300만">300만</button>
+          <button type="button" class="chip" data-famt="5000000" data-gc="salarytax_free_500" data-gc-title="3.3% 500만">500만</button>
+          <button type="button" class="chip" data-famt="10000000" data-gc="salarytax_free_1000" data-gc-title="3.3% 1,000만">1,000만</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card result-card" aria-labelledby="f2-title" aria-live="polite">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h2 id="f2-title">3.3% 계산 결과</h2>
+          <p class="step-sub">소득세 3% + 지방소득세 0.3% (소득세의 10%)</p>
+        </div>
+      </div>
+
+      <!-- 계약금액 → 실수령액 -->
+      <div id="f-out-tonet">
+        <div class="result-hero">
+          <div class="res-badge-row"><span class="rh-label">💻 실수령액</span><span class="rh-label rh-sub" id="f-tonet-base">세전 3,000,000원 기준</span></div>
+          <span class="rh-amount" id="f-net">0<small>원</small></span>
+          <p class="rh-korean" id="f-net-word">영 원</p>
+          <p class="rh-oneline" id="f-tonet-oneline"></p>
+        </div>
+        <div class="bd-list">
+          <div class="bd-row is-head"><div class="bd-l"><b>계약금액 (세전)</b><em>원천징수 전 용역비</em></div><b id="f-gross">0원</b></div>
+          <div class="bd-row is-group"><div class="bd-l"><b>소득세 3%</b><em>계약금액 × 3% (원천징수)</em></div><b id="f-tax">−0원</b></div>
+          <div class="bd-row is-group"><div class="bd-l"><b>지방소득세 0.3%</b><em>소득세의 10% = 계약금액의 0.3%</em></div><b id="f-local">−0원</b></div>
+          <div class="bd-row is-total"><div class="bd-l"><b>원천징수 합계 3.3%</b><em>소득세 + 지방소득세</em></div><b id="f-withheld">−0원</b></div>
+          <div class="bd-row is-final"><div class="bd-l"><b>실수령액 (통장 입금)</b><em>계약금액 − 원천징수 합계</em></div><b id="f-tonet-final">0원</b></div>
+        </div>
+      </div>
+
+      <!-- 실수령액 → 청구금액 -->
+      <div id="f-out-togross" hidden>
+        <div class="result-hero">
+          <div class="res-badge-row"><span class="rh-label">📨 청구해야 할 금액 (세전)</span><span class="rh-label rh-sub" id="f-togross-base">실수령 3,000,000원 기준</span></div>
+          <span class="rh-amount" id="f-gross2">0<small>원</small></span>
+          <p class="rh-korean" id="f-gross2-word">영 원</p>
+          <p class="rh-oneline" id="f-togross-oneline"></p>
+        </div>
+        <div class="bd-list">
+          <div class="bd-row is-head"><div class="bd-l"><b>받고 싶은 실수령액</b><em>통장에 들어와야 하는 금액</em></div><b id="f-target">0원</b></div>
+          <div class="bd-row is-group"><div class="bd-l"><b>소득세 3%</b><em>청구금액 × 3%</em></div><b id="f-tax2">−0원</b></div>
+          <div class="bd-row is-group"><div class="bd-l"><b>지방소득세 0.3%</b><em>소득세의 10%</em></div><b id="f-local2">−0원</b></div>
+          <div class="bd-row is-total"><div class="bd-l"><b>원천징수 합계 3.3%</b><em>소득세 + 지방소득세</em></div><b id="f-withheld2">−0원</b></div>
+          <div class="bd-row is-final"><div class="bd-l"><b>실제 통장 입금액</b><em>청구금액 − 원천징수 합계</em></div><b id="f-net2">0원</b></div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <h3>💡 3.3% 알면 손해 안 봐요</h3>
+        <p><b>세전 = 실수령액 ÷ 0.967</b> — “통장에 딱 300만 원”을 받으려면 <b>3,102,370원</b>을 청구하면 돼요. 반대로 300만 원을 청구하면 99,000원을 떼고 2,901,000원이 들어와요.</p>
+        <p>3.3%는 <b>원천징수 최소 세금</b>이에요. 다음 해 5월 <b>종합소득세 신고</b> 때 경비율·장부로 다시 계산하니, 3.3%를 뺀 나머지에 대해 더 낼 수도 돌려받을 수도 있어요. 사업자(세금계산서 발급)라면 부가세 10%는 <b>🧾 부가세 탭</b>에서 따로 계산하세요.</p>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn primary" id="f-copy" data-gc="salarytax_copy_free" data-gc-title="3.3% 결과 복사">📋 결과 복사하기</button>
+      </div>
+      <p class="res-note">참고용 계산이에요. 실제 원천징수는 지급하는 회사의 계산 방식(원 단위 절사)에 따라 1~10원 차이가 날 수 있어요. 기타소득(8.8%)·예술인·노무제공자 고용보험료는 이 계산에 포함되지 않아요.</p>
+    </section>
+
+    <section class="card glossary" aria-labelledby="f3-title">
+      <h2 id="f3-title">📖 프리랜서 세금 용어 풀이</h2>
+      <dl class="glossary-grid">
+        <div class="gl"><dt>원천징수 3.3%</dt><dd>프리랜서(인적용역 사업소득)에게 용역비를 줄 때 지급자가 미리 떼는 <b>소득세 3% + 지방소득세 0.3%</b>. 지급명세서에 남아요.</dd></div>
+        <div class="gl"><dt>세액 역산</dt><dd><b>받고 싶은 실수령액에서 거꾸로 세전 청구금액을 구하는 것</b>. 세전 = 실수령액 ÷ (1 − 0.033) = 실수령액 ÷ 0.967.</dd></div>
+        <div class="gl"><dt>종합소득세 신고</dt><dd>다음 해 5월 1~31일에 1년 사업소득과 경비를 정리해 다시 세금을 계산하는 신고. 3.3%는 미리 낸 세금(기납부세액)이 돼요.</dd></div>
+        <div class="gl"><dt>경비율</dt><dd>장부 없이 소득을 신고할 때 업종별로 정해진 비율만큼을 필요경비로 인정해 주는 것. 업종·연소득에 따라 세금이 달라져요.</dd></div>
+        <div class="gl"><dt>부가세</dt><dd>사업자가 물건·용역을 팔 때 공급가액에 붙는 10%의 세금. 사업자(세금계산서 발급)라면 3.3%와 별개로 신고·납부해요.</dd></div>
+      </dl>
+    </section>
+
+  </div><!-- /panel-free -->
+
+  <!-- =====================================================================
+       탭 3 — 🧾 부가세(VAT 10%) 계산기
+       ===================================================================== -->
+  <div id="panel-vat" role="tabpanel" aria-labelledby="tab-vat" hidden>
+
+    <section class="card step" aria-labelledby="v1-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="v1-title">부가세(VAT 10%) — 별도/포함 3초 분리</h2>
+          <p class="step-sub"><b>공급가액</b>은 부가세를 뺀 물건·용역의 본래 가격, <b>부가세(VAT)</b>는 공급가액의 10%예요. <b>합계금액(공급대가)</b> = 공급가액 + 부가세.</p>
+        </div>
+      </div>
+
+      <div class="seg seg-2" id="vat-mode-seg" role="group" aria-label="부가세 입력 방식">
+        <button type="button" class="seg-btn seg-sm vatmode-btn" data-vatmode="excl" aria-pressed="true" data-gc="salarytax_vat_excl" data-gc-title="부가세 → 별도 (공급가액 입력)">
+          <b>부가세 별도</b>
+          <span>공급가액을 넣으면 +10% 부가세를 붙여요</span>
+        </button>
+        <button type="button" class="seg-btn seg-sm vatmode-btn" data-vatmode="incl" aria-pressed="false" data-gc="salarytax_vat_incl" data-gc-title="부가세 → 포함 (합계금액 입력)">
+          <b>부가세 포함</b>
+          <span>합계금액을 넣으면 공급가액·부가세로 나눠요</span>
+        </button>
+      </div>
+
+      <div class="amount-field amt-main">
+        <label for="v-amount" id="v-label">공급가액 <span id="v-sublabel">부가세를 붙이기 전 본래 가격</span></label>
+        <div class="amt-input-wrap">
+          <input type="text" id="v-amount" inputmode="numeric" autocomplete="off" placeholder="예: 3000000" maxlength="13" value="3000000" aria-describedby="v-amount-kr">
+          <span class="won" aria-hidden="true">원</span>
+        </div>
+        <p class="kor-amt" id="v-amount-kr" aria-live="polite">한글 금액: 영 원</p>
+        <div class="chip-row" role="group" aria-label="빠른 금액 선택">
+          <button type="button" class="chip" data-vamt="1000000" data-gc="salarytax_vat_100" data-gc-title="부가세 100만">100만</button>
+          <button type="button" class="chip" data-vamt="3000000" data-gc="salarytax_vat_300" data-gc-title="부가세 300만">300만</button>
+          <button type="button" class="chip" data-vamt="5000000" data-gc="salarytax_vat_500" data-gc-title="부가세 500만">500만</button>
+          <button type="button" class="chip" data-vamt="10000000" data-gc="salarytax_vat_1000" data-gc-title="부가세 1,000만">1,000만</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card result-card" aria-labelledby="v2-title" aria-live="polite">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h2 id="v2-title">공급가액 · 부가세 · 합계</h2>
+          <p class="step-sub" id="v-formula">공급가액 × 10% = 부가세</p>
+        </div>
+      </div>
+
+      <div class="vat-grid">
+        <div class="vat-cell">
+          <span>공급가액 <small>(부가세 제외)</small></span>
+          <b id="v-supply">0원</b>
+        </div>
+        <div class="vat-cell is-vat">
+          <span>부가세 <small>(VAT 10%)</small></span>
+          <b id="v-vat">0원</b>
+        </div>
+        <div class="vat-cell is-total">
+          <span>합계금액 <small>(공급대가)</small></span>
+          <b id="v-total">0원</b>
+        </div>
+      </div>
+      <p class="rh-korean" id="v-total-word" style="text-align:center">한글 금액: 영 원</p>
+
+      <div class="result-actions">
+        <button type="button" class="btn primary" id="v-copy" data-gc="salarytax_copy_vat" data-gc-title="부가세 결과 복사">📋 결과 복사하기</button>
+      </div>
+      <p class="res-note">원 단위 미만은 반올림했어요. 세금계산서·현금영수증 금액과 1원 차이가 날 수 있으니 발급 화면에서 한 번 더 확인하세요.</p>
+    </section>
+
+    <section class="card" aria-labelledby="vs-title">
+      <h2 id="vs-title" class="sec-h2">🧮 간이과세자라면? — 업종별 부가가치율 참고</h2>
+      <p class="step-sub" style="margin-bottom:10px"><b>간이과세자</b>는 직전 연도 매출(부가세 포함 공급대가) <b>1억 400만 원 미만</b>인 개인사업자예요. 일반과세자처럼 매출세액 − 매입세액이 아니라 <b>공급대가 × 업종별 부가가치율 × 10%</b>로 부가세를 계산해요.</p>
+
+      <div class="simple-box">
+        <div class="amount-grid">
+          <div class="amount-field">
+            <label for="v-simple-biz">업종 <span>부가가치율이 업종마다 달라요</span></label>
+            <select id="v-simple-biz" class="sel-input" aria-describedby="v-simple-rate-note">
+              <option value="15">소매업 · 음식점업 (15%)</option>
+              <option value="20">제조업 · 농림어업 · 소화물 운송 (20%)</option>
+              <option value="25">숙박업 (25%)</option>
+              <option value="30">건설업 · 운수·창고 · 정보통신업 (30%)</option>
+              <option value="30b">그 밖의 서비스업 — 미용·세탁·수리 등 (30%)</option>
+              <option value="40">금융·보험 · 전문서비스 · 부동산임대 등 (40%)</option>
+            </select>
+            <p class="field-note" id="v-simple-rate-note">부가가치율은 실제 이익률이 아니라 간이과세 세액을 계산하려고 업종별로 정해 둔 비율이에요(부가가치세법 시행령 제111조).</p>
+          </div>
+          <div class="amount-field">
+            <label for="v-simple-sales">1년 공급대가 <span>부가세 포함 매출 (연 1,000만~1억 원대)</span></label>
+            <div class="amt-input-wrap">
+              <input type="text" id="v-simple-sales" inputmode="numeric" autocomplete="off" placeholder="예: 60000000" maxlength="13" value="60000000">
+              <span class="won" aria-hidden="true">원</span>
+            </div>
+          </div>
+          <div class="amount-field">
+            <label for="v-simple-buy">1년 매입액 (선택) <span>세금계산서·카드로 받은 매입 (부가세 포함) · 0.5% 공제</span></label>
+            <div class="amt-input-wrap">
+              <input type="text" id="v-simple-buy" inputmode="numeric" autocomplete="off" placeholder="0" maxlength="13" value="0">
+              <span class="won" aria-hidden="true">원</span>
+            </div>
+          </div>
+          <div class="amount-field is-result">
+            <label>예상 납부세액 <span>매입 공제 후 · 카드 발행 공제 전</span></label>
+            <p class="simple-pay" id="v-simple-pay">0원</p>
+            <p class="field-note" id="v-simple-break">공급대가 × 15% × 10% − 매입 공제</p>
+          </div>
+        </div>
+        <p class="simple-note" id="v-simple-note"></p>
+      </div>
+
+      <div class="law-table-wrap" style="margin-top:12px">
+        <table class="law-table">
+          <thead>
+            <tr><th>업종</th><th>부가가치율</th><th>공급대가 대비 세율 (공제 전)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>소매업 · 음식점업 · 재생용 재료 수집·판매업</td><td><b>15%</b></td><td>1.5%</td></tr>
+            <tr><td>제조업 · 농업·임업·어업 · 소화물 전문 운송업</td><td><b>20%</b></td><td>2%</td></tr>
+            <tr><td>숙박업</td><td><b>25%</b></td><td>2.5%</td></tr>
+            <tr><td>건설업 · 운수·창고업 · 정보통신업 · 그 밖의 서비스업</td><td><b>30%</b></td><td>3%</td></tr>
+            <tr><td>금융·보험 · 전문·과학·기술서비스 · 사업시설관리·임대 · 부동산 관련·임대업</td><td><b>40%</b></td><td>4%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source">근거: 부가가치세법 제61조·제63조·제69조, 같은 법 시행령 제109조·제111조. 연 공급대가 4,800만 원 미만은 납부의무 면제(신고는 해야 함), 1억 400만 원 이상이면 다음 해 7월 1일부터 일반과세자로 전환돼요. 신용카드·현금영수증 발행세액공제(2027년 1%·연 500만 원 한도), 전자세금계산서 발급공제, 전자신고 공제 등은 계산에 넣지 않았어요.</p>
+    </section>
+
+  </div><!-- /panel-vat -->
+
+  <!-- 용어 풀이 -->
+  <section class="card glossary" aria-labelledby="g-title">
+    <h2 id="g-title">📖 어려운 세금 용어 풀이</h2>
+    <dl class="glossary-grid">
+      <div class="gl"><dt>실수령액</dt><dd>세전 급여에서 <b>4대보험·소득세·지방소득세</b>를 뺀, 통장에 실제로 들어오는 돈이에요.</dd></div>
+      <div class="gl"><dt>비과세 식대</dt><dd>급여 중 세금과 4대보험을 떼지 않는 식대. 법으로 <b>월 20만 원까지</b> 비과세예요(소득세법 제12조).</dd></div>
+      <div class="gl"><dt>과세 월급여</dt><dd>세전 급여에서 비과세 식대를 뺀 금액. <b>4대보험과 간이세액표의 기준</b>이 돼요.</dd></div>
+      <div class="gl"><dt>4대보험 (근로자 부담분)</dt><dd>국민연금·건강보험·장기요양보험·고용보험 중 <b>직원이 내는 몫</b>. 회사도 같은 크기(또는 그 이상)를 따로 내요.</dd></div>
+      <div class="gl"><dt>기준소득월액</dt><dd>국민연금 보험료를 매기는 기준 소득. 2026. 7.~2027. 6. <b>하한 41만 원·상한 659만 원</b>이에요. 상한을 넘는 월급은 659만 원 기준으로 계산해요.</dd></div>
+      <div class="gl"><dt>장기요양보험료</dt><dd>어르신 돌봄 비용을 모으는 보험료. 월급에 바로 곱하지 않고 <b>건강보험료 × 비율</b>로 계산해요(2026년 13.14% → 2027년 13.9%).</dd></div>
+      <div class="gl"><dt>간이세액표</dt><dd>회사가 매달 급여에서 미리 뗄 소득세를 <b>월급여액과 공제대상가족 수</b>로 정해 둔 국세청 표(소득세법 시행령 별표 2).</dd></div>
+      <div class="gl"><dt>공제대상가족 수</dt><dd>본인을 포함해 기본공제(1명당 연 150만 원)를 받는 가족 수. 간이세액표의 열을 고르는 숫자예요.</dd></div>
+      <div class="gl"><dt>원천징수</dt><dd>돈을 주는 쪽이 세금을 <b>미리 떼어 나라에 대신 내는 것</b>. 회사 급여는 매달, 프리랜서 용역비는 지급할 때 해요.</dd></div>
+      <div class="gl"><dt>프리랜서 3.3%</dt><dd>인적용역 사업소득을 지급할 때 떼는 <b>소득세 3% + 지방소득세 0.3%</b>. 3.3%는 미리 낸 세금이고 다음 해 5월 종합소득세로 정산해요.</dd></div>
+      <div class="gl"><dt>세액 역산</dt><dd>받고 싶은 실수령액에서 <b>거꾸로 세전 청구금액을 구하는 것</b>. 세전 = 실수령액 ÷ 0.967.</dd></div>
+      <div class="gl"><dt>공급가액</dt><dd>부가세를 뺀 <b>물건·용역의 본래 가격</b>이에요. 여기에 10%를 더하면 합계금액(공급대가)이 돼요.</dd></div>
+      <div class="gl"><dt>부가세 (VAT)</dt><dd>공급가액의 10%. 사업자가 고객에게서 받아 신고·납부하는 세금이에요.</dd></div>
+      <div class="gl"><dt>간이과세자 · 부가가치율</dt><dd>연 매출 <b>1억 400만 원 미만</b> 개인사업자. 부가세는 <b>공급대가 × 업종별 부가가치율(15~40%) × 10%</b>로 계산해요.</dd></div>
+    </dl>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section" aria-labelledby="faq-title">
+    <h2 id="faq-title">❓ 자주 묻는 질문</h2>
+
+    <details class="faq">
+      <summary>2026년과 2027년 실수령액은 얼마나 달라지나요?</summary>
+      <p>2027년 1월분 급여부터 <b>국민연금 근로자 부담률이 4.75% → 5.0%</b>, <b>장기요양보험료율이 건강보험료의 13.14% → 13.9%</b>로 올라요. 건강보험료율은 7.19%로 <b>동결</b>됐어요. 월급여 300만 원 기준으로 국민연금 7,500원, 장기요양 약 819원 등 <b>월 8,300원 안팎</b>이 더 빠져요. 고용보험은 현행 0.9%로 계산했어요(1.0% 인상안은 2026년 9월 입법예고 후 2026년 12월 18일 기준 공포 전).</p>
+    </details>
+
+    <details class="faq">
+      <summary>비과세 식대는 얼마까지 세금을 떼지 않나요?</summary>
+      <p>회사가 현금으로 주는 식대는 <b>월 20만 원까지 비과세</b>예요(소득세법 제12조). 급여명세서에 식대 20만 원이 비과세로 적혀 있으면 4대보험·소득세는 식대를 뺀 <b>과세 월급여</b>를 기준으로 계산해요. 계산기의 비과세 식대 칸은 20만 원까지 비과세로 반영하고, 20만 원을 넘겨 적으면 초과분은 과세됩니다. 식대가 없으면 0을 넣으세요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>간이세액표는 무엇이고 2027년에도 그대로 쓰나요?</summary>
+      <p><b>간이세액표</b>는 회사가 매달 급여에서 미리 뗄 소득세를 월급여액과 공제대상가족 수로 정해 둔 국세청 표(소득세법 시행령 별표 2)예요. 2026년 2월 27일 개정된 표가 2027년 1월 기준으로도 쓰이고, 새 표는 보통 2월 말 개정되어 3월 1일 이후 원천징수분부터 적용돼요. 월급여 <b>1,000만 원 초과</b> 구간은 별표 아래 계산식으로 계산해요. 지방소득세(소득세의 10%)는 표에 들어 있지 않아 따로 더해요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>공제대상가족 수는 어떻게 세나요? 8~20세 자녀는 왜 따로 넣나요?</summary>
+      <p>간이세액표에서 <b>본인과 배우자도 각각 1명</b>으로 세요. 예를 들어 본인만 있으면 1명, 배우자와 자녀 1명이면 3명이에요. <b>8세 이상 20세 이하 자녀</b>가 있으면 표에서 찾은 세액에서 1명 20,830원, 2명 45,830원, 셋째부터 1명당 33,330원을 한 번 더 빼요. 자녀도 공제대상가족 수에 포함한 상태에서 자녀 수만 따로 넣으면 돼요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>프리랜서 3.3%를 떼면 세금은 끝인가요?</summary>
+      <p>아니요. 3.3%는 사업소득을 지급할 때 상대가 미리 떼는 <b>원천징수 최소 세금</b>이에요. 다음 해 5월 <b>종합소득세 신고</b> 때 1년 소득과 경비율(또는 장부)로 다시 계산해 더 낼 수도, 돌려받을 수도 있어요. 3.3% = 소득세 3% + 지방소득세 0.3%(소득세의 10%)예요. 사업자라면 부가세 10%는 별도로 신고해요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>“통장에 딱 300만 원” 받으려면 얼마를 청구해야 하나요?</summary>
+      <p><b>세전 = 실수령액 ÷ 0.967</b>이에요. 3,000,000 ÷ 0.967 ≒ <b>3,102,370원</b>을 청구하면 소득세 93,070원 + 지방소득세 9,300원(합계 102,370원)을 떼고 통장에 <b>3,000,000원</b>이 들어와요. 탭 2에서 <b>실수령액 → 청구금액</b>을 누르면 원하는 금액으로 바로 역산할 수 있어요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>부가세 별도와 포함은 어떻게 다른가요?</summary>
+      <p><b>부가세 별도</b>는 공급가액에 10%를 더해 청구하는 방식이에요. 공급가액 3,000,000원이면 부가세 300,000원, 합계 3,300,000원이에요. <b>부가세 포함</b>은 표시한 금액이 이미 부가세를 포함한 합계금액이므로, 부가세 = 합계 ÷ 11, 공급가액 = 합계 − 부가세로 나눠요. 예를 들어 합계 3,300,000원이면 공급가액 3,000,000원, 부가세 300,000원이에요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>간이과세자는 부가세를 얼마나 내나요?</summary>
+      <p>간이과세자는 <b>(1년 공급대가 × 업종별 부가가치율 × 10%) − 공제세액</b>을 내요. 세금계산서·카드 매입액은 0.5%를 공제받아요. 업종별 부가가치율은 소매·음식점 15%, 제조·농림어업 20%, 숙박 25%, 건설·운수·정보통신·기타 서비스 30%, 금융·보험·전문서비스·부동산임대 등 40%예요. 연 공급대가 <b>4,800만 원 미만</b>은 납부의무 면제(신고는 해야 함), <b>1억 400만 원 이상</b>이면 다음 해 7월 1일부터 일반과세자로 바뀌어요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>이 계산 결과만 믿고 급여·세금 신고를 해도 되나요?</summary>
+      <p>이 계산은 <b>참고용 모의 계산</b>이에요. 실제 급여명세서는 회사마다 원 단위 끝수 처리, 상여금·성과급, 중도입사, 식대 비과세 운영이 달라 몇천 원 차이가 날 수 있어요. 프리랜서 세금은 경비율·장부에 따라, 부가세는 매입세액·신용카드 발행 공제·면세 매출에 따라 달라져요. 급여는 회사 급여명세서와, 세금은 홈택스·세무사에게 최종 확인하세요.</p>
+    </details>
+  </section>
+
+  <section class="about">
+    <h2>이 도구는?</h2>
+    <p>「2027 연봉 실수령액·프리랜서 3.3%·부가세 계산기」는 <b>2026~2027년 4대보험 요율</b>과 <b>근로소득 간이세액표(소득세법 시행령 별표 2)</b>를 바탕으로, 연봉·월급과 비과세 식대·공제대상가족 수만 넣으면 <b>월 실수령액</b>과 공제 내역을 한 줄씩 보여 주는 무료 도구예요. <b>2026년과 2027년</b>을 나란히 비교하고, 프리랜서 3.3% 원천징수 세전↔세후 역산과 부가세 10% 별도/포함 분리, 간이과세자 업종별 부가가치율 참고표까지 담았어요.</p>
+    <p>모든 계산은 브라우저 안에서만 이루어지며 입력한 급여·계약금액·매출액은 서버로 전송되지 않아요. 회원가입·로그인도 없어요.</p>
+  </section>
+
+  <section class="disclaimer" aria-labelledby="disc-title">
+    <h2 id="disc-title">⚠️ 꼭 확인해 주세요</h2>
+    <p>이 계산은 2026~2027년 요율과 소득세법·부가가치세법 기준으로 계산한 <b>참고용 모의 계산</b>이며, 실제 급여명세서·세금 신고는 회사·홈택스·세무사 기준으로 확정돼요.</p>
+    <ul>
+      <li>4대보험은 근로자 부담분만 계산했어요. 회사 부담분(국민연금 5.0%, 건강보험 3.595%, 고용보험 0.9% + 고용안정·직능개발 0.25~0.85%, 산재보험 업종별)은 포함하지 않았어요.</li>
+      <li>2027년 요율 상태: 국민연금 5.0%·건강보험 3.595%는 <b>확정</b>, 장기요양 13.9%는 장기요양위원회 의결·시행령 개정 절차 진행, 고용보험 0.9%는 <b>현행</b>(1.0% 인상안은 2026. 9. 22. 입법예고, 2026. 12. 18. 기준 공포 전)이에요. 국민연금 기준소득월액 상·하한(41만~659만 원)은 2026. 7.~2027. 6. 적용분이며 2027. 7. 이후는 미고시예요.</li>
+      <li>연봉을 12로 나눈 <b>매월 같은 월급여</b>를 가정했어요. 상여금·성과급·인센티브, 중도입사·퇴사, 휴직, 원천징수 비율(80%·100%·120%) 선택, 연말정산 결과는 반영하지 않았어요.</li>
+      <li>소득세는 근로소득 간이세액표(2026. 2. 27. 개정)로 계산했어요. 실제 연말정산 세금은 부양가족·카드·연금저축·의료비 등 공제에 따라 달라지며, 환급액은 <a href="../tax-refund/">진짜 연말정산 환급 계산기</a>에서 확인할 수 있어요.</li>
+      <li>프리랜서 3.3%는 인적용역 사업소득 기준이에요. 기타소득(8.8%), 예술인·노무제공자의 고용보험료, 부가세, 종합소득세 정산은 포함하지 않았어요.</li>
+      <li>간이과세자 계산은 매입 공제(0.5%)만 반영했어요. 신용카드·현금영수증 발행세액공제, 전자세금계산서 발급공제, 전자신고 공제, 면세 매출, 재고납부세액, 가산세는 넣지 않았어요.</li>
+      <li>원 단위 미만은 보험료·세금을 10원 단위로 내림(절사), 부가세는 반올림했어요. 회사·기관의 끝수 처리 방식에 따라 몇 원 차이가 날 수 있어요.</li>
+    </ul>
+    <p class="source">근거: 국민연금법 제88조·부칙(법률 제20903호, 2026년 4.75% → 2027년 5.0% 단계 인상), 국민건강보험법 시행령 제44조(보험료율 7.19%, 2026. 9. 8. 건강보험정책심의위원회), 노인장기요양보험법 제9조·시행령 제4조(2026년 0.9448% → 2027년 0.9994%, 2026. 10. 30. 장기요양위원회), 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 제13조·시행령 제12조, 소득세법 제55조·제127조·제134조·시행령 별표 2(근로소득 간이세액표, 2026. 2. 27. 개정), 지방세법 제103조의13, 부가가치세법 제61조·제63조·제69조·시행령 제109조·제111조, 4대사회보험 정보연계센터 모의계산(2026년 기준).</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">번제로 홈</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="../">다른 도구 보기</a>
+    </div>
+    <p class="contact"><b>광고·제휴·오류 문의</b> — <a href="mailto:nixt04@naver.com?subject=%5B%EB%AC%B4%EB%A3%8C%20%EB%8F%84%EA%B5%AC%ED%95%A8%5D%20%EC%97%B0%EB%B4%89%20%EC%8B%A4%EC%88%98%EB%A0%B9%EC%95%A1%20%EA%B3%84%EC%82%B0%EA%B8%B0%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></p>
+    <p class="copy">© 2026 번제로 (번거로움 ZERO) — 귀찮은 건 다 대신! 사주까지! · 이 도구는 참고용 모의 계산이며 실제 급여명세서·세금은 회사·홈택스 기준으로 확정돼요.</p>
+    <p class="copy">© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/withholding.js"></script>
+<script src="js/app.js"></script>
+<script src="../assets/pwa/register-sw.js"></script>
+
+<!-- 방문 통계: GoatCounter — 쿠키 없이 방문 경로만 집계합니다 (개인정보처리방침 3항 참고) -->
+<script>window.goatcounter={path:function(p){return String(p).split('?')[0];}};</script>
+<script data-goatcounter="https://kme17951.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="/assets/analytics.js"></script>
+</body>
+</html>
