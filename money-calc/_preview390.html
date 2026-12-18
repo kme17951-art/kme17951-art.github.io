@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>390px 미리보기 (임시)</title>
+<style>
+  html, body { margin: 0; background: #0b1220; }
+  #f { display: block; width: 390px; height: 900px; margin: 0 auto; border: 0; background: #fff; }
+</style>
+</head>
+<body>
+<iframe id="f" src="./index.html" title="390px 미리보기"></iframe>
+<script>
+  var f = document.getElementById('f');
+  var y = parseInt((new URLSearchParams(location.search)).get('y') || '0', 10);
+  f.addEventListener('load', function () {
+    try { f.contentWindow.scrollTo(0, y); } catch (e) {}
+    window.__docH = f.contentDocument.documentElement.scrollHeight;
+    window.__docW = f.contentDocument.documentElement.scrollWidth;
+  });
+</script>
+</body>
+</html>

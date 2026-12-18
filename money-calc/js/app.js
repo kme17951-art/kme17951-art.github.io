@@ -115,7 +115,7 @@
       var hh = Math.round(r.holidayHours * 100) / 100;
       html += explain('계산: 주 ' + r.weeklyHours + '시간 ÷ 40 × 8 = <b>1일 ' + hh +
         '시간</b>분 → ' + hh + '시간 × 시급 ' + won(wage) + ' = <b>' + won(r.weeklyHolidayPay) +
-        '</b>. 이 주휴수당은 그 주에 일해서 받는 급여 ' + won(r.weeklyWorkPay) + '원에 <b>더해서</b> 받는 돈입니다.');
+        '</b>. 이 주휴수당은 그 주에 일해서 받는 급여 ' + won(r.weeklyWorkPay) + '에 <b>더해서</b> 받는 돈입니다.');
     }
 
     if (wage > 0 && wage < 10320) {
