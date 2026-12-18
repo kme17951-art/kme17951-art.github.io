@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이미지 용량 줄이기 · JPG/PNG/WebP 변환 — 1MB 이하 3초 자동 맞춤 | 번제로</title>
+<meta name="description" content="이력서·관공서·블로그·당근·쇼핑몰에 올릴 사진을 1MB·500KB·200KB 이하로 3초 만에 줄이고 JPG·PNG·WebP로 변환하세요. 여러 장 드래그&드롭, 원본 비율 유지 자동 맞춤, 원본 4.2MB → 변환 480KB 비교, EXIF 회전 보정·촬영 위치 자동 제거. 100% 브라우저 처리, 서버 전송 없음, 무료.">
+<meta name="keywords" content="이미지 용량 줄이기, 사진 용량 줄이기, 이미지 압축, 사진 압축, JPG 변환, PNG 변환, WebP 변환, JPG PNG 변환, 1MB 이하, 500KB, 200KB, 이력서 사진 용량, 관공서 사진 첨부, 정부24 사진, 당근마켓 사진 용량, 쇼핑몰 이미지 최적화, 블로그 대표이미지, EXIF 제거, 사진 회전 보정, 여러장 한번에, 무료 이미지 압축, 서버 전송 없음, 브라우저 이미지 압축, 화질 조절, 가로폭 조절">
+<meta name="author" content="번제로 (번거로움 ZERO)">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="copyright" content="© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="이미지 용량 줄이기">
+<link rel="canonical" href="https://kme17951-art.github.io/image-resize/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="번제로 (번거로움 ZERO)">
+<meta property="og:title" content="이미지 용량 줄이기·JPG/PNG/WebP 변환 — 1MB 이하 3초">
+<meta property="og:description" content="1MB·500KB·200KB 이하 자동 맞춤 + JPG·PNG·WebP 변환. 여러 장 한 번에, 원본 4.2MB → 변환 480KB 비교, EXIF 제거. 100% 브라우저 처리.">
+<meta property="og:url" content="https://kme17951-art.github.io/image-resize/">
+<meta property="og:image" content="https://kme17951-art.github.io/image-resize/assets/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이미지 용량 줄이기·JPG/PNG/WebP 변환 — 1MB 이하 3초">
+<meta name="twitter:description" content="이력서·관공서·당근·쇼핑몰 사진 용량을 3초 만에. 1MB·500KB·200KB 자동 맞춤, JPG·PNG·WebP 변환, 100% 브라우저 처리.">
+<meta name="twitter:image" content="https://kme17951-art.github.io/image-resize/assets/og.png">
+
+<link rel="icon" type="image/png" sizes="64x64" href="assets/pwa/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/icon-192.png">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "이미지 용량 줄이기·JPG/PNG/WebP 변환 — 번제로",
+  "url": "https://kme17951-art.github.io/image-resize/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "description": "이력서·관공서·블로그·당근·쇼핑몰에 올릴 사진을 1MB·500KB·200KB 이하로 3초 만에 줄이고 JPG·PNG·WebP로 변환하는 무료 도구. 여러 장 드래그&드롭, 원본 비율 유지 자동 맞춤, 실시간 전/후 용량 비교, EXIF 회전 자동 보정·촬영 위치 자동 제거. 로그인·설치 없이 100% 브라우저 Canvas에서 처리하며 사진을 서버로 보내지 않는다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "번제로 (번거로움 ZERO)" },
+  "featureList": [
+    "사진 여러 장(또는 1장) 드래그&드롭·파일 선택·Ctrl+V 붙여넣기, EXIF 회전 자동 보정과 EXIF 촬영 위치·기기 정보 제거",
+    "목표 용량 원클릭 프리셋 — 원본 비율 유지 1MB 이하 자동 맞춤, 500KB 이하, 200KB 이하",
+    "직접 조절 — 화질 10~100%, 최대 가로폭(px) 지정",
+    "포맷 변환 — JPG(흰 배경 처리) · PNG(투명 배경 유지) · WebP(투명 유지, 가장 작음)",
+    "실시간 전/후 비교 — 원본 4.2MB → 변환 480KB (88% 절감) 표시와 개별 저장·전체 저장",
+    "100% 브라우저 로컬 Canvas 처리 · 서버 전송 0 · 회원가입 없음"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "1MB 이하만 올리라고 할 때 어떻게 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "목표 용량에서 '1MB 이하 자동'을 고르고 사진을 끌어다 놓으면 끝입니다. 원본 비율을 그대로 유지하면서 화질과 해상도를 자동으로 조절해 1MB 아래로 맞춰 주고, 결과를 '원본 4.2MB → 변환 480KB (88% 절감)'처럼 바로 보여줍니다." } },
+    { "@type": "Question", "name": "사진이 서버로 전송되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 사진 읽기, 크기 줄이기, JPG·PNG·WebP 변환, 저장까지 모두 이용자의 브라우저 안(HTML5 Canvas)에서만 처리합니다. 업로드 기능 자체가 없어 사진이 서버로 보내지지 않습니다." } },
+    { "@type": "Question", "name": "여러 장을 한 번에 줄일 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 사진 여러 장을 한 번에 끌어다 놓거나 선택하면 장마다 자동으로 맞춰 주고, '전체 저장'을 누르면 한꺼번에 내려받을 수 있습니다. 장마다 따로 저장할 수도 있습니다." } },
+    { "@type": "Question", "name": "JPG·PNG·WebP 중 어떤 형식을 골라야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "증명사진·문서·일반 사진은 용량이 가장 작고 어디서나 열리는 JPG가 좋습니다. 로고·도장·투명 배경 이미지는 PNG나 WebP를 고르세요(투명 배경 유지). 같은 그림이라면 WebP가 보통 가장 작습니다. JPG로 바꾸면 투명한 부분은 흰색으로 채워집니다." } },
+    { "@type": "Question", "name": "저장할 때 촬영 위치(GPS)·기기 정보(EXIF)도 지워지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 저장은 사진을 다시 그려서 새 이미지 파일로 만드는 방식이라 촬영 위치(GPS), 기기 정보, 촬영 시각 등 EXIF 정보가 모두 자동으로 제거됩니다. 원본의 EXIF 회전 정보는 미리 보정해 사진을 바로 세워 저장합니다." } },
+    { "@type": "Question", "name": "화질과 가로폭을 직접 정할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "'직접 조절'을 고르면 화질을 10~100%로, 최대 가로폭을 px 단위로 정할 수 있습니다. 직접 정한 가로폭보다 작은 사진은 늘리지 않고 원래 크기를 유지합니다." } },
+    { "@type": "Question", "name": "화질이 얼마나 떨어지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "자동 맞춤은 목표 용량 안에서 가장 높은 화질을 찾아 쓰기 때문에 대부분 눈에 띄는 차이가 거의 없습니다. 100% 화질에 가로폭을 원본으로 두면 해상도와 화질을 그대로 유지하면서 형식만 바꿉니다." } },
+    { "@type": "Question", "name": "아이폰 HEIC 사진도 바꿀 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "브라우저가 HEIC를 열 수 있으면 바로 변환되지만, 대부분의 브라우저는 HEIC를 지원하지 않습니다. 아이폰 사진 앱에서 JPG로 변환하거나 Safari로 열어 사진을 선택해 주세요." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../" aria-label="번제로 홈">
+      <img class="brand-mark" src="../assets/logo.svg" alt="" width="30" height="30">
+      <span class="brand-text">번제로<small>번거로움 ZERO</small></span>
+    </a>
+    <nav class="topbar-nav" aria-label="이동">
+      <a href="../">도구함</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">🖼️ 이미지 용량 줄이기 · JPG/PNG/WebP 변환</span>
+    <h1>사진 용량,<br><em>3초 만에 줄이고 변환</em></h1>
+    <p class="lead">"1MB 이하만 가능" · "PNG/JPG만 가능" 뜰 때, 사진을 끌어다 놓으면 끝! <b>1MB·500KB·200KB 이하</b>로 <b>자동 맞춤</b>하고 <b>JPG · PNG · WebP</b>로 바꿔 <b>원본 4.2MB → 변환 480KB</b>처럼 한눈에 비교해 드려요.<br>로그인·광고 사이트 없이 <b>100% 브라우저 안에서</b> 처리해요.</p>
+    <div class="trust-badge" role="note">
+      <span class="lock" aria-hidden="true">🔒</span>
+      <span>사진은 서버로 절대 전송되지 않고 <b>내 기기에서만</b> 처리됩니다
+        <small>업로드 API 없음 · HTML5 Canvas 로컬 처리 · 저장 시 EXIF(촬영 위치·기기 정보) 자동 제거</small>
+      </span>
+    </div>
+    <div class="facts" aria-label="도구 요약">
+      <span class="fact"><b>1MB</b> 이하 자동 맞춤</span>
+      <span class="fact"><b>JPG · PNG · WebP</b></span>
+      <span class="fact">여러 장 <b>한 번에</b></span>
+      <span class="fact">로그인 <b>없음</b> · 무료</span>
+    </div>
+  </section>
+
+  <!-- ============ 1. 사진 올리기 ============ -->
+  <section class="card upload" id="upload-card" aria-labelledby="upload-title">
+    <h2 id="upload-title" class="sr-only">사진 올리기</h2>
+    <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="사진 선택 또는 여기로 끌어다 놓기">
+      <span class="dz-icon" aria-hidden="true">🖼️</span>
+      <p class="dz-main">사진을 여기로 끌어다 놓거나 <b>눌러서 선택</b></p>
+      <p class="dz-sub">여러 장 한 번에 OK · JPG · PNG · WebP · Ctrl+V 붙여넣기</p>
+      <span class="dz-btn">📁 사진 선택하기</span>
+    </div>
+    <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,image/*" multiple hidden>
+    <p class="mini-note dz-note">사진은 내 브라우저에서만 열리고 압축돼요 · 한 번에 최대 30장 · 사진당 60MB까지</p>
+  </section>
+
+  <!-- ============ 2. 목표 용량 · 형식 ============ -->
+  <section class="card settings" id="settings-card" aria-labelledby="settings-title">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">1</span>
+      <div>
+        <h2 id="settings-title">목표 용량 · 저장 형식</h2>
+        <p class="step-sub">고르면 올린 사진 <b>전부</b>가 바로 다시 맞춰져요.</p>
+      </div>
+    </div>
+
+    <span class="field-label" id="preset-label">목표 용량 (원본 비율 유지)</span>
+    <div class="preset-grid" id="preset-group" role="group" aria-labelledby="preset-label">
+      <button type="button" class="preset-btn" data-preset="mb1" aria-pressed="true" data-gc="imgres_preset_1mb">
+        <b>1MB 이하</b><small>자동 맞춤</small>
+      </button>
+      <button type="button" class="preset-btn" data-preset="kb500" aria-pressed="false" data-gc="imgres_preset_500kb">
+        <b>500KB 이하</b><small>자동 맞춤</small>
+      </button>
+      <button type="button" class="preset-btn" data-preset="kb200" aria-pressed="false" data-gc="imgres_preset_200kb">
+        <b>200KB 이하</b><small>자동 맞춤</small>
+      </button>
+      <button type="button" class="preset-btn" data-preset="custom" aria-pressed="false" data-gc="imgres_preset_custom">
+        <b>직접 조절</b><small>화질 · 가로폭</small>
+      </button>
+    </div>
+
+    <div class="custom-box" id="custom-box" hidden>
+      <div class="tool-row">
+        <div class="tool-group grow">
+          <label class="tool-label" for="quality-range">화질 <output id="quality-out" for="quality-range">80%</output></label>
+          <input type="range" id="quality-range" min="10" max="100" step="5" value="80" aria-label="화질">
+        </div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-group grow">
+          <label class="tool-label" for="width-input">최대 가로폭 (px) <span class="label-hint">— 원본보다 작을 때만 줄여요</span></label>
+          <div class="width-row">
+            <input type="number" id="width-input" min="100" max="4096" step="10" inputmode="numeric" placeholder="원본" aria-label="최대 가로폭 픽셀">
+            <span class="width-unit">px</span>
+          </div>
+          <div class="quick-chips" id="width-chips" role="group" aria-label="가로폭 빠른 선택">
+            <button type="button" class="chip" data-width="0" aria-pressed="true">원본</button>
+            <button type="button" class="chip" data-width="1920">1920</button>
+            <button type="button" class="chip" data-width="1280">1280</button>
+            <button type="button" class="chip" data-width="800">800</button>
+            <button type="button" class="chip" data-width="640">640</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <span class="field-label" id="format-label">저장 형식</span>
+    <div class="fmt-grid" id="format-group" role="group" aria-labelledby="format-label">
+      <button type="button" class="fmt-btn" data-format="jpeg" aria-pressed="true" data-gc="imgres_fmt_jpg">
+        <b>JPG</b><small>어디서나 호환 · 흰 배경</small>
+      </button>
+      <button type="button" class="fmt-btn" data-format="png" aria-pressed="false" data-gc="imgres_fmt_png">
+        <b>PNG</b><small>투명 배경 유지</small>
+      </button>
+      <button type="button" class="fmt-btn" data-format="webp" aria-pressed="false" data-gc="imgres_fmt_webp">
+        <b>WebP</b><small>투명 유지 · 가장 작음</small>
+      </button>
+    </div>
+    <p class="mini-note" id="fmt-note">💡 JPG는 사진에 가장 작고 어디서나 열려요. 투명 배경(로고·도장)은 PNG나 WebP를 고르세요 — JPG는 투명한 부분이 흰색으로 채워져요.</p>
+    <p class="mini-note" id="setting-summary">현재 설정: <b>1MB 이하 자동 맞춤</b> · <b>JPG</b></p>
+  </section>
+
+  <!-- ============ 3. 결과 ============ -->
+  <section class="result-section" id="result-section" hidden aria-labelledby="result-title">
+    <div class="summary" id="summary">
+      <div class="summary-main">
+        <span class="sum-count" id="sum-count">0장</span>
+        <span class="sum-flow">원본 <b id="sum-orig">0KB</b> → 변환 <b id="sum-out">0KB</b></span>
+        <span class="sum-cut" id="sum-cut">0% 절감</span>
+        <span class="sum-status" id="sum-status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="summary-actions">
+        <button type="button" class="btn-primary btn-dl-all" id="dl-all" data-gc="imgres_download_all">⬇ 전체 저장</button>
+        <button type="button" class="btn-ghost btn-clear" id="clear-all" data-gc="imgres_clear_all">🗑 전체 삭제</button>
+      </div>
+    </div>
+
+    <h2 class="sr-only" id="result-title">변환 결과 — 원본과 변환 후 비교</h2>
+    <ul class="item-list" id="list" aria-live="polite"></ul>
+    <p class="mini-note list-note">💡 원본과 변환 후를 나란히 비교해 보세요. 저장하면 사진의 <b>EXIF 촬영 위치·기기 정보</b>도 자동으로 지워져요.</p>
+  </section>
+
+  <!-- ============ 활용 팁 ============ -->
+  <section class="card tips" id="tips" aria-labelledby="tips-title">
+    <h2 id="tips-title">💡 언제 쓰면 좋나요?</h2>
+    <ul class="tip-list">
+      <li><b>이력서·지원서·관공서(정부24) 첨부</b> — "1MB 이하" → <b>1MB 이하</b> 프리셋.</li>
+      <li><b>증명사진·신분증 사본</b> — "500KB 이하" → <b>500KB 이하</b> 프리셋 + JPG.</li>
+      <li><b>당근마켓·중고거래</b> — 여러 장 한 번에 1MB 이하로 줄이고 <b>전체 저장</b>.</li>
+      <li><b>쇼핑몰·블로그 대표이미지</b> — "200KB 이하" + <b>WebP</b>면 화질 좋고 가벼워요.</li>
+      <li><b>로고·도장·투명 PNG</b> — <b>PNG</b>(투명 유지) 또는 <b>WebP</b>(투명 유지 + 더 작음).</li>
+    </ul>
+    <p class="tip-callout">세로로 누운 휴대폰 사진도 <b>EXIF 회전을 자동 보정</b>해 바로 세워 저장하고, 저장할 때 <b>촬영 위치(GPS)·기기 정보</b>를 자동으로 지워요.</p>
+  </section>
+
+  <!-- ============ 자주 묻는 질문 ============ -->
+  <section class="card faq-card" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">❓ 자주 묻는 질문</h2>
+    <details class="faq">
+      <summary>1MB 이하만 올리라고 할 때 어떻게 하나요?</summary>
+      <p>목표 용량에서 <b>‘1MB 이하 자동’</b>을 고르고 사진을 끌어다 놓으면 끝이에요. 원본 비율을 그대로 유지하면서 화질과 해상도를 자동으로 조절해 1MB 아래로 맞춰 주고, 결과를 <b>‘원본 4.2MB → 변환 480KB (88% 절감)’</b>처럼 바로 보여줘요.</p>
+    </details>
+    <details class="faq">
+      <summary>사진이 서버로 전송되나요?</summary>
+      <p>아니요. 사진 읽기·크기 줄이기·JPG·PNG·WebP 변환·저장까지 모두 <b>이용자의 브라우저 안(HTML5 Canvas)</b>에서만 처리해요. 업로드 기능 자체가 없어 사진이 서버로 보내지지 않습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>여러 장을 한 번에 줄일 수 있나요?</summary>
+      <p>네. 사진 여러 장을 한 번에 끌어다 놓거나 선택하면 장마다 자동으로 맞춰 주고, <b>‘전체 저장’</b>을 누르면 한꺼번에 내려받을 수 있어요. 장마다 따로 저장할 수도 있습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>JPG·PNG·WebP 중 어떤 형식을 골라야 하나요?</summary>
+      <p>증명사진·문서·일반 사진은 용량이 가장 작고 어디서나 열리는 <b>JPG</b>가 좋아요. 로고·도장·투명 배경 이미지는 <b>PNG</b>나 <b>WebP</b>를 고르세요(투명 배경 유지, 보통 WebP가 가장 작음). JPG로 바꾸면 투명한 부분은 <b>흰색</b>으로 채워집니다.</p>
+    </details>
+    <details class="faq">
+      <summary>저장할 때 촬영 위치(GPS)·기기 정보(EXIF)도 지워지나요?</summary>
+      <p>네. 저장은 사진을 다시 그려 새 파일로 만드는 방식이라 <b>촬영 위치(GPS)·기기 정보·촬영 시각</b> 등 EXIF가 모두 자동으로 제거돼요. 원본의 EXIF 회전 정보는 미리 보정해 사진을 바로 세워 저장합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>화질과 가로폭을 직접 정할 수 있나요?</summary>
+      <p><b>‘직접 조절’</b>을 고르면 화질을 <b>10~100%</b>로, 최대 가로폭을 <b>px</b> 단위로 정할 수 있어요. 직접 정한 가로폭보다 작은 사진은 늘리지 않고 원래 크기를 유지합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>화질이 얼마나 떨어지나요?</summary>
+      <p>자동 맞춤은 <b>목표 용량 안에서 가장 높은 화질</b>을 찾아 쓰기 때문에 대부분 눈에 띄는 차이가 거의 없어요. 화질 100%·가로폭 원본으로 두면 해상도와 화질을 그대로 유지한 채 형식만 바꿉니다.</p>
+    </details>
+    <details class="faq">
+      <summary>아이폰 HEIC 사진도 바꿀 수 있나요?</summary>
+      <p>브라우저가 HEIC를 열 수 있으면 바로 변환되지만 대부분의 브라우저는 지원하지 않아요. 아이폰 <b>사진 앱에서 JPG로 변환</b>하거나 Safari로 열어 사진을 선택해 주세요.</p>
+    </details>
+  </section>
+
+  <section class="about">
+    <h2>이 도구는 이렇게 동작해요</h2>
+    <p>사진 읽기·회전 보정·크기 줄이기·형식 변환·저장까지 <b>브라우저 안에서만</b> 처리해요. 서버로 보내지 않아요.</p>
+    <p><b>① 자동 맞춤</b> = 먼저 목표 용량(1MB·500KB·200KB) 안에서 가장 높은 화질을 이진 탐색으로 찾고, 그래도 넘으면 가로폭을 줄여가며 다시 맞춥니다. 원본 비율은 언제나 그대로예요.</p>
+    <p><b>② 형식 변환</b> = JPG(투명 부분 흰색 처리) · PNG(투명 배경 유지) · WebP(투명 유지, 손실 압축)로 다시 그려 저장합니다. 다시 그리는 과정에서 EXIF 촬영 위치·기기 정보가 자동으로 사라져요.</p>
+    <p><b>③ EXIF 회전 보정</b> = 사진에 적힌 회전 정보(오리엔테이션)를 읽어 세로로 누운 사진을 바로 세워 보여주고 저장합니다.</p>
+    <p class="source">기준일 2026년 12월 18일. 1MB = 1,000,000바이트 기준으로 맞추어 어떤 사이트의 1MB 제한에도 걸리지 않게 했어요. 파일 크기 표시는 1,024 기준(KB·MB)입니다.</p>
+  </section>
+
+  <section class="disclaimer">
+    <h2>이용 안내 · 책임 한계</h2>
+    <ul>
+      <li>사진은 서버로 전송·저장되지 않고 <b>내 브라우저 안에서만</b> 처리돼요. 화면을 새로 고치면 목록과 결과가 사라집니다.</li>
+      <li>저장한 사진 파일은 <b>내 기기 다운로드 폴더</b>에만 저장돼요. 필요한 원본은 미리 백업해 두세요.</li>
+      <li>입력한 사이트의 첨부 규격(용량·해상도·형식)은 사이트마다 다를 수 있어요. 저장 전에 결과 용량을 꼭 확인하세요.</li>
+      <li>문의: <a href="mailto:nixt04@naver.com?subject=%5B%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EC%9A%A9%EB%9F%89%20%EC%A4%84%EC%9D%B4%EA%B8%B0%5D%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">도구함</a>
+      <a href="../privacy.html">통합 개인정보처리방침</a>
+      <a href="privacy.html">이 도구 개인정보</a>
+      <a href="../sitemap.xml">사이트맵</a>
+    </div>
+    <p class="contact"><b>광고·제휴·오류 문의</b> — <a href="mailto:nixt04@naver.com?subject=%5B%EB%AC%B4%EB%A3%8C%20%EB%8F%84%EA%B5%AC%ED%95%A8%5D%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></p>
+    <p class="copy">© 2026 번제로 (번거로움 ZERO) — 귀찮은 건 다 대신! 사주까지! · 사진은 내 기기에서만 처리됩니다.<br>© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/pwa/register-sw.js"></script>
+<script src="js/app.js"></script>
+<script>window.goatcounter={path:function(p){return String(p).split('?')[0];}};</script>
+<script data-goatcounter="https://kme17951.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="/assets/analytics.js"></script>
+</body>
+</html>

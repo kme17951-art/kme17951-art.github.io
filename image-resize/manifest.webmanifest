@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "이미지 용량 줄이기·JPG/PNG/WebP 변환 — 번제로",
+  "short_name": "이미지 줄이기",
+  "description": "사진을 1MB·500KB·200KB 이하로 3초 만에 줄이고 JPG·PNG·WebP로 변환합니다. 여러 장 한 번에, EXIF 회전 보정·촬영 위치 제거. 100% 브라우저 안에서 처리.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["utilities", "productivity", "business"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
