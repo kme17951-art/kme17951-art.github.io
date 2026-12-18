@@ -51,6 +51,45 @@
     return '<div class="banner ' + (kind || 'info') + '">' + text + '</div>';
   }
 
+  function explain(text) {
+    return '<p class="explain">' + text + '</p>';
+  }
+
+  /* 숫자 0 개수를 헷갈리지 않도록 한글 금액으로 보여 줍니다. 6500000 → "650만 원" */
+  function koreanWon(n) {
+    n = Math.round(n);
+    if (!(n > 0)) return '';
+    var eok = Math.floor(n / 100000000);
+    var man = Math.floor((n % 100000000) / 10000);
+    var rest = n % 10000;
+    var s = '';
+    if (eok) s += fmt(eok) + '억 ';
+    if (man) s += fmt(man) + '만 ';
+    if (rest) s += fmt(rest);
+    s = s.replace(/\s+$/, '');
+    return s + (rest ? '원' : ' 원');
+  }
+
+  var WON_HINTS = [
+    ['pay-wage', 'pay-wage-hint'],
+    ['sev-wage', 'sev-wage-hint'],
+    ['sev-bonus', 'sev-bonus-hint'],
+    ['sev-leave', 'sev-leave-hint'],
+    ['ben-wage', 'ben-wage-hint'],
+    ['ben-bonus', 'ben-bonus-hint'],
+    ['loan-amount', 'loan-amount-hint']
+  ];
+
+  function syncWonHints() {
+    for (var i = 0; i < WON_HINTS.length; i++) {
+      var inp = $(WON_HINTS[i][0]);
+      var out = $(WON_HINTS[i][1]);
+      if (!inp || !out) continue;
+      var v = parseFloat(String(inp.value).replace(/,/g, ''));
+      out.innerHTML = isFinite(v) && v > 0 ? '= ' + koreanWon(v) : '';
+    }
+  }
+
   /* ------------------------------------------------ 1. 주휴수당 */
   function calcPay() {
     var wage = num('pay-wage');
@@ -60,7 +99,8 @@
 
     if (hours < 15) {
       html += topBox('주휴수당', '0', '원', '주 소정근로시간 ' + hours + '시간 — 15시간 미만');
-      html += banner('4주 평균 1주 소정근로시간이 <b>15시간 미만</b>이면 주휴일 규정이 적용되지 않아 주휴수당이 발생하지 않습니다.', 'warn');
+      html += banner('4주 평균 1주 소정근로시간이 <b>15시간 미만</b>이면 주휴일 규정이 적용되지 않아 주휴수당이 발생하지 않습니다.<br>' +
+        '<b>해결 방법</b> — 근로계약서의 주 근무시간과 실제 출퇴근 기록으로 4주 평균을 계산해 보세요. 15시간을 넘는 주가 있으면 그 주부터 발생할 수 있습니다. 15시간이 안 되더라도 <b>일한 시간만큼의 임금</b>은 반드시 받아야 합니다.', 'warn');
       html += '<div class="rows">' +
         row('1주 근로 급여', won(r.weeklyWorkPay)) +
         row('월 예상 급여(4.345주)', won(r.monthlyWorkPay)) + '</div>';
@@ -72,6 +112,10 @@
         row('1주 합계(근로 + 주휴)', won(r.weeklyTotal), 'hl') +
         row('월 예상 주휴수당 (×4.345주)', won(r.monthlyHolidayPay)) +
         row('월 예상 총 급여', won(r.monthlyTotal)) + '</div>';
+      var hh = Math.round(r.holidayHours * 100) / 100;
+      html += explain('계산: 주 ' + r.weeklyHours + '시간 ÷ 40 × 8 = <b>1일 ' + hh +
+        '시간</b>분 → ' + hh + '시간 × 시급 ' + won(wage) + ' = <b>' + won(r.weeklyHolidayPay) +
+        '</b>. 이 주휴수당은 그 주에 일해서 받는 급여 ' + won(r.weeklyWorkPay) + '원에 <b>더해서</b> 받는 돈입니다.');
     }
 
     if (wage > 0 && wage < 10320) {
@@ -106,7 +150,14 @@
 
     if (!r.eligible) {
       html += banner(r.reason, 'warn');
+      html += banner(r.daysEmployed < 365
+        ? '<b>해결 방법</b> — 1년을 채운 뒤 퇴사하면 그 시점 기준으로 다시 계산됩니다. 취업규칙이나 근로계약에서 퇴직금을 따로 정했다면 1년 미만이어도 받을 수 있으니 사내 규정을 확인해 보세요.'
+        : '<b>해결 방법</b> — 실제 근무표로 4주 평균 근무시간을 확인해 보세요. 주 15시간을 넘긴 주가 있다면 그 기간이 반영될 수 있습니다. 판단이 어려우면 고용노동부 상담(1350)에 문의하세요.', 'info');
     }
+
+    html += explain('계산: 최근 3개월 임금 <b>' + won(r.wageTotal) + '</b> ÷ ' + r.avgPeriodDays +
+      '일 = 하루 <b>' + won(r.avgDailyWage) + '</b> → 하루 평균임금 × 30일 × (재직 ' +
+      fmt(r.daysEmployed) + '일 ÷ 365) = <b>' + won(r.severance) + '</b>.');
 
     html += '<div class="rows">' +
       row('재직일수', fmt(r.daysEmployed) + '일') +
@@ -139,6 +190,10 @@
     html += topBox('1일 구직급여(예상)', fmt(r.dailyBenefit), '원',
       r.ruleYear + '년 기준 · 소정급여일수 ' + r.benefitDays + '일 · 월 환산 약 ' + won(r.monthly));
 
+    html += explain('계산: 이직 전 3개월 평균임금의 60%(' + won(r.baseDaily * 0.6) +
+      ')를 상·하한과 비교해 하루 <b>' + won(r.dailyBenefit) + '</b> → 하루 수급액 × 소정급여일수 ' +
+      r.benefitDays + '일 = 총 <b>' + won(r.total) + '</b>.');
+
     html += '<div class="rows">' +
       row('이직 전 3개월 총일수', r.avgPeriodDays + '일') +
       row('1일 평균임금(기초일액 산정)', won(r.avgDailyWage)) +
@@ -157,6 +212,7 @@
     }
     if (!r.meetsInsuredDays) {
       html += banner('입력한 고용보험 가입기간은 약 ' + fmt(r.insuredDays) + '일입니다. 이직 전 18개월 중 <b>피보험단위기간 180일</b>을 채워야 수급자격이 인정됩니다.', 'warn');
+      html += banner('<b>해결 방법</b> — 고용24(www.work24.go.kr)에서 ‘피보험자격 이력’을 조회하면 실제로 임금을 받은 날(유급일수)을 확인할 수 있습니다. 이전 직장 기간은 3년 이내면 합산되니 가입기간을 다시 확인해 보세요.', 'info');
     }
     if (r.note) html += banner(r.note, 'warn');
     html += banner('실업 신고 후 <b>7일 대기기간</b>은 지급되지 않으며, 이직일 다음 날부터 <b>12개월</b> 안에 받아야 합니다. 실제 금액은 고용센터의 수급자격 결정으로 확정됩니다.', 'info');
@@ -208,6 +264,10 @@
 
     var html = topBox(bigLabel, fmt(bigValue), '원',
       methodName(method) + ' · ' + months + '개월 · 연 ' + rate + '%' + (r.graceMonths ? ' · 거치 ' + r.graceMonths + '개월' : ''));
+
+    html += explain('계산: 원금 <b>' + won(principal) + '</b>에 연 ' + rate + '% 이자를 붙여 ' + months +
+      '개월로 나누어 갚습니다. 이자로만 <b>' + won(r.totalInterest) + '</b>, 원금까지 합쳐 <b>' +
+      won(r.totalPayment) + '</b>을 내게 됩니다.');
 
     html += '<div class="rows">' +
       row('대출원금', won(principal)) +
@@ -267,6 +327,8 @@
       html += row(b.label, v, i === 0 ? 'hl' : (b.min < 0 ? 'minus' : ''));
     }
     html += row('<b>총 예상 범위</b>', '<b>' + range(r.min, r.max) + '</b>') + '</div>';
+    html += explain('계산: ' + r.pyeong + '평 기본 시세에 거리(' + r.distanceLabel + ')·짐 양(' + r.loadLabel +
+      ')·날짜(' + r.dateLabel + ') 계수를 곱하고, 층수·사다리차·옵션 비용을 더한 <b>범위</b>입니다. 실제 견적은 이 범위 안이나 밖에서 정해질 수 있습니다.');
 
     // 입주청소까지 함께 볼 때: 이사 + 청소 + 예비비
     if (chk('mv-clean')) {
@@ -317,6 +379,8 @@
       html += row(b.label, range(b.min, b.max), i === 0 ? 'hl' : '');
     }
     html += row('<b>총 예상 범위</b>', '<b>' + range(r.min, r.max) + '</b>') + '</div>';
+    html += explain('계산: ' + r.pyeong + '평 × 평당 단가(' + r.typeLabel + ', ' + r.conditionLabel +
+      ')에 선택한 옵션 금액을 더한 <b>범위</b>입니다. 15평 이하 소형은 최소 시공비가 적용됩니다.');
 
     html += '<div class="rows" style="margin-top:12px;">' +
       row('예상 투입 인원', r.staff) +
@@ -343,6 +407,11 @@
   bind('benefit', calcBenefit);
   bind('loan', calcLoan);
   bind('move', function () { calcMove(); calcClean(); });
+
+  /* 금액 입력 → 한글 금액 헬퍼 갱신 */
+  document.addEventListener('input', syncWonHints);
+  document.addEventListener('change', syncWonHints);
+  syncWonHints();
 
   /* 탭 */
   var tabMove = $('tab-move');

@@ -141,6 +141,7 @@
       <label class="field">
         <span>시급 (원 · 세전, 1시간당)</span>
         <input id="pay-wage" type="number" inputmode="numeric" min="0" step="10" value="10320">
+        <small class="won-hint" id="pay-wage-hint"></small>
         <small>1시간 일해서 받는 돈(세금 떼기 전) · 2026년 최저임금 10,320원 / 2027년 10,700원</small>
       </label>
       <label class="field">
@@ -213,16 +214,19 @@
       <label class="field">
         <span>최근 3개월 급여 총액 (원 · 세전)</span>
         <input id="sev-wage" type="number" inputmode="numeric" min="0" step="10000" value="9000000">
+        <small class="won-hint" id="sev-wage-hint"></small>
         <small>실수령액이 아니라 세전 금액 · 기본급+각종 수당의 3개월 합계(상여금은 아래 칸)</small>
       </label>
       <label class="field">
         <span>연간 상여금 총액 (원, 선택 · 1년 합계)</span>
         <input id="sev-bonus" type="number" inputmode="numeric" min="0" step="10000" value="0">
+        <small class="won-hint" id="sev-bonus-hint"></small>
         <small>1년 동안 받은 상여금 전액 · 3개월분(×3/12)만 평균임금에 반영</small>
       </label>
       <label class="field">
         <span>연간 연차수당 (원, 선택 · 1년 합계)</span>
         <input id="sev-leave" type="number" inputmode="numeric" min="0" step="10000" value="0">
+        <small class="won-hint" id="sev-leave-hint"></small>
         <small>쓰지 못한 연차를 돈으로 받은 금액 · 3개월분(×3/12)만 반영</small>
       </label>
       <label class="field">
@@ -307,11 +311,13 @@
       <label class="field">
         <span>이직 전 3개월 임금 총액 (원 · 세전)</span>
         <input id="ben-wage" type="number" inputmode="numeric" min="0" step="10000" value="9000000">
+        <small class="won-hint" id="ben-wage-hint"></small>
         <small>실수령액 아님 · 이 금액으로 하루치 평균임금(기초일액)을 냅니다</small>
       </label>
       <label class="field">
         <span>연간 상여금 (원, 선택 · 없으면 0)</span>
         <input id="ben-bonus" type="number" inputmode="numeric" min="0" step="10000" value="0">
+        <small class="won-hint" id="ben-bonus-hint"></small>
         <small>1년간 받은 상여금 전액 · 3개월분만 반영</small>
       </label>
       <label class="field">
@@ -391,6 +397,7 @@
       <label class="field">
         <span>대출금액 (원 · 빌린 원금)</span>
         <input id="loan-amount" type="number" inputmode="numeric" min="0" step="1000000" value="10000000">
+        <small class="won-hint" id="loan-amount-hint"></small>
         <small>이자·수수료를 뺀, 실제로 빌린 돈</small>
       </label>
       <label class="field">

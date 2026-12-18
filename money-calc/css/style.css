@@ -136,6 +136,23 @@ select { background-image: linear-gradient(45deg, transparent 50%, #98a2b3 50%),
 .btn.ghost { background: #eef2ff; color: var(--brand); }
 .btn.small { padding: 8px 12px; font-size: 13px; }
 
+/* 금액 입력 도우미: "= 650만 원" 실시간 표시 */
+.field small.won-hint { color: var(--brand); font-weight: 800; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.field small.won-hint:empty { display: none; }
+
+/* 결과 "왜 이렇게 나왔나요" 한 줄 설명 */
+.explain {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  background: #f7f9fc;
+  border: 1px dashed #dbe2ec;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.explain b { color: var(--ink); font-weight: 700; }
+
 /* ---------------- result ---------------- */
 .result { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 16px; }
 .result-top { background: linear-gradient(180deg, #f7faff, #fff); border: 1px solid #e3ebff; border-radius: 14px; padding: 16px 18px; }
@@ -247,8 +264,16 @@ details.more table { margin-top: 8px; }
   .kpi-row { grid-template-columns: 1fr 1fr; }
   .grid, .grid.three { grid-template-columns: 1fr; }
   .card { padding: 18px 16px; }
+  .card h2 { font-size: 19px; }
   .main-nav a { font-size: 12.5px; padding: 6px 8px; }
   .modal-panel { margin: 0; max-height: 100vh; height: 100vh; border-radius: 0; }
+  /* 엄지로도 놓치지 않는 탭 버튼 */
+  .tabs { display: flex; width: 100%; }
+  .tabs button { flex: 1; padding: 12px 8px; min-height: 44px; }
+  .helpbox { font-size: 12.6px; padding: 10px 12px 11px; }
+  .explain { font-size: 12.6px; }
+  .btn.small { padding: 11px 14px; }
+  .cta .btn { min-height: 44px; }
 }
 
 /* ── 애드센스 승인 전에는 빈 광고 자리(AD 박스)를 보이지 않게 합니다.
