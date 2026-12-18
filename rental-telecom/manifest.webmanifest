@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "정수기 렌탈·통신비 3년 총액 비교기 — 번제로",
+  "short_name": "정수기·통신비 비교",
+  "description": "정수기·공기청정기 렌탈 vs 일시불 총액·손익분기점·중도 해지 위약금, 자급제+알뜰폰 vs 통신사 약정, 인터넷 3년 약정 할인반환금 비교.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["utilities", "finance", "lifestyle"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
