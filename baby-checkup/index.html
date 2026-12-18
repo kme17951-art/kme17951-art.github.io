@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>아기 예방접종·영유아 건강검진 일정 3초 계산기 — 생년월일만 넣으면 D-day·캘린더 저장 | 번제로</title>
+<meta name="description" content="아기 생년월일만 넣으면 국가필수예방접종(2026 표준예방접종일정표) 일정과 영유아 건강검진 1~8차·구강검진 1~4차 법정 기간(시작일~마감일)을 3초에 계산합니다. 지남·지금(D-day)·예정 배지로 한눈에 보고, 체크한 접종은 자동 저장, 캘린더(.ics)로 한 번에 저장하세요. 생후 2·4·6·12·15·18·24개월 핵심 접종과 로타바이러스·일본뇌염·A형간염·HPV까지, 회원가입 없이 무료.">
+<meta name="keywords" content="예방접종 일정 계산기, 아기 예방접종 일정, 영유아 건강검진 일정, 영유아 건강검진 시기, 구강검진 시기, 국가필수예방접종, 표준예방접종일정표 2026, 생후 2개월 예방접종, 생후 4개월 예방접종, 생후 6개월 예방접종, 12개월 예방접종, 15개월 예방접종, 18개월 예방접종, 24개월 예방접종, 로타바이러스 접종 시기, 일본뇌염 접종 시기, A형간염 접종 시기, MMR 접종, 수두 접종, 폐렴구균 접종, Hib 접종, DTaP 접종, B형간염 접종, BCG 접종, HPV 12세 남아, 영유아 검진 기간 계산, 검진 마감일, 예방접종 캘린더 ics, 맘카페 예방접종표">
+<meta name="author" content="번제로 (번거로움 ZERO)">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="copyright" content="© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="아기 접종·검진 일정">
+<link rel="canonical" href="https://kme17951-art.github.io/baby-checkup/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="번제로 (번거로움 ZERO)">
+<meta property="og:title" content="아기 예방접종·영유아 건강검진 일정 3초 계산기 — 언제까지 맞혀야 할까?">
+<meta property="og:description" content="생년월일만 넣으면 국가필수예방접종 일정과 영유아 건강검진 1~8차·구강검진 1~4차 기간을 날짜로 바꿔 드려요. 지남·지금·예정 배지와 캘린더(.ics) 저장까지.">
+<meta property="og:url" content="https://kme17951-art.github.io/baby-checkup/">
+<meta property="og:image" content="https://kme17951-art.github.io/baby-checkup/assets/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="아기 예방접종·영유아 건강검진 일정 3초 계산기 — 번제로">
+<meta name="twitter:description" content="생년월일만 넣으면 3초에 접종 D-day와 건강검진·구강검진 마감일. 지남·지금·예정 배지, 캘린더(.ics) 저장, 체크 자동 저장.">
+<meta name="twitter:image" content="https://kme17951-art.github.io/baby-checkup/assets/og.png">
+
+<link rel="icon" type="image/png" sizes="64x64" href="assets/pwa/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/icon-192.png">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "🍼 아기 예방접종·영유아 건강검진 일정 3초 계산기 — 번제로",
+  "url": "https://kme17951-art.github.io/baby-checkup/",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "description": "아기 생년월일을 넣으면 질병관리청 2026 표준예방접종일정표의 국가필수예방접종(BCG·B형간염·DTaP·IPV·Hib·폐렴구균·로타바이러스·MMR·수두·A형간염·일본뇌염·HPV·인플루엔자) 일정과 국민건강보험공단 영유아 건강검진 1~8차·구강검진 1~4차의 검진 가능 기간(시작일~마감일)을 날짜로 계산한다. 지남·지금(D-day)·예정 배지로 표시하고, 체크한 접종·검진은 브라우저에 저장하며, 전체 일정을 캘린더 파일(.ics)로 내려받을 수 있다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "번제로 (번거로움 ZERO)" },
+  "featureList": [
+    "생년월일 하나로 출생~만 12세 국가예방접종 일정 계산",
+    "영유아 건강검진 1~8차 · 구강검진 1~4차 법정 기간(시작일~마감일)",
+    "지남 · 지금(D-day) · 예정 배지와 다음 접종·검진 요약",
+    "일본뇌염(사백신/생백신) · 로타바이러스(RV1/RV5) 선택 반영",
+    "체크한 접종·검진 브라우저 자동 저장(localStorage)",
+    "전체 일정 캘린더(.ics) 한 번에 저장"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "영유아 건강검진 '생후 4~6개월'은 6개월 되는 날까지인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니에요. 「건강검진 실시기준」 별표 3은 1차 검진을 '생후 14일이 되는 날로부터 35일이 끝나는 날까지'로 정하고, 이하 차수에도 같은 방식을 적용합니다. 그래서 '생후 4~6개월'은 4개월이 되는 날부터 6개월이 끝나는 날, 곧 7개월이 되기 전날까지예요. 2026년 1월 1일생이라면 2026년 5월 1일부터 7월 31일까지입니다. 기간이 지나면 그 차수는 국가검진으로 받을 수 없어요." } },
+    { "@type": "Question", "name": "예방접종을 놓쳤는데 처음부터 다시 맞아야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 질병관리청은 권장 접종 간격보다 길어졌더라도 처음부터 다시 시작하거나 부가적인 접종을 할 필요가 없다고 안내합니다. 지연된 경우 다음 접종 일정은 예진 의사와 상의해 지연접종 일정으로 마무리하면 됩니다. 다만 로타바이러스는 1차를 생후 14주 6일까지, 2~3차를 생후 8개월 0일까지 맞아야 해서 다른 백신보다 기한이 짧아요." } },
+    { "@type": "Question", "name": "일본뇌염 사백신과 생백신은 어떻게 다른가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "불활성화 사백신(IJEV)은 생후 12~23개월에 1·2차를 1개월 간격으로 맞고, 2차 후 11개월 뒤 3차, 만 6세 4차, 만 12세 5차까지 총 5회입니다. 약독화 생백신(LJEV)은 생후 12~23개월에 1차, 1년 뒤 2차로 총 2회예요. 두 백신을 섞어 맞히는 교차접종은 권장하지 않으니 처음 선택한 종류로 끝까지 맞히세요. 국가예방접종으로 지원되는 것은 사백신과 약독화 생백신(이모젭 제외)이고, 키메라 생백신은 본인 부담입니다." } },
+    { "@type": "Question", "name": "국가예방접종은 언제까지 무료인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 기준 12세 이하 어린이(2013년 1월 1일 이후 출생자)가 전국 보건소와 위탁의료기관에서 19종 백신을 무료로 맞을 수 있습니다. 결핵(BCG 피내용)·Hib·폐렴구균은 생후 59개월까지, 로타바이러스는 생후 8개월 0일까지로 지원 연령이 따로 정해져 있어요. 위탁의료기관이 아닌 곳에서 맞으면 비용을 지원받을 수 없고, BCG 경피용·일본뇌염 키메라·HPV 9가는 본인 부담입니다." } },
+    { "@type": "Question", "name": "건강검진 기간을 놓쳤어요. 다음 검진은 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "차수마다 검진 기간이 따로 정해져 있어서 놓친 차수는 국가검진으로 받을 수 없고, 다음 차수 기간이 오면 그 차수를 받으면 됩니다. 앞 차수를 받지 않았다고 다음 차수를 못 받는 것은 아니에요. 검진 기간은 원칙적으로 연장되지 않으니, 마감이 가까우면 국민건강보험공단(1577-1000)이나 The건강보험 앱에서 실제 검진 가능 기간을 확인하세요." } },
+    { "@type": "Question", "name": "생후 2·4·6개월에 맞는 백신은 몇 개인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "생후 2개월에는 DTaP·폴리오(IPV)·Hib·폐렴구균(PCV)·로타바이러스 1차를, 4개월에는 같은 백신의 2차를, 6개월에는 3차와 B형간염 3차를 맞습니다. DTaP·IPV·Hib는 4가·5가·6가 혼합백신으로 한 번에 맞을 수 있어서 병원마다 실제 주사 횟수가 달라요. 6가 혼합백신(DTaP-IPV-Hib-HepB)은 2025년부터 국가예방접종에 포함됐습니다." } },
+    { "@type": "Question", "name": "캘린더에 저장하면 알림도 오나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "'캘린더에 저장(.ics)'을 누르면 접종·검진 일정이 종일 일정으로 들어간 캘린더 파일이 만들어집니다. 아이폰·안드로이드 기본 캘린더와 구글 캘린더에서 열 수 있어요. 알림은 캘린더 앱의 기본 알림 설정을 따르며, 일정마다 하루 전 알림을 넣어 두었습니다. 앱에서 알림 권한을 허용해야 실제 알림이 와요." } },
+    { "@type": "Question", "name": "이 계산 결과를 그대로 믿어도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "표준 일정을 아이 생년월일로 바꾼 참고용 일정입니다. 실제 접종은 아이의 건강 상태, 이전 접종일, 백신 종류, 병원의 백신 보유 상황에 따라 달라질 수 있으니 예진 의사와 상담하세요. 공식 접종 기록은 예방접종도우미(nip.kdca.go.kr)에서 확인할 수 있고, 검진 대상과 기간은 국민건강보험공단(1577-1000) 조회가 기준입니다." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../" aria-label="번제로 홈">
+      <img class="brand-mark" src="../assets/logo.svg" alt="" width="30" height="30">
+      <span class="brand-text">번제로<small>번거로움 ZERO</small></span>
+    </a>
+    <nav class="topbar-nav" aria-label="이동">
+      <a href="../">도구함</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">🍼 아기 예방접종 · 영유아 건강검진 3초 계산기</span>
+    <h1>우리 아기 접종·검진,<br><em>언제까지 맞혀야 할까?</em></h1>
+    <p class="lead">생년월일만 넣으면 <b>국가필수예방접종</b> 일정과 <b>영유아 건강검진 1~8차·구강검진 1~4차</b> 기간이 <b>날짜</b>로 바뀌어요. <b>지남 / 지금(D-day) / 예정</b> 배지로 한눈에 보고, 체크한 접종은 자동 저장, 전체 일정은 <b>캘린더(.ics)</b>로 한 번에 저장하세요.<br>2026 표준예방접종일정표와 국민건강보험공단 기준을 그대로 반영했어요.</p>
+    <div class="facts" aria-label="도구 요약">
+      <span class="fact">생년월일만 넣으면 <b>3초</b></span>
+      <span class="fact">예방접종 <b>출생~만 12세</b></span>
+      <span class="fact">건강검진 <b>8회 + 구강 4회</b></span>
+      <span class="fact">캘린더 <b>.ics 저장</b></span>
+      <span class="fact">로그인 <b>없음</b> · 무료</span>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       1. 생년월일 · 백신 종류
+       ===================================================================== -->
+  <section class="card step" aria-labelledby="s1-title">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">1</span>
+      <div>
+        <h2 id="s1-title">아기 생년월일만 알려 주세요</h2>
+        <p class="step-sub">양력 생년월일이면 돼요. 태어나기 전이면 <b>출산 예정일</b>을 넣어 미리 볼 수도 있어요. 넣는 순간 아래에 일정이 짠 하고 나와요.</p>
+      </div>
+    </div>
+
+    <div class="field-block">
+      <div class="amount-field amt-main">
+        <label for="birth">아기 생년월일 <span>양력 · 병원 예약할 때 쓰는 날짜</span></label>
+        <div class="date-wrap">
+          <input type="date" class="date-input" id="birth" aria-describedby="birth-note">
+        </div>
+        <div class="chip-row" role="group" aria-label="생년월일 빠른 선택">
+          <button type="button" class="chip" data-birth-ago="0" data-gc="baby_birth_today" data-gc-title="생년월일 → 오늘">오늘 태어났어요</button>
+          <button type="button" class="chip" data-birth-ago="1m" data-gc="baby_birth_1m" data-gc-title="생년월일 → 1개월 전">1개월 전</button>
+          <button type="button" class="chip" data-birth-ago="6m" data-gc="baby_birth_6m" data-gc-title="생년월일 → 6개월 전">6개월 전</button>
+          <button type="button" class="chip" data-birth-ago="12m" data-gc="baby_birth_12m" data-gc-title="생년월일 → 1년 전">1년 전</button>
+          <button type="button" class="chip" data-birth-ago="24m" data-gc="baby_birth_24m" data-gc-title="생년월일 → 2년 전">2년 전</button>
+        </div>
+        <p class="field-note" id="birth-note">날짜를 바꾸면 모든 일정이 바로 다시 계산돼요. 입력한 생년월일은 <b>이 브라우저에만</b> 저장되고 서버로 보내지 않아요.</p>
+      </div>
+    </div>
+
+    <div class="field-block">
+      <h3 class="fb-title">일본뇌염 백신 <span>(병원에서 정한 종류로 골라 주세요)</span></h3>
+      <div class="seg seg-2" id="je-seg" role="group" aria-label="일본뇌염 백신 종류">
+        <button type="button" class="seg-btn seg-sm opt-btn" data-je="ijev" aria-pressed="true" data-gc="baby_je_ijev" data-gc-title="일본뇌염 → 불활성화 사백신">
+          <b>불활성화 사백신</b>
+          <span>총 5회 · 12개월 시작 · 1개월 간격</span>
+        </button>
+        <button type="button" class="seg-btn seg-sm opt-btn" data-je="ljev" aria-pressed="false" data-gc="baby_je_ljev" data-gc-title="일본뇌염 → 약독화 생백신">
+          <b>약독화 생백신</b>
+          <span>총 2회 · 12개월 시작 · 1년 간격</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="field-block">
+      <h3 class="fb-title">로타바이러스 백신 <span>(먹이는 백신 · 2023년부터 무료)</span></h3>
+      <div class="seg seg-2" id="rv-seg" role="group" aria-label="로타바이러스 백신 종류">
+        <button type="button" class="seg-btn seg-sm opt-btn" data-rv="rv5" aria-pressed="true" data-gc="baby_rv_rv5" data-gc-title="로타 → RV5 3회">
+          <b>RV5 (5가)</b>
+          <span>3회 · 2·4·6개월</span>
+        </button>
+        <button type="button" class="seg-btn seg-sm opt-btn" data-rv="rv1" aria-pressed="false" data-gc="baby_rv_rv1" data-gc-title="로타 → RV1 2회">
+          <b>RV1 (1가)</b>
+          <span>2회 · 2·4개월</span>
+        </button>
+      </div>
+      <p class="field-note">로타바이러스는 <b>1차를 생후 14주 6일까지</b>, 2~3차를 <b>생후 8개월 0일까지</b> 맞아야 해요. 다른 백신보다 기한이 짧아서 이 도구가 따로 표시해 드려요.</p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       2. 요약 — 다음 접종·검진
+       ===================================================================== -->
+  <section class="card result-card" aria-labelledby="s2-title" aria-live="polite">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">2</span>
+      <div>
+        <h2 id="s2-title">지금 우리 아기에게 필요한 것</h2>
+        <p class="step-sub" id="s2-sub">생년월일을 넣으면 바로 계산해 드려요</p>
+      </div>
+    </div>
+
+    <div class="result-empty" id="sum-empty">
+      위에 <b>아기 생년월일</b>을 넣으면 <b>지금 받을 접종·검진</b>과 <b>다음 일정 D-day</b>, 전체 진행률이 여기에 나와요.
+    </div>
+
+    <div id="sum-body" hidden>
+      <div class="result-hero">
+        <div class="res-badge-row">
+          <span class="rh-label" id="sum-age">생후 0개월</span>
+          <span class="rh-label rh-sub" id="sum-days">태어난 지 0일</span>
+        </div>
+        <span class="rh-amount"><span id="sum-dday-num">D-0</span><small id="sum-dday-unit"></small></span>
+        <p class="rh-korean" id="sum-next-title">다음 일정을 계산하고 있어요</p>
+        <p class="rh-oneline" id="sum-next-when">—</p>
+      </div>
+
+      <div class="res-total">
+        <div><span>지금 기간인 일정</span><b id="sum-now">0개</b></div>
+        <div><span>지난 일정</span><b id="sum-past">0개</b></div>
+        <div><span>완료 체크</span><b id="sum-done">0개</b></div>
+      </div>
+
+      <div class="bar-wrap" aria-hidden="true"><div class="bar-used" id="sum-bar"></div></div>
+      <div class="bar-legend" aria-hidden="true"><span id="sum-bar-left">완료 0%</span><span>전체 <span id="sum-total">0</span>개 일정</span></div>
+
+      <div class="next-box" id="sum-tip" hidden></div>
+
+      <div class="result-actions">
+        <button type="button" class="btn primary" id="ics-btn-top" data-gc="baby_ics_top" data-gc-title="캘린더(.ics) 저장 — 요약">📅 캘린더에 저장(.ics)</button>
+        <button type="button" class="btn" id="copy-btn-top" data-gc="baby_copy_top" data-gc-title="일정 복사 — 요약">📋 일정 복사</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. 예방접종 일정
+       ===================================================================== -->
+  <section class="card" aria-labelledby="s3-title">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">3</span>
+      <div>
+        <h2 id="s3-title">국가필수예방접종 일정</h2>
+        <p class="step-sub">질병관리청 <b>2026 표준예방접종일정표</b> 기준이에요. 맞은 접종은 왼쪽 동그라미를 눌러 체크해 두면 이 브라우저에 저장돼요.</p>
+      </div>
+    </div>
+
+    <div class="legend" aria-hidden="true">
+      <span class="badge b-now">지금</span>
+      <span class="badge b-future">예정</span>
+      <span class="badge b-past">지남</span>
+      <span class="badge b-done">완료</span>
+    </div>
+
+    <div id="vac-groups" class="vac-groups">
+      <div class="result-empty">생년월일을 넣으면 <b>출생부터 만 12세까지</b> 접종 일정이 여기에 나와요.</div>
+    </div>
+
+    <p class="res-note">※ 백신 이름을 누르면 <b>그 백신이 무엇을 막는지, 몇 회 맞는지</b> 설명이 펼쳐져요. 국가예방접종 19종은 위탁의료기관에서 무료예요.</p>
+  </section>
+
+  <!-- =====================================================================
+       4. 영유아 건강검진
+       ===================================================================== -->
+  <section class="card" aria-labelledby="s4-title">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">4</span>
+      <div>
+        <h2 id="s4-title">영유아 건강검진 1~8차</h2>
+        <p class="step-sub">국민건강보험공단 기준이에요. <b>기간 안에만</b> 받을 수 있고, 기간이 지나면 그 차수는 받을 수 없어요. 받으면 본인 부담 0원이에요.</p>
+      </div>
+    </div>
+    <div id="chk-list" class="chk-list">
+      <div class="result-empty">생년월일을 넣으면 <b>차수별 시작일과 마감일</b>이 여기에 나와요.</div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. 영유아 구강검진
+       ===================================================================== -->
+  <section class="card" aria-labelledby="s5-title">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">5</span>
+      <div>
+        <h2 id="s5-title">영유아 구강검진 1~4차</h2>
+        <p class="step-sub">건강검진과 기간이 달라요. <b>18개월부터 65개월까지</b> 네 번, 치과에서 받아요.</p>
+      </div>
+    </div>
+    <div id="dent-list" class="chk-list">
+      <div class="result-empty">생년월일을 넣으면 <b>구강검진 기간</b>이 여기에 나와요.</div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. 저장 · 공유
+       ===================================================================== -->
+  <section class="card" aria-labelledby="s6-title">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">6</span>
+      <div>
+        <h2 id="s6-title">캘린더에 저장하고 가족과 나누기</h2>
+        <p class="step-sub">한 번 저장해 두면 아이폰·안드로이드 캘린더, 구글 캘린더에서 <b>하루 전에 알려 줘요</b>. (캘린더 앱 알림 설정을 따라요)</p>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <button type="button" class="btn primary" id="ics-btn" data-gc="baby_ics" data-gc-title="캘린더(.ics) 저장">📅 캘린더에 저장(.ics)</button>
+      <button type="button" class="btn" id="copy-btn" data-gc="baby_copy" data-gc-title="일정 복사">📋 일정 복사</button>
+    </div>
+    <div class="result-actions">
+      <button type="button" class="btn" id="reset-btn" data-gc="baby_reset" data-gc-title="체크·입력 초기화">↺ 체크·입력 지우기</button>
+    </div>
+
+    <p class="res-note">체크한 접종·검진과 생년월일은 <b>이 기기의 브라우저(localStorage)</b>에만 저장돼요. 다른 기기와 자동으로 동기화되지 않고, 브라우저 기록을 지우면 함께 사라져요. 공식 접종 기록은 <a href="https://nip.kdca.go.kr" target="_blank" rel="noopener">예방접종도우미</a>에서 확인하세요.</p>
+  </section>
+
+  <!-- =====================================================================
+       기준표
+       ===================================================================== -->
+  <section class="card ref-card" aria-labelledby="ref-title">
+    <h2 class="sec-h2" id="ref-title">2026 표준예방접종일정표 (어린이)</h2>
+    <p class="step-sub">질병관리청이 공고한 일정을 그대로 옮겼어요. 우리 아이 날짜는 위에서 자동으로 계산돼요.</p>
+    <div class="law-table-wrap">
+      <table class="law-table">
+        <thead>
+          <tr><th>감염병 (백신)</th><th>횟수</th><th>접종 시기</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>결핵 (BCG, 피내용)</td><td>1회</td><td>출생 직후 ~ 생후 4주 이내</td></tr>
+          <tr><td>B형간염 (HepB)</td><td>3회</td><td>출생 시 · 1개월 · 6개월</td></tr>
+          <tr><td>디프테리아·파상풍·백일해 (DTaP)</td><td>6회</td><td>2 · 4 · 6개월, 15~18개월, 4~6세, 11~12세(Tdap/Td)</td></tr>
+          <tr><td>폴리오 (IPV)</td><td>4회</td><td>2 · 4 · 6개월, 4~6세</td></tr>
+          <tr><td>b형헤모필루스인플루엔자 (Hib)</td><td>4회</td><td>2 · 4 · 6개월, 12~15개월</td></tr>
+          <tr><td>폐렴구균 (PCV)</td><td>4회</td><td>2 · 4 · 6개월, 12~15개월 (고위험군 24~59개월 추가)</td></tr>
+          <tr><td>로타바이러스 (RV1·RV5)</td><td>2~3회</td><td>2 · 4 · 6개월 (1차 생후 14주 6일까지, 2~3차 생후 8개월 0일까지)</td></tr>
+          <tr><td>홍역·유행성이하선염·풍진 (MMR)</td><td>2회</td><td>12~15개월, 4~6세</td></tr>
+          <tr><td>수두 (VAR)</td><td>1회</td><td>12~15개월</td></tr>
+          <tr><td>A형간염 (HepA)</td><td>2회</td><td>12~23개월, 1차 접종 6개월 후</td></tr>
+          <tr><td>일본뇌염 (IJEV 사백신)</td><td>5회</td><td>12~23개월 1·2차(1개월 간격), 24~35개월 3차, 만 6세 4차, 만 12세 5차</td></tr>
+          <tr><td>일본뇌염 (LJEV 생백신)</td><td>2회</td><td>12~23개월 1차, 1차 접종 12개월 후 2차</td></tr>
+          <tr><td>사람유두종바이러스 (HPV)</td><td>2~3회</td><td>만 12세 (여아 12~17세, 남아 2026년부터 단계 확대)</td></tr>
+          <tr><td>인플루엔자 (IIV)</td><td>매년</td><td>생후 6개월부터 매년 (6개월~9세 미만 첫 접종은 4주 간격 2회)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="res-note">표를 옆으로 밀면 전체가 보여요. 2026년 국가예방접종 대상은 <b>12세 이하(2013. 1. 1. 이후 출생자)</b>, 지원 백신은 19종이에요.</p>
+  </section>
+
+  <!-- =====================================================================
+       2026년에 달라진 점
+       ===================================================================== -->
+  <section class="card ref-card" aria-labelledby="new-title">
+    <h2 class="sec-h2" id="new-title">2026년에 달라진 점</h2>
+    <div class="new-grid">
+      <div class="new-item">
+        <b>HPV, 12세 남학생도 무료</b>
+        <p>2026년 5월 6일부터 <b>12세 남성 청소년(2014년생)</b>도 HPV 백신(4가) 2회를 무료로 맞아요. 2027년 2015년생, 2028년 2016년생까지 한 살씩 넓혀요.</p>
+      </div>
+      <div class="new-item">
+        <b>어린이 독감, 14세까지 확대</b>
+        <p>2026-2027절기 어린이 인플루엔자 무료접종이 <b>생후 6개월~14세</b>로 늘었어요(2012.1.1.~2026.8.31. 출생). 2회 접종 대상은 9월 21일부터 시작했어요.</p>
+      </div>
+      <div class="new-item">
+        <b>6가 혼합백신 도입</b>
+        <p>DTaP-IPV-Hib-HepB <b>6가 혼합백신</b>이 2025년부터 국가예방접종에 들어왔어요. 병원에 따라 주사 횟수가 4가·5가·6가로 달라요.</p>
+      </div>
+      <div class="new-item">
+        <b>로타바이러스는 계속 무료</b>
+        <p>2023년 3월부터 국가예방접종이에요. RV1은 2회, RV5는 3회이고, 서로 다른 백신을 섞어 맞아도 접종을 마칠 수 있어요.</p>
+      </div>
+      <div class="new-item">
+        <b>RSV는 아직 유료</b>
+        <p>RSV 백신·항체주사(니르세비맙)는 국가예방접종 19종에 없어요. 미숙아·선천성 심장질환 등 고위험군은 건강보험 기준으로 다른 항체주사를 받을 수 있어요.</p>
+      </div>
+      <div class="new-item">
+        <b>폐렴구균 PCV15·PCV20</b>
+        <p>2024년 PCV15, 2025년 PCV20이 국가예방접종 지원 백신에 추가됐어요. 고위험군 소아는 18세까지 지원 대상이에요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       유료(선택) 접종
+       ===================================================================== -->
+  <section class="card ref-card" aria-labelledby="opt-title">
+    <h2 class="sec-h2" id="opt-title">국가예방접종이 아닌 유료 접종</h2>
+    <p class="step-sub">병원에서 따로 권할 수 있는 접종이에요. 필요성과 시기는 아이 상태에 따라 다르니 <b>예진 의사와 상의</b>하세요.</p>
+    <ul class="opt-list">
+      <li><b>BCG 경피용</b> — 국가지원은 피내용만. 경피용은 본인 부담이에요.</li>
+      <li><b>수막구균 백신</b> — 뇌수막염을 막아요. 국가예방접종 대상이 아니에요.</li>
+      <li><b>RSV 항체주사(니르세비맙)</b> — 1세 미만 영아의 세기관지염·폐렴 예방. 유료예요.</li>
+      <li><b>일본뇌염 키메라 생백신(이모젭)</b> — 국가지원 제외. 사백신·약독화 생백신과 교차접종은 권장하지 않아요.</li>
+      <li><b>HPV 9가</b> — 국가지원은 4가예요. 9가는 본인 부담.</li>
+      <li><b>인플루엔자 4가</b> — 2026-27절기 국가사업은 3가 백신으로 진행돼요.</li>
+    </ul>
+  </section>
+
+  <!-- =====================================================================
+       용어 풀이
+       ===================================================================== -->
+  <section class="glossary" aria-labelledby="gl-title">
+    <h2 id="gl-title">어려운 말, 이렇게 읽어요</h2>
+    <dl class="glossary-grid">
+      <div class="gl"><dt>국가필수예방접종(NIP)</dt><dd>국가가 접종 비용을 대 주는 백신이에요. 2026년에는 19종, 12세 이하 어린이가 대상이에요.</dd></div>
+      <div class="gl"><dt>생후 N개월</dt><dd>태어난 날부터 N개월이 지난 같은 날짜예요. 그 달에 같은 날짜가 없으면 그 달 마지막 날로 쳐요.</dd></div>
+      <div class="gl"><dt>차수 (1차·2차)</dt><dd>같은 백신을 몇 번째 맞는지예요. 기초접종(1~3차)과 추가접종으로 나뉘어요.</dd></div>
+      <div class="gl"><dt>DTaP / Tdap</dt><dd>디프테리아·파상풍·백일해를 한 번에 막는 백신이에요. 어린이는 DTaP, 11~12세는 Tdap으로 맞아요.</dd></div>
+      <div class="gl"><dt>혼합백신 (4가·5가·6가)</dt><dd>여러 백신을 한 주사에 담은 것이에요. 6가는 DTaP-IPV-Hib-B형간염까지 한 번에 맞아요.</dd></div>
+      <div class="gl"><dt>K-DST</dt><dd>한국 영유아 발달선별검사예요. 생후 9개월 검진부터 문진표로 확인해요.</dd></div>
+      <div class="gl"><dt>위탁의료기관</dt><dd>국가예방접종을 대신 시행하도록 지정된 병·의원이에요. 여기서 맞아야 무료예요.</dd></div>
+      <div class="gl"><dt>지연접종</dt><dd>권장 시기보다 늦게 맞는 것이에요. 처음부터 다시 시작하지 않고 이어서 마무리해요.</dd></div>
+    </dl>
+  </section>
+
+  <!-- =====================================================================
+       FAQ
+       ===================================================================== -->
+  <section class="faq-section" aria-labelledby="faq-title">
+    <h2 id="faq-title">맘카페 단골 질문</h2>
+
+    <details class="faq"><summary>'생후 4~6개월' 검진은 6개월 되는 날까지인가요?</summary>
+      <p>아니에요. 「건강검진 실시기준」은 1차 검진을 <b>생후 14일이 되는 날부터 35일이 끝나는 날까지</b>로 정하고, 이하 차수에도 같은 방식을 적용해요. 그래서 <b>생후 4~6개월 = 4개월이 되는 날 ~ 7개월이 되기 전날</b>이에요. 2026년 1월 1일생이면 5월 1일부터 7월 31일까지예요. 6개월 생일이 마감이라고 생각하고 한 달을 남겨 두는 경우가 많으니, 위 계산기 날짜를 그대로 보세요.</p>
+    </details>
+
+    <details class="faq"><summary>예방접종을 놓쳤어요. 처음부터 다시 맞아야 하나요?</summary>
+      <p>아니요. 질병관리청은 권장 간격보다 길어졌더라도 <b>처음부터 다시 시작하거나 부가 접종을 할 필요가 없다</b>고 안내해요. 다음 접종은 예진 의사와 상의해 지연접종 일정으로 마무리하면 돼요. 다만 <b>로타바이러스</b>는 1차를 생후 14주 6일까지, 2~3차를 생후 8개월 0일까지 맞아야 해서 기한이 짧아요.</p>
+    </details>
+
+    <details class="faq"><summary>일본뇌염 사백신과 생백신, 뭐가 다른가요?</summary>
+      <p><b>사백신(IJEV)</b>은 12~23개월에 1·2차를 1개월 간격으로 맞고, 2차 후 11개월 뒤 3차, 만 6세 4차, 만 12세 5차로 <b>총 5회</b>예요. <b>생백신(LJEV)</b>은 12~23개월 1차, 1년 뒤 2차로 <b>총 2회</b>예요. 두 백신을 섞는 교차접종은 권장하지 않으니 처음 고른 종류로 끝까지 맞히세요. 위에서 종류를 고르면 일정이 그에 맞게 바뀌어요.</p>
+    </details>
+
+    <details class="faq"><summary>국가예방접종은 언제까지 무료인가요?</summary>
+      <p>2026년 기준 <b>12세 이하(2013. 1. 1. 이후 출생자)</b>가 전국 보건소·위탁의료기관에서 <b>19종</b>을 무료로 맞아요. 결핵(BCG 피내용)·Hib·폐렴구균은 생후 59개월까지, 로타바이러스는 생후 8개월 0일까지로 지원 연령이 따로 있어요. BCG 경피용, 일본뇌염 키메라, HPV 9가는 본인 부담이에요.</p>
+    </details>
+
+    <details class="faq"><summary>건강검진 기간을 놓쳤어요. 다음 검진은 받을 수 있나요?</summary>
+      <p>차수마다 기간이 따로 정해져 있어서 <b>놓친 차수는 국가검진으로 받을 수 없어요</b>. 대신 다음 차수 기간이 오면 그 차수를 받으면 되고, 앞 차수를 못 받았다고 다음 차수가 막히지는 않아요. 기간은 원칙적으로 연장되지 않으니 마감이 가까우면 국민건강보험공단(1577-1000)이나 The건강보험 앱에서 실제 기간을 확인하세요.</p>
+    </details>
+
+    <details class="faq"><summary>생후 2·4·6개월에는 백신을 몇 개 맞나요?</summary>
+      <p>2개월에 <b>DTaP·폴리오(IPV)·Hib·폐렴구균(PCV)·로타바이러스 1차</b>, 4개월에 같은 백신 2차, 6개월에 3차와 <b>B형간염 3차</b>를 맞아요. DTaP·IPV·Hib는 혼합백신으로 한 번에 맞을 수 있어서 병원마다 실제 주사 횟수가 달라요.</p>
+    </details>
+
+    <details class="faq"><summary>캘린더에 저장하면 알림도 오나요?</summary>
+      <p>저장한 파일(.ics)을 열면 접종·검진이 <b>종일 일정</b>으로 들어가고, 일정마다 <b>하루 전 알림</b>이 설정돼 있어요. 다만 실제 알림은 캘린더 앱의 알림 설정을 따르니, 앱에서 알림 권한을 허용해야 와요. 가족 캘린더에 공유해 두면 아빠·조부모도 같이 볼 수 있어요.</p>
+    </details>
+
+    <details class="faq"><summary>이 일정 그대로 맞히면 되나요?</summary>
+      <p>표준 일정을 아이 날짜로 바꾼 <b>참고용</b>이에요. 아이 건강 상태, 이전 접종일, 백신 종류, 병원 보유 백신에 따라 달라질 수 있으니 예진 의사와 상담하세요. 공식 접종 기록은 <a href="https://nip.kdca.go.kr" target="_blank" rel="noopener">예방접종도우미</a>, 검진 대상·기간은 국민건강보험공단(1577-1000)이 기준이에요.</p>
+    </details>
+  </section>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">이 도구는 이렇게 계산해요</h2>
+    <p><b>생후 N개월이 되는 날</b>은 출생일에서 N개월 뒤 같은 날짜예요. 그 달에 같은 날짜가 없으면 그 달 마지막 날로 계산해요(민법 제160조). <b>기간의 끝</b>은 그 개월이 끝나는 날, 곧 다음 개월이 되기 전날이에요.</p>
+    <p><b>1차 건강검진(생후 14~35일)</b>은 출생일을 1일째로 세어 <b>출생일+13일 ~ 출생일+34일</b>로 계산해요(예: 2026년 1월 1일생 → 1월 14일 ~ 2월 4일).</p>
+    <p><b>일본뇌염·로타바이러스</b>는 위에서 고른 백신 종류에 맞춰 횟수와 시기를 바꿔 보여 줘요. 접종 완료 체크는 이 기기 브라우저에만 저장되는 <b>메모</b>이고, 공식 기록이 아니에요.</p>
+    <p class="source">근거: 질병관리청 예방접종도우미 「표준예방접종일정표(2026)」·「2026년 국가예방접종 지침」·「예방접종의 실시기준 및 방법」(질병관리청고시 제2026-1호, 2026. 1. 2.)·질병관리청 보도자료(HPV 12세 남아 확대 2026. 5. 6., 인플루엔자 14세 확대 2026. 8. 25.) / 국민건강보험공단 「영유아 건강검진 안내」·「건강검진 실시기준」 별표 3(보건복지부고시). 기준 확인일 2026년 12월 18일.</p>
+  </section>
+
+  <section class="disclaimer" aria-labelledby="dis-title">
+    <h2 id="dis-title">꼭 확인해 주세요</h2>
+    <ul>
+      <li>이 계산기는 <b>참고용</b>이에요. 진단·처방·접종 결정은 의료진이 해요.</li>
+      <li>접종 시기는 아이의 접종 이력과 건강 상태에 따라 달라져요. 특히 DTaP·IPV·Hib·PCV·일본뇌염은 지연되면 횟수가 달라질 수 있어요.</li>
+      <li>검진 기간은 국민건강보험공단 전산이 기준이에요. 마감이 가까우면 <b>1577-1000</b> 또는 The건강보험 앱에서 확인하세요.</li>
+      <li>입력한 생년월일·체크 내역은 <b>서버로 전송되지 않고</b> 이 브라우저에만 저장돼요. <a href="privacy.html">개인정보처리방침</a></li>
+      <li><a href="https://nip.kdca.go.kr" target="_blank" rel="noopener">예방접종도우미</a> · <a href="http://www.nhis.or.kr/nhis/healthin/wbhaca04800m01.do" target="_blank" rel="noopener">영유아 건강검진 안내</a>에서 원문을 확인하세요.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">번제로 홈</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="../#life">생활·운세 도구</a>
+    </div>
+    <p class="contact"><b>광고·제휴·오류 문의</b> — <a href="mailto:nixt04@naver.com?subject=%5B%EB%AC%B4%EB%A3%8C%20%EB%8F%84%EA%B5%AC%ED%95%A8%5D%20%EC%95%84%EA%B8%B0%20%EC%A0%91%EC%A2%85%C2%B7%EA%B2%80%EC%A7%84%20%EC%9D%BC%EC%A0%95%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></p>
+    <p class="copy">© 2026 번제로 (번거로움 ZERO) — 귀찮은 건 다 대신! 사주까지! · 이 도구는 질병관리청·국민건강보험공단 기준을 참고해 계산한 일정표이며, 실제 접종·검진은 의료기관과 공단 안내를 따릅니다.</p>
+    <p class="copy">© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/schedule.js"></script>
+<script src="js/app.js"></script>
+<script src="../assets/pwa/register-sw.js"></script>
+
+<!-- 방문 통계: GoatCounter — 쿠키 없이 방문 경로만 집계합니다 (개인정보처리방침 3항 참고) -->
+<script>window.goatcounter={path:function(p){return String(p).split('?')[0];}};</script>
+<script data-goatcounter="https://kme17951.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="/assets/analytics.js"></script>
+</body>
+</html>
