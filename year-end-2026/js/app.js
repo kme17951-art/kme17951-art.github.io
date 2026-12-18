@@ -178,7 +178,7 @@
     }).join('');
 
     var savingsLine = r.savings.count > 0
-      ? '<div class="r-vat" style="color:#2F6B4A"><span>공제 · 저축으로 남긴 돈</span><span>+' + fmt(r.savings.amount) + '</span></div>'
+      ? '<div class="r-vat" style="color:#2F6B4A"><span>공제(빼준 돈) · 저축으로 남긴 돈</span><span>+' + fmt(r.savings.amount) + '</span></div>'
       : '';
 
     return '' +
@@ -187,7 +187,7 @@
       '<header class="r-head">' +
         '<p class="r-kicker">LIFE TAX SETTLEMENT</p>' +
         '<h3 class="r-title">인생 연말정산 영수증</h3>' +
-        '<p class="r-date">2026. 12. 17 · 승인번호 ' + esc(r.serial) + '</p>' +
+        '<p class="r-date">2026. 12. 17 · 승인번호(전표 번호) ' + esc(r.serial) + '</p>' +
       '</header>' +
       '<div class="r-dash"></div>' +
       '<div class="r-meta">' +
@@ -198,9 +198,9 @@
       '<div class="r-dash"></div>' +
       '<ul class="r-rows">' + rows + '</ul>' +
       '<div class="r-dash"></div>' +
-      '<div class="r-sum"><span>합계</span><b>' + fmt(r.total) + '</b></div>' +
+      '<div class="r-sum"><span>합계<small>(항목을 다 더한 값)</small></span><b>' + fmt(r.total) + '</b></div>' +
       '<div class="r-vat"><span>부가세 (웃음 10%)</span><span>' + fmt(r.vat) + '</span></div>' +
-      '<div class="r-total"><span>총 결제</span><b>' + fmt(r.grand) + '</b></div>' +
+      '<div class="r-total"><span>총 결제<small>(세금 아님 · 장난)</small></span><b>' + fmt(r.grand) + '</b></div>' +
       savingsLine +
       '<div class="r-refund">' +
         '<span>환급 예정액<small>2027년에 돌려받습니다 · 웃음 기준</small></span>' +
@@ -297,6 +297,26 @@
     '</div>';
   }
 
+
+  var GLOSSARY = [
+    ['정산', '한 해 동안 쓴 돈을 한 번에 모아 계산하는 일. 세금 신고가 아니라 그냥 결산입니다.'],
+    ['공제', '세금에서 빼주는 항목. 이 영수증에서는 "저축으로 남긴 돈"을 빼준 것으로 셉니다.'],
+    ['과세', '세금을 매기는 일. 이 테스트는 과세와 아무 관계가 없습니다.'],
+    ['부가세(웃음 10%)', '실제 부가세는 10%지만, 여기서는 "웃음"에 10%를 붙인 장난입니다. 내는 세금이 아닙니다.'],
+    ['합계 · 총 결제', '항목을 다 더한 값이 합계, 거기에 부가세(웃음)까지 붙인 값이 총 결제입니다.'],
+    ['환급', '원래 내 돈이었다가 돌아오는 돈. 여기 숫자는 2027년에 돌려받을 "웃음"이고 실제 돈이 아닙니다.'],
+    ['승인번호', '카드 전표에 찍히는 번호. 여기서는 고른 답 열 자리로 만든 장난 번호입니다.'],
+    ['MY TYPE', '내 소비 유형. 같은 답을 고른 사람끼리 같은 유형이 나옵니다.']
+  ];
+
+  function glossaryHTML(cls) {
+    return '<details class="glossary ' + (cls || '') + '">' +
+      '<summary>영수증 용어, 쉽게 풀어 보기</summary>' +
+      '<dl>' + GLOSSARY.map(function (g) {
+        return '<div><dt>' + esc(g[0]) + '</dt><dd>' + esc(g[1]) + '</dd></div>';
+      }).join('') + '</dl></details>';
+  }
+
   function disclaimerHTML() {
     return '' +
     '<p class="result-disclaimer">이 영수증은 재미를 위한 콘텐츠입니다. 표시된 금액은 답변을 바탕으로 계산된 가상의 수치이며, 실제 지출·세무·환급과 무관합니다. ‘환급 예정액’은 금전적 청구권이 아닙니다.</p>' +
@@ -316,7 +336,7 @@
   }
 
   function renderResult(r) {
-    $('result-body').innerHTML = receiptHTML(r) + keywordHTML(r) + actionsHTML() + typeHTML(r) + sajuHTML(r) + rxHTML(r) + productsHTML(r) + adHTML() + disclaimerHTML();
+    $('result-body').innerHTML = receiptHTML(r) + glossaryHTML('gloss-result') + keywordHTML(r) + actionsHTML() + typeHTML(r) + sajuHTML(r) + rxHTML(r) + productsHTML(r) + adHTML() + disclaimerHTML();
 
     var restart = $('restart-btn');
     if (restart) restart.addEventListener('click', restartQuiz);
@@ -358,7 +378,7 @@
     $('q-title').textContent = q.q;
     $('q-now').textContent = String(state.index + 1);
     $('progress-fill').style.width = ((state.index + 1) / QUESTIONS.length * 100) + '%';
-    $('back-btn').disabled = false;
+    $('back-btn').disabled = state.index === 0;
 
     var picked = state.answers[state.index];
     var opts = $('opts');

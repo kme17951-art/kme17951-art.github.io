@@ -295,6 +295,8 @@ main{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:0 20
 .r-sum{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-top:14px;color:var(--ink-2)}
 .r-sum b{font-family:var(--font-mono);font-size:15px;color:var(--ink)}
 .r-vat{display:flex;justify-content:space-between;font-size:11px;margin-top:6px;color:var(--ink-3);font-family:var(--font-mono)}
+.receipt .r-sum small,.receipt .r-total small,.receipt .r-vat small{font-family:var(--font-sans,inherit);font-weight:500;font-size:9.5px;color:var(--ink-3);margin-left:4px;letter-spacing:0}
+.receipt .r-date{font-size:10.5px}
 .r-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding-top:12px;border-top:2px solid var(--ink)}
 .r-total span:first-child{font-size:13px;font-weight:800}
 .r-total b{font-family:var(--font-mono);font-size:23px;letter-spacing:-.03em}
@@ -576,3 +578,15 @@ main{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:0 20
 .faq summary::after{content:"+";color:var(--ink-3);font-weight:400;font-size:16px;line-height:1}
 .faq[open] summary::after{content:"–"}
 .faq p{margin:8px 0 2px;font-size:12.5px;line-height:1.75;color:var(--ink-3)}
+
+/* 용어 풀이 */
+.glossary{margin:18px auto 0;max-width:520px;background:#fff;border:1px solid var(--line-soft);border-radius:16px;padding:14px 16px;text-align:left}
+.glossary summary{cursor:pointer;font-size:13.5px;font-weight:800;list-style:none;display:flex;align-items:center;gap:8px}
+.glossary summary::-webkit-details-marker{display:none}
+.glossary summary::before{content:"?";display:grid;place-items:center;flex:none;width:18px;height:18px;border-radius:6px;background:rgba(226,84,44,.12);color:var(--accent);font-size:11px;font-weight:800}
+.glossary summary::after{content:"+";margin-left:auto;color:var(--ink-3);font-weight:400}
+.glossary[open] summary::after{content:"−"}
+.glossary dl{margin:10px 0 0;display:grid;gap:9px}
+.glossary dt{font-size:12.5px;font-weight:800;color:var(--ink)}
+.glossary dd{margin:2px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+.gloss-result{margin:14px auto 0}
