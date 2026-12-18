@@ -186,9 +186,9 @@ input:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgb
 .segmented input:checked + span { background: #fff; color: var(--ink); font-weight: 600; box-shadow: var(--shadow-sm); }
 .segmented input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 1px; }
 
-.checkline { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: var(--ink-soft); }
+.checkline { display: flex; align-items: flex-start; gap: 9px; font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; }
 .checkline input[type="checkbox"] {
-  width: 18px; height: 18px; accent-color: var(--gold); margin: 0; flex: none;
+  width: 18px; height: 18px; accent-color: var(--gold); margin: 3px 0 0; flex: none;
 }
 details.advanced { border-top: 1px dashed var(--line); margin-top: 6px; padding-top: 14px; }
 details.advanced summary { font-size: 13px; color: var(--muted); cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; }

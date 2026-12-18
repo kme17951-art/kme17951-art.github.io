@@ -167,18 +167,19 @@
         </div>
 
         <details class="advanced">
-          <summary>고급 설정 — 일주 기준 · 진태양시 <span class="hint">(일주: 태어난 날의 두 글자 · 진태양시: 출생지에서 해가 실제로 그 자리에 있던 시각)</span></summary>
+          <summary>고급 설정 — 일주 기준 · 진태양시</summary>
+          <p class="hint" style="margin:10px 0 0;line-height:1.7"><b>일주</b> = 태어난 날의 두 글자 · <b>진태양시</b> = 출생지에서 해가 실제로 그 자리에 있던 시각(표준시와의 차이를 보정)</p>
           <div class="field">
             <label for="boundary">일주가 바뀌는 시각 <span class="hint">(하루를 어디서 끊어 새 날로 보는지 — 밤 11시~12시 사이 출생자만 결과가 달라집니다)</span></label>
             <select id="boundary" name="boundary">
-              <option value="ja" selected>밤 11시 (조자시 · 전통 방식은 자시에 날짜가 바뀜)</option>
-              <option value="midnight">자정 12시 (야자시 · 달력처럼 0시에 바뀜)</option>
+              <option value="ja" selected>밤 11시 (조자시 · 전통)</option>
+              <option value="midnight">자정 12시 (야자시)</option>
             </select>
           </div>
           <div class="field">
             <div class="checkline">
               <input type="checkbox" id="true-solar" name="trueSolar">
-              <label for="true-solar">진태양시(경도) 보정 적용 <span class="hint">(표준시와 출생지 태양 시각의 차이만큼 시각을 당겨 시주를 정함)</span></label>
+              <label for="true-solar">진태양시(경도) 보정 적용 <span class="hint">(표준시와 출생지 태양 시각의 차이만큼 시주를 당겨 정함)</span></label>
             </div>
             <div id="city-wrap" style="display:none;margin-top:10px">
               <label for="city" class="sr-only">출생 지역</label>
