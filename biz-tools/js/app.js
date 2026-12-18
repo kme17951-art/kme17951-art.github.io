@@ -174,10 +174,12 @@
     var isInv = state.quote.docType === 'invoice';
     var n = $('#number-label');
     if (n) n.textContent = isInv ? '문서번호' : '견적번호';
+    var nh = $('#number-hint');
+    if (nh) nh.textContent = isInv ? '문서를 구분하는 번호 (예: S-261218-01)' : '문서를 구분하는 번호 (예: Q-261218-01)';
     var hint = $('#vat-hint');
     if (hint) hint.textContent = state.quote.vatMode === 'include'
-      ? '단가에 부가세가 포함된 금액입니다. 합계에서 부가세를 나눠 표시합니다.'
-      : '단가에 부가세가 별도로 붙습니다. 합계 = 공급가액 + 부가세(10%).';
+      ? '포함 = 적은 금액 안에 10%가 이미 들어 있다고 보고 거꾸로 나눕니다. 합계 220,000 → 공급가액 200,000 · 부가세 20,000.'
+      : '별도 = 적은 금액에 10%를 더해 총액을 냅니다. 공급가액 200,000 → 부가세 20,000 → 합계 220,000.';
   }
 
   /* ───────────── 견적서: 화면 갱신 ───────────── */
@@ -205,18 +207,39 @@
     syncDocLabels();
   }
 
+  var zoomed = false;
   function fitPreview() {
     var wrap = $('#sheet-preview');
     var stack = $('.sheet-stack', wrap);
     if (!stack) return;
     var box = $('#preview-scroll');
-    var avail = (box ? box.clientWidth : 0) - 32;
     var sheetPx = 210 * 96 / 25.4;
+    if (zoomed) {
+      stack.style.transform = 'none';
+      wrap.style.height = 'auto';
+      wrap.style.setProperty('--preview-scale', 1);
+      return;
+    }
+    var avail = (box ? box.clientWidth : 0) - 32;
     var scale = Math.min(1, avail / sheetPx);
     if (!(scale > 0.1)) scale = 1;
     stack.style.transform = 'scale(' + scale + ')';
     wrap.style.height = Math.round(stack.offsetHeight * scale) + 'px';
     wrap.style.setProperty('--preview-scale', scale);
+  }
+
+  function setZoom(on) {
+    zoomed = !!on;
+    var box = $('#preview-scroll');
+    var btn = $('#zoom-btn');
+    if (box) box.classList.toggle('is-zoom', zoomed);
+    if (btn) {
+      btn.classList.toggle('is-on', zoomed);
+      btn.setAttribute('aria-pressed', zoomed ? 'true' : 'false');
+      btn.textContent = zoomed ? '원래 크기로' : '확대 보기';
+    }
+    fitPreview();
+    if (zoomed && box) box.scrollLeft = 0;
   }
 
   /* 견적서 입력 이벤트 */
@@ -311,6 +334,9 @@
         window.print();
       });
     });
+
+    var zoomBtn = $('#zoom-btn');
+    if (zoomBtn) zoomBtn.addEventListener('click', function () { setZoom(!zoomed); });
 
     $$('.js-png').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -447,8 +473,9 @@
         var el = document.getElementById('reply-' + i);
         if (!el) return;
         copyText(el.textContent).then(function () {
-          copyBtn.textContent = '복사됨';
-          setTimeout(function () { copyBtn.textContent = '복사'; }, 1600);
+          copyBtn.textContent = '복사됨 ✓';
+          copyBtn.classList.add('is-done');
+          setTimeout(function () { copyBtn.textContent = '복사'; copyBtn.classList.remove('is-done'); }, 2200);
           toast('답글을 복사했습니다. 리뷰 답글창에 붙여넣으세요.');
         }).catch(function () {
           toast('복사 권한이 막혀 있어요. 글자를 길게 눌러 복사해 주세요.');
@@ -541,6 +568,7 @@
   window.BIZ_APP = {
     state: state,
     setTab: setTab,
+    setZoom: setZoom,
     renderQuote: renderQuote,
     renderReplies: renderReplies,
     fitPreview: fitPreview,
