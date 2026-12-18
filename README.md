@@ -34,6 +34,7 @@
 - 서비스 워커: 루트 `/sw.js` (네트워크 우선 + 오프라인 캐시 폴백, 버전 변경 시 이전 캐시 자동 삭제)
 - 아이콘: 각 폴더 `assets/pwa/` (192·512·maskable 512·apple-touch 180)
 - 공용 등록 스크립트: `/assets/pwa/register-sw.js`
+- 통합 개인정보처리방침: `/privacy.html` (원스토어 등록 시 개인정보 처리방침 URL로 사용)
 
 ## 문의
 
