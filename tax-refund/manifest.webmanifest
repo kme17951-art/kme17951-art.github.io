@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "진짜 연말정산 환급 계산기 — 번제로",
+  "short_name": "연말정산 환급",
+  "description": "2026년 귀속(2027년 1~2월 연말정산) 기준 총급여·부양가족·카드·월세·연금저축·IRP·의료비로 예상 환급액을 1분에 계산하고, 놓친 공제 12종 체크리스트로 추가 환급액까지 확인합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["utilities", "finance", "productivity"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
