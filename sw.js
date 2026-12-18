@@ -3,7 +3,7 @@
  * - 응답이 정상(200, 리다이렉트 아님)일 때만 캐시에 넣어 옛·깨진 응답이 섞이지 않게 한다.
  * - 버전이 바뀌면 이전 캐시를 모두 지운다. (CACHE_VERSION 한 곳만 올리면 됨)
  */
-const CACHE_VERSION = '2026-12-18.3';
+const CACHE_VERSION = '2026-12-18.4';
 const CACHE_PREFIX = 'toolbox-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const OFFLINE_URL = '/offline.html';
@@ -11,6 +11,8 @@ const OFFLINE_URL = '/offline.html';
 const PRECACHE = [
   '/',
   '/offline.html',
+  '/assets/logo.svg',
+  '/assets/favicon.svg',
   '/assets/pwa/icon-192.png',
   '/saju-2027/',
   '/money-calc/',
