@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>여행지 추천·기내반입 체크 — 국내·해외 맞춤 여행지 3초 추천 + 준비물 체크리스트 | 번제로</title>
+<meta name="description" content="국내 18곳 + 해외 14곳 = 32곳 중 나에게 딱 맞는 여행지를 3초에 추천! 국내/해외·일정(당일·1박2일·2박3일·4일+)·동행(혼자·커플·부모님·아이)·분위기(바다·맛집·도시·자연·가성비) 4가지만 고르면 TOP 5와 한 줄 매력·베스트 시즌·예상 경비·추천 코스 3곳·주의 팁·입국/전자여행허가까지. 국내/해외 자동 여행 준비물 체크리스트(localStorage 저장)와 보조배터리·전자담배·면도기·고데기·김치·고추장·화장품·삼각대 ‘기내 반입 되나?’ 1초 검색. 100% 브라우저 로컬, 회원가입 없음, 무료.">
+<meta name="keywords" content="여행지 추천, 국내 여행지, 해외 여행지, 여행 어디가 좋을까, 3초 여행지 추천, 맞춤 여행지, 국내여행 추천, 해외여행 추천, 당일치기 여행, 1박2일 여행, 2박3일 여행, 가족 여행, 부모님 효도 여행, 커플 여행, 혼자 여행, 바다 여행, 맛집 여행, 가성비 여행, 여행 준비물, 여행 체크리스트, 기내 반입, 기내 반입 금지, 기내 반입 되나, 보조배터리 기내 반입, 보조배터리 2개, 160Wh, 100Wh, 27000mAh, 43000mAh, 전자담배 기내 반입, 라이터 기내 반입, 면도기 기내 반입, 고데기 기내 반입, 무선 고데기, 김치 기내 반입, 고추장 기내 반입, 화장품 100ml, 액체류 100ml, 지퍼백, 삼각대 기내 반입, 우산 기내 반입, 가위 기내 반입, 손톱깎이, 위탁수하물, 여권 유효기간, 무비자, 전자여행허가, ESTA, ETA, ETIAS, JESTA, TDAC, SGAC, G-CNMI ETA, 돼지코, 여행 준비물 리스트, 해외여행 준비물, 국내여행 준비물">
+<meta name="author" content="번제로 (번거로움 ZERO)">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="copyright" content="© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="여행지·기내반입">
+<link rel="canonical" href="https://kme17951-art.github.io/travel-pick/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="번제로 (번거로움 ZERO)">
+<meta property="og:title" content="여행지 추천·기내반입 체크 — 국내·해외 맞춤 여행지 3초 추천 + 준비물 체크리스트">
+<meta property="og:description" content="국내 18곳 + 해외 14곳 32곳 중 내 조건에 딱 맞는 여행지 TOP 5를 3초에. 예상 경비·추천 코스 3곳·주의 팁·입국/전자여행허가까지. 보조배터리·전자담배·김치·화장품 ‘기내 반입 되나?’ 1초 검색과 국내/해외 준비물 체크리스트.">
+<meta property="og:url" content="https://kme17951-art.github.io/travel-pick/">
+<meta property="og:image" content="https://kme17951-art.github.io/travel-pick/assets/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="여행지 추천·기내반입 체크 — 번제로">
+<meta name="twitter:description" content="4가지 조건으로 국내·해외 여행지 TOP 5 3초 추천, 국내/해외 준비물 체크리스트 저장, ‘기내 반입 되나?’ 1초 검색(보조배터리 2개·160Wh, 100mL, 전자담배, 김치, 고데기).">
+<meta name="twitter:image" content="https://kme17951-art.github.io/travel-pick/assets/og.png">
+
+<link rel="icon" type="image/png" sizes="64x64" href="assets/pwa/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/icon-192.png">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "🧳 여행지 추천·기내반입 체크 — 번제로",
+  "url": "https://kme17951-art.github.io/travel-pick/",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "description": "국내 18곳 + 해외 14곳 32곳의 여행지 데이터에서 지역(국내/해외/전체)·일정(당일치기/1박2일/2박3일/4일 이상)·동행(혼자/커플·친구/부모님 효도/아이 동반 가족)·분위기(바다·휴양/맛집·먹방/도시·야경·쇼핑/자연·힐링/가성비) 4가지 조건을 고르면 조건에 맞는 TOP 5와 한 줄 매력 요약, 베스트 시즌, 1인 예상 경비(교통·숙소), 추천 핵심 코스 3곳, 주의 팁, 해외 입국·전자여행허가 정보를 보여준다. 국내/해외에 맞춰 자동 생성되는 여행 준비물 체크리스트(localStorage 저장)와 보조배터리·전자담배·면도기·고데기·김치·고추장·화장품·삼각대 등 32가지 ‘기내 반입 되나?’ 1초 검색, 보조배터리 Wh 계산기를 제공한다. 모든 선택·검색은 브라우저 안에서만 처리한다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "번제로 (번거로움 ZERO)" },
+  "featureList": [
+    "국내 18곳 + 해외 14곳 = 32곳 여행지 실데이터",
+    "지역(전체/국내/해외) · 일정 · 동행 · 분위기 4가지 조건 → TOP 5 즉시 추천",
+    "여행지마다 한 줄 매력·베스트 시즌·예상 경비(1인·교통·숙소)·핵심 코스 3곳·주의 팁·입국/전자여행허가 안내",
+    "국내/해외에 맞춰 자동 생성되는 여행 준비물 체크리스트 (localStorage 자동 저장·진행률)",
+    "‘이거 기내 반입 되나?’ 1초 검색 32가지 품목 — 보조배터리 1인 2개·160Wh 이하, 100mL 액체류 지퍼백, 전자담배·김치·고추장·면도기·고데기·삼각대 등",
+    "보조배터리 용량(mAh × V ÷ 1000) Wh 계산과 100Wh/160Wh 판정",
+    "100% 브라우저 로컬 처리 — 입력값·검색어를 서버로 전송하지 않음"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "여행지 추천은 어떤 기준으로 순위를 매기나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "지역(국내/해외/전체)으로 후보를 고른 뒤, 일정(당일치기·1박2일·2박3일·4일 이상), 동행(혼자·커플·친구·부모님 효도·아이 동반 가족), 원하는 분위기(바다·휴양·맛집·먹방·도시·야경·쇼핑·자연·힐링·가성비)에 대해 여행지마다 0~5점의 적합도를 매겨 일정 3배·동행 3배·분위기 4배로 가중 합산한 점수(최대 50점)를 100%로 환산해 ‘궁합 %’로 보여주고 높은 순서로 TOP 5를 고릅니다. 조건이 겹치면 인기·범용성(pop)을 기준으로 순위를 정합니다." } },
+    { "@type": "Question", "name": "해외 여행지도 당일치기로 추천되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "해외 여행은 이동·입국 절차 때문에 당일치기는 사실상 어렵습니다. 그래서 ‘해외 + 당일치기’를 고르면 1박 일정에 가장 가까운 여행지를 참고 순위로 보여주고 ‘최소 1박2일을 권장합니다’라는 안내를 띄웁니다. 해외는 2박3일 이상 여행지가 대부분입니다." } },
+    { "@type": "Question", "name": "예상 경비와 소요 시간은 얼마나 정확한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 기준의 항공·KTX·숙소·식비를 대략적으로 잡은 참고값입니다. 성수기·연휴·벚꽃/단풍철에는 숙소와 항공이 2~3배 오를 수 있고, 해외는 환율·항공권 예약 시점·객실 등급에 따라 크게 달라집니다. 실제 예약 전 항공사·숙소 공식 사이트의 가격과 재고를 확인하세요." } },
+    { "@type": "Question", "name": "2026년 보조배터리 기내 반입 규정은 어떻게 바뀌었나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 4월 20일부터 국토교통부 기준으로 보조배터리는 1인당 최대 2개, 개당 160Wh 이하(100Wh≈27,000mAh, 160Wh≈43,000mAh)까지 기내에 휴대할 수 있습니다. 100Wh를 초과하고 160Wh 이하인 제품은 항공사 승인이 필요하고 160Wh 초과는 반입 불가입니다. 위탁수하물(부치는 짐)은 불가하며, 단자를 절연테이프·보호 파우치·지퍼백으로 단락 방지하고, 기내에서는 충전·사용이 전면 금지되고 선반이 아닌 몸이나 좌석 앞 주머니에 보관해야 합니다." } },
+    { "@type": "Question", "name": "액체류 100mL는 어떻게 세나요? 김치·고추장도 액체류인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "국제선에서는 액체·겔·크림·스프레이 등이 용기 하나당 100mL 이하여야 하고, 승객 1인당 1L 투명 지퍼백 1개에 담아 보안검색 때 꺼내 보여줘야 합니다. 기준은 남은 양이 아니라 용기에 표시된 용량입니다(150mL 용기에 조금 남아도 불가). 김치·고추장·된장 같은 음식도 액체·젤류로 보아 100mL 이하만 기내 반입이 가능하고, 용량 제한 없이 위탁수하물로 보내는 것이 일반적입니다. 국내선은 액체 용량 제한이 없습니다." } },
+    { "@type": "Question", "name": "전자담배와 보조배터리는 왜 위탁하면 안 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "보조배터리·전자담배·여분 리튬 배터리는 기내에서 화재가 나면 승무원이 즉시 발견·진압할 수 있도록 기내 휴대만 허용되고 화물칸(위탁수하물)에는 실을 수 없습니다. 전자담배는 기내 흡연·충전이 금지되고 몸이나 좌석 앞 주머니에 보관해야 하며, 액상은 100mL 이하로 지퍼백에 담아야 합니다. 목적지 국가(태국 등)에 따라 전자담배 반입이 제한될 수 있습니다." } },
+    { "@type": "Question", "name": "2026년 12월 기준 해외 전자여행허가(ESTA·ETA·ETIAS)는 무엇이 필요한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "한국 여권 기준으로 대부분의 아시아·동남아 국가는 무비자입니다(일본 90일, 대만 90일, 태국 90일, 싱가포르 90일, 베트남 45일, 필리핀 30일 등). 다만 미국은 ESTA(약 $40.62), 영국은 ETA(£20, 2026년 2월 25일 의무화), 호주는 Australian ETA 앱으로 ETA(20호주달러), 괌·사이판은 G-CNMI ETA(45일)가 필요합니다. EU의 ETIAS는 2026년 12월 현재 아직 시행되지 않았고(시행일 미정), 솅겐 EES 입출국 생체정보 등록은 시행 중입니다. 일본 JESTA도 아직 시행 전(2028년도 목표)입니다. 규정은 바뀔 수 있으니 출발 전 외교부 해외안전여행·해당 국가 공식 안내를 확인하세요." } },
+    { "@type": "Question", "name": "체크리스트와 검색어는 어디에 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "체크리스트 체크 상태와 마지막으로 고른 조건은 서버로 전송되지 않고 사용자의 브라우저 localStorage(키 이름 bunzero-travel-pick-v1)에만 저장됩니다. 검색어는 저장하지 않으며 검색도 브라우저 안에서만 처리합니다. 체크리스트의 ‘이 리스트 모두 해제’ 버튼을 누르면 해당 리스트의 체크가 지워집니다." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../" aria-label="번제로 홈">
+      <img class="brand-mark" src="../assets/logo.svg" alt="" width="30" height="30">
+      <span class="brand-text">번제로<small>번거로움 ZERO</small></span>
+    </a>
+    <nav class="topbar-nav" aria-label="이동">
+      <a href="../">도구함</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">🧳 여행 전 3초 컷 · 국내 18곳 + 해외 14곳 = 32곳</span>
+    <h1>나에게 딱 맞는 여행지는?<br><em>3초 추천 + 기내반입 1초 체크</em></h1>
+    <p class="lead">어디가 좋을지, 어떤 곳인지 고민 끝! <b>국내/해외 · 일정 · 동행 · 분위기</b> 4가지만 고르면 <b>TOP 5 여행지</b>와 <b>한 줄 매력·베스트 시즌·예상 경비·추천 코스 3곳·주의 팁</b>이 바로 나와요. 여행 전엔 <b>보조배터리·전자담배·김치·화장품</b> 등 <b>“기내 반입 되나?” 1초 검색</b>과 <b>국내/해외 준비물 체크리스트</b>까지.<br>회원가입·설치 없이, 입력한 내용은 <b>이 브라우저에만 저장</b>돼요.</p>
+    <div class="facts" aria-label="도구 요약">
+      <span class="fact">여행지 <b>32곳</b> 실데이터</span>
+      <span class="fact">조건 4개 → <b>TOP 5</b></span>
+      <span class="fact">기내반입 <b>32가지</b> 1초 검색</span>
+      <span class="fact">준비물 <b>자동 저장</b></span>
+      <span class="fact">로그인 <b>없음</b> · 무료</span>
+    </div>
+  </section>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="여행 도구 탭">
+    <button type="button" class="tab" role="tab" id="tab-pick" data-tab="pick" aria-selected="true" aria-controls="panel-pick" tabindex="0"><span class="tl">🗺️ 나에게 딱 맞는 여행지 3초 추천</span><span class="ts">🗺️ 여행지 3초 추천</span></button>
+    <button type="button" class="tab" role="tab" id="tab-pack" data-tab="pack" aria-selected="false" aria-controls="panel-pack" tabindex="-1"><span class="tl">🎒 준비물 &amp; 기내반입 1초 체크</span><span class="ts">🎒 준비물·기내반입</span></button>
+  </div>
+
+  <!-- =====================================================================
+       탭 1. 맞춤 여행지 3초 추천
+       ===================================================================== -->
+  <section class="panel" id="panel-pick" role="tabpanel" aria-labelledby="tab-pick">
+
+    <div class="card">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2>조건 4개만 고르면 끝 — 3초 만에 여행지 추천</h2>
+          <p class="step-sub">고를 때마다 <b>결과가 바로</b> 바뀌어요. 정답은 없으니 느낌대로 골라 보세요!</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <span class="fb-title">① 어디로? <span>(국내 vs 해외)</span></span>
+        <div class="seg seg-3" role="group" aria-label="국내 해외 선택">
+          <button type="button" class="seg-btn seg-sm" data-group="region" data-value="all" aria-pressed="true"><b>🌏 전체</b><span>국내+해외 32곳</span></button>
+          <button type="button" class="seg-btn seg-sm" data-group="region" data-value="domestic" aria-pressed="false"><b>🇰🇷 국내</b><span>18곳</span></button>
+          <button type="button" class="seg-btn seg-sm" data-group="region" data-value="overseas" aria-pressed="false"><b>✈️ 해외</b><span>14곳</span></button>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <span class="fb-title">② 일정 <span>(며칠?)</span></span>
+        <div class="seg seg-4" role="group" aria-label="일정 선택">
+          <button type="button" class="seg-btn seg-sm" data-group="schedule" data-value="day" aria-pressed="false"><b>당일치기</b><span>하루로 충분</span></button>
+          <button type="button" class="seg-btn seg-sm" data-group="schedule" data-value="1n" aria-pressed="true"><b>1박2일</b><span>주말·짧은 휴가</span></button>
+          <button type="button" class="seg-btn seg-sm" data-group="schedule" data-value="2n" aria-pressed="false"><b>2박3일</b><span>가장 흔한 여행</span></button>
+          <button type="button" class="seg-btn seg-sm" data-group="schedule" data-value="4p" aria-pressed="false"><b>4일 이상</b><span>여유·장거리</span></button>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <span class="fb-title">③ 누구랑? <span>(동행)</span></span>
+        <div class="seg seg-4" role="group" aria-label="동행 선택">
+          <button type="button" class="seg-btn seg-sm" data-group="companion" data-value="solo" aria-pressed="false"><b>혼자</b><span>나만의 여행</span></button>
+          <button type="button" class="seg-btn seg-sm" data-group="companion" data-value="couple" aria-pressed="true"><b>커플·친구</b><span>2인 이상</span></button>
+          <button type="button" class="seg-btn seg-sm" data-group="companion" data-value="parents" aria-pressed="false"><b>부모님 효도</b><span>편안함 우선</span></button>
+          <button type="button" class="seg-btn seg-sm" data-group="companion" data-value="family" aria-pressed="false"><b>아이 동반 가족</b><span>안전·편의</span></button>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <span class="fb-title">④ 원하는 분위기 <span>(하나만)</span></span>
+        <div class="seg seg-5" role="group" aria-label="분위기 선택">
+          <button type="button" class="seg-btn seg-sm" data-group="vibe" data-value="sea" aria-pressed="false"><b>바다·휴양</b><span>해변·물놀이</span></button>
+          <button type="button" class="seg-btn seg-sm" data-group="vibe" data-value="food" aria-pressed="true"><b>맛집·먹방</b><span>먹거리 중심</span></button>
+          <button type="button" class="seg-btn seg-sm" data-group="vibe" data-value="city" aria-pressed="false"><b>도시·야경·쇼핑</b><span>번화가·야경</span></button>
+          <button type="button" class="seg-btn seg-sm" data-group="vibe" data-value="nature" aria-pressed="false"><b>자연·힐링</b><span>산·숲·힐링</span></button>
+          <button type="button" class="seg-btn seg-sm" data-group="vibe" data-value="value" aria-pressed="false"><b>가성비</b><span>가볍게 지갑 열기</span></button>
+        </div>
+      </div>
+
+      <div class="res-actions">
+        <button type="button" class="btn ghost sm" id="pick-reset">↺ 조건 초기화</button>
+      </div>
+    </div>
+
+    <div class="card res-card">
+      <div class="res-head">
+        <div>
+          <h2>🗺️ 나에게 딱 맞는 여행지 TOP 5</h2>
+          <p class="res-cond" id="pick-cond" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="hint-box" id="pick-hint" hidden></p>
+      <div class="dlist" id="pick-list" aria-live="polite"></div>
+      <div class="more-row">
+        <button type="button" class="btn ghost" id="pick-more" hidden></button>
+      </div>
+      <p class="field-note">※ <b>궁합 %</b>는 고른 조건(일정·동행·분위기)에 대한 적합도를 0~5점으로 매겨 가중 합산한 참고 점수예요(지역은 후보 필터). 예상 경비·소요 시간은 2026년 12월 기준 대략값이라 성수기·환율·항공권 시점에 따라 달라져요.</p>
+    </div>
+
+  </section>
+
+  <!-- =====================================================================
+       탭 2. 준비물 & 기내반입 1초 체크
+       ===================================================================== -->
+  <section class="panel" id="panel-pack" role="tabpanel" aria-labelledby="tab-pack" hidden>
+
+    <div class="card res-card">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2>“이거 기내 반입 되나?” 1초 검색</h2>
+          <p class="step-sub"><b>보조배터리·전자담배·면도기·고데기·김치·고추장·화장품·삼각대</b>… 이름만 치면 기내·위탁 가능 여부와 용량·개수 기준이 1초에 나와요.</p>
+        </div>
+      </div>
+      <div class="search-box" role="search">
+        <span class="s-ico" aria-hidden="true">🔍</span>
+        <input id="cabin-q" type="search" placeholder="예: 보조배터리, 전자담배, 김치, 고데기" autocomplete="off" aria-label="기내 반입 검색" enterkeyhint="search">
+        <button type="button" class="search-clear" id="cabin-clear" aria-label="검색어 지우기">✕</button>
+      </div>
+      <div class="chip-row" role="group" aria-label="인기 검색어">
+        <button type="button" class="chip cabin-chip" data-q="보조배터리">보조배터리</button>
+        <button type="button" class="chip cabin-chip" data-q="전자담배">전자담배</button>
+        <button type="button" class="chip cabin-chip" data-q="면도기">면도기</button>
+        <button type="button" class="chip cabin-chip" data-q="고데기">고데기</button>
+        <button type="button" class="chip cabin-chip" data-q="김치">김치</button>
+        <button type="button" class="chip cabin-chip" data-q="고추장">고추장</button>
+        <button type="button" class="chip cabin-chip" data-q="화장품">화장품</button>
+        <button type="button" class="chip cabin-chip" data-q="삼각대">삼각대</button>
+        <button type="button" class="chip cabin-chip" data-q="라이터">라이터</button>
+        <button type="button" class="chip cabin-chip" data-q="우산">우산</button>
+        <button type="button" class="chip cabin-chip" data-q="가위">가위</button>
+        <button type="button" class="chip cabin-chip" data-q="술">술</button>
+      </div>
+      <p class="field-note" id="cabin-idle">💡 품목 이름을 검색하거나 인기 검색어를 눌러 보세요. 검색어는 저장·전송되지 않아요.</p>
+      <div class="cabin-empty" id="cabin-empty" hidden></div>
+      <div class="cabin-results" id="cabin-results" hidden></div>
+
+      <details class="all-items">
+        <summary>전체 품목 <span id="all-items-count">32</span>가지 보기</summary>
+        <div class="all-list" id="all-items-list"></div>
+      </details>
+
+      <p class="field-note">※ 2026년 12월 18일 기준 국토교통부·인천공항공사·한국교통안전공단 항공보안365 안내를 바탕으로 정리했어요. 항공사·출발 국가·보안검색관 판단에 따라 달라질 수 있으니 탑승 전 이용 항공사 안내를 확인하세요.</p>
+    </div>
+
+    <div class="card" id="checklist-card">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h2>여행 준비물 체크리스트 — 국내 vs 해외 자동 생성</h2>
+          <p class="step-sub"><b>국내/해외</b>를 고르면 딱 맞는 준비물 목록이 바뀌어요. 체크한 내용은 <b>이 브라우저(localStorage)</b>에 자동 저장돼요.</p>
+        </div>
+      </div>
+
+      <div class="check-top">
+        <div class="seg seg-2" role="group" aria-label="국내 해외 준비물 선택">
+          <button type="button" class="seg-btn seg-sm ck-region-btn" data-ckregion="domestic" aria-pressed="true"><b>🇰🇷 국내 여행</b><span>신분증·교통·국내선</span></button>
+          <button type="button" class="seg-btn seg-sm ck-region-btn" data-ckregion="overseas" aria-pressed="false"><b>✈️ 해외 여행</b><span>여권·전자허가·100mL</span></button>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-line"><span>준비물 체크 진행률</span><b id="ck-progress-text">0 / 0 (0%)</b></div>
+        <div class="bar" id="ck-progress" role="progressbar" aria-label="준비물 체크 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="ck-bar"></i></div>
+        <p class="progress-note" id="ck-progress-note"></p>
+      </div>
+
+      <div id="ck-list"></div>
+
+      <div class="res-actions">
+        <button type="button" class="btn ghost sm" id="ck-reset">↺ 이 리스트 모두 해제</button>
+      </div>
+      <p class="field-note">※ 체크 상태는 이 브라우저(localStorage)에만 자동 저장돼요. 공용 기기에서는 ‘이 리스트 모두 해제’로 지우세요.</p>
+    </div>
+
+    <div class="info-banner">
+      <b>🔋 2026년 4월 20일부터 보조배터리 규정이 이렇게 바뀌었어요</b>
+      ① 1인당 <b>최대 2개</b>, 개당 <b>160Wh 이하</b>(100Wh≈27,000mAh, 160Wh≈43,000mAh) ② <b>위탁수하물 불가</b>·반드시 기내 휴대 ③ 100Wh 초과~160Wh 이하는 <b>항공사 승인</b> ④ 단자 <b>절연테이프·보호 파우치·지퍼백</b>으로 단락 방지 ⑤ 기내 <b>충전·사용 전면 금지</b>, 선반 보관 금지(몸 또는 좌석 앞 주머니).
+    </div>
+
+  </section>
+
+  <!-- =====================================================================
+       안내 · FAQ · 출처
+       ===================================================================== -->
+  <section class="card notes">
+    <h2 class="sec-h2">📌 꼭 알아두세요</h2>
+    <ul class="note-list">
+      <li><b>추천은 참고용</b>: 32곳의 여행지 적합도를 조건에 맞춰 점수화한 추천이에요. 시즌·날씨·휴무·예약 상황은 출발 전 공식 사이트에서 꼭 확인하세요.</li>
+      <li><b>예상 경비는 대략값</b>: 2026년 12월 기준 1인 기준(교통·숙소·식비 대략)이며, 성수기·연휴·벚꽃/단풍철에는 숙소·항공이 2~3배 오를 수 있어요.</li>
+      <li><b>보조배터리</b>: 2026-04-20부터 기내 휴대 1인 2개·개당 160Wh 이하, 위탁 불가, 100Wh 초과~160Wh는 항공사 승인, 기내 충전·사용 금지. 제품에 적힌 Wh 표기가 우선이에요.</li>
+      <li><b>액체류 100mL</b>: 국제선만 적용(국내선 제한 없음). 용기 표시 용량 기준 100mL 이하·1인 1L 투명 지퍼백 1개. 김치·고추장·치약·크림도 액체·젤류예요.</li>
+      <li><b>입국·전자여행허가</b>: 외교부 해외안전여행(2026.11) 기준으로 정리했어요. 미국 ESTA($40.62), 영국 ETA(£20), 호주 ETA(20호주달러), 괌 G-CNMI ETA, 태국 TDAC, 싱가포르 SGAC 등은 출발 전에 챙기세요. EU ETIAS·일본 JESTA는 아직 시행되지 않았어요(2026-12-18 기준).</li>
+      <li><b>저장 위치</b>: 체크리스트·마지막 조건은 서버로 보내지 않고 <b>이 브라우저(localStorage)</b>에만 저장해요. 검색어는 저장하지 않아요.</li>
+    </ul>
+
+    <h2 class="sec-h2 faq-h">❓ 자주 묻는 질문</h2>
+    <details class="faq">
+      <summary>여행지 추천은 어떤 기준으로 순위를 매기나요?</summary>
+      <p>지역(국내/해외/전체)으로 후보를 고른 뒤 <b>일정(당일치기·1박2일·2박3일·4일 이상)</b>, <b>동행(혼자·커플·친구·부모님 효도·아이 동반 가족)</b>, <b>분위기(바다·휴양·맛집·먹방·도시·야경·쇼핑·자연·힐링·가성비)</b>에 대해 여행지마다 0~5점 적합도를 매겨 일정 3배·동행 3배·분위기 4배로 가중 합산(최대 50점)한 점수를 100%로 환산해 <b>‘궁합 %’</b>로 보여주고 높은 순서로 <b>TOP 5</b>를 골라요. 점수가 같으면 인기·범용성(pop)으로 순위를 정해요.</p>
+    </details>
+    <details class="faq">
+      <summary>해외 여행지도 당일치기로 추천되나요?</summary>
+      <p>해외 여행은 이동·입국 절차 때문에 당일치기는 사실상 어려워요. 그래서 <b>‘해외 + 당일치기’</b>를 고르면 1박 일정에 가장 가까운 여행지를 참고 순위로 보여주고 <b>“최소 1박2일을 권장합니다”</b> 안내를 띄워요. 해외는 대부분 2박3일 이상이 알맞아요.</p>
+    </details>
+    <details class="faq">
+      <summary>예상 경비와 소요 시간은 얼마나 정확한가요?</summary>
+      <p>2026년 12월 기준 항공·KTX·숙소·식비를 대략적으로 잡은 <b>참고값</b>이에요. 성수기·연휴·벚꽃/단풍철에는 숙소와 항공이 2~3배 오를 수 있고, 해외는 환율·항공권 예약 시점·객실 등급에 따라 크게 달라져요. 실제 예약 전 항공사·숙소 공식 사이트에서 확인하세요.</p>
+    </details>
+    <details class="faq">
+      <summary>2026년 보조배터리 기내 반입 규정은 어떻게 바뀌었나요?</summary>
+      <p>2026년 4월 20일부터 국토교통부 기준으로 보조배터리는 <b>1인당 최대 2개, 개당 160Wh 이하</b>(100Wh≈27,000mAh, 160Wh≈43,000mAh)까지 기내에 휴대할 수 있어요. <b>100Wh 초과~160Wh 이하</b>는 항공사 승인이 필요하고 <b>160Wh 초과</b>는 반입 불가예요. <b>위탁수하물은 불가</b>이며, 단자를 절연테이프·보호 파우치·지퍼백으로 단락 방지하고, 기내 <b>충전·사용이 전면 금지</b>되고 선반이 아닌 몸이나 좌석 앞 주머니에 보관해야 해요.</p>
+    </details>
+    <details class="faq">
+      <summary>액체류 100mL는 어떻게 세나요? 김치·고추장도 액체류인가요?</summary>
+      <p>국제선에서는 액체·겔·크림·스프레이가 <b>용기 하나당 100mL 이하</b>여야 하고 <b>1인당 1L 투명 지퍼백 1개</b>에 담아 보안검색 때 꺼내 보여줘요. 기준은 남은 양이 아니라 <b>용기에 표시된 용량</b>이에요(150mL 통에 조금 남아도 불가). <b>김치·고추장·된장</b> 같은 음식도 액체·젤류로 보아 100mL 이하만 기내 반입이 가능하고 보통 위탁으로 보내요. <b>국내선은 액체 용량 제한이 없어요.</b></p>
+    </details>
+    <details class="faq">
+      <summary>전자담배와 보조배터리는 왜 위탁하면 안 되나요?</summary>
+      <p>보조배터리·전자담배·여분 리튬 배터리는 기내에서 화재가 나면 즉시 발견·진압할 수 있도록 <b>기내 휴대만</b> 허용되고 화물칸(위탁수하물)에는 실을 수 없어요. 전자담배는 기내 흡연·충전이 금지되고 몸이나 좌석 앞 주머니에 보관해야 하며, 액상은 <b>100mL 이하</b>로 지퍼백에 담아야 해요. 목적지 국가(태국 등)에 따라 전자담배 반입이 제한될 수 있어요.</p>
+    </details>
+    <details class="faq">
+      <summary>2026년 12월 기준 해외 전자여행허가(ESTA·ETA·ETIAS)는 무엇이 필요한가요?</summary>
+      <p>한국 여권 기준으로 일본(90일)·대만(90일)·태국(90일)·싱가포르(90일)·베트남(45일)·필리핀(30일) 등은 무비자예요. 다만 <b>미국 ESTA</b>(약 $40.62), <b>영국 ETA</b>(£20, 2026-02-25 의무화), <b>호주 ETA</b>(Australian ETA 앱·20호주달러), <b>괌·사이판 G-CNMI ETA</b>(45일)는 출발 전에 받아야 해요. EU <b>ETIAS</b>는 2026년 12월 현재 아직 시행되지 않았고(시행일 미정), 솅겐 <b>EES</b> 입출국 생체정보 등록은 시행 중이에요. 일본 <b>JESTA</b>도 아직 시행 전(2028년도 목표)이에요.</p>
+    </details>
+    <details class="faq">
+      <summary>체크리스트와 검색어는 어디에 저장되나요?</summary>
+      <p>체크리스트 체크 상태와 마지막으로 고른 조건은 서버로 전송되지 않고 <b>이 브라우저(localStorage, 키 bunzero-travel-pick-v1)</b>에만 저장돼요. 검색어는 저장하지 않으며 검색도 브라우저 안에서만 처리해요. ‘이 리스트 모두 해제’를 누르면 해당 리스트의 체크가 지워져요.</p>
+    </details>
+
+    <div class="disclaimer">
+      <p><b>ℹ️ 참고용 안내</b></p>
+      <p>여행지 추천·예상 경비·입국 정보·기내 반입 기준은 공개 자료를 바탕으로 정리한 <b>참고 정보</b>예요. 항공 보안 규정·입국 요건·운항·날씨는 수시로 바뀌므로, 실제 여행 전에는 <b>이용 항공사·공항·외교부 해외안전여행(0404.go.kr)·해당 국가 공식 안내</b>를 확인하세요.</p>
+    </div>
+
+    <p class="source">근거·출처: 국토교통부 보도자료(2026-04-08, 보조배터리 1인 2개·160Wh 이하·기내 사용·충전 금지, 2026-04-20 시행) 및 「항공위험물운송기술기준」, 국토교통부·인천국제공항공사 제한물품 FAQ, 한국교통안전공단 항공보안365 기내 반입금지물품, 외교부 해외안전여행 사증면제 현황(2026-11), 주태국 대한민국 대사관 비자면제 개편 안내(2026-09-09, 한·태 90일 협정·TDAC), 주베트남 대한민국 대사관 출입국 FAQ(2026-12-15, 45일), 주싱가포르 대한민국 대사관(2026-11-19)·싱가포르 ICA SGAC(2026-11-25), 주영국 대한민국 대사관(2026-10-22, ETA 의무화·£20), 미국 CBP 공식 ESTA 안내($40.62), 주한 호주 대사관·호주 내무부 ETA(AUD 20), 주미국 대한민국 대사관 괌·사이판 입국 안내(G-CNMI ETA·45일), EU ETIAS 공식 사이트·주한 프랑스 대사관(2026-12-14, ETIAS 미시행·EES 시행), 일본 출입국재류관리청·JESTA 법 개정 안내(미시행·2028년도 목표). 여행지 정보·요금은 2026년 12월 기준 공개 정보를 참고한 대략값. 기준 확인일 2026년 12월 18일.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">번제로 홈</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="../privacy.html">통합 개인정보처리방침</a>
+    </div>
+    <p class="contact"><b>광고·제휴·오류 문의</b> — <a href="mailto:nixt04@naver.com?subject=%5B%EB%AC%B4%EB%A3%8C%20%EB%8F%84%EA%B5%AC%ED%95%A8%5D%20%EC%97%AC%ED%96%89%EC%A7%80%20%EC%B6%94%EC%B2%9C%C2%B7%EA%B8%B0%EB%82%B4%EB%B0%98%EC%9E%85%20%EC%B2%B4%ED%81%AC%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></p>
+    <p class="copy">© 2026 번제로 (번거로움 ZERO) — 귀찮은 건 다 대신! 사주까지! · 이 도구의 여행지 추천·경비·입국·기내 반입 정보는 참고용이며, 출발 전 항공사·공항·외교부 해외안전여행 안내가 항상 우선이에요.</p>
+    <p class="copy">© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="../assets/pwa/register-sw.js"></script>
+
+<!-- 방문 통계: GoatCounter — 쿠키 없이 방문 경로만 집계합니다 (개인정보처리방침 4항 참고) -->
+<script>window.goatcounter={path:function(p){return String(p).split('?')[0];}};</script>
+<script data-goatcounter="https://kme17951.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="/assets/analytics.js"></script>
+</body>
+</html>

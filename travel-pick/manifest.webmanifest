@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "여행지 추천·기내반입 체크 — 번제로",
+  "short_name": "여행지·기내반입",
+  "description": "국내 18곳 + 해외 14곳 32곳 중 나에게 딱 맞는 여행지를 3초에 추천! 국내/해외·일정·동행·분위기 4가지 조건으로 TOP 5와 한 줄 매력·베스트 시즌·예상 경비·추천 코스 3곳·주의 팁·입국/전자여행허가까지. 국내/해외 자동 여행 준비물 체크리스트(localStorage 저장)와 보조배터리·전자담배·면도기·고데기·김치·고추장·화장품·삼각대 ‘기내 반입 되나?’ 1초 검색. 100% 브라우저 로컬 처리.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["travel", "lifestyle", "utilities"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
