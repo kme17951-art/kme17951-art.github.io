@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "한국인 돈 계산기 — 주휴수당·퇴직금·실업급여",
+  "short_name": "돈 계산기",
+  "description": "2026년 최저임금 10,320원 기준 주휴수당, 퇴직금, 실업급여, 대출 이자, 이사·청소 견적을 계산합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0b1220",
+  "background_color": "#f4f6fb",
+  "categories": ["finance", "utilities"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

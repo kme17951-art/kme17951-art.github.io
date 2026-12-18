@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "무료 도구함 — 사주·계산기·연말정산·견적서",
+  "short_name": "무료 도구함",
+  "description": "로그인 없이 바로 쓰는 한국형 생활 도구 4종. 2027 신년운세 사주, 주휴수당·퇴직금·실업급여 돈 계산기, 2026 인생 연말정산, 1분 견적서·리뷰 답변.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["utilities", "productivity", "finance"],
+  "icons": [
+    { "src": "/assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

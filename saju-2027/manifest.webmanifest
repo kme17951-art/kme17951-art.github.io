@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "정미 사주 — 2027 신년운세",
+  "short_name": "정미 사주",
+  "description": "생년월일시로 만세력을 계산해 사주팔자·오행·십성과 2027 정미년 신년운세를 풀이합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f4eddd",
+  "background_color": "#f4eddd",
+  "categories": ["lifestyle", "entertainment"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

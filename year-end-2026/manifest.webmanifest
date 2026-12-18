@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "2026 인생 연말정산",
+  "short_name": "연말정산",
+  "description": "10문항 1분이면 2026년 소비를 정산해 인생 영수증과 2027 신년 키워드 카드를 만들어 줍니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#F1E7D7",
+  "background_color": "#F1E7D7",
+  "categories": ["lifestyle", "entertainment"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

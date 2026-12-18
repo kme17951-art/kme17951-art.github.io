@@ -26,6 +26,15 @@
 정적 HTML/CSS/JavaScript. GitHub Pages로 배포하며 빌드 과정이 없습니다.
 `robots.txt`·`sitemap.xml`·구조화 데이터(JSON-LD)를 포함합니다.
 
+## PWA (홈 화면 앱 설치)
+
+포털(`/`)과 각 도구(`/saju-2027/`, `/money-calc/`, `/year-end-2026/`, `/biz-tools/`)는 PWA로 설치할 수 있습니다. 앱스토어 결제나 별도 빌드는 필요 없습니다.
+
+- 매니페스트: 루트 `/manifest.webmanifest`, 각 도구 폴더의 `manifest.webmanifest`(앱별 이름·아이콘·`start_url`)
+- 서비스 워커: 루트 `/sw.js` (네트워크 우선 + 오프라인 캐시 폴백, 버전 변경 시 이전 캐시 자동 삭제)
+- 아이콘: 각 폴더 `assets/pwa/` (192·512·maskable 512·apple-touch 180)
+- 공용 등록 스크립트: `/assets/pwa/register-sw.js`
+
 ## 문의
 
 광고·제휴·오류 신고: **nixt04@naver.com** (또는 저장소 Issues)

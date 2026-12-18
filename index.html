@@ -18,7 +18,14 @@
 <meta name="twitter:description" content="2027 신년운세 사주 · 한국인 돈 계산기 · 2026 인생 연말정산 · 1분 견적서·리뷰 답글.">
 <meta name="twitter:image" content="https://kme17951-art.github.io/year-end-2026/assets/og.png">
 <meta name="theme-color" content="#f7f4ed">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317150f'/%3E%3Cpath d='M20 44V20h6v18h18v6z' fill='%23f7f4ed'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/pwa/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="무료 도구함">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -137,6 +144,16 @@
   .step b{display:block; color:var(--ink); font-size:13.5px; margin-bottom:3px}
   .step span.num{display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%;
     background:var(--ink); color:#fdfbf4; font-size:11.5px; font-weight:800; margin-right:6px; vertical-align:1px}
+  .install{margin-top:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 16px;
+    padding:14px 16px; border-radius:16px; background:var(--paper2); border:1px solid var(--line2)}
+  .install b{display:block; font-size:13.5px; color:var(--ink)}
+  .install span{font-size:12.5px; color:var(--ink2)}
+  .install span b{display:inline; font-size:inherit}
+  .install-btn{appearance:none; border:0; cursor:pointer; background:var(--ink); color:#fdfbf4; font-weight:800;
+    font-size:13.5px; padding:11px 18px; border-radius:999px; font-family:inherit; white-space:nowrap}
+  .install-btn:hover{opacity:.9}
+  .install-btn:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
+  .install-btn[hidden]{display:none}
 
   /* footer */
   footer{margin-top:46px; padding:26px 0 40px; border-top:1px solid var(--line2); color:var(--muted); font-size:12.5px}
@@ -251,6 +268,13 @@
       <div class="step"><b><span class="num">2</span>입력하기</b>화면의 칸만 채우면 결과가 즉시 계산됩니다. 입력값은 브라우저 안에서만 쓰입니다.</div>
       <div class="step"><b><span class="num">3</span>저장하기</b>결과는 이미지·PDF로 저장하거나 링크로 공유할 수 있습니다.</div>
     </div>
+    <div class="install" id="pwa-install">
+      <div>
+        <b>📱 앱처럼 설치하기(무료)</b>
+        <span id="pwa-install-desc">홈 화면에 아이콘으로 추가하면 주소창 없이 앱처럼 바로 열립니다. 앱스토어 결제·회원가입은 없습니다.</span>
+      </div>
+      <button type="button" class="install-btn" id="pwa-install-btn" hidden>📱 앱처럼 설치하기(무료)</button>
+    </div>
   </section>
 </main>
 
@@ -270,6 +294,60 @@
     <p class="disclosure">일부 도구의 추천 영역에는 제휴 링크가 포함되어 있으며, 이를 통한 신청 시 일정액의 수수료를 받을 수 있습니다. (표시된 곳에 #광고 안내)</p>
   </div>
 </footer>
+
+<script src="/assets/pwa/register-sw.js"></script>
+<script>
+(function () {
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  var btn = document.getElementById('pwa-install-btn');
+  var desc = document.getElementById('pwa-install-desc');
+  var deferred = null;
+  var ua = navigator.userAgent || '';
+  var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /android/i.test(ua);
+  function setState(state) {
+    if (state === 'installed') {
+      btn.hidden = true;
+      desc.textContent = '이미 앱처럼 설치되어 실행 중입니다.';
+      return;
+    }
+    if (state === 'prompt') {
+      btn.hidden = false;
+      desc.textContent = '아래 버튼을 누르면 홈 화면에 추가됩니다. 앱스토어 결제·회원가입 없이 무료입니다.';
+      return;
+    }
+    if (isIOS) {
+      btn.hidden = true;
+      desc.innerHTML = 'iPhone은 <b>Safari 하단 공유 버튼</b> → <b>홈 화면에 추가</b>를 누르면 앱처럼 열립니다. (무료)';
+      return;
+    }
+    if (isAndroid) {
+      btn.hidden = true;
+      desc.innerHTML = 'Chrome 오른쪽 위 <b>⋮ 메뉴</b> → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 누르면 앱처럼 열립니다. (무료)';
+      return;
+    }
+    btn.hidden = true;
+    desc.textContent = 'PC Chrome·Edge 주소창 오른쪽 설치 아이콘을 누르면 앱으로 설치됩니다. 휴대폰에서는 홈 화면에 추가할 수 있어요. (무료)';
+  }
+  setState(standalone ? 'installed' : 'default');
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    setState('prompt');
+  });
+  btn.addEventListener('click', function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.catch(function () {});
+    deferred = null;
+    setState(window.matchMedia('(display-mode: standalone)').matches ? 'installed' : 'default');
+  });
+  window.addEventListener('appinstalled', function () {
+    deferred = null;
+    setState('installed');
+  });
+})();
+</script>
 
 </body>
 </html>
