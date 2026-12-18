@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "🔒 사진 개인정보 3초 모자이크 — 번제로",
+  "short_name": "사진 모자이크",
+  "description": "신분증·통장사본·차량번호판·얼굴 사진을 모자이크·블러·검은 가림막으로 3초 만에 가립니다. 서버 전송 없이 브라우저에서만 처리하고 EXIF도 자동 제거해 PNG·JPG로 저장합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["utilities", "photo", "productivity"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

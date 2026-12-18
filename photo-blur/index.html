@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사진 개인정보 3초 모자이크 — 신분증·통장사본·차량번호판 가리기 | 번제로</title>
+<meta name="description" content="신분증·통장사본·계약서·차량번호판·얼굴 사진을 올리고 문지르거나 사각형으로 드래그하면 모자이크·블러·검은 가림막으로 3초 만에 가립니다. 서버 전송 없이 100% 브라우저에서만 처리하고, 저장할 때 촬영 위치·기기 정보(EXIF)도 자동으로 지워 고화질 PNG·JPG로 저장합니다. 회원가입 없이 무료.">
+<meta name="keywords" content="사진 모자이크, 사진 가리기, 개인정보 가리기, 신분증 가리기, 신분증 모자이크, 통장사본 가리기, 계좌번호 가리기, 계약서 가리기, 차량번호판 가리기, 번호판 모자이크, 얼굴 모자이크, 사진 블러, 이미지 모자이크, 온라인 모자이크, 무료 모자이크, 사진 편집, EXIF 제거, EXIF 삭제, 촬영 위치 삭제, 메타데이터 제거, GPS 정보 삭제, 여권 가리기, 주민등록번호 가리기, 스마트폰 모자이크, 브라우저 모자이크">
+<meta name="author" content="번제로 (번거로움 ZERO)">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="copyright" content="© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="사진 모자이크">
+<link rel="canonical" href="https://kme17951-art.github.io/photo-blur/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="번제로 (번거로움 ZERO)">
+<meta property="og:title" content="사진 속 개인정보, 3초 만에 가리세요 — 사진 모자이크">
+<meta property="og:description" content="신분증·통장사본·차량번호판·얼굴 사진을 모자이크·블러·검은 가림막으로 3초 만에. 서버 전송 없이 내 기기에서만 처리하고, 저장할 때 EXIF(촬영 위치·기기 정보)도 자동 제거.">
+<meta property="og:url" content="https://kme17951-art.github.io/photo-blur/">
+<meta property="og:image" content="https://kme17951-art.github.io/photo-blur/assets/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="사진 속 개인정보, 3초 만에 가리세요 — 사진 모자이크">
+<meta name="twitter:description" content="신분증·통장사본·차량번호판·얼굴을 모자이크·블러·검은 박스로 3초 만에. 100% 브라우저 처리 · 서버 전송 0 · EXIF 자동 제거 · 무료.">
+<meta name="twitter:image" content="https://kme17951-art.github.io/photo-blur/assets/og.png">
+
+<link rel="icon" type="image/png" sizes="64x64" href="assets/pwa/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/icon-192.png">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "🔒 사진 개인정보 3초 모자이크 — 번제로",
+  "url": "https://kme17951-art.github.io/photo-blur/",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "description": "신분증·통장사본·계약서·차량번호판·얼굴 사진을 올리고 문지르거나 사각형으로 드래그해 모자이크·부드러운 블러·검은 가림막으로 3초 만에 가립니다. 사진은 서버로 전송되지 않고 HTML5 Canvas로 브라우저에서만 처리되며, 저장할 때 촬영 위치·기기 정보 같은 EXIF 메타데이터가 자동으로 제거된 고화질 PNG·JPG 파일을 받습니다.",
+  "featureList": [
+    "사진 드래그&드롭 · 파일 선택 · Ctrl+V 붙여넣기",
+    "EXIF 회전 자동 보정",
+    "모자이크(픽셀) · 부드러운 블러 · 검은 가림막",
+    "문지르기(브러시) · 사각형 드래그 · 굵기·강도 조절",
+    "되돌리기 · 전체 초기화 · 원본 비교",
+    "EXIF(촬영 위치·기기 정보) 자동 제거 · PNG/JPG 다운로드",
+    "100% 브라우저 로컬 처리 — 서버 전송 없음"
+  ],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "진짜 사진이 서버로 전송되지 않나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 사진은 파일 선택 시 브라우저 메모리에서만 읽고 HTML5 Canvas로 처리합니다. 업로드 API나 사진 저장소가 없어서 사진·가림 영역이 서버로 전송되지 않습니다. 페이지 방문 통계(GoatCounter)와 광고 스크립트만 로드되며 사진 내용은 전혀 전송되지 않습니다." } },
+    { "@type": "Question", "name": "저장하면 촬영 위치·기기 정보(EXIF)가 정말 지워지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 저장할 때는 캔버스에 결과를 다시 그려 PNG·JPG로 새로 만들기 때문에 촬영 위치(GPS), 기기 정보, 촬영 시각 같은 EXIF 메타데이터가 파일에 담기지 않습니다. 저장 전에 원본에 어떤 EXIF가 들어 있는지 위쪽 안내 띠로 보여 줍니다." } },
+    { "@type": "Question", "name": "모자이크·블러는 되돌릴 수 없나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "가린 결과만 저장 파일에 담기므로 저장된 이미지에서 원본 글자·숫자를 그대로 복원하기는 어렵습니다. 다만 모자이크를 약하게 하면 글자 윤곽이 남을 수 있으니 주민등록번호·계좌번호·이름은 강도 보통 이상으로, 가릴 글자보다 넉넉하게 칠해 주세요. 검은 가림막은 위치와 관계없이 완전히 가립니다." } },
+    { "@type": "Question", "name": "아이폰 HEIC 사진도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "브라우저가 HEIC를 지원하면(Safari 등) 바로 열립니다. 지원하지 않는 브라우저라면 사진 앱에서 JPG로 변환하거나 아이폰 Safari에서 열어 주세요. 열 수 없는 파일은 안내 메시지를 보여 줍니다." } },
+    { "@type": "Question", "name": "사진 원본 화질은 그대로인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "저장은 원본 방향과 해상도 그대로 진행합니다. 다만 아주 큰 사진은 휴대폰 메모리 보호를 위해 긴 변 4096px 기준으로 맞추며, 파일 정보 줄에 원본 크기와 저장 크기를 함께 표시합니다." } },
+    { "@type": "Question", "name": "모바일에서 사진을 칠할 때 페이지가 스크롤되지 않나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "사진(캔버스) 위에서 손가락을 움직이면 페이지 스크롤 대신 가림 영역이 칠해집니다. 사진 바깥을 문지르면 평소처럼 페이지가 스크롤됩니다. 핀치·스크롤과 겹치지 않도록 캔버스에 터치 동작을 따로 처리했습니다." } },
+    { "@type": "Question", "name": "되돌리기와 초기화는 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "되돌리기는 한 번 그린 영역(문지르기 한 붓 또는 사각형 하나)씩 차례로 지웁니다. 전체 초기화는 가린 영역만 모두 지우고 사진은 그대로 남습니다. 원본 비교 버튼으로 가리기 전 사진과 번갈아 볼 수 있습니다." } },
+    { "@type": "Question", "name": "저장한 사진은 어디에 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "서버가 아니라 내 기기의 다운로드 폴더에 저장됩니다. 파일 이름은 bunzero-photo-blur-날짜-시간.png 또는 .jpg로 만들어집니다. 브라우저를 새로 고치거나 닫으면 올린 원본은 메모리에서 사라집니다." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../" aria-label="번제로 홈">
+      <img class="brand-mark" src="../assets/logo.svg" alt="" width="30" height="30">
+      <span class="brand-text">번제로<small>번거로움 ZERO</small></span>
+    </a>
+    <nav class="topbar-nav" aria-label="이동">
+      <a href="../">도구함</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">🔒 사진 개인정보 가리기 · 100% 브라우저 처리</span>
+    <h1>사진 속 개인정보,<br><em>3초 만에 가리세요</em></h1>
+    <p class="lead">신분증·통장사본·계약서·차량번호판·얼굴 사진을 올리고 <b>문지르거나 사각형으로 드래그</b>하면 끝. 모자이크 · 부드러운 블러 · 검은 가림막으로 가리고 바로 <b>고화질 PNG·JPG</b>로 저장해요.<br>사진은 서버로 보내지 않고 <b>내 기기(브라우저)에서만</b> 처리하며, 저장할 때 촬영 위치·기기 정보(<b>EXIF</b>)까지 자동으로 지워요.</p>
+    <div class="trust-badge" role="note">
+      <span class="lock" aria-hidden="true">🔒</span>
+      <span>입력한 사진은 서버로 절대 전송되지 않고 <b>내 기기에서만</b> 처리됩니다
+        <small>업로드 API 없음 · HTML5 Canvas 로컬 처리 · 저장 시 EXIF 자동 제거</small>
+      </span>
+    </div>
+    <div class="facts" aria-label="도구 요약">
+      <span class="fact">서버 전송 <b>0</b></span>
+      <span class="fact">가리기 <b>3가지</b></span>
+      <span class="fact">EXIF <b>자동 제거</b></span>
+      <span class="fact">PNG · JPG <b>고화질</b></span>
+      <span class="fact">로그인 <b>없음</b> · 무료</span>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       1) 사진 올리기
+       ================================================================ -->
+  <section class="card upload-card" id="upload-card" aria-labelledby="upload-h">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">1</span>
+      <div>
+        <h2 id="upload-h">사진 올리기</h2>
+        <p class="step-sub">신분증 · 통장사본 · 계약서 · 차량번호판 · 얼굴 사진… <b>가릴 사진</b>을 고르세요.</p>
+      </div>
+    </div>
+
+    <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="사진 선택 또는 여기로 끌어다 놓기">
+      <span class="dz-icon" aria-hidden="true">📷</span>
+      <p class="dz-main">사진을 여기로 끌어다 놓거나 <b>눌러서 선택</b></p>
+      <p class="dz-sub">JPG · PNG · WEBP · 아이폰 HEIC(브라우저 지원 시) · Ctrl+V 붙여넣기</p>
+      <div class="dz-btn-row">
+        <button type="button" class="btn primary" id="pick-btn" data-gc="photoblur_pick" data-gc-title="사진 선택 버튼">📁 사진 선택하기</button>
+      </div>
+      <p class="dz-note">🔒 사진은 서버로 올라가지 않아요 — 이 브라우저 안에서만 열립니다.</p>
+    </div>
+    <input type="file" id="file-input" accept="image/*" hidden>
+
+    <button type="button" class="sample-link" id="sample-btn" data-gc="photoblur_sample" data-gc-title="샘플로 체험">사진이 없어도 체험해 보기 — 샘플 신분증으로 3초 따라 하기 →</button>
+
+    <div class="quick-steps" aria-label="사용 순서">
+      <div class="qs"><b>1</b>사진 올리기</div>
+      <div class="qs"><b>2</b>문지르기 · 사각형</div>
+      <div class="qs"><b>3</b>PNG · JPG 저장</div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       2)~3) 가리기 편집기 (사진을 올리면 나타남)
+       ================================================================ -->
+  <section class="card editor-card" id="editor-card" hidden aria-label="사진 가리기 편집기">
+    <div class="file-bar">
+      <div class="file-info">
+        <b id="file-name">사진.jpg</b>
+        <span id="file-meta">원본 1000×640 · 120KB</span>
+      </div>
+      <button type="button" class="btn ghost small" id="change-photo" data-gc="photoblur_change" data-gc-title="다른 사진">🔁 다른 사진</button>
+    </div>
+    <div class="exif-strip" id="exif-strip" hidden></div>
+
+    <div class="tool-block">
+      <p class="tb-title" id="mode-label">가리기 방식 <span>3가지 중 하나</span></p>
+      <div class="seg seg-3" role="group" aria-labelledby="mode-label">
+        <button type="button" class="seg-btn mask-btn" data-mode="mosaic" aria-pressed="true" data-gc="photoblur_mode_mosaic" data-gc-title="방식 → 모자이크"><b>🧱 모자이크</b><span>픽셀 깨짐</span></button>
+        <button type="button" class="seg-btn mask-btn" data-mode="blur" aria-pressed="false" data-gc="photoblur_mode_blur" data-gc-title="방식 → 부드러운 블러"><b>☁️ 블러</b><span>부드럽게 뿌옇게</span></button>
+        <button type="button" class="seg-btn mask-btn" data-mode="black" aria-pressed="false" data-gc="photoblur_mode_black" data-gc-title="방식 → 검은 가림막"><b>⬛ 검은 가림막</b><span>완전히 가림</span></button>
+      </div>
+    </div>
+
+    <div class="tool-block">
+      <p class="tb-title" id="draw-label">그리는 방법 <span>손가락 · 마우스</span></p>
+      <div class="seg seg-2" role="group" aria-labelledby="draw-label">
+        <button type="button" class="seg-btn draw-btn" data-draw="free" aria-pressed="true" data-gc="photoblur_draw_free" data-gc-title="그리기 → 문지르기"><b>✏️ 문지르기</b><span>손가락으로 칠하듯</span></button>
+        <button type="button" class="seg-btn draw-btn" data-draw="rect" aria-pressed="false" data-gc="photoblur_draw_rect" data-gc-title="그리기 → 사각형 선택"><b>▭ 사각형 선택</b><span>드래그로 한 번에</span></button>
+      </div>
+    </div>
+
+    <div class="sliders">
+      <div class="slider-box">
+        <div class="slider-top"><label for="size-range">굵기 <small>(문지르기)</small></label><output class="slider-out" id="size-out" for="size-range">44px</output></div>
+        <input type="range" id="size-range" min="12" max="120" step="2" value="44" aria-describedby="size-hint">
+        <div class="slider-scale" id="size-hint"><span>가늘게</span><span>굵게</span></div>
+      </div>
+      <div class="slider-box">
+        <div class="slider-top"><label for="strength-range">강도</label><output class="slider-out" id="strength-out" for="strength-range">3 · 보통</output></div>
+        <input type="range" id="strength-range" min="1" max="6" step="1" value="3" aria-describedby="strength-hint">
+        <div class="slider-scale"><span>약하게</span><span>강하게</span></div>
+        <p class="slider-hint" id="strength-hint">모자이크: 픽셀 한 칸의 크기예요. 글씨가 안 읽히게 "보통" 이상을 권해요.</p>
+      </div>
+    </div>
+
+    <div class="canvas-wrap" id="canvas-wrap">
+      <canvas id="canvas" aria-label="사진 편집 캔버스 — 문지르거나 사각형을 드래그해 가릴 곳을 칠하세요"></canvas>
+      <span class="view-badge" id="view-badge" hidden>원본 보는 중</span>
+      <span class="canvas-tip" id="canvas-tip">👆 사진 위를 문지르거나 드래그해서 가릴 곳을 칠하세요</span>
+    </div>
+
+    <div class="canvas-actions">
+      <button type="button" class="btn ghost" id="undo-btn" disabled data-gc="photoblur_undo" data-gc-title="되돌리기">↶ 되돌리기</button>
+      <button type="button" class="btn ghost" id="reset-btn" disabled data-gc="photoblur_reset" data-gc-title="전체 초기화">🗑 전체 초기화</button>
+      <button type="button" class="btn ghost" id="compare-btn" aria-pressed="false" data-gc="photoblur_compare" data-gc-title="원본 비교">👁 원본 비교</button>
+    </div>
+    <p class="mask-count" id="mask-count" aria-live="polite">가린 곳 0군데</p>
+
+    <div class="save-block">
+      <div class="save-head">
+        <h2>3️⃣ 저장하기</h2>
+        <p>고화질 원본 해상도 그대로 · EXIF 메타데이터는 자동으로 없어져요.</p>
+      </div>
+      <div class="save-btns">
+        <button type="button" class="btn primary big" id="dl-png" data-gc="photoblur_dl_png" data-gc-title="저장 → PNG">⬇ PNG로 저장 (고화질)</button>
+        <button type="button" class="btn secondary big" id="dl-jpg" data-gc="photoblur_dl_jpg" data-gc-title="저장 → JPG">⬇ JPG로 저장</button>
+      </div>
+      <p class="save-note">✅ 표시한 가림 영역이 <b>원본 해상도</b>로 적용돼요. 저장 파일에는 <b>촬영 위치(GPS) · 기기 정보 · 촬영 시각 같은 EXIF 메타데이터가 담기지 않아요.</b> (브라우저 캔버스로 새로 그려 저장하기 때문이에요.)</p>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       사용법 · FAQ · 처리 방식
+       ================================================================ -->
+  <section class="card howto" aria-labelledby="howto-h">
+    <h2 id="howto-h">3초 사용법</h2>
+    <div class="use-grid">
+      <div class="use-item">
+        <span class="n" aria-hidden="true">1</span>
+        <div>
+          <h3>사진 올리기</h3>
+          <p>끌어다 놓기 · 파일 선택 · Ctrl+V 붙여넣기. 휴대폰 사진의 EXIF 회전도 자동으로 바르게 세워요.</p>
+        </div>
+      </div>
+      <div class="use-item">
+        <span class="n" aria-hidden="true">2</span>
+        <div>
+          <h3>가릴 곳 칠하기</h3>
+          <p>문지르기 또는 사각형 드래그. 모자이크 · 부드러운 블러 · 검은 가림막 중 골라 강도·굵기를 조절해요.</p>
+        </div>
+      </div>
+      <div class="use-item">
+        <span class="n" aria-hidden="true">3</span>
+        <div>
+          <h3>PNG · JPG로 저장</h3>
+          <p>원본 해상도 그대로 저장되고, 촬영 위치·기기 정보(EXIF)는 자동으로 지워져요.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="sub-h">이런 사진에 쓰세요</p>
+    <ul class="hide-list">
+      <li>🪪 신분증 · 주민등록증</li>
+      <li>📗 통장사본 · 계좌번호</li>
+      <li>📄 계약서 · 견적서</li>
+      <li>🚗 차량번호판</li>
+      <li>🧑 얼굴 · 프로필 사진</li>
+      <li>🏠 등기부 · 임대차계약서</li>
+      <li>💳 카드 · 영수증</li>
+      <li>🎓 졸업증명서 · 자격증</li>
+    </ul>
+
+    <div class="note-box">🔒 <b>왜 안전한가요?</b> 사진은 파일을 고른 순간부터 브라우저 메모리 안에서만 열리고, 가림 처리와 저장도 전부 내 기기에서 끝나요. 운영자가 사진을 볼 수 있는 서버 경로가 아예 없습니다.</div>
+    <div class="note-box">🫥 <b>EXIF도 자동으로 지워져요.</b> 저장할 때 캔버스에 결과를 다시 그려 PNG·JPG를 새로 만들기 때문에 촬영 위치(GPS) · 기기 이름 · 촬영 시각 같은 메타데이터가 파일에 남지 않아요.</div>
+  </section>
+
+  <section class="card faq-section" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <details class="faq">
+      <summary>진짜 사진이 서버로 전송되지 않나요?</summary>
+      <p>네. 사진은 파일을 고른 순간부터 브라우저 메모리에서만 읽고 <b>HTML5 Canvas</b>로 처리해요. 업로드 API도, 사진 저장소도 없습니다. 그래서 사진이나 가림 영역이 밖으로 나가지 않아요. 페이지 방문 수를 세는 GoatCounter와 광고 스크립트만 불러오며, <b>사진 내용은 전혀 전송되지 않습니다.</b></p>
+    </details>
+    <details class="faq">
+      <summary>저장하면 촬영 위치·기기 정보(EXIF)가 정말 지워지나요?</summary>
+      <p>네. 저장할 때는 캔버스에 결과를 다시 그려 PNG·JPG를 <b>새로 만들기 때문에</b> 촬영 위치(GPS) · 기기 정보 · 촬영 시각 같은 EXIF 메타데이터가 파일에 담기지 않아요. 저장 전에 원본에 어떤 EXIF가 들어 있었는지 위쪽 안내 띠로 보여 줘요.</p>
+    </details>
+    <details class="faq">
+      <summary>모자이크·블러는 되돌릴 수 없나요?</summary>
+      <p>저장 파일에는 가린 결과만 담기므로 원본 글자·숫자를 그대로 복원하기 어려워요. 다만 모자이크를 약하게 하면 글자 윤곽이 남을 수 있으니 주민등록번호·계좌번호·이름은 <b>강도 '보통' 이상</b>으로, 가릴 글자보다 <b>넉넉하게</b> 칠해 주세요. 검은 가림막은 위치와 관계없이 완전히 가려요.</p>
+    </details>
+    <details class="faq">
+      <summary>아이폰 HEIC 사진도 되나요?</summary>
+      <p>브라우저가 HEIC를 지원하면(Safari 등) 바로 열려요. 지원하지 않는 브라우저라면 아이폰 <b>사진 앱에서 JPG로 변환</b>하거나 아이폰 Safari에서 열어 주세요. 열 수 없는 파일은 안내 메시지가 나와요.</p>
+    </details>
+    <details class="faq">
+      <summary>사진 원본 화질은 그대로인가요?</summary>
+      <p>저장은 원본 방향과 해상도 그대로 진행해요. 다만 아주 큰 사진은 휴대폰 메모리 보호를 위해 긴 변 <b>4096px</b> 기준으로 맞추며, 파일 정보 줄에 원본 크기와 저장 크기를 함께 표시해요.</p>
+    </details>
+    <details class="faq">
+      <summary>모바일에서 칠할 때 페이지가 스크롤되지 않나요?</summary>
+      <p>사진(캔버스) 위에서 손가락을 움직이면 페이지 스크롤 대신 <b>가림 영역이 칠해져요.</b> 사진 바깥을 문지르면 평소처럼 페이지가 스크롤돼요. 핀치·스크롤과 겹치지 않도록 캔버스에 터치 동작을 따로 처리했어요.</p>
+    </details>
+    <details class="faq">
+      <summary>되돌리기와 초기화는 어떻게 되나요?</summary>
+      <p><b>되돌리기</b>는 한 번 그린 영역(문지르기 한 붓 또는 사각형 하나)씩 차례로 지워요. <b>전체 초기화</b>는 가린 영역만 모두 지우고 사진은 그대로 남아요. <b>원본 비교</b> 버튼으로 가리기 전 사진과 번갈아 볼 수 있어요.</p>
+    </details>
+    <details class="faq">
+      <summary>저장한 사진은 어디에 있나요?</summary>
+      <p>서버가 아니라 <b>내 기기의 다운로드 폴더</b>에 저장돼요. 파일 이름은 <code>bunzero-photo-blur-날짜-시간.png</code> 또는 <code>.jpg</code>로 만들어져요. 브라우저를 새로 고치거나 닫으면 올린 원본은 메모리에서 사라져요.</p>
+    </details>
+  </section>
+
+  <section class="card about" aria-labelledby="about-h">
+    <h2 id="about-h">이 도구는 이렇게 처리해요</h2>
+    <p><b>① 읽기</b> — 파일을 고르면 브라우저 메모리에서만 사진을 열어요. 서버 요청은 0건이에요.</p>
+    <p><b>② EXIF 보정</b> — 사진에 적힌 회전 정보(Orientation)를 확인해 사진을 바르게 세우고, 촬영 위치(GPS)·기기 정보가 들었는지 안내해요.</p>
+    <p><b>③ 가리기</b> — 문지르기(브러시)·사각형 드래그 영역을 모자이크(픽셀 뭉개기) · 부드러운 블러 · 검은 가림막으로 원본 해상도에 다시 그려요.</p>
+    <p><b>④ 저장</b> — <code>canvas.toBlob()</code>으로 PNG(무손실) 또는 JPG(품질 95%)를 새로 만들어 내려받아요. 새로 그린 이미지라 EXIF 메타데이터가 자동으로 빠져요.</p>
+    <p class="source">기술: HTML5 Canvas 2D · Pointer Events(터치·마우스·펜) · EXIF(APP1/TIFF) 리더 · 클라이언트 사이드 전용. 외부 이미지 처리 서버를 사용하지 않습니다. 기준일 2026년 12월 18일.</p>
+  </section>
+
+  <section class="disclaimer">
+    <h2>참고용 안내 · 책임 한계</h2>
+    <ul>
+      <li>이 도구는 <b>사진 가림을 돕는 무료 편집 도구</b>예요. 가린 결과의 완전성(법적·행정적 요건 충족)을 보증하지는 않아요.</li>
+      <li>중요한 개인정보(주민등록번호·계좌번호·얼굴 등)는 가린 뒤 <b>저장 파일을 한 번 미리 확인</b>하고 보내 주세요.</li>
+      <li>원본 사진은 올린 뒤 브라우저를 닫으면 메모리에서 사라지지만, <b>내 기기에 있던 원본 파일</b>은 그대로 남아요. 필요 없는 원본은 직접 정리해 주세요.</li>
+      <li>문의: <a href="mailto:nixt04@naver.com?subject=%5B%EC%82%AC%EC%A7%84%20%EB%AA%A8%EC%9E%90%EC%9D%B4%ED%81%AC%5D%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">도구함</a>
+      <a href="../privacy.html">통합 개인정보처리방침</a>
+      <a href="privacy.html">이 도구 개인정보</a>
+      <a href="../sitemap.xml">사이트맵</a>
+    </div>
+    <p class="contact"><b>광고·제휴·오류 문의</b> — <a href="mailto:nixt04@naver.com?subject=%5B%EC%82%AC%EC%A7%84%20%EB%AA%A8%EC%9E%90%EC%9D%B4%ED%81%AC%5D%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></p>
+    <p class="copy">© 2026 번제로 (번거로움 ZERO) — 귀찮은 건 다 대신! 사주까지! · 사진은 서버로 전송되지 않고 브라우저에서만 처리됩니다.<br>© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/pwa/register-sw.js"></script>
+<script src="js/app.js"></script>
+<script>window.goatcounter={path:function(p){return String(p).split('?')[0];}};</script>
+<script data-goatcounter="https://kme17951.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="/assets/analytics.js"></script>
+</body>
+</html>
