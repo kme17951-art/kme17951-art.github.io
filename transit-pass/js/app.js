@@ -283,12 +283,17 @@
       parts.push('3,000원 이상 통행이 많아 <b>플러스형</b>이 <b>' + fmt(r.flatP) + '원</b>으로 가장 커요. 일반형(' + fmt(r.flatN) + '원)보다 <b>' + fmt(r.flatP - r.flatN) + '원</b> 더 받아요.');
     } else {
       parts.push('정률형이 <b>' + fmt(r.basic) + '원</b>으로 가장 커요.');
-      var gapN = r.baseNormal - r.normalSpend;
-      if (gapN > 0 && r.flatP === 0) {
-        parts.push('정액 일반형은 기준금액까지 <b>' + fmt(gapN) + '원</b> 남아서 0원이에요. 이번 달에 ' + fmt(gapN) + '원어치만 더 타면 정액형으로 바뀌어 <b>더 많이</b> 돌려받아요.');
-      } else if (gapN > 0 && r.flatP > 0) {
-        parts.push('플러스형이 ' + fmt(r.flatP) + '원으로 정률형보다 ' + (r.flatP > r.basic ? '많아요' : '적어요') + '.');
-      } else if (r.basic - Math.max(r.flatN, r.flatP) < 2000) {
+      if (r.premCount === 0) {
+        var be = r.effRate < 1 ? (r.baseNormal / (1 - r.effRate)) : Infinity;
+        var need = be - r.total;
+        if (need > 0) {
+          var moreTrips = Math.ceil(need / Math.max(1, r.fare));
+          parts.push('정액형이 이걸 넘어서려면 한 달 <b>' + fmt(be) + '원</b> 이상 타야 해요. 지금은 <b>' + fmt(need) + '원</b>(약 ' + moreTrips + '회) 남았어요.');
+        }
+      } else {
+        parts.push('광역 통행이 섞여 있어 정액 일반형은 ' + fmt(r.flatN) + '원, 플러스형은 ' + fmt(r.flatP) + '원이에요.');
+      }
+      if (r.basic - Math.max(r.flatN, r.flatP) < 2000) {
         parts.push('정액형과 차이가 <b>' + fmt(r.basic - Math.max(r.flatN, r.flatP)) + '원</b>뿐이에요. 조금만 더 타면 정액형으로 넘어가요.');
       }
     }
