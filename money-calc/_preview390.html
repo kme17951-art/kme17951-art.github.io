@@ -14,7 +14,10 @@
 <iframe id="f" src="./index.html" title="390px 미리보기"></iframe>
 <script>
   var f = document.getElementById('f');
-  var y = parseInt((new URLSearchParams(location.search)).get('y') || '0', 10);
+  var q = new URLSearchParams(location.search);
+  var y = parseInt(q.get('y') || '0', 10);
+  var v = q.get('v') || '';
+  if (v) f.src = './index.html?v=' + encodeURIComponent(v);
   f.addEventListener('load', function () {
     try { f.contentWindow.scrollTo(0, y); } catch (e) {}
     window.__docH = f.contentDocument.documentElement.scrollHeight;
