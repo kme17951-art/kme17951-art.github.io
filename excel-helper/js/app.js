@@ -9,10 +9,11 @@
   var XL = DATA.xl;
   var SITS = DATA.situations;
 
-  var state = { sitId: SITS[0].id, varId: null, vals: {} };
+  var state = { sitId: SITS[0].id, varId: null, vals: {}, groupOn: {} };
 
   var elSitGrid = document.getElementById('sit-grid');
   var elVariantTabs = document.getElementById('variant-tabs');
+  var elPreview = document.getElementById('live-preview');
   var elFields = document.getElementById('fields');
   var elOutTitle = document.getElementById('out-title');
   var elOutNow = document.getElementById('out-now');
@@ -40,6 +41,7 @@
     if (!sit.fields) return [];
     return typeof sit.fields === 'function' ? sit.fields(vid) : sit.fields;
   }
+  function groupVisible(id) { return state.groupOn[id] !== false; }
   function defaultsOf(fields) {
     var o = {};
     fields.forEach(function (f) { o[f.key] = f.def == null ? '' : String(f.def); });
@@ -199,7 +201,70 @@
       elFields.appendChild(p);
       return;
     }
+
+    // LEFT / MID / RIGHT 그룹이 있는 상황: 필요한 것만 켜 두고 볼 수 있게
+    var hasGroups = false;
+    fields.forEach(function (f) { if (f.group) hasGroups = true; });
+    if (hasGroups && sit.groups && sit.groups.length) {
+      var gt = document.createElement('div');
+      gt.className = 'gtoggles';
+      gt.setAttribute('role', 'group');
+      gt.setAttribute('aria-label', '뽑을 부분 선택 — 필요한 것만 켜 두세요');
+      var gcap = document.createElement('span');
+      gcap.className = 'gt-cap';
+      gcap.textContent = '필요한 것만 켜 두세요:';
+      gt.appendChild(gcap);
+      sit.groups.forEach(function (g) {
+        var gb = document.createElement('button');
+        gb.type = 'button';
+        gb.className = 'gtoggle g-' + g.id;
+        var on = groupVisible(g.id);
+        gb.setAttribute('aria-pressed', on ? 'true' : 'false');
+        gb.setAttribute('data-gc', 'excel_group');
+        gb.setAttribute('data-gc-title', '그룹: ' + sit.short + ' / ' + g.label);
+        gb.setAttribute('title', g.desc);
+        gb.setAttribute('aria-label', g.label + ' — ' + g.desc + (on ? ' (켜짐)' : ' (꺼짐)'));
+        var gl = document.createElement('b');
+        gl.textContent = g.label;
+        var gs = document.createElement('span');
+        gs.textContent = g.short || g.desc;
+        gb.appendChild(gl);
+        gb.appendChild(gs);
+        gb.addEventListener('click', function () {
+          var cur = groupVisible(g.id);
+          if (cur) {
+            var others = 0;
+            sit.groups.forEach(function (x) { if (x.id !== g.id && groupVisible(x.id)) others++; });
+            if (others === 0) { toast('LEFT·MID·RIGHT 중 하나는 켜 두세요'); return; }
+          }
+          state.groupOn[g.id] = !cur;
+          renderFields();
+          renderOutput();
+        });
+        gt.appendChild(gb);
+      });
+      elFields.appendChild(gt);
+    }
+
+    var lastGroup = null;
     fields.forEach(function (f) {
+      if (f.group && !groupVisible(f.group)) return;
+      if (f.group && f.group !== lastGroup && sit.groups && sit.groups.length) {
+        var gm = null;
+        for (var gi = 0; gi < sit.groups.length; gi++) if (sit.groups[gi].id === f.group) gm = sit.groups[gi];
+        if (gm) {
+          var gh = document.createElement('div');
+          gh.className = 'fgroup g-' + gm.id;
+          var ghl = document.createElement('b');
+          ghl.textContent = gm.label;
+          var ghd = document.createElement('span');
+          ghd.textContent = gm.desc;
+          gh.appendChild(ghl);
+          gh.appendChild(ghd);
+          elFields.appendChild(gh);
+        }
+        lastGroup = f.group;
+      }
       var lab = document.createElement('label');
       lab.className = 'field';
       lab.setAttribute('for', 'fld-' + f.key);
@@ -228,6 +293,10 @@
       var hint = document.createElement('span');
       hint.className = 'hint';
       hint.textContent = f.hint || '';
+      var live = document.createElement('span');
+      live.className = 'flive';
+      live.id = 'live-' + f.key;
+      live.hidden = true;
       var err = document.createElement('span');
       err.className = 'ferr';
       err.id = 'err-' + f.key;
@@ -235,6 +304,7 @@
       lab.appendChild(cap);
       lab.appendChild(inp);
       lab.appendChild(hint);
+      lab.appendChild(live);
       lab.appendChild(err);
       elFields.appendChild(lab);
 
@@ -543,6 +613,115 @@
     }
   }
 
+  /* ---------- 샘플 데이터로 미리보기 ---------- */
+  function renderPreview(pv) {
+    if (!elPreview) return;
+    elPreview.innerHTML = '';
+    if (!pv) { elPreview.hidden = true; return; }
+    elPreview.hidden = false;
+
+    var head = document.createElement('div');
+    head.className = 'lp-head';
+    var title = document.createElement('b');
+    title.textContent = '👀 샘플 데이터로 미리보기';
+    head.appendChild(title);
+    if (pv.sampleLabel) {
+      var slab = document.createElement('span');
+      slab.className = 'lp-label';
+      slab.textContent = pv.sampleLabel;
+      head.appendChild(slab);
+    }
+    elPreview.appendChild(head);
+
+    if (pv.sample) {
+      var sm = document.createElement('div');
+      sm.className = 'lp-sample';
+      var scap = document.createElement('span');
+      scap.className = 'lp-sample-cap';
+      scap.textContent = '샘플';
+      var sval = document.createElement('code');
+      sval.textContent = pv.sample;
+      sm.appendChild(scap);
+      sm.appendChild(sval);
+      elPreview.appendChild(sm);
+    }
+
+    var list = document.createElement('div');
+    list.className = 'lp-rows';
+    (pv.rows || []).forEach(function (r) {
+      var row = document.createElement('div');
+      row.className = 'lp-row';
+      var tag = document.createElement('span');
+      tag.className = 'lp-tag' + (r.group ? ' g-' + r.group : '');
+      tag.textContent = r.tag || '';
+      row.appendChild(tag);
+      if (r.parts && r.parts.length) {
+        var str = document.createElement('code');
+        str.className = 'lp-str';
+        r.parts.forEach(function (pt) {
+          var sp = document.createElement('span');
+          if (pt.hl) sp.className = 'lp-cut';
+          sp.textContent = pt.t;
+          str.appendChild(sp);
+        });
+        row.appendChild(str);
+      }
+      if (r.out != null && r.out !== '') {
+        var arrow = document.createElement('span');
+        arrow.className = 'lp-arrow';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '→';
+        row.appendChild(arrow);
+        var out = document.createElement('code');
+        out.className = 'lp-out' + (r.bad ? ' bad' : '');
+        out.textContent = String(r.out);
+        row.appendChild(out);
+      }
+      if (r.desc) {
+        var ds = document.createElement('span');
+        ds.className = 'lp-desc';
+        ds.textContent = r.desc;
+        row.appendChild(ds);
+      }
+      list.appendChild(row);
+    });
+    elPreview.appendChild(list);
+
+    if (pv.note) {
+      var p = document.createElement('p');
+      p.className = 'lp-note';
+      p.textContent = pv.note;
+      elPreview.appendChild(p);
+    }
+  }
+
+  function renderFieldLives(fields, pv) {
+    var map = {};
+    if (pv && pv.rows) {
+      pv.rows.forEach(function (r) {
+        var ks = r.keys || (r.key ? [r.key] : []);
+        ks.forEach(function (k) { if (!map[k]) map[k] = []; map[k].push(r); });
+      });
+    }
+    fields.forEach(function (f) {
+      var el = document.getElementById('live-' + f.key);
+      if (!el) return;
+      var rows = map[f.key];
+      if (!rows || !rows.length) { el.hidden = true; el.textContent = ''; return; }
+      el.hidden = false;
+      el.textContent = '';
+      var pre = document.createElement('span');
+      pre.className = 'flive-cap';
+      pre.textContent = '샘플 결과';
+      el.appendChild(pre);
+      rows.forEach(function (r) {
+        var b = document.createElement('b');
+        b.textContent = r.out != null ? String(r.out) : '';
+        el.appendChild(b);
+      });
+    });
+  }
+
   function renderOutput() {
     var sit = situation();
     var vid = state.varId;
@@ -558,7 +737,11 @@
       if (err) fieldWarn.push(f.label + ' — ' + err);
     });
 
-    var res = sit.build(eff, vid) || {};
+    var pv = sit.preview ? sit.preview(eff, vid, { groups: state.groupOn }) : null;
+    renderPreview(pv);
+    renderFieldLives(fields, pv);
+
+    var res = sit.build(eff, vid, { groups: state.groupOn }) || {};
     var warns = fieldWarn.concat(res.warn || []);
 
     elOutTitle.textContent = sit.outTitle || '완성 수식';
@@ -626,6 +809,7 @@
     var sit = situation();
     var old = state.vals || {};
     state.varId = vid;
+    state.groupOn = {};
     var fields = fieldsOf(sit, vid);
     var nv = {};
     fields.forEach(function (f) {
@@ -643,6 +827,7 @@
     state.sitId = id;
     state.varId = sit.variants ? sit.variants[0].id : null;
     state.vals = defaultsOf(fieldsOf(sit, state.varId));
+    state.groupOn = {};
     renderSituations();
     renderVariantTabs();
     renderFields();

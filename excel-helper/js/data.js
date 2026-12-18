@@ -167,10 +167,10 @@
       { id: 'xlookup', name: 'XLOOKUP', desc: '엑셀 2021·365' }
     ],
     fields: [
-      { key: 'lookupCell', label: '찾을 값이 적힌 칸', def: 'A2', kind: 'cell', hint: '예: A2, H2, 주문!A2' },
-      { key: 'tableRange', label: '값을 가져올 표 범위', def: '시트2!A:C', kind: 'range', hint: '찾는 값이 첫 열에 있는 표 전체 (예: 시트2!A:C, A2:D50)' },
-      { key: 'colNum', label: '가져올 열 번호 (표 왼쪽부터 몇 번째)', def: '3', kind: 'num', min: 1, max: 50, hint: '예: 3 → 표의 세 번째 열' },
-      { key: 'ifMissing', label: '못 찾았을 때 대신 표시할 값 (선택)', def: '없음', kind: 'value', hint: '글자는 자동으로 따옴표 처리, 숫자는 0처럼 그대로, 비우면 오류를 그대로 보여요' }
+      { key: 'lookupCell', label: '찾을 값이 적힌 칸', def: 'A2', kind: 'cell', hint: '찾을 값이 적힌 칸 — 예: A2에 "김민수", H2에 "이영희", 주문!A2' },
+      { key: 'tableRange', label: '값을 가져올 표 범위', def: '시트2!A:C', kind: 'range', hint: '찾는 값이 첫 열(A)에 있는 표 전체 — 예: 시트2!A:C (A=이름, B=부서, C=내선)' },
+      { key: 'colNum', label: '가져올 열 번호 (표 왼쪽부터 몇 번째)', def: '3', kind: 'num', min: 1, max: 50, hint: '표 왼쪽부터 몇 번째 열인지 — 예: 3 → 세 번째 열(C)의 내선번호 101' },
+      { key: 'ifMissing', label: '못 찾았을 때 대신 표시할 값 (선택)', def: '없음', kind: 'value', hint: '못 찾으면 대신 표시 — 글자 "없음"(자동 따옴표), 숫자 0, 비우면 #N/A 그대로' }
     ],
     build: function (vals, variant) {
       var warn = [];
@@ -246,6 +246,26 @@
       };
       return { formulas: formulas, warn: warn, example: example };
     },
+    preview: function (vals, variant) {
+      var n = parseInt(vals.colNum, 10);
+      if (isNaN(n) || n < 1) n = 1;
+      var pr = XL.parseRange(vals.tableRange);
+      var maxCols = pr ? pr.cols : LOOKUP_COLS.length;
+      var ok = n <= maxCols && n <= LOOKUP_COLS.length;
+      var lc = XL.parseCell(vals.lookupCell);
+      var missRaw = XL.normRaw(vals.ifMissing);
+      return {
+        sampleLabel: (lc ? lc.addr : 'A2') + '에 "김민수"가 적혀 있고, 표가 시트2!A:C(이름·부서·내선)일 때',
+        sample: '김민수',
+        rows: [{
+          keys: ['colNum'],
+          tag: n + '번째 열',
+          out: ok ? LOOKUP_ROWS[0][n - 1] : '(없는 열)',
+          desc: ok ? LOOKUP_COLS[n - 1].slice(2) + ' 값' : '표 범위에 ' + maxCols + '개 열뿐이에요'
+        }],
+        note: missRaw !== '' ? '찾는 값이 표 첫 열에 없으면 "' + vals.ifMissing + '"이 표시돼요.' : '찾는 값이 표 첫 열에 없으면 #N/A가 그대로 표시돼요.'
+      };
+    },
     tips: [
       '찾을 값은 표의 첫 열에 있어야 해요. (VLOOKUP은 첫 열에서만 찾아요. 찾을 값이 오른쪽 열에 있으면 XLOOKUP을 쓰거나 열 순서를 바꿔 주세요.)',
       '맨 뒤 FALSE(또는 0)를 빼먹지 마세요. (TRUE는 "대충 비슷하게"라서 엉뚱한 값을 찾아올 수 있어요.)',
@@ -275,14 +295,14 @@
     ],
     fields: function (variant) {
       var f = [
-        { key: 'critRange', label: '조건이 적힌 범위 (예: 부서 열)', def: 'B2:B100', kind: 'range', hint: '예: B2:B100, 부서!B2:B100' },
-        { key: 'critValue', label: '조건 값이 적힌 칸', def: 'H2', kind: 'cell', hint: '예: H2에 "영업팀"이 적혀 있어요' }
+        { key: 'critRange', label: '조건이 적힌 범위 (예: 부서 열)', def: 'B2:B100', kind: 'range', hint: '조건이 적힌 범위 — 예: B2:B100 (B=부서, "영업팀"이 적힌 열)' },
+        { key: 'critValue', label: '조건 값이 적힌 칸', def: 'H2', kind: 'cell', hint: '조건 값이 적힌 칸 — 예: H2에 "영업팀"이 적혀 있으면 H2' }
       ];
       if (variant !== 'countifs') {
-        f.push({ key: 'sumRange', label: '합계를 낼 숫자 범위', def: 'D2:D100', kind: 'range', hint: '조건 범위와 같은 줄 수여야 해요 (예: D2:D100)' });
+        f.push({ key: 'sumRange', label: '합계를 낼 숫자 범위', def: 'D2:D100', kind: 'range', hint: '합계를 낼 숫자 범위 — 예: D2:D100 (D=금액). 조건 범위와 줄 수를 꼭 맞추세요' });
       }
-      f.push({ key: 'crit2Range', label: '조건 2가 적힌 범위 (선택)', def: '', kind: 'range', optional: true, hint: '조건이 하나면 비워 두세요 (예: C2:C100)' });
-      f.push({ key: 'crit2Value', label: '조건 2 값이 적힌 칸 (선택)', def: '', kind: 'cell', optional: true, hint: '예: H3. 범위와 값을 함께 적어야 해요' });
+      f.push({ key: 'crit2Range', label: '조건 2가 적힌 범위 (선택)', def: '', kind: 'range', optional: true, hint: '조건을 하나 더 걸 때 범위 — 예: C2:C100 (C=날짜). 조건이 하나면 비워 두세요' });
+      f.push({ key: 'crit2Value', label: '조건 2 값이 적힌 칸 (선택)', def: '', kind: 'cell', optional: true, hint: '두 번째 조건 값 칸 — 예: H3. 범위와 값을 함께 적어야 적용돼요' });
       return f;
     },
     build: function (vals, variant) {
@@ -357,6 +377,23 @@
       };
       return { formulas: formulas, warn: warn, example: example };
     },
+    preview: function (vals, variant) {
+      var isCount = variant === 'countifs';
+      var sumVal = 0, cnt = 0;
+      SUM_SAMPLE.forEach(function (r) {
+        if (r[2]) { sumVal += parseInt(r[1].replace(/,/g, ''), 10); cnt++; }
+      });
+      return {
+        sampleLabel: 'H2에 "영업팀"이 적혀 있고, 표가 부서(B)·금액(D) 4줄일 때',
+        sample: '영업팀',
+        rows: [{
+          tag: isCount ? 'COUNTIFS 결과' : 'SUMIFS 결과',
+          out: isCount ? cnt + '건' : XL.fmtInt(sumVal) + '원',
+          desc: isCount ? '영업팀 줄 2개 (1·3번째 줄)' : '영업팀 1,200,000 + 1,250,000'
+        }],
+        note: '조건 2까지 넣으면 두 조건을 모두 만족하는 줄만 계산돼요. (예시 표 기준)'
+      };
+    },
     tips: [
       '범위와 조건은 항상 짝으로 넣어요. (조건이 두 개면 범위, 조건, 범위, 조건 순서로 이어서 적어요.)',
       '합계 범위와 조건 범위의 줄 수가 같아야 해요. (D2:D100과 B2:B100은 둘 다 99칸이라 OK! D:D와 B2:B100은 크기가 달라 #VALUE! 오류가 나요.)',
@@ -381,14 +418,14 @@
     fields: function (variant) {
       if (variant === 'ifs') {
         return [
-          { key: 'scoreCell', label: '점수가 적힌 칸', def: 'C2', kind: 'cell', hint: '예: C2, D2' }
+          { key: 'scoreCell', label: '점수가 적힌 칸', def: 'C2', kind: 'cell', hint: '점수가 적힌 칸 — 예: C2 (C열=점수, 2번째 줄)' }
         ];
       }
       return [
-        { key: 'scoreCell', label: '점수가 적힌 칸', def: 'C2', kind: 'cell', hint: '예: C2, D2' },
-        { key: 'cut', label: '합격 기준 점수', def: '80', kind: 'num', min: 0, max: 1000, hint: '이 점수 이상이면 합격 (예: 80)' },
-        { key: 'yesText', label: '기준 이상일 때 표시', def: '합격', kind: 'text', hint: '예: 합격, 통과, O' },
-        { key: 'noText', label: '기준 미만일 때 표시', def: '불합격', kind: 'text', hint: '예: 불합격, 탈락, X' }
+        { key: 'scoreCell', label: '점수가 적힌 칸', def: 'C2', kind: 'cell', hint: '점수가 적힌 칸 — 예: C2 (C열=점수, 2번째 줄)' },
+        { key: 'cut', label: '합격 기준 점수', def: '80', kind: 'num', min: 0, max: 1000, hint: '이 점수 이상이면 합격 — 예: 80 (80점도 합격이면 >=, 80점은 불합격이면 >)' },
+        { key: 'yesText', label: '기준 이상일 때 표시', def: '합격', kind: 'text', hint: '기준 이상일 때 표시 — 예: 합격, 통과, O' },
+        { key: 'noText', label: '기준 미만일 때 표시', def: '불합격', kind: 'text', hint: '기준 미만일 때 표시 — 예: 불합격, 탈락, X' }
       ];
     },
     build: function (vals, variant) {
@@ -454,6 +491,24 @@
       }
       return { formulas: formulas, warn: warn, example: example };
     },
+    preview: function (vals, variant) {
+      if (variant === 'ifs') {
+        return {
+          sampleLabel: 'C2에 85점이 들어 있을 때',
+          sample: '85점',
+          rows: [{ tag: 'IFS 등급', out: '85점 → B', desc: '90↑ A · 80↑ B · 70↑ C · 나머지 D' }]
+        };
+      }
+      var cut = parseInt(vals.cut, 10);
+      if (isNaN(cut)) cut = 0;
+      var ok = 85 >= cut;
+      var txt = ok ? String(vals.yesText == null ? '' : vals.yesText) : String(vals.noText == null ? '' : vals.noText);
+      return {
+        sampleLabel: 'C2에 85점이 들어 있을 때',
+        sample: '85점',
+        rows: [{ keys: ['cut'], tag: 'IF 결과', out: txt || '(빈칸)', desc: '85점 vs 기준 ' + cut + '점 이상' }]
+      };
+    },
     tips: [
       '이상은 >=, 초과는 >, 미만은 <, 이하는 <=예요. (80점도 합격이면 >=, 80점은 불합격이면 >를 써요.)',
       '글자로 표시할 때는 따옴표가 꼭 필요해요. (수식 안에 합격이라고만 쓰면 엑셀이 함수 이름으로 착각해요.)',
@@ -476,8 +531,8 @@
       { id: 'ifna', name: 'IFNA', desc: '#N/A만 숨기기' }
     ],
     fields: [
-      { key: 'formula', label: '원래 쓰려던 수식 (= 빼고)', def: 'VLOOKUP(A2, 시트2!A:C, 3, 0)', kind: 'text', max: 180, hint: '쉼표·괄호 그대로 적으세요. 앞에 =를 붙여도 자동으로 정리돼요' },
-      { key: 'fallback', label: '오류가 났을 때 대신 표시할 값', def: '없음', kind: 'value', hint: '글자는 자동으로 따옴표("없음"), 숫자는 0처럼 그대로, 빈칸으로 두려면 ""' }
+      { key: 'formula', label: '원래 쓰려던 수식 (= 빼고)', def: 'VLOOKUP(A2, 시트2!A:C, 3, 0)', kind: 'text', max: 180, hint: '감쌀 원래 수식 — 예: VLOOKUP(A2, 시트2!A:C, 3, 0) (=는 빼고 적어도 되고, 붙여도 자동 정리)' },
+      { key: 'fallback', label: '오류가 났을 때 대신 표시할 값', def: '없음', kind: 'value', hint: '오류일 때 대신 표시 — 글자는 자동 따옴표("없음"), 숫자는 0 그대로, 빈칸은 ""' }
     ],
     build: function (vals, variant) {
       var warn = [];
@@ -522,6 +577,19 @@
       }
       return { formulas: formulas, warn: warn, example: example };
     },
+    preview: function (vals, variant) {
+      var fb = XL.valueLiteral(vals.fallback);
+      var disp = fb === '""' ? '(빈칸)' : (/^".*"$/.test(fb) ? fb.slice(1, -1).replace(/""/g, '"') : fb);
+      var nm = variant === 'ifna' ? 'IFNA' : 'IFERROR';
+      return {
+        sampleLabel: '찾는 값 "김하늘"이 표에 없어 #N/A가 났을 때',
+        sample: '#N/A',
+        rows: [
+          { tag: '원래 수식', out: '#N/A', bad: true },
+          { keys: ['fallback'], tag: nm, out: disp, desc: '오류 대신 이 값을 보여 줘요' }
+        ]
+      };
+    },
     tips: [
       'IFERROR는 모든 오류를 숨겨요. (#N/A, #DIV/0!, #VALUE!, #REF! 전부)',
       '#N/A만 숨기고 싶으면 IFNA를 쓰세요. (계산 오류는 그대로 보여서 틀린 부분을 빨리 찾을 수 있어요.)',
@@ -537,30 +605,44 @@
   });
 
   /* ---------- 5. 날짜·텍스트 자르기/합치기 (LEFT/MID/RIGHT, TEXTJOIN) ---------- */
-  var CUT_SAMPLE = 'KIM-2026-0042';
+  var CUT_SAMPLE = '010-1234-5678';
   var JOIN_SAMPLE = ['김민수', '총무팀', '과장'];
+  function cutParts(start, len) {
+    var s = Math.max(0, Math.min(start, CUT_SAMPLE.length));
+    var e = Math.max(s, Math.min(start + len, CUT_SAMPLE.length));
+    var arr = [];
+    if (s > 0) arr.push({ t: CUT_SAMPLE.slice(0, s) });
+    if (e > s) arr.push({ t: CUT_SAMPLE.slice(s, e), hl: true });
+    if (e < CUT_SAMPLE.length) arr.push({ t: CUT_SAMPLE.slice(e) });
+    return arr;
+  }
   situations.push({
     id: 'textcut', emoji: '✂️', label: '글자 자르기·\n합치기', short: '글자 자르기·합치기',
     variants: [
       { id: 'cut', name: 'LEFT·MID·RIGHT 자르기', desc: '앞·가운데·뒤에서 잘라내기' },
       { id: 'join', name: 'TEXTJOIN·& 합치기', desc: '여러 칸 글자 이어 붙이기' }
     ],
+    groups: [
+      { id: 'left', label: 'LEFT', short: '앞에서', desc: '앞(왼쪽)에서 자르기 — "010" 뽑기' },
+      { id: 'mid', label: 'MID', short: '가운데', desc: '가운데에서 자르기 — "1234" 뽑기' },
+      { id: 'right', label: 'RIGHT', short: '뒤에서', desc: '뒤(오른쪽)에서 자르기 — "5678" 뽑기' }
+    ],
     fields: function (variant) {
       if (variant === 'join') {
         return [
-          { key: 'joinRange', label: '합칠 범위', def: 'B2:D2', kind: 'range', hint: '한 줄에 나란히 있는 칸 (예: B2:D2)' },
-          { key: 'delim', label: '사이에 넣을 구분자', def: '-', kind: 'sep', hint: '예: -, /, 공백(스페이스). 비우면 구분자 없이 붙여요' }
+          { key: 'joinRange', label: '합칠 범위', def: 'B2:D2', kind: 'range', hint: '나란히 있는 칸 범위 — 예: B2:D2 (B=이름 김민수, C=부서 총무팀, D=직급 과장)' },
+          { key: 'delim', label: '사이에 넣을 구분자', def: '-', kind: 'sep', hint: '사이에 넣을 글자 — 예: - → "김민수-총무팀-과장". /, 공백도 가능, 비우면 붙여 쓰기' }
         ];
       }
       return [
-        { key: 'textCell', label: '글자·코드가 적힌 칸', def: 'A2', kind: 'cell', hint: '예: A2' },
-        { key: 'leftN', label: '왼쪽에서 몇 글자 (LEFT)', def: '3', kind: 'num', min: 1, max: 60, hint: '예: 3' },
-        { key: 'midStart', label: '가운데 시작 위치 (MID)', def: '4', kind: 'num', min: 1, max: 60, hint: '첫 글자가 1번이에요 (예: 4)' },
-        { key: 'midN', label: '가운데 몇 글자 (MID)', def: '4', kind: 'num', min: 1, max: 60, hint: '예: 4' },
-        { key: 'rightN', label: '오른쪽에서 몇 글자 (RIGHT)', def: '4', kind: 'num', min: 1, max: 60, hint: '예: 4' }
+        { key: 'textCell', label: '자를 글자가 적힌 칸', def: 'A2', kind: 'cell', hint: '예: A2에 전화번호 "010-1234-5678"이 적혀 있을 때' },
+        { key: 'leftN', label: '왼쪽에서 몇 글자 (LEFT)', def: '3', kind: 'num', min: 1, max: 60, group: 'left', hint: '앞자리 "010"만 뽑기 → 3글자 (010-1234-5678 → 010)' },
+        { key: 'midStart', label: '가운데 시작 위치 (MID)', def: '5', kind: 'num', min: 1, max: 60, group: 'mid', hint: '010-1234-5678에서 "1234"가 시작하는 위치 → 5번째 (첫 글자가 1번)' },
+        { key: 'midN', label: '가운데 몇 글자 (MID)', def: '4', kind: 'num', min: 1, max: 60, group: 'mid', hint: '가운데 "1234"만 뽑기 → 4글자' },
+        { key: 'rightN', label: '오른쪽에서 몇 글자 (RIGHT)', def: '4', kind: 'num', min: 1, max: 60, group: 'right', hint: '뒤 4자리 "5678"만 뽑기 → 4글자' }
       ];
     },
-    build: function (vals, variant) {
+    build: function (vals, variant, opts) {
       var warn = [];
       var formulas = [];
       var example;
@@ -613,19 +695,24 @@
         var ms = parseInt(vals.midStart, 10) || 1;
         var mn = parseInt(vals.midN, 10) || 1;
         var rn = parseInt(vals.rightN, 10) || 1;
-        formulas.push({
+        var on = (opts && opts.groups) || {};
+        var vis = function (id) { return on[id] !== false; };
+        if (vis('left')) formulas.push({
+          group: 'left',
           label: '왼쪽에서 ' + ln + '글자 — LEFT',
           code: '=LEFT(' + tc + ', ' + ln + ')',
           explain: tc + ' 글자의 왼쪽부터 ' + ln + '글자만 잘라요. (LEFT = 왼쪽에서 잘라내기예요. 괄호 안 두 번째 숫자는 "몇 글자"예요.)',
           args: [{ k: tc, v: '자를 글자가 든 칸' }, { k: String(ln), v: '왼쪽부터 ' + ln + '글자' }]
         });
-        formulas.push({
+        if (vis('mid')) formulas.push({
+          group: 'mid',
           label: '가운데 ' + mn + '글자 — MID',
           code: '=MID(' + tc + ', ' + ms + ', ' + mn + ')',
           explain: tc + '의 ' + ms + '번째 글자부터 ' + mn + '글자를 잘라요. (MID = "몇 번째부터 몇 개"를 적어요. 첫 글자는 1번이에요.)',
           args: [{ k: tc, v: '자를 글자가 든 칸' }, { k: String(ms), v: ms + '번째 글자부터' }, { k: String(mn), v: mn + '글자' }]
         });
-        formulas.push({
+        if (vis('right')) formulas.push({
+          group: 'right',
           label: '오른쪽에서 ' + rn + '글자 — RIGHT',
           code: '=RIGHT(' + tc + ', ' + rn + ')',
           explain: tc + '의 오른쪽 끝부터 ' + rn + '글자를 잘라요. (RIGHT = 오른쪽에서 잘라내기예요.)',
@@ -634,17 +721,51 @@
         var leftRes = CUT_SAMPLE.slice(0, ln) || '(없음)';
         var midRes = CUT_SAMPLE.substr(ms - 1, mn) || '(없음)';
         var rightRes = CUT_SAMPLE.slice(Math.max(0, CUT_SAMPLE.length - rn)) || '(없음)';
+        var exCols = [], exRow = [];
+        if (vis('left')) { exCols.push('LEFT'); exRow.push(c(leftRes, 'ok')); }
+        if (vis('mid')) { exCols.push('MID'); exRow.push(c(midRes, 'ok')); }
+        if (vis('right')) { exCols.push('RIGHT'); exRow.push(c(rightRes, 'ok')); }
         example = {
-          source: { cap: '내 시트 (A=코드)', cols: ['A 코드'], rows: [[c(CUT_SAMPLE, 'key')]] },
-          before: { cap: 'Before · 코드 한 덩어리', cols: ['A'], rows: [[c(CUT_SAMPLE, 'key')]] },
-          after: { cap: 'After · 잘라낸 결과', cols: ['LEFT', 'MID', 'RIGHT'], rows: [[c(leftRes, 'ok'), c(midRes, 'ok'), c(rightRes, 'ok')]] },
+          source: { cap: '내 시트 (A=전화번호)', cols: ['A 전화번호'], rows: [[c(CUT_SAMPLE, 'key')]] },
+          before: { cap: 'Before · 번호 한 덩어리', cols: ['A'], rows: [[c(CUT_SAMPLE, 'key')]] },
+          after: { cap: 'After · 잘라낸 결과', cols: exCols, rows: [exRow] },
           note: 'A2에 "' + CUT_SAMPLE + '"가 들어 있을 때예요. 숫자를 바꾸면 결과도 바로 바뀌어요.'
         };
       }
       return { formulas: formulas, warn: warn, example: example };
     },
+    preview: function (vals, variant, opts) {
+      if (variant === 'join') {
+        var delim = vals.delim == null ? '' : String(vals.delim);
+        var joined = JOIN_SAMPLE.join(delim);
+        return {
+          sampleLabel: 'B2:D2에 김민수 · 총무팀 · 과장이 나란히 있을 때',
+          sample: JOIN_SAMPLE.join(' / '),
+          rows: [{ tag: '합친 결과', out: joined || '(빈칸)', desc: '"' + delim + '" 구분자로 이어 붙여요' }]
+        };
+      }
+      var ln2 = parseInt(vals.leftN, 10) || 1;
+      var ms2 = parseInt(vals.midStart, 10) || 1;
+      var mn2 = parseInt(vals.midN, 10) || 1;
+      var rn2 = parseInt(vals.rightN, 10) || 1;
+      var on2 = (opts && opts.groups) || {};
+      var vis2 = function (id) { return on2[id] !== false; };
+      var leftOut = CUT_SAMPLE.slice(0, ln2);
+      var midOut = CUT_SAMPLE.substr(ms2 - 1, mn2);
+      var rightStart = Math.max(0, CUT_SAMPLE.length - rn2);
+      var rightOut = CUT_SAMPLE.slice(rightStart);
+      var rows = [
+        { group: 'left', keys: ['leftN'], tag: 'LEFT', parts: cutParts(0, ln2), out: leftOut || '(없음)', desc: '왼쪽부터 ' + ln2 + '글자' },
+        { group: 'mid', keys: ['midStart', 'midN'], tag: 'MID', parts: cutParts(ms2 - 1, mn2), out: midOut || '(없음)', desc: ms2 + '번째부터 ' + mn2 + '글자' },
+        { group: 'right', keys: ['rightN'], tag: 'RIGHT', parts: cutParts(rightStart, rn2), out: rightOut || '(없음)', desc: '오른쪽부터 ' + rn2 + '글자' }
+      ].filter(function (r) { return vis2(r.group); });
+      return {
+        sampleLabel: 'A2에 "' + CUT_SAMPLE + '"가 들어 있을 때 — 노란 부분이 잘려 나와요',
+        rows: rows
+      };
+    },
     tips: [
-      'LEFT·MID·RIGHT의 마지막 숫자는 "몇 글자"예요. (첫 글자가 1번이라 MID(A2, 4, 4)는 "4번째 글자부터 4개"예요.)',
+      'LEFT·MID·RIGHT의 마지막 숫자는 "몇 글자"예요. (010-1234-5678에서 MID(A2, 5, 4)는 "5번째 글자부터 4개" → "1234"예요.)',
       'MID의 시작 위치가 글자 수보다 크면 빈칸이 나와요. (오류가 아니라 빈칸이에요.)',
       'TEXTJOIN의 TRUE는 빈칸은 건너뛰기예요. (FALSE로 바꾸면 빈칸 자리에도 구분자가 붙어 "김민수--과장"이 돼요.)',
       '합칠 칸이 두세 개라면 =B2&"-"&C2처럼 &로 이어 붙이는 게 더 짧아요.'
@@ -661,7 +782,7 @@
   situations.push({
     id: 'dup', emoji: '👯', label: '중복값\n찾기·표시', short: '중복값 찾기·표시',
     fields: [
-      { key: 'range', label: '중복을 확인할 명단 범위', def: 'A2:A100', kind: 'range', hint: '예: A2:A100. 열 전체 A:A보다 A2:A100처럼 적는 걸 추천해요' }
+      { key: 'range', label: '중복을 확인할 명단 범위', def: 'A2:A100', kind: 'range', hint: '중복을 확인할 명단 범위 — 예: A2:A100 (A=이름). 열 전체 A:A보다 A2:A100처럼 적는 걸 추천' }
     ],
     build: function (vals) {
       var warn = [];
@@ -736,6 +857,17 @@
       };
       return { formulas: formulas, warn: warn, example: example, steps: steps };
     },
+    preview: function () {
+      return {
+        sampleLabel: 'A2:A5에 김민수 · 이영희 · 김민수 · 박지훈이 있을 때',
+        sample: '김민수 (2줄)',
+        rows: [
+          { tag: '김민수', out: '2번 → "중복"', desc: '두 번째 줄부터 표시' },
+          { tag: '이영희', out: '1번 → 빈칸' },
+          { tag: '박지훈', out: '1번 → 빈칸' }
+        ]
+      };
+    },
     tips: [
       '$를 붙인 범위는 아래로 채워도 안 밀려요. (COUNTIF($A$2:$A$100, A2)의 두 번째 A2는 $ 없이 두어야 아래로 갈 때 A3, A4로 따라가요.)',
       '지우기 전에 꼭 복사해 백업하세요. (데이터 → 중복된 항목 제거는 되돌리기가 안 되는 경우가 있어요.)',
@@ -754,8 +886,8 @@
   situations.push({
     id: 'datedif', emoji: '📅', label: '날짜 차이·\n근속일수 계산', short: '날짜 차이·근속일수 계산',
     fields: [
-      { key: 'startCell', label: '시작일(입사일) 칸', def: 'B2', kind: 'cell', hint: '예: B2' },
-      { key: 'endCell', label: '기준일(퇴사일) 칸', def: 'TODAY()', kind: 'cellOrToday', hint: '오늘이면 TODAY() 그대로, 날짜 칸이면 D2처럼 적어요' }
+      { key: 'startCell', label: '시작일(입사일) 칸', def: 'B2', kind: 'cell', hint: '입사일이 적힌 칸 — 예: B2에 2021-03-02' },
+      { key: 'endCell', label: '기준일(퇴사일) 칸', def: 'TODAY()', kind: 'cellOrToday', hint: '기준일 — 오늘이면 TODAY() 그대로, 퇴사일 날짜 칸이면 D2' }
     ],
     build: function (vals) {
       var warn = [];
@@ -801,6 +933,20 @@
       };
       return { formulas: formulas, warn: warn, example: example };
     },
+    preview: function (vals) {
+      var now = new Date();
+      var parts = datedifParts(new Date(2021, 2, 2), now);
+      var ep = XL.parseCellOrToday(vals.endCell);
+      var todayStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      return {
+        sampleLabel: 'B2에 2021-03-02가 있고, 기준일이 ' + (ep && ep.isToday ? 'TODAY() — 오늘 ' + todayStr : '오늘 ' + todayStr + '인 칸') + '일 때',
+        sample: '2021-03-02',
+        rows: [
+          { tag: '근속', out: parts.years + '년 ' + parts.ym + '개월', desc: '년 · 남은 개월' },
+          { tag: '총 일수', out: XL.fmtInt(parts.days) + '일' }
+        ]
+      };
+    },
     tips: [
       'DATEDIF는 시작일이 기준일보다 늦으면 #NUM! 오류가 나요. (입사일과 기준일 순서를 확인하세요.)',
       '"Y"는 만 년, "M"은 만 개월, "D"는 일수예요. ("YM"은 년을 빼고 남은 개월만 세요.)',
@@ -819,7 +965,7 @@
   situations.push({
     id: 'cleanup', emoji: '🫧', label: '공백·줄바꿈\n한 번에 정리', short: '공백·줄바꿈 정리',
     fields: [
-      { key: 'cell', label: '지저분한 글자가 있는 칸', def: 'A2', kind: 'cell', hint: '예: A2' }
+      { key: 'cell', label: '지저분한 글자가 있는 칸', def: 'A2', kind: 'cell', hint: '지저분한 글자가 적힌 칸 — 예: A2 (앞뒤 공백이 섞인 "␣김␣민␣수␣")' }
     ],
     build: function (vals) {
       var warn = [];
@@ -858,6 +1004,17 @@
       };
       return { formulas: formulas, warn: warn, example: example };
     },
+    preview: function () {
+      return {
+        sampleLabel: 'A2에 "␣김␣민␣수␣"처럼 공백이 섞여 있을 때 (␣ = 공백 한 칸)',
+        sample: '␣김␣민␣수␣',
+        rows: [
+          { tag: 'TRIM', out: '김 민 수', desc: '앞뒤 공백 제거 · 사이 공백 1칸' },
+          { tag: 'CLEAN(TRIM)', out: '김 민 수', desc: '줄바꿈 같은 안 보이는 글자까지 제거' },
+          { tag: '공백 모두 제거', out: '김민수' }
+        ]
+      };
+    },
     tips: [
       'TRIM은 글자 앞뒤 공백을 지우고, 글자 사이 여러 공백을 1칸으로 줄여요. ("김 민 수"처럼 한 칸씩 띄어 쓴 건 그대로예요.)',
       '이름·사번처럼 공백이 아예 들어가면 안 되는 자료는 SUBSTITUTE로 공백을 모두 지우세요.',
@@ -878,8 +1035,8 @@
   situations.push({
     id: 'rank', emoji: '🥇', label: '순위\n매기기', short: '순위 매기기',
     fields: [
-      { key: 'valueCell', label: '순위를 매길 점수 칸', def: 'C2', kind: 'cell', hint: '예: C2' },
-      { key: 'range', label: '전체 점수 범위', def: 'C2:C10', kind: 'range', hint: '자동으로 $를 붙여 고정해 드려요 (예: C2:C10)' }
+      { key: 'valueCell', label: '순위를 매길 점수 칸', def: 'C2', kind: 'cell', hint: '순위를 매길 내 점수 칸 — 예: C2 (C열=점수, 2번째 줄)' },
+      { key: 'range', label: '전체 점수 범위', def: 'C2:C10', kind: 'range', hint: '전체 점수 범위 — 예: C2:C10. 자동으로 $를 붙여 고정($C$2:$C$10)해 드려요' }
     ],
     build: function (vals) {
       var warn = [];
@@ -949,6 +1106,25 @@
         note: 'RANK.EQ는 95점 두 명을 모두 1등으로, 88점은 3등으로 표시해요. 안 겹치게 수식은 위에서부터 1, 2, 3, 4로 줄을 세워요.'
       };
       return { formulas: formulas, warn: warn, example: example };
+    },
+    preview: function (vals) {
+      var sp = XL.firstCellParts(vals.range);
+      var vcp = XL.parseCell(vals.valueCell);
+      var scores = RANK_ROWS.map(function (r) { return r[1]; });
+      var idx = 0;
+      if (vcp && sp && vcp.row >= sp.row) idx = Math.min(vcp.row - sp.row, RANK_ROWS.length - 1);
+      var sc = RANK_ROWS[idx][1];
+      var rank = rankDesc(scores, sc);
+      var seen = 0;
+      for (var i = 0; i <= idx; i++) if (RANK_ROWS[i][1] === sc) seen++;
+      return {
+        sampleLabel: '점수 범위에 88 · 95 · 79 · 95점이 있고, ' + (vcp ? vcp.addr : 'C2') + ' 줄은 ' + sc + '점일 때',
+        sample: sc + '점',
+        rows: [
+          { tag: 'RANK.EQ', out: rank + '등', desc: '동점(95점 2명)은 같은 등수' },
+          { tag: '동점 안 겹치게', out: (rank + seen - 1) + '등', desc: '위 줄부터 차례대로' }
+        ]
+      };
     },
     tips: [
       'RANK.EQ는 같은 점수면 같은 등수로 표시해요. (95, 95가 있으면 둘 다 1등, 다음 사람은 3등이에요.)',
@@ -1044,9 +1220,9 @@
   situations.push({
     id: 'substitute', emoji: '🔁', label: '글자 일부\n바꾸기·지우기', short: '글자 일부 바꾸기·지우기',
     fields: [
-      { key: 'cell', label: '글자가 적힌 칸', def: 'A2', kind: 'cell', hint: '예: A2' },
-      { key: 'from', label: '바꿀 글자', def: '-', kind: 'text', hint: '찾을 글자 (예: -, 주식회사, .)' },
-      { key: 'to', label: '바꿔 넣을 글자', def: '', kind: 'text', hint: '지우려면 비워 두세요 (예: 빈칸이면 삭제)' }
+      { key: 'cell', label: '글자가 적힌 칸', def: 'A2', kind: 'cell', hint: '글자가 적힌 칸 — 예: A2에 "010-1234-5678"' },
+      { key: 'from', label: '바꿀 글자', def: '-', kind: 'text', hint: '찾을 글자 — 예: - (하이픈 지우기), 주식회사, .' },
+      { key: 'to', label: '바꿔 넣을 글자', def: '', kind: 'text', hint: '바꿔 넣을 글자 — 비우면 지우기. 공백을 넣으려면 스페이스 한 칸' }
     ],
     build: function (vals) {
       var warn = [];
@@ -1085,6 +1261,22 @@
       };
       return { formulas: formulas, warn: warn, example: example };
     },
+    preview: function (vals) {
+      var fromRaw = vals.from == null ? '' : String(vals.from);
+      var toRaw = vals.to == null ? '' : String(vals.to);
+      if (fromRaw === '') fromRaw = '-';
+      var result = '010-1234-5678'.split(fromRaw).join(toRaw);
+      return {
+        sampleLabel: 'A2에 "010-1234-5678"이 들어 있을 때',
+        sample: '010-1234-5678',
+        rows: [{
+          keys: ['from', 'to'],
+          tag: '"' + fromRaw + '" ' + (toRaw === '' ? '지우기' : '→ "' + toRaw + '"'),
+          out: result || '(빈칸)',
+          desc: 'SUBSTITUTE 결과'
+        }]
+      };
+    },
     tips: [
       'SUBSTITUTE는 대소문자를 구분해요. (대소문자 상관없이 바꾸려면 UPPER·LOWER와 함께 쓰거나 REPLACE를 활용하세요.)',
       '지우려면 세 번째 칸을 비우면 돼요. (SUBSTITUTE(A2, "-", "") → "-" 삭제)',
@@ -1108,9 +1300,9 @@
     ],
     fields: function (variant) {
       if (variant === 'money') {
-        return [{ key: 'numCell', label: '금액(숫자)이 적힌 칸', def: 'B2', kind: 'cell', hint: '예: B2' }];
+        return [{ key: 'numCell', label: '금액(숫자)이 적힌 칸', def: 'B2', kind: 'cell', hint: '금액(숫자) 칸 — 예: B2에 1234567이 적혀 있을 때' }];
       }
-      return [{ key: 'dateCell', label: '날짜가 적힌 칸', def: 'A2', kind: 'cell', hint: '예: A2' }];
+      return [{ key: 'dateCell', label: '날짜가 적힌 칸', def: 'A2', kind: 'cell', hint: '날짜 칸 — 예: A2에 2026-12-18이 적혀 있을 때' }];
     },
     build: function (vals, variant) {
       var warn = [];
@@ -1208,6 +1400,34 @@
         };
       }
       return { formulas: formulas, warn: warn, example: example };
+    },
+    preview: function (vals, variant) {
+      if (variant === 'money') {
+        var n = 1234567;
+        return {
+          sampleLabel: 'B2에 1234567이 들어 있을 때',
+          sample: '1234567',
+          rows: [
+            { tag: '천 단위 원', out: XL.fmtInt(n) + '원' },
+            { tag: '만원 반올림', out: Math.round(n / 10000) + '만 원' },
+            { tag: '소수 1자리', out: (n / 10000).toFixed(1) + '만 원' },
+            { tag: '천 단위 반올림', out: XL.fmtInt(Math.round(n / 1000) * 1000) }
+          ]
+        };
+      }
+      var d = new Date(2026, 11, 18);
+      var y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate(), w = KDOWN[d.getDay()];
+      var mm = String(m).padStart(2, '0'), dd = String(day).padStart(2, '0');
+      return {
+        sampleLabel: 'A2에 2026-12-18이 들어 있을 때',
+        sample: '2026-12-18',
+        rows: [
+          { tag: '연·월', out: y + '년 ' + m + '월' },
+          { tag: '요일까지', out: y + '-' + mm + '-' + dd + ' (' + w + ')' },
+          { tag: '요일만', out: w },
+          { tag: '월·일만', out: m + '월 ' + day + '일' }
+        ]
+      };
     },
     tips: [
       'TEXT 결과는 글자예요. (다시 계산에 쓰면 안 돼요. 계산에 쓸 값은 ROUND나 셀 서식으로 바꾸세요.)',
