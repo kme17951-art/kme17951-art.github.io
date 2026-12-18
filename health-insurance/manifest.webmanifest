@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "건보료 피부양자 탈락 체크·지역가입자 계산기 — 번제로",
+  "short_name": "건보료 계산",
+  "description": "소득·재산으로 피부양자 유지 가능 여부를 30초에 판정하고, 지역가입자 월 건보료(소득분·재산분·장기요양)와 임의계속가입 36개월을 비교합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["utilities", "finance", "health"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
