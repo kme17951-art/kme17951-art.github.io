@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "📱 매장 와이파이·링크 QR코드 3초 생성기 — 번제로",
+  "short_name": "QR 생성기",
+  "description": "매장 와이파이 QR과 인스타·메뉴판·명함 링크 QR을 워터마크·만료 없이 3초 만에. 고화질 PNG·벡터 SVG 저장, A4·미니 안내 카드 인쇄, 100% 브라우저 처리.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
