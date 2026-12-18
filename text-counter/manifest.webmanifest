@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "📝 자소서·레포트 글자수·바이트 세기 — 번제로",
+  "short_name": "글자수 세기",
+  "description": "자소서·레포트를 붙여넣으면 공백 포함·공백 제외 글자 수, 2바이트(한글 2byte), UTF-8 바이트, 단어·줄·원고지·읽기·말하기 시간을 실시간으로 세는 무료 도구. 목표 글자 수 초과 경고, 공백·줄바꿈·HTML 태그·특수문자 정리, 복사·임시저장까지 100% 브라우저 처리.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "assets/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/pwa/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
