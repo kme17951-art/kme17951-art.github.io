@@ -62,13 +62,14 @@
   /* ---------------- 배지 · 라벨 ---------------- */
   function statusBadge(it) {
     if (it.done) return '<span class="badge b-done">완료</span>';
+    if (it.annual) return '<span class="badge b-annual">매년</span>';
     if (it.status === 'now') {
       return '<span class="badge b-now">지금<em>' + (it.dday === 0 ? '오늘 마감' : 'D-' + it.dday) + '</em></span>';
     }
     if (it.status === 'future') {
       return '<span class="badge b-future">예정<em>D-' + it.dday + '</em></span>';
     }
-    var pastTxt = it.dday > 99 ? '' : (it.dday === 0 ? '오늘까지' : it.dday + '일 지남');
+    var pastTxt = it.dday > 99 ? '' : (it.dday === 0 ? '오늘 마감' : 'D+' + it.dday);
     return '<span class="badge b-past">지남' + (pastTxt ? '<em>' + pastTxt + '</em>' : '') + '</span>';
   }
 
@@ -83,6 +84,7 @@
     return it.no + '차 ' + kindName(it.kind);
   }
   function periodText(it) {
+    if (it.annual) return C.fmtDateW(it.start) + '부터 매년 (9~4월)';
     if (it.startISO === it.endISO) return C.fmtDateW(it.start);
     return C.fmtDateW(it.start) + ' ~ ' + C.fmtDateW(it.end);
   }
@@ -385,9 +387,9 @@
     var all = p.vaccines.concat(p.checkups, p.dental);
     all.forEach(function (it) {
       if (it.status === 'past' && !it.done) return;   /* 이미 지난 일정은 캘린더에 넣지 않아요 */
-      var longSpan = it.span > 31;   /* 두 달 넘는 기간은 시작일에 하루 일정으로 넣고 마감일을 제목에 적어요 */
+      var longSpan = it.span > 31 || it.annual;   /* 두 달 넘는 기간·매년 접종은 시작일에 하루 일정으로 */
       var summary = (it.done ? '✓ ' : '') + kindIcon(it.kind) + ' ' + itemTitle(it) +
-        (longSpan ? ' (마감 ' + C.fmtDot(it.end) + ')' : '');
+        (longSpan && !it.annual ? ' (마감 ' + C.fmtDot(it.end) + ')' : (it.annual ? ' (매년)' : ''));
       var desc = '표준 시기: ' + it.timing + ' / 기간: ' + periodText(it) +
         (it.note ? ' / ' + it.note : '') + ' — 번제로 아기 접종·검진 계산기';
       out.push('BEGIN:VEVENT');

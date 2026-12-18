@@ -180,7 +180,7 @@
     { id: 'hpv1', group: 'g5', name: '사람유두종바이러스(HPV)', dose: '1차', timing: '만 12세 (여아 12~17세, 남아도 2026년부터 단계 확대)',
       start: { mo: 144 }, end: { mo: 156, d: -1 }, note: '2026년 5월 6일부터 12세 남학생(2014년생)도 무료예요. 매년 한 살씩 넓혀 2028년에는 12~14세 남아까지 지원해요.' },
     { id: 'hpv2', group: 'g5', name: '사람유두종바이러스(HPV)', dose: '2차', timing: '1차 접종 6개월 후',
-      start: { mo: 150 }, end: { mo: 168, d: -1 }, relative: '1차 접종일부터 6개월 뒤',
+      start: { mo: 150 }, end: { mo: 156, d: -1 }, relative: '1차 접종일부터 6개월 뒤',
       note: '12~14세에 1차를 맞으면 2회로 끝나요(0·6개월). 15세 이후에 시작하면 3회예요.' }
   ];
 
@@ -239,6 +239,7 @@
       done: !!done[base.id]
     };
     var t0 = today.getTime();
+    if (base.annual) { it.annual = true; it.status = it.done ? 'done' : 'annual'; it.dday = 0; it.span = 0; it.progress = 0; return it; }
     if (it.done) { it.status = 'done'; it.dday = 0; }
     else if (t0 < start.getTime()) { it.status = 'future'; it.dday = diffDays(today, start); }
     else if (t0 > end.getTime()) { it.status = 'past'; it.dday = diffDays(end, today); }

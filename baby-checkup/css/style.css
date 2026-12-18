@@ -158,6 +158,7 @@ main{padding-bottom:8px}
 .b-future{background:var(--acc-soft); color:var(--acc-ink); border:1px solid var(--acc-line)}
 .b-past{background:#efe9dc; color:#6b6354}
 .b-done{background:var(--ok-soft); color:var(--ok); border:1px solid var(--ok-line)}
+.b-annual{background:var(--acc-soft); color:var(--acc-ink); border:1px solid var(--acc-line)}
 
 /* 예방접종 목록 */
 .vac-groups{margin-top:4px}
