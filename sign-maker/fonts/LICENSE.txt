@@ -1,0 +1,12 @@
+이 도구에 담긴 웹폰트 안내
+================================
+
+- myeongjo.woff, gothic.woff — 나눔명조(Nanum Myeongjo), 나눔고딕(Nanum Gothic)
+  © NAVER Corp. · SIL Open Font License 1.1
+- brush.woff — 검은고딕(Black Han Sans)
+  © 2015 The Black Han Sans Project Authors · SIL Open Font License 1.1
+- hanja.woff — 본명조(Noto Serif CJK KR) 일부 글자
+  © 2014-2021 Adobe (http://www.adobe.com/) · SIL Open Font License 1.1
+
+위 글꼴은 SIL Open Font License 1.1에 따라 이 도구의 도장·서명 글씨 표시용으로
+용량을 줄여(서브셋) 담았습니다. 라이선스 전문: https://openfontlicense.org

@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "투명 배경 싸인·도장 PNG 만들기 — 번제로",
+  "short_name": "싸인·도장",
+  "description": "손글씨 서명과 회사·개인 도장(직인)을 그려서 투명 배경 PNG로 3초 만에 저장합니다. 100% 브라우저 안에서 처리.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["utilities", "productivity", "business"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

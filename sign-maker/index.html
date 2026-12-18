@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>투명 배경 싸인·도장 PNG 만들기 — 손글씨 서명·회사 직인 3초 저장 | 번제로</title>
+<meta name="description" content="계약서·한글(HWP)·PDF·견적서에 넣을 투명 배경 싸인과 회사·개인 도장(직인) PNG를 로그인·설치 없이 3초 만에 만드세요. 손가락·마우스로 부드러운 손글씨 싸인을 그리고 여백 자동 트림, 또는 이름·상호를 넣어 원형·타원·사각 직인을 투명 PNG로 바로 저장합니다. 100% 브라우저 안에서 처리, 서버 전송 없음, 무료.">
+<meta name="keywords" content="투명 배경 싸인, 투명 배경 도장, 싸인 PNG, 도장 PNG, 서명 만들기, 서명 이미지, 직인 만들기, 회사 도장 만들기, 막도장 만들기, 개인 도장, 법인 인감, 전자 서명 png, 한글 도장 넣기, 한글 서명 넣기, 계약서 도장, 견적서 도장, PDF 도장, 워드 도장, 인주, 붉은 도장, 싸인 제작, 무료 도장 만들기, 도장 이미지">
+<meta name="author" content="번제로 (번거로움 ZERO)">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="copyright" content="© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="싸인·도장">
+<link rel="canonical" href="https://kme17951-art.github.io/sign-maker/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="번제로 (번거로움 ZERO)">
+<meta property="og:title" content="계약서 싸인·도장, 투명 PNG로 3초 만에 — 무료">
+<meta property="og:description" content="손글씨 싸인과 회사·개인 도장(직인)을 로그인 없이 3초 만에 투명 배경 PNG로. 여백 자동 트림·인주 색상 조절·100% 브라우저 처리.">
+<meta property="og:url" content="https://kme17951-art.github.io/sign-maker/">
+<meta property="og:image" content="https://kme17951-art.github.io/sign-maker/assets/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="투명 배경 싸인·도장 PNG 만들기 — 3초 저장">
+<meta name="twitter:description" content="손글씨 서명 그리기 + 이름·상호 텍스트 도장. 투명 배경 PNG로 바로 저장, 100% 브라우저 안에서 처리.">
+<meta name="twitter:image" content="https://kme17951-art.github.io/sign-maker/assets/og.png">
+
+<link rel="icon" type="image/png" sizes="64x64" href="assets/pwa/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/icon-192.png">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "투명 배경 싸인·도장 PNG 만들기 — 번제로",
+  "url": "https://kme17951-art.github.io/sign-maker/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "description": "손글씨 싸인(서명)을 그리고 여백을 자동으로 잘라 투명 배경 PNG·흰 배경 PNG로 저장하거나, 이름·상호를 넣어 원형·타원·사각 도장(직인)을 투명 배경 PNG로 3초 만에 만드는 무료 도구. 로그인·설치 없이 100% 브라우저 Canvas에서 처리하며 입력값을 서버로 보내지 않는다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "번제로 (번거로움 ZERO)" },
+  "featureList": [
+    "손글씨 싸인 그리기 — 속도에 따라 굵기가 변하는 부드러운 펜, 검정·파랑·빨강, 굵기 조절, 지우개·되돌리기·다시 실행",
+    "여백 자동 트림(Auto-crop)과 투명 배경 PNG · 흰 배경 PNG 저장",
+    "텍스트 도장(막도장·직인) — 이름 2~4글자 또는 상호 입력, 원형·타원·사각 모양, 명조·고딕·붓글씨 폰트",
+    "가로 한 줄·세로줄(전통 직인)·원형 링 배치 자동 선택과 인주 빨강 색상·농도 조절, 인주 질감 효과",
+    "한글(HWP)·워드·PDF에 넣어 '글자 위에 배치'로 바로 찍는 활용 팁, 1분 사무실 견적서 연동",
+    "100% 브라우저 로컬 Canvas 처리 · 서버 전송 0 · 회원가입 없음"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "투명 배경 PNG는 왜 쓰나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "투명 배경 PNG는 이미지의 빈 부분이 투명해서 문서 위에 올려도 흰 박스가 생기지 않습니다. 한글(HWP)·워드·PDF·계약서·견적서 양식에 그림으로 넣고 '글자 위에 배치'하면 실제로 도장을 찍거나 서명한 것처럼 보입니다." } },
+    { "@type": "Question", "name": "한글(HWP)에 싸인·도장을 어떻게 넣나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "한글에서 [입력] → [그림]으로 저장한 PNG를 넣은 뒤 크기를 맞추고, 그림을 마우스 오른쪽 버튼으로 눌러 [개체 속성] → [배치]에서 '글자 위에' 또는 '글자에 따라'를 고르면 글자 위에 바로 찍힙니다. 워드에서는 그림을 넣고 [배치 옵션] → [텍스트 앞]을 고르면 됩니다. PDF는 서명이나 주석 도구에서 이미지 삽입으로 넣을 수 있습니다." } },
+    { "@type": "Question", "name": "도장 글자는 어떻게 배치되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "4글자 이하는 가로 한 줄로 자동 배치되고, 5글자 이상은 전통 직인처럼 세로줄(오른쪽부터 읽기)로 배치됩니다. 원형·타원에서는 글자가 테두리를 따라 도는 '원형 링' 배치도 고를 수 있습니다. 글자 배치는 직접 선택할 수도 있습니다." } },
+    { "@type": "Question", "name": "회사 도장에는 어떤 문구를 넣나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "법인 직인은 보통 '주식회사 상호 인' 또는 '상호 대표이사 인'처럼 씁니다. 띄어쓰기로 단어를 나누면 세로줄 배치에서 단어마다 한 줄로 예쁘게 나뉩니다. 예를 들어 '주식회사 번제로 인'을 넣으면 주식회사 / 번제로 / 인 세 줄로 배치됩니다." } },
+    { "@type": "Question", "name": "싸인 굵기는 어떻게 정해지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "그리는 속도에 따라 자동으로 굵어지고 가늘어집니다(빠르게 지나가면 가늘게, 천천히 누르면 굵게). 굵기 슬라이더로 전체 굵기를 바꿀 수 있고, 지우개와 되돌리기·다시 실행으로 자유롭게 고칠 수 있습니다." } },
+    { "@type": "Question", "name": "저장한 PNG는 얼마나 선명한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "도장은 2배 해상도(원형·사각 1200×1200px, 타원 1440×960px)로 저장되고, 싸인은 캔버스의 2배 해상도(최대 2000×1040px)로 저장합니다. 여백 자동 트림을 켜면 서명 주변의 빈 공간을 잘라내 파일이 가볍고 문서에 넣기 편해집니다." } },
+    { "@type": "Question", "name": "입력한 이름·서명이 서버로 전송되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 싸인 그리기와 도장 생성, PNG 저장은 모두 이용자의 브라우저 안(Canvas)에서만 처리됩니다. 입력한 이름이나 그린 서명은 서버로 보내지 않고 저장하지도 않으며, 화면을 새로 고치면 사라집니다." } },
+    { "@type": "Question", "name": "도장 이미지에 법적 효력이 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 도구가 만드는 이미지는 계약서·견적서·양식에 찍는 용도의 그림 파일입니다. 본인 인증을 거치는 전자서명(전자서명법상의 전자서명)과는 다릅니다. 본인 명의의 문서에만 사용하고, 다른 사람의 명의를 도용하는 데 사용할 수 없습니다." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../" aria-label="번제로 홈">
+      <img class="brand-mark" src="../assets/logo.svg" alt="" width="30" height="30">
+      <span class="brand-text">번제로<small>번거로움 ZERO</small></span>
+    </a>
+    <nav class="topbar-nav" aria-label="이동">
+      <a href="../">도구함</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">✍️ 싸인 · 도장 PNG 메이커</span>
+    <h1>계약서에 찍을 싸인·도장,<br><em>투명 PNG로 3초 만에</em></h1>
+    <p class="lead">손가락이나 마우스로 <b>손글씨 싸인</b>을 그리거나 이름·상호를 넣어 <b>회사·개인 도장(직인)</b>을 만들고, <b>투명 배경 PNG</b>로 바로 저장하세요. 한글(HWP)·워드·PDF에 이미지로 넣고 <b>'글자 위에 배치'</b> 누르면 끝!<br>로그인·설치 없이 <b>100% 브라우저 안에서</b> 처리해요.</p>
+    <div class="facts" aria-label="도구 요약">
+      <span class="fact"><b>투명 배경</b> PNG</span>
+      <span class="fact">여백 <b>자동 트림</b></span>
+      <span class="fact">서버 전송 <b>0</b></span>
+      <span class="fact">로그인 <b>없음</b> · 무료</span>
+    </div>
+  </section>
+
+  <nav class="mode-tabs" role="tablist" aria-label="만들기 종류">
+    <button type="button" class="mode-tab" role="tab" id="tab-sig" aria-selected="true" aria-controls="panel-sig" data-tab="sig" data-gc="sign_tab_sig" data-gc-title="탭 → 손글씨 싸인 그리기">
+      ✍️ 손글씨 싸인
+      <small>그려서 투명 PNG</small>
+    </button>
+    <button type="button" class="mode-tab" role="tab" id="tab-stamp" aria-selected="false" aria-controls="panel-stamp" tabindex="-1" data-tab="stamp" data-gc="sign_tab_stamp" data-gc-title="탭 → 텍스트 도장 만들기">
+      🔴 텍스트 도장
+      <small>이름·상호로 직인</small>
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       탭 1 — ✍️ 손글씨 싸인 그리기
+       ===================================================================== -->
+  <div id="panel-sig" role="tabpanel" aria-labelledby="tab-sig">
+    <section class="card step">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2>서명을 그려 주세요</h2>
+          <p class="step-sub">천천히 그리면 <b>굵게</b>, 빠르게 지나가면 <b>가늘게</b> — 실제 펜처럼 굵기가 자연스럽게 변해요.</p>
+        </div>
+      </div>
+
+      <div class="tool-row">
+        <div class="tool-group">
+          <span class="tool-label">펜 색상</span>
+          <div class="swatches" id="sig-colors" role="group" aria-label="펜 색상">
+            <button type="button" class="swatch" data-color="#111827" style="--sw:#111827" aria-label="검정" aria-pressed="true" data-gc="sign_color_black"></button>
+            <button type="button" class="swatch" data-color="#1d4ed8" style="--sw:#1d4ed8" aria-label="파랑" aria-pressed="false" data-gc="sign_color_blue"></button>
+            <button type="button" class="swatch" data-color="#dc2626" style="--sw:#dc2626" aria-label="빨강" aria-pressed="false" data-gc="sign_color_red"></button>
+          </div>
+        </div>
+        <div class="tool-group grow">
+          <label class="tool-label" for="sig-width">펜 굵기 <output id="sig-width-out" for="sig-width">6</output></label>
+          <input type="range" id="sig-width" min="2" max="14" step="1" value="6" aria-label="펜 굵기">
+        </div>
+      </div>
+
+      <div class="tool-row">
+        <div class="tool-group actions">
+          <button type="button" class="chip-btn" id="sig-eraser" aria-pressed="false" data-gc="sign_eraser">🧽 지우개</button>
+          <button type="button" class="chip-btn" id="sig-undo" data-gc="sign_undo">↩ 되돌리기</button>
+          <button type="button" class="chip-btn" id="sig-redo" data-gc="sign_redo">↪ 다시 실행</button>
+          <button type="button" class="chip-btn chip-danger" id="sig-clear" data-gc="sign_clear">🗑 전체 지우기</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap bg-checker" id="sig-wrap">
+        <canvas id="sig-canvas" width="1000" height="520" aria-label="손글씨 서명 그리기 영역"></canvas>
+        <div class="canvas-hint" id="sig-hint" aria-hidden="true"><span>✍️ 여기에 손가락이나 마우스로 서명해 보세요</span></div>
+      </div>
+
+      <div class="opts-row">
+        <label class="check">
+          <input type="checkbox" id="sig-crop" checked>
+          <span>여백 자동 트림 <b>(Auto-crop)</b> — 저장할 때 빈 공간을 잘라내요</span>
+        </label>
+        <div class="bg-toggle" id="sig-bg-toggle" role="group" aria-label="미리보기 배경">
+          <button type="button" data-bg="checker" aria-pressed="true">투명 체크</button>
+          <button type="button" data-bg="paper" aria-pressed="false">종이 위</button>
+        </div>
+      </div>
+
+      <div class="save-row">
+        <button type="button" class="btn-primary" id="sig-save-transparent" disabled data-gc="sign_save_transparent">⬇ 투명 배경 PNG 저장</button>
+        <button type="button" class="btn-ghost" id="sig-save-white" disabled data-gc="sign_save_white">⬇ 흰 배경 PNG 저장</button>
+      </div>
+      <p class="mini-note" id="sig-meta">서명을 그리면 저장 버튼이 켜져요. 저장 크기는 최대 2000×1040px(2배 해상도)예요.</p>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       탭 2 — 🔴 텍스트 도장(막도장·직인) 만들기
+       ===================================================================== -->
+  <div id="panel-stamp" role="tabpanel" aria-labelledby="tab-stamp" hidden>
+    <section class="card step">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2>도장에 새길 이름·상호</h2>
+          <p class="step-sub">2~4글자 이름은 가로 한 줄로, 긴 상호는 세로줄 직인으로 자동 배치돼요.</p>
+        </div>
+      </div>
+
+      <label class="field-label" for="stamp-text">이름 또는 상호</label>
+      <div class="text-input-row">
+        <input type="text" id="stamp-text" maxlength="20" value="홍길동" placeholder="예: 홍길동 · 주식회사 번제로 인" autocomplete="off" spellcheck="false" enterkeyhint="done" data-gc="stamp_text">
+        <span class="char-count" id="stamp-count">3/20</span>
+      </div>
+      <div class="quick-chips" aria-label="예시 문구">
+        <button type="button" class="chip" data-text="홍길동">홍길동</button>
+        <button type="button" class="chip" data-text="주식회사 번제로 인">주식회사 번제로 인</button>
+        <button type="button" class="chip" data-text="번제로 대표이사 인">번제로 대표이사 인</button>
+        <button type="button" class="chip" data-text="김태훈">김태훈</button>
+      </div>
+
+      <div class="field-grid">
+        <div class="field-block">
+          <span class="field-label">모양</span>
+          <div class="seg" id="stamp-shape" role="group" aria-label="도장 모양">
+            <button type="button" data-shape="circle" aria-pressed="true" data-gc="stamp_shape_circle">⭕ 원형</button>
+            <button type="button" data-shape="ellipse" aria-pressed="false" data-gc="stamp_shape_ellipse">⬭ 타원</button>
+            <button type="button" data-shape="square" aria-pressed="false" data-gc="stamp_shape_square">⬜ 사각</button>
+          </div>
+        </div>
+        <div class="field-block">
+          <span class="field-label">폰트</span>
+          <div class="seg" id="stamp-font" role="group" aria-label="도장 폰트">
+            <button type="button" data-font="myeongjo" aria-pressed="true" data-gc="stamp_font_myeongjo">명조</button>
+            <button type="button" data-font="gothic" aria-pressed="false" data-gc="stamp_font_gothic">고딕</button>
+            <button type="button" data-font="brush" aria-pressed="false" data-gc="stamp_font_brush">붓·한자</button>
+          </div>
+        </div>
+        <div class="field-block">
+          <span class="field-label">글자 배치</span>
+          <div class="seg" id="stamp-layout" role="group" aria-label="글자 배치">
+            <button type="button" data-layout="auto" aria-pressed="true" data-gc="stamp_layout_auto">자동</button>
+            <button type="button" data-layout="h" aria-pressed="false" data-gc="stamp_layout_h">가로 한 줄</button>
+            <button type="button" data-layout="v" aria-pressed="false" data-gc="stamp_layout_v">세로줄</button>
+            <button type="button" data-layout="ring" aria-pressed="false" data-gc="stamp_layout_ring">원형 링</button>
+          </div>
+        </div>
+        <div class="field-block">
+          <span class="field-label">인주 색상 · 농도</span>
+          <div class="swatches" id="stamp-colors" role="group" aria-label="인주 색상">
+            <button type="button" class="swatch" data-color="#c8102e" style="--sw:#c8102e" aria-label="인주 빨강" aria-pressed="true" data-gc="stamp_color_red"></button>
+            <button type="button" class="swatch" data-color="#d92b2b" style="--sw:#d92b2b" aria-label="밝은 빨강" aria-pressed="false" data-gc="stamp_color_bright"></button>
+            <button type="button" class="swatch" data-color="#9f1239" style="--sw:#9f1239" aria-label="진홍" aria-pressed="false" data-gc="stamp_color_deep"></button>
+            <button type="button" class="swatch" data-color="#e0452c" style="--sw:#e0452c" aria-label="주홍" aria-pressed="false" data-gc="stamp_color_orange"></button>
+            <label class="swatch custom" title="직접 고르기">
+              <input type="color" id="stamp-color-custom" value="#c8102e" aria-label="인주 색 직접 고르기">
+            </label>
+          </div>
+          <div class="tool-row tight">
+            <label class="tool-label" for="stamp-opacity">농도 <output id="stamp-opacity-out" for="stamp-opacity">88%</output></label>
+            <input type="range" id="stamp-opacity" min="55" max="100" step="1" value="88" aria-label="인주 농도">
+          </div>
+        </div>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="stamp-texture" checked>
+        <span>인주 질감 <b>(살짝 거칠게·번지는 효과)</b></span>
+      </label>
+    </section>
+
+    <section class="card step">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h2>미리보기 · 투명 PNG 저장</h2>
+          <p class="step-sub">미리보기는 실제 저장될 모양과 같아요. 배경을 바꿔 문서 위 느낌도 확인해 보세요.</p>
+        </div>
+      </div>
+
+      <div class="stamp-stage bg-checker" id="stamp-wrap">
+        <canvas id="stamp-canvas" width="1200" height="1200" aria-label="도장 미리보기"></canvas>
+        <div class="canvas-hint" id="stamp-hint" aria-hidden="true"><span>이름을 입력하면 도장이 나타나요</span></div>
+      </div>
+
+      <div class="opts-row">
+        <span class="mini-note inline" id="stamp-meta">원형 직인 · 명조 · 가로 한 줄 · 1200×1200px</span>
+        <div class="bg-toggle" id="stamp-bg-toggle" role="group" aria-label="미리보기 배경">
+          <button type="button" data-bg="checker" aria-pressed="true">투명 체크</button>
+          <button type="button" data-bg="paper" aria-pressed="false">종이 위</button>
+        </div>
+      </div>
+
+      <div class="save-row">
+        <button type="button" class="btn-primary" id="stamp-save-transparent" data-gc="stamp_save_transparent">⬇ 투명 배경 PNG 저장</button>
+        <button type="button" class="btn-ghost" id="stamp-save-white" data-gc="stamp_save_white">⬇ 흰 배경 PNG 저장</button>
+      </div>
+      <p class="mini-note">저장 파일 이름: <code>도장_이름_투명.png</code> · 2배 해상도(원형·사각 1200×1200px, 타원 1440×960px)</p>
+    </section>
+  </div>
+
+  <!-- ============ 활용 팁 ============ -->
+  <section class="card tips" id="tips" aria-labelledby="tips-title">
+    <h2 id="tips-title">💡 한글(HWP)·워드·PDF에 바로 찍는 방법</h2>
+    <ol class="tip-steps">
+      <li><b>저장한 투명 PNG를 이미지로 넣기</b> — 한글 <code>입력 → 그림</code>, 워드 <code>삽입 → 그림</code>, PDF는 서명·주석의 이미지 삽입.</li>
+      <li><b>크기를 서명·도장 자리에 맞추기</b> — 모서리를 끌어 줄이거나 늘려요. 투명 배경이라 흰 박스가 생기지 않아요.</li>
+      <li><b>‘글자 위에 배치’ 누르면 바로 찍힙니다!</b> — 한글은 그림 마우스 오른쪽 → <code>개체 속성 → 글자에 따라(글자 위에)</code>, 워드는 <code>배치 옵션 → 텍스트 앞</code>.</li>
+    </ol>
+    <p class="tip-callout">한글(HWP)·워드·PDF에 이미지로 넣고 <b>'글자 위에 배치'</b> 누르면 바로 찍힙니다! 계약서·견적서·동의서·거래명세서 어디에나 쓸 수 있어요.</p>
+    <a class="tip-link" href="../biz-tools/">🧾 1분 사무실 — 견적서·거래명세서 만들고 도장 찍으러 가기 →</a>
+  </section>
+
+  <!-- ============ 자주 묻는 질문 ============ -->
+  <section class="card faq-card" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">❓ 자주 묻는 질문</h2>
+    <details class="faq">
+      <summary>투명 배경 PNG는 왜 쓰나요?</summary>
+      <p>투명 배경 PNG는 이미지의 빈 부분이 투명해서 문서 위에 올려도 <b>흰 박스가 생기지 않아요</b>. 한글(HWP)·워드·PDF·계약서·견적서 양식에 그림으로 넣고 ‘글자 위에 배치’하면 실제로 도장을 찍거나 서명한 것처럼 보입니다.</p>
+    </details>
+    <details class="faq">
+      <summary>한글(HWP)에 싸인·도장을 어떻게 넣나요?</summary>
+      <p>한글에서 <b>입력 → 그림</b>으로 저장한 PNG를 넣은 뒤 크기를 맞추고, 그림을 마우스 오른쪽 버튼으로 눌러 <b>개체 속성 → 배치</b>에서 <b>‘글자 위에’(또는 ‘글자에 따라’)</b>를 고르면 글자 위에 바로 찍혀요. 워드는 그림을 넣고 <b>배치 옵션 → 텍스트 앞</b>, PDF는 서명·주석 도구의 이미지 삽입을 쓰면 돼요.</p>
+    </details>
+    <details class="faq">
+      <summary>도장 글자는 어떻게 배치되나요?</summary>
+      <p><b>4글자 이하는 가로 한 줄</b>, <b>5글자 이상은 세로줄(오른쪽부터 읽는 전통 직인)</b>로 자동 배치돼요. 원형·타원에서는 글자가 테두리를 따라 도는 <b>‘원형 링’</b> 배치도 고를 수 있어요. 글자 배치는 직접 선택할 수도 있습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>회사 도장에는 어떤 문구를 넣나요?</summary>
+      <p>법인 직인은 보통 <b>‘주식회사 상호 인’</b> 또는 <b>‘상호 대표이사 인’</b>처럼 씁니다. 띄어쓰기로 단어를 나누면 세로줄 배치에서 단어마다 한 줄로 예쁘게 나뉘어요. 예: <code>주식회사 번제로 인</code> → 주식회사 / 번제로 / 인 세 줄.</p>
+    </details>
+    <details class="faq">
+      <summary>싸인 굵기는 어떻게 정해지나요?</summary>
+      <p>그리는 속도에 따라 자동으로 굵어지고 가늘어져요(빠르게 지나가면 가늘게, 천천히 누르면 굵게). <b>굵기 슬라이더</b>로 전체 굵기를 바꾸고, <b>지우개·되돌리기·다시 실행</b>으로 자유롭게 고칠 수 있어요.</p>
+    </details>
+    <details class="faq">
+      <summary>저장한 PNG는 얼마나 선명한가요?</summary>
+      <p>도장은 2배 해상도(<b>원형·사각 1200×1200px, 타원 1440×960px</b>), 싸인은 캔버스의 2배 해상도(<b>최대 2000×1040px</b>)로 저장돼요. <b>여백 자동 트림</b>을 켜면 서명 주변 빈 공간을 잘라내 파일이 가볍고 문서에 넣기 편해집니다.</p>
+    </details>
+    <details class="faq">
+      <summary>입력한 이름·서명이 서버로 전송되나요?</summary>
+      <p>아니요. 싸인 그리기와 도장 생성, PNG 저장은 모두 <b>브라우저 안(Canvas)</b>에서만 처리돼요. 입력한 이름이나 그린 서명은 서버로 보내지 않고 저장하지도 않으며, 화면을 새로 고치면 사라집니다.</p>
+    </details>
+    <details class="faq">
+      <summary>도장 이미지에 법적 효력이 있나요?</summary>
+      <p>이 도구가 만드는 이미지는 계약서·견적서·양식에 찍는 용도의 그림 파일이에요. 본인 인증을 거치는 전자서명(전자서명법상의 전자서명)과는 다릅니다. <b>본인 명의의 문서에만</b> 사용하고, 다른 사람의 명의를 도용하는 데 사용할 수 없어요.</p>
+    </details>
+  </section>
+
+  <section class="about">
+    <h2>이 도구는 이렇게 동작해요</h2>
+    <p>그림 그리기와 글자 렌더링, PNG 변환까지 <b>브라우저 안에서만</b> 처리해요. 서버로 보내지 않아요.</p>
+    <p><b>① 싸인</b> = 캔버스(1000×520)에 점과 속도를 기록해 부드러운 곡선으로 그리고, 저장할 때 2배 해상도로 다시 그린 뒤 투명 여백을 자동으로 잘라냅니다.</p>
+    <p><b>② 도장</b> = 입력한 이름·상호를 도장 모양(원형·타원·사각) 안에 맞춰 가로 한 줄 / 세로줄(오른쪽부터) / 원형 링으로 배치하고, 인주 색·농도·질감을 입혀 2배 해상도 PNG로 저장합니다.</p>
+    <p><b>③ 이미지 파일</b> = PNG(알파 채널 포함)로 저장하며, 흰 배경 버전도 함께 만들 수 있어요.</p>
+    <p class="source">글꼴: 나눔명조·나눔고딕·검은고딕·본명조(OFL) 웹폰트를 이 도구 안에 담아 오프라인에서도 같은 모양으로 그려집니다. 기준일 2026년 12월 18일.</p>
+  </section>
+
+  <section class="disclaimer">
+    <h2>이용 안내 · 책임 한계</h2>
+    <ul>
+      <li>이 도구가 만든 이미지는 <b>문서 양식에 넣는 서명·도장 그림</b>이에요. 본인 인증을 거치는 법적 전자서명과는 달라요.</li>
+      <li><b>본인 명의의 문서에만</b> 사용하세요. 타인의 이름·도장을 도용하면 법적 책임이 따를 수 있어요.</li>
+      <li>그린 서명과 입력한 이름은 서버로 전송·저장되지 않고, 화면을 새로 고치면 사라집니다. 저장한 PNG 파일은 직접 보관하세요.</li>
+      <li>문의: <a href="mailto:nixt04@naver.com?subject=%5B%EC%8B%B8%EC%9D%B8%C2%B7%EB%8F%84%EC%9E%A5%20%EB%A7%8C%EB%93%A4%EA%B8%B0%5D%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">도구함</a>
+      <a href="../privacy.html">통합 개인정보처리방침</a>
+      <a href="privacy.html">이 도구 개인정보</a>
+      <a href="../sitemap.xml">사이트맵</a>
+    </div>
+    <p class="contact"><b>광고·제휴·오류 문의</b> — <a href="mailto:nixt04@naver.com?subject=%5B%EB%AC%B4%EB%A3%8C%20%EB%8F%84%EA%B5%AC%ED%95%A8%5D%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></p>
+    <p class="copy">© 2026 번제로 (번거로움 ZERO) — 귀찮은 건 다 대신! 사주까지! · 만든 이미지는 본인 명의 문서에만 사용하세요.<br>© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/pwa/register-sw.js"></script>
+<script src="js/app.js"></script>
+<script>window.goatcounter={path:function(p){return String(p).split('?')[0];}};</script>
+<script data-goatcounter="https://kme17951.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="/assets/analytics.js"></script>
+</body>
+</html>
