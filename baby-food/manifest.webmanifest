@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "이유식 월령별 가능·금지 음식 1초 표 — 번제로",
+  "short_name": "이유식 1초 표",
+  "description": "재료 이름만 치면 아기 생후 개월 수에 맞는 이유식 가능·금지·주의 여부와 이유, 손질 팁이 1초에. 꿀·생우유·소금은 돌 전 금지, 달걀·새우·치즈는 알레르기 테스트 후. 하루 분유·모유량과 이유식 횟수도 계산합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["health", "lifestyle", "utilities"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
