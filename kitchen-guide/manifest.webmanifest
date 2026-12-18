@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "요리 계량·소비기한 1초 검색기 — 번제로",
+  "short_name": "요리 1초 검색",
+  "description": "종이컵 1컵(180mL)·계량컵(200mL)·밥숟가락(15mL)·티스푼(5mL)를 g/mL로 실시간 변환하고, 냉장·냉동 소비기한 40종과 찌개 짤 때·냄비 탔을 때 같은 주방 응급복구 20가지를 검색창 한 단어로 1초 만에 알려줍니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["food", "lifestyle", "utilities"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

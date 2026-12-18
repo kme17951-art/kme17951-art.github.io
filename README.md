@@ -2,7 +2,7 @@
 
 > **저작권 보호 고지** — © 2026 번제로 (번거로움 ZERO) · 미니멀페이퍼. All Rights Reserved. 본 사이트의 디자인·소스코드·콘텐츠·문구의 무단 복제, 재배포, 미러링 및 상업적 도용을 금지합니다. ([COPYRIGHT.txt](COPYRIGHT.txt)) 
 
-로그인·설치 없이 브라우저에서 바로 쓰는 한국형 생활 도구 26종. 모든 계산·생성은 이용자 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.
+로그인·설치 없이 브라우저에서 바로 쓰는 한국형 생활 도구 27종. 모든 계산·생성은 이용자 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.
 
 **사이트:** https://kme17951-art.github.io/  
 **브랜드:** 번제로 (번거로움 ZERO) — 귀찮은 건 다 대신! 사주까지! (짧은 표기: 번제로)
@@ -40,6 +40,7 @@
 | 👶 육아휴직 급여·부모급여·출산지원금 3초 계산기 | https://kme17951-art.github.io/parental-leave/ | 월 통상임금·사용 기간·첫째/둘째만 고르면 2026년 기준 육아휴직 급여(1~3개월 250만·4~6개월 200만·7개월~ 160만 상한, 하한 70만, 사후지급금 폐지) 월별 계산. 6+6 부모함께육아휴직제 부부 합산, 배우자 출산휴가 20일(상한 1,684,210원), 첫만남이용권 200/300만·부모급여 0세 100만·1세 50만·아동수당 만 13세까지 월 10만 총액, 한글 금액·결과 복사 |
 | 🖼️ 이미지 용량 줄이기·JPG/PNG/WebP 변환 | https://kme17951-art.github.io/image-resize/ | 사진 여러 장 드래그&드롭·파일 선택·Ctrl+V, 1MB·500KB·200KB 이하 자동 맞춤(원본 비율 유지·최고 화질 이진 탐색, 넘으면 가로폭 축소)과 직접 조절(화질 10~100%·최대 가로폭 px), JPG(흰 배경)·PNG(투명 유지)·WebP(투명 유지) 변환, 원본 4.2MB → 변환 480KB 전/후 비교·개별/전체 저장, EXIF 회전 보정·촬영 위치 제거, 100% 브라우저 Canvas 처리 |
 | 🏖️ 연차·미사용 연차수당 3초 계산기 | https://kme17951-art.github.io/annual-leave/ | 입사일·기준일(오늘/연말 12/31/퇴사 예정일)만 넣으면 근로기준법 제60조 기준 올해 발생 연차(1년 미만 1개월 개근마다 1일 최대 11일·1년 이상 15일+2년마다 1일 최대 25일)와 남은 연차 계산. 이미 쓴 연차(슬라이더·± 버튼, 반차 0.5일), 월 통상임금 입력 시 1일 통상임금(월 통상임금÷209시간×8시간) 계산 과정 1줄씩 표시와 미사용 연차수당 예상액(한글 금액), 회계연도(1/1) vs 입사일 기준 비교, 2026~2027 최저임금 참고, 용어 풀이·FAQ |
+| 🍳 요리 계량·소비기한 1초 검색기 | https://kme17951-art.github.io/kitchen-guide/ | 상단 통합 실시간 검색창에 한 단어만 치면 1초 만에 한 줄 정답 + 팁. ① 계량 변환기: 종이컵(180mL)·계량컵(200mL)·밥숟가락(15mL)·티스푼(5mL) ↔ g/mL, 재료 16종 비중 반영(물 1종이컵 180g·밀가루 약 100g·쌀 약 150g·설탕 약 150g·소금 약 216g·간장 약 207g·식용유 약 166g·꿀 약 256g), 재료별 무게표. ② 냉장·냉동 소비기한·보관법 40종(달걀 3~5주·우유 개봉 후 3~5일·두부 33~38일·냉동 삼겹살 4~6개월·닭고기 9~12개월·지은 밥 냉동 1개월·김치 31~106일 등, 식약처 참고값·보관 기준, 포장 표시 우선). ③ 주방 응급복구·살림 꿀팁 20종(짜다·싱겁다·맵다·냄비 탔을 때·밥 설익음·질음·눌음·빠른 해동·잡내·기름때·냄새 제거·삶은 달걀 껍질 등). 인기 키워드 칩, 100% 브라우저 로컬 검색·변환 |
 
 ## 특징
 
@@ -55,7 +56,7 @@
 
 ## PWA (홈 화면 앱 설치)
 
-포털(`/`)과 각 도구(`/saju-2027/`, `/money-calc/`, `/year-end-2026/`, `/biz-tools/`, `/talk-helper/`, `/holiday-2027/`, `/excel-helper/`, `/silson/`, `/tax-refund/`, `/gyeongjosa/`, `/jeonse-check/`, `/salary-tax/`, `/rental-telecom/`, `/car-tax/`, `/transit-pass/`, `/moving-day/`, `/health-insurance/`, `/sign-maker/`, `/photo-blur/`, `/emergency-numbers/`, `/image-resize/`, `/annual-leave/`, `/qr-maker/`, `/baby-checkup/`, `/baby-fever/`)는 PWA로 설치할 수 있습니다. 앱스토어 결제나 별도 빌드는 필요 없습니다.
+포털(`/`)과 각 도구(`/saju-2027/`, `/money-calc/`, `/year-end-2026/`, `/biz-tools/`, `/talk-helper/`, `/holiday-2027/`, `/excel-helper/`, `/silson/`, `/tax-refund/`, `/gyeongjosa/`, `/jeonse-check/`, `/salary-tax/`, `/rental-telecom/`, `/car-tax/`, `/transit-pass/`, `/moving-day/`, `/health-insurance/`, `/sign-maker/`, `/photo-blur/`, `/emergency-numbers/`, `/image-resize/`, `/annual-leave/`, `/qr-maker/`, `/baby-checkup/`, `/baby-fever/`, `/kitchen-guide/`)는 PWA로 설치할 수 있습니다. 앱스토어 결제나 별도 빌드는 필요 없습니다.
 
 - 매니페스트: 루트 `/manifest.webmanifest`, 각 도구 폴더의 `manifest.webmanifest`(앱별 이름·아이콘·`start_url`)
 - 서비스 워커: 루트 `/sw.js` (네트워크 우선 + 오프라인 캐시 폴백, 버전 변경 시 이전 캐시 자동 삭제)

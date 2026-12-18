@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kme17951-art.github.io/kitchen-guide/sitemap.xml
