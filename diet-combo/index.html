@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>다이어트 식단 꿀조합 1초 찾기 + 기초대사량·BMI·물 섭취량 3초 체크 | 번제로</title>
+<meta name="description" content="편의점·배달·외식·집밥 다이어트 식단 꿀조합 34개를 상황·목표·검색으로 1초에 찾고, 예상 칼로리·단백질·탄단지 밸런스·꿀팁까지 확인하세요. 성별·나이·키·몸무게·활동량만 넣으면 Mifflin-St Jeor 기초대사량(BMR)·하루 유지/감량 목표 칼로리(TDEE)·BMI(대한비만학회 23/25 기준)·하루 물 섭취량(체중×30~35mL, 500mL 생수 N병)까지 바로 계산. 회원가입 없이 무료, 100% 브라우저 처리.">
+<meta name="keywords" content="다이어트 식단, 다이어트 꿀조합, 편의점 다이어트, 편의점 다이어트 조합, CU 다이어트, GS25 다이어트, 서브웨이 다이어트, 서브웨이 로티세리 치킨, 포케 다이어트, 마라탕 다이어트, 마라탕 칼로리, 떡볶이 다이어트, 치킨 다이어트, 닭가슴살 조합, 컵누들 다이어트, 구운란, 그릭요거트 다이어트, 기초대사량 계산기, 기초대사량, BMR, Mifflin-St Jeor, TDEE, 하루 유지 칼로리, 감량 칼로리, 하루 권장 칼로리, 목표 칼로리 계산기, BMI 계산기, 체질량지수, 대한비만학회 비만 기준, 비만 전단계, 물 섭취량 계산기, 하루 물 권장량, 체중 곱하기 30, 500mL 생수 몇병, 붓기 빼는 음식, 저염 식단, 고단백 식단, 바쁜 직장인 점심, 야식 대용, 간식 대용">
+<meta name="author" content="번제로 (번거로움 ZERO)">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="copyright" content="© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="다이어트 꿀조합">
+<link rel="canonical" href="https://kme17951-art.github.io/diet-combo/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="번제로 (번거로움 ZERO)">
+<meta property="og:title" content="🥗 다이어트 식단 꿀조합 1초 찾기 + 기초대사량·BMI·물 섭취량 3초 체크 | 번제로">
+<meta property="og:description" content="편의점(CU·GS25·세븐)·배달·외식·집밥 다이어트 꿀조합 34개를 1초 검색. 닭가슴살+구운란+컵누들, 서브웨이 위트, 포케, 마라탕 다이어트 조합까지 칼로리·단백질·꿀팁 포함. 기초대사량(BMR)·하루 목표 칼로리·BMI·물 섭취량(500mL N병)도 3초 계산.">
+<meta property="og:url" content="https://kme17951-art.github.io/diet-combo/">
+<meta property="og:image" content="https://kme17951-art.github.io/diet-combo/assets/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🥗 다이어트 식단 꿀조합 1초 찾기 + 기초대사량·BMI·물 3초 체크 — 번제로">
+<meta name="twitter:description" content="편의점·배달·집밥 다이어트 꿀조합 34개 1초 검색 + 기초대사량·목표 칼로리·BMI·물 섭취량 3초 계산. 100% 브라우저 처리, 무료.">
+<meta name="twitter:image" content="https://kme17951-art.github.io/diet-combo/assets/og.png">
+
+<link rel="icon" type="image/png" sizes="64x64" href="assets/pwa/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/icon-192.png">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "🥗 다이어트 식단 꿀조합 + 기초대사량·BMI·물 섭취량 3초 체크 — 번제로",
+  "url": "https://kme17951-art.github.io/diet-combo/",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "description": "편의점(CU·GS25·세븐일레븐)·배달·외식·집밥·야식 등 상황과 체지방 감량·근육·저염·바쁜 직장인 목표로 다이어트 식단 꿀조합 34개를 1초에 검색하고, 조합별 예상 칼로리·단백질·탄수·지방 밸런스와 꿀팁을 보여주는 도구. 성별·나이·키·몸무게·활동량을 넣으면 Mifflin-St Jeor 공식으로 기초대사량(BMR), 하루 유지 칼로리(TDEE), 감량 목표 칼로리(-300~500kcal, 기초대사량 미만 절식 경고), 대한비만학회 아시아-태평양 기준 BMI(18.5/23/25), 하루 물 섭취량(체중×30~35mL, 500mL 생수병 수)을 즉시 계산한다. 입력값은 브라우저 localStorage에만 저장한다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "번제로 (번거로움 ZERO)" },
+  "featureList": [
+    "편의점·배달·외식·집밥·야식 상황 필터와 체지방 감량·근육·붓기·저염·바쁜 직장인 목표 필터, 키워드 1초 검색",
+    "다이어트 식단 꿀조합 34개: 실제 조합 메뉴와 예상 칼로리(kcal)·단백질(g)·탄수/지방 밸런스·왜 살이 덜 찌는지 꿀팁",
+    "닭가슴살 100g + 구운란 2알 + 컵누들 우동맛, 서브웨이 로티세리 치킨 위트(소금·후추·올리브오일), 포케 현미밥 반, 마라탕 다이어트 조합 등",
+    "Mifflin-St Jeor 공식으로 기초대사량(BMR)과 활동량별 하루 유지 칼로리(TDEE) 계산",
+    "감량 권장 칼로리(TDEE -300~500kcal)와 기초대사량 미만 절식 경고",
+    "대한비만학회 2022 진료지침 아시아-태평양 기준 BMI(18.5/23/25/30/35)와 정상 체중 범위",
+    "체중 × 30~35mL 하루 물 섭취량과 500mL 생수병 수 환산"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "기초대사량(BMR)이 뭐예요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "기초대사량은 아무것도 하지 않고 누워 있어도 호흡·체온 유지·심장 박동 등 생명 유지에 쓰이는 하루 최소 열량이에요. 이 도구는 건강한 성인을 대상으로 가장 널리 쓰이는 Mifflin-St Jeor 공식(남성 10×체중 + 6.25×키 − 5×나이 + 5, 여성은 마지막이 −161)으로 계산해요. 여기에 활동량 계수(거의 앉아 있음 1.2 ~ 매우 활동적 1.9)를 곱하면 하루 유지 칼로리(TDEE)가 돼요." } },
+    { "@type": "Question", "name": "기초대사량보다 적게 먹으면 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "기초대사량 미만으로 오래 먹으면 근손실, 기초대사량 저하, 요요, 여성의 생리불순, 탈모·무기력 같은 위험이 커져요. 그래서 이 계산기는 감량 목표를 하루 유지 칼로리에서 300~500kcal 뺀 범위로 잡되, 그 값이 기초대사량보다 낮아지면 기초대사량 이상으로 맞추고 '절식 경고'를 띄워요. 무리한 저칼로리 식단보다 주 0.3~0.5kg 정도의 완만한 감량이 오래 가요." } },
+    { "@type": "Question", "name": "BMI 23이 왜 과체중(비만 전단계)이에요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "세계보건기구(WHO)의 일반 기준은 25 이상을 과체중으로 보지만, 아시아-태평양 기준과 대한비만학회 비만 진료지침(2022)은 같은 BMI에서도 한국인이 비만 관련 질환 위험이 더 높다고 보고 23 이상을 과체중(비만 전단계·위험체중)으로 봐요. 18.5 미만은 저체중, 18.5~22.9는 정상, 23~24.9는 비만 전단계, 25~29.9는 1단계 비만, 30~34.9는 2단계 비만, 35 이상은 3단계 비만(고도비만)이에요." } },
+    { "@type": "Question", "name": "하루 물은 얼마나 마셔야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "건강한 성인은 보통 체중(kg) × 30~35mL를 하루 수분 필요량으로 계산해요. 70kg이면 2,100~2,450mL로 500mL 생수 약 4~5병이에요. 이는 음식으로 먹는 수분까지 포함한 총수분 기준이라, 실제로 마시는 물은 음식 수분을 뺀 만큼이면 충분해요. 다만 운동·더위·발열·수유 중에는 더 필요하고, 콩팥·심장 질환이나 부종이 있으면 수분 제한이 필요할 수 있어 의사와 상의해야 해요." } },
+    { "@type": "Question", "name": "편의점에서 살이 덜 찌는 조합은 뭐예요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "단백질(닭가슴살·구운란·그릭요거트·두유)과 채소를 기본으로 세우고, 탄수는 컵누들·고구마·삼각김밥 1개처럼 양을 정해 고르는 게 핵심이에요. 예를 들어 닭가슴살 100g + 구운란 2알 + 컵누들 우동맛은 약 360kcal에 단백질 37g, 그릭요거트 + 냉동 블루베리 + 아몬드 10알은 약 180kcal예요. 참치마요 삼각김밥, 마요 드레싱, 시럽 요거트처럼 숨은 지방·당을 뺀 것이 포인트예요." } },
+    { "@type": "Question", "name": "마라탕·떡볶이·치킨 먹고 싶을 때는 어떻게 해요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "완전히 참기보다 구성을 바꿔 보세요. 마라탕은 분모자·당면·유부·대패삼겹살을 빼고 청경채·숙주·배추·목이버섯·두부피·소고기 샤브용 위주로 담고 국물은 남기면 500kcal 안팎으로 조절할 수 있어요. 떡볶이는 떡을 절반만 먹고 튀김·순대를 빼며 삶은 계란으로 단백질을 보충하세요. 치킨은 후라이드·양념 대신 오븐·숯불구이로, 껍질과 소스는 줄이는 것이 좋아요." } },
+    { "@type": "Question", "name": "여기 나온 칼로리·단백질 숫자는 정확한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "조합 카드의 칼로리·단백질·탄수·지방은 시판 제품 공개 영양정보와 식품영양성분 자료를 바탕으로 한 1인분 '참고값'이에요. 브랜드·제품·조리법·양·소스 선택에 따라 수백 kcal까지 차이가 날 수 있으니 실제 제품 포장의 영양정보를 우선 확인하세요. 특히 편의점 신제품과 배달 음식은 양 조절이 칼로리에 가장 큰 영향을 줘요." } },
+    { "@type": "Question", "name": "하루에 몇 kcal 먹어야 감량되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "먼저 기초대사량과 하루 유지 칼로리(TDEE)를 계산한 뒤, 유지 칼로리에서 300~500kcal를 뺀 범위를 목표로 잡으세요. 500kcal를 매일 줄이면 이론적으로 주 약 0.4~0.5kg, 한 달 1.5~2kg 정도 감량할 수 있어요. 다만 목표가 기초대사량보다 낮아지면 절식이 되므로 기초대사량 이상으로 맞추는 것이 안전해요." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../" aria-label="번제로 홈">
+      <img class="brand-mark" src="../assets/logo.svg" alt="" width="30" height="30">
+      <span class="brand-text">번제로<small>번거로움 ZERO</small></span>
+    </a>
+    <nav class="topbar-nav" aria-label="이동">
+      <a href="../">도구함</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">🥗 다이어트 식단 꿀조합 · 기초대사량 3초 체크</span>
+    <h1>뭐 먹을지 고민 끝,<br><em>다이어트 꿀조합 1초</em></h1>
+    <p class="lead">편의점·배달·외식·집밥에서 <b>살이 덜 찌는 조합</b>을 상황과 목표만 눌러 <b>1초</b>에 찾아요.
+      각 조합의 <b>예상 칼로리·단백질·탄단지 밸런스·꿀팁</b>까지 한 카드에!
+      두 번째 탭에서는 성별·나이·키·몸무게·활동량만 넣으면 <b>기초대사량(BMR)·하루 목표 칼로리·BMI·하루 물 섭취량(500mL 생수 몇 병)</b>을 3초에 계산해요.</p>
+    <div class="facts" aria-label="도구 요약">
+      <span class="fact">식단 조합 <b>34개</b></span>
+      <span class="fact">편의점·배달·집밥·야식</span>
+      <span class="fact">기초대사량 <b>· TDEE · BMI</b></span>
+      <span class="fact">물 <b>500mL N병</b></span>
+      <span class="fact">로그인 <b>없음</b> · 무료</span>
+    </div>
+  </section>
+
+  <!-- 상단 건강·영양 면책 고지 -->
+  <aside class="alert-med" aria-label="건강·영양 면책 고지">
+    <b class="al-title">⚠️ 꼭 먼저 읽어 주세요 — 일반 참고용이에요</b>
+    <p>이 도구의 칼로리·영양소·기초대사량·BMI·물 섭취량은 공개 자료를 바탕으로 한 <b>일반적인 참고값</b>이에요. 진단·치료·영양 처방을 대신하지 않아요.
+      <b>지병(당뇨·신장·심장 질환 등)이 있거나 임신·수유 중, 섭식장애 병력이 있거나 성장기(18세 미만)라면 의사·임상영양사와 먼저 상의</b>하세요.
+      BMI가 25 이상이거나 체중이 급격히 빠지면 병원 상담을 권해요.</p>
+    <p class="al-note">식단 카드의 수치는 1인분 기준 <b>참고값</b>이라 브랜드·제품·양에 따라 달라요. 실제 제품 포장의 영양정보를 우선 확인하세요.</p>
+  </aside>
+
+  <nav class="tabs" role="tablist" aria-label="다이어트 도구 선택">
+    <button type="button" class="tab-btn" role="tab" id="tab-combo" aria-selected="true" aria-controls="panel-combo" data-tab="combo"><span class="tab-main">🍱 식단 꿀조합 1초 찾기</span><small>편의점 · 배달/외식 · 집밥</small></button>
+    <button type="button" class="tab-btn" role="tab" id="tab-calc" aria-selected="false" aria-controls="panel-calc" data-tab="calc" tabindex="-1"><span class="tab-main">⚖️ 기초대사량·BMI·물 계산</span><small>하루 목표 칼로리까지</small></button>
+  </nav>
+
+  <!-- =====================================================================
+       TAB 1 — 다이어트 식단 꿀조합 1초 찾기
+       ===================================================================== -->
+  <div id="panel-combo" role="tabpanel" aria-labelledby="tab-combo">
+
+    <section class="card step" aria-labelledby="c1-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="c1-title">어디서 먹는지·목표만 골라 주세요</h2>
+          <p class="step-sub">상황과 목표를 누르면 <b>꿀조합 카드가 바로 바뀌어요</b>. 메뉴나 재료 이름을 검색해도 돼요.</p>
+        </div>
+      </div>
+
+      <span class="filter-label" id="sit-label">어디서 먹나요?</span>
+      <div class="chip-row" id="sit-chips" role="group" aria-labelledby="sit-label"></div>
+
+      <span class="filter-label" id="goal-label">어떤 목표예요?</span>
+      <div class="chip-row" id="goal-chips" role="group" aria-labelledby="goal-label"></div>
+
+      <div class="search-wrap">
+        <label class="search-label" for="combo-q">메뉴·재료 1초 검색</label>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input type="search" id="combo-q" placeholder="예: 닭가슴살, 서브웨이, 마라탕, 포케, 떡볶이" autocomplete="off" enterkeyhint="search" aria-describedby="combo-summary">
+          <button type="button" class="search-clear" id="search-clear" aria-label="검색어 지우기" hidden>✕</button>
+        </div>
+        <div class="chip-row" aria-label="자주 찾는 키워드">
+          <button type="button" class="chip chip-quick" data-q="닭가슴살">🍗 닭가슴살</button>
+          <button type="button" class="chip chip-quick" data-q="서브웨이">🥪 서브웨이</button>
+          <button type="button" class="chip chip-quick" data-q="마라탕">🌶️ 마라탕</button>
+          <button type="button" class="chip chip-quick" data-q="포케">🍱 포케</button>
+          <button type="button" class="chip chip-quick" data-q="그릭요거트">🫐 그릭요거트</button>
+          <button type="button" class="chip chip-quick" data-q="컵누들">🍜 컵누들</button>
+          <button type="button" class="chip chip-quick" data-q="떡볶이">🍢 떡볶이</button>
+          <button type="button" class="chip chip-quick" data-q="치킨">🍗 치킨</button>
+          <button type="button" class="chip chip-quick" data-q="고구마">🍠 고구마</button>
+          <button type="button" class="chip chip-quick" data-q="야식">🌙 야식</button>
+        </div>
+      </div>
+
+      <p class="summary" id="combo-summary" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="c2-title">
+      <h2 class="sec-h2" id="c2-title">🍱 상황·목표에 맞는 다이어트 꿀조합</h2>
+      <p class="step-sub">칼로리·단백질·탄수·지방은 일반적인 1인분 기준 <b>참고값</b>이에요. 소스·양에 따라 달라질 수 있어요.</p>
+      <div class="combo-grid" id="combo-grid" aria-live="polite"></div>
+      <div class="empty" id="combo-empty" hidden>
+        <b>조건에 맞는 조합이 없어요</b>
+        검색어를 줄이거나 필터를 초기화해 보세요.
+        <div class="chip-row"><button type="button" class="chip chip-quick" id="empty-reset">필터 초기화</button></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       TAB 2 — 기초대사량·하루 목표 칼로리·BMI·물 섭취량 3초 계산기
+       ===================================================================== -->
+  <div id="panel-calc" role="tabpanel" aria-labelledby="tab-calc" hidden>
+
+    <section class="card step" aria-labelledby="k1-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="k1-title">내 몸 정보를 넣어 주세요</h2>
+          <p class="step-sub">값을 바꾸면 <b>기초대사량·목표 칼로리·BMI·물 섭취량</b>이 바로 다시 계산돼요.</p>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <div class="field-box">
+          <label id="gender-label">성별</label>
+          <div class="seg" role="group" aria-labelledby="gender-label">
+            <button type="button" class="seg-btn" data-gender="male" aria-pressed="true">👨 남성</button>
+            <button type="button" class="seg-btn" data-gender="female" aria-pressed="false">👩 여성</button>
+          </div>
+        </div>
+
+        <div class="field-box">
+          <label for="age">나이<span>만 나이</span></label>
+          <div class="inp-wrap">
+            <input type="number" id="age" inputmode="numeric" min="15" max="100" step="1" value="30" placeholder="30">
+            <span class="unit">세</span>
+          </div>
+        </div>
+
+        <div class="field-box">
+          <label for="height">키<span>cm</span></label>
+          <div class="inp-wrap">
+            <input type="number" id="height" inputmode="decimal" min="120" max="230" step="0.1" value="175" placeholder="175">
+            <span class="unit">cm</span>
+          </div>
+        </div>
+
+        <div class="field-box">
+          <label for="weight">몸무게<span>kg</span></label>
+          <div class="inp-wrap">
+            <input type="number" id="weight" inputmode="decimal" min="30" max="250" step="0.1" value="70" placeholder="70">
+            <span class="unit">kg</span>
+          </div>
+        </div>
+
+        <div class="field-box field-full">
+          <label for="activity">활동량<span>하루 평균</span></label>
+          <select class="sel" id="activity">
+            <option value="sedentary">🪑 거의 앉아 있음 (사무직·운동 거의 X) · ×1.2</option>
+            <option value="light">🚶 가벼운 활동 (주 1~3회 운동·가벼운 걷기) · ×1.375</option>
+            <option value="moderate">🏃 보통 활동 (주 3~5회 운동) · ×1.55</option>
+            <option value="active">🏋️ 활발한 활동 (주 6~7회 운동) · ×1.725</option>
+            <option value="very">💪 매우 활동적 (육체노동·하루 2회 운동) · ×1.9</option>
+          </select>
+          <p class="activity-note">활동량이 헷갈리면 <b>가장 보수적인(적게 움직이는) 쪽</b>으로 고르세요. 실제 소비량이 과대평가되지 않아요.</p>
+        </div>
+      </div>
+
+      <p class="example-note">예시 값(남성·30세·175cm·70kg·보통 활동)이 채워져 있어요. 내 정보로 바꿔 보세요. <button type="button" id="example-fill">예시 값으로 되돌리기</button></p>
+    </section>
+
+    <section class="card" aria-labelledby="k2-title">
+      <h2 class="sec-h2" id="k2-title">⚖️ 3초 계산 결과</h2>
+      <p class="calc-hint" id="calc-hint" hidden></p>
+
+      <div class="result-box" id="calc-result">
+        <div class="result-head">
+          <span class="result-label">나의 하루 칼로리 · BMI · 물 섭취량</span>
+          <button type="button" class="copy-btn" id="copy-result">📋 결과 복사</button>
+        </div>
+
+        <div class="big-grid">
+          <div class="big-item">
+            <span class="k">기초대사량 · BMR</span>
+            <div class="v"><span id="r-bmr">1,649</span><small>kcal</small></div>
+            <p>아무것도 안 하고 누워 있어도 쓰는 하루 최소 열량</p>
+          </div>
+          <div class="big-item">
+            <span class="k">하루 유지 칼로리 · TDEE</span>
+            <div class="v"><span id="r-tdee">2,556</span><small>kcal</small></div>
+            <p>지금 몸무게를 유지하는 하루 소비량 (BMR × 활동량)</p>
+          </div>
+          <div class="big-item b-goal">
+            <span class="k">감량 목표 칼로리</span>
+            <div class="v"><span id="r-goal">2,056~2,256</span><small>kcal</small></div>
+            <p id="r-goal-note">TDEE −300~500kcal · 기초대사량 이상 유지.</p>
+          </div>
+        </div>
+
+        <div class="warn-box" id="r-warn" hidden></div>
+        <p class="result-note" id="r-pace"></p>
+
+        <div class="sub-grid">
+          <div class="sub-item">
+            <span class="k">BMI · 체질량지수</span>
+            <div class="v-row">
+              <span class="v"><span id="r-bmi">22.9</span><small>kg/m²</small></span>
+              <span class="bmi-badge bb-normal" id="r-bmi-badge">정상</span>
+            </div>
+            <div class="bmi-gauge">
+              <div class="bmi-bar" role="img" aria-label="BMI 구간: 저체중 18.5 미만, 정상 18.5~22.9, 비만 전단계 23~24.9, 비만 25 이상">
+                <span class="bg-under"></span><span class="bg-normal"></span><span class="bg-pre"></span><span class="bg-obese"></span>
+                <span class="bmi-marker" id="bmi-marker" style="left:31.6%"></span>
+              </div>
+              <div class="bmi-ticks" aria-hidden="true">
+                <span style="left:14%">18.5</span>
+                <span style="left:32%">23</span>
+                <span style="left:40%">25</span>
+                <span style="left:60%">30</span>
+                <span style="left:80%">35</span>
+              </div>
+              <div class="bmi-legend" aria-hidden="true">
+                <span><i class="lg-under"></i>저체중</span>
+                <span><i class="lg-normal"></i>정상</span>
+                <span><i class="lg-pre"></i>비만 전단계</span>
+                <span><i class="lg-obese"></i>비만(1·2·3단계)</span>
+              </div>
+            </div>
+            <p class="sub-note" id="r-bmi-note"></p>
+          </div>
+
+          <div class="sub-item">
+            <span class="k">하루 물 섭취량 · 체중 × 30~35mL</span>
+            <div class="v-row"><span class="v"><span id="r-water">2,100~2,450</span><small>mL</small></span></div>
+            <p class="sub-note">500mL 생수 <b id="r-bottles">5병</b> <span style="color:var(--muted); font-weight:600">(정확히는 <span id="r-bottles-range">4.2~4.9병</span>)</span></p>
+            <div class="water-bottles" id="water-bottles" aria-hidden="true"></div>
+            <p class="hint">음식으로 먹는 수분을 포함한 총수분 기준이에요. 운동·더위엔 더 마시고, 콩팥·심장 질환이나 부종이 있으면 의사와 상의하세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FAQ -->
+  <section class="faq-section" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+
+    <details class="faq"><summary>기초대사량(BMR)이 뭐예요?</summary>
+      <p>기초대사량은 아무것도 하지 않고 누워 있어도 <b>호흡·체온 유지·심장 박동</b> 등 생명 유지에 쓰이는 하루 최소 열량이에요. 이 도구는 건강한 성인에게 가장 널리 쓰이는 <b>Mifflin-St Jeor 공식</b>(남성 10×체중 + 6.25×키 − 5×나이 + 5, 여성은 마지막이 −161)으로 계산해요. 여기에 <b>활동량 계수</b>(거의 앉아 있음 1.2 ~ 매우 활동적 1.9)를 곱하면 하루 유지 칼로리(TDEE)가 돼요.</p>
+    </details>
+
+    <details class="faq"><summary>기초대사량보다 적게 먹으면 어떻게 되나요?</summary>
+      <p>기초대사량 미만으로 오래 먹으면 <b>근손실, 기초대사량 저하, 요요, 여성의 생리불순, 탈모·무기력</b> 같은 위험이 커져요. 그래서 이 계산기는 감량 목표를 하루 유지 칼로리에서 300~500kcal 뺀 범위로 잡되, 그 값이 기초대사량보다 낮아지면 <b>기초대사량 이상으로 맞추고 ‘절식 경고’</b>를 띄워요. 무리한 저칼로리 식단보다 주 0.3~0.5kg 정도의 완만한 감량이 오래 가요.</p>
+    </details>
+
+    <details class="faq"><summary>BMI 23이 왜 과체중(비만 전단계)이에요?</summary>
+      <p>세계보건기구(WHO)의 일반 기준은 25 이상을 과체중으로 보지만, <b>아시아-태평양 기준과 대한비만학회 비만 진료지침(2022)</b>은 같은 BMI에서도 한국인의 비만 관련 질환 위험이 더 높다고 보고 <b>23 이상을 과체중(비만 전단계·위험체중)</b>으로 봐요. 18.5 미만은 저체중, 18.5~22.9는 정상, 23~24.9는 비만 전단계, 25~29.9는 1단계 비만, 30~34.9는 2단계 비만, 35 이상은 3단계 비만(고도비만)이에요.</p>
+    </details>
+
+    <details class="faq"><summary>하루 물은 얼마나 마셔야 하나요?</summary>
+      <p>건강한 성인은 보통 <b>체중(kg) × 30~35mL</b>를 하루 수분 필요량으로 계산해요. 70kg이면 2,100~2,450mL로 500mL 생수 <b>약 4~5병</b>이에요. 이는 음식으로 먹는 수분까지 포함한 총수분 기준이라, 실제로 마시는 물은 음식 수분을 뺀 만큼이면 충분해요. 다만 운동·더위·발열·수유 중에는 더 필요하고, <b>콩팥·심장 질환이나 부종</b>이 있으면 수분 제한이 필요할 수 있어 의사와 상의해야 해요.</p>
+    </details>
+
+    <details class="faq"><summary>편의점에서 살이 덜 찌는 조합은 뭐예요?</summary>
+      <p><b>단백질(닭가슴살·구운란·그릭요거트·두유)과 채소</b>를 기본으로 세우고, 탄수는 컵누들·고구마·삼각김밥 1개처럼 양을 정해 고르는 게 핵심이에요. 예를 들어 닭가슴살 100g + 구운란 2알 + 컵누들 우동맛은 약 360kcal에 단백질 37g, 그릭요거트 + 냉동 블루베리 + 아몬드 10알은 약 180kcal예요. 참치마요 삼각김밥, 마요 드레싱, 시럽 요거트처럼 <b>숨은 지방·당</b>을 빼는 것이 포인트예요.</p>
+    </details>
+
+    <details class="faq"><summary>마라탕·떡볶이·치킨 먹고 싶을 때는 어떻게 해요?</summary>
+      <p>완전히 참기보다 <b>구성을 바꿔</b> 보세요. 마라탕은 분모자·당면·유부·대패삼겹살을 빼고 <b>청경채·숙주·배추·목이버섯·두부피·소고기 샤브용</b> 위주로 담고 국물은 남기면 500kcal 안팎으로 조절할 수 있어요. 떡볶이는 떡을 절반만 먹고 튀김·순대를 빼며 삶은 계란으로 단백질을 보충하세요. 치킨은 후라이드·양념 대신 <b>오븐·숯불구이</b>로, 껍질과 소스는 줄이는 것이 좋아요.</p>
+    </details>
+
+    <details class="faq"><summary>여기 나온 칼로리·단백질 숫자는 정확한가요?</summary>
+      <p>조합 카드의 칼로리·단백질·탄수·지방은 시판 제품 공개 영양정보와 식품영양성분 자료를 바탕으로 한 1인분 <b>참고값</b>이에요. 브랜드·제품·조리법·양·소스 선택에 따라 수백 kcal까지 차이가 날 수 있으니 <b>실제 제품 포장의 영양정보를 우선</b> 확인하세요. 특히 편의점 신제품과 배달 음식은 양 조절이 칼로리에 가장 큰 영향을 줘요.</p>
+    </details>
+
+    <details class="faq"><summary>하루에 몇 kcal 먹어야 감량되나요?</summary>
+      <p>먼저 기초대사량과 하루 유지 칼로리(TDEE)를 계산한 뒤, 유지 칼로리에서 <b>300~500kcal를 뺀 범위</b>를 목표로 잡으세요. 500kcal를 매일 줄이면 이론적으로 주 약 0.4~0.5kg, 한 달 1.5~2kg 정도 감량할 수 있어요. 다만 목표가 기초대사량보다 낮아지면 절식이 되므로 <b>기초대사량 이상으로 맞추는 것</b>이 안전해요.</p>
+    </details>
+  </section>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">이 도구는 이렇게 계산해요</h2>
+    <p><b>기초대사량(BMR)</b> — Mifflin-St Jeor 공식(1990). 남성 <b>10×체중(kg) + 6.25×키(cm) − 5×나이 + 5</b>, 여성 <b>10×체중 + 6.25×키 − 5×나이 − 161</b>. 성인 기준 추정식이라 근육량·체성분·질환에 따라 실제와 차이가 날 수 있어요.</p>
+    <p><b>하루 유지 칼로리(TDEE)</b> — BMR × 활동량 계수. 거의 앉아 있음 1.2 · 가벼운 활동 1.375 · 보통 활동 1.55 · 활발한 활동 1.725 · 매우 활동적 1.9 (통용되는 관례값).</p>
+    <p><b>감량 목표 칼로리</b> — TDEE −300~500kcal. 계산 결과가 기초대사량보다 낮아지면 <b>기초대사량 미만 절식 경고</b>를 띄우고 기초대사량 이상으로 보정해요. 하루 500kcal 적자 ≈ 주 0.45kg(지방 1kg ≈ 7,700kcal) 감량 페이스.</p>
+    <p><b>BMI</b> — 체중(kg) ÷ 키(m)². 대한비만학회 <b>비만 진료지침 2022</b>(아시아-태평양 기준): 18.5 미만 저체중 · 18.5~22.9 정상 · 23~24.9 비만 전단계(과체중·위험체중) · 25~29.9 1단계 비만 · 30~34.9 2단계 비만 · 35 이상 3단계 비만(고도비만). 정상 체중 범위는 BMI 18.5~22.9에 해당하는 체중이에요.</p>
+    <p><b>하루 물 섭취량</b> — 체중(kg) × 30~35mL. 500mL 생수병 수로 환산했어요. 질병관리청은 일반적으로 <b>체중 × 30mL</b>의 수분 섭취를 권장하고, 세계보건기구(WHO)·식약처 안내는 <b>체중 × 30~33mL</b> 기준을 소개해요. 음식으로 먹는 수분을 포함한 총수분 기준이에요.</p>
+    <p><b>식단 조합</b> — 편의점(CU·GS25·세븐일레븐)·배달·외식·집밥·야식 대용 조합 34개. 칼로리·단백질·탄수·지방은 각 제품의 공개 영양정보와 식품영양성분 DB를 참고한 1인분 기준 참고값이며, 탄단지 비율(%)은 탄수·단백질 4kcal/g, 지방 9kcal/g으로 환산했어요.</p>
+    <p><b>저장</b> — 마지막으로 고른 상황·목표와 입력한 성별·나이·키·몸무게·활동량은 이 기기 브라우저에만 저장돼요(서버 전송 0).</p>
+    <p class="source">참고 자료: Mifflin MD, St Jeor ST, et al. 「A new predictive equation for resting energy expenditure in healthy individuals」 (Am J Clin Nutr 1990;51:241-7) · 대한비만학회 「비만 진료지침 2022」 8판 · 질병관리청 국가건강정보포털 「탈수」 (2024, 체중×30mL) · 세계보건기구(WHO)·식품의약품안전처 「건강한 물 마시기」 (체중×30~33mL) · 보건복지부·한국영양학회 「2020 한국인 영양소 섭취기준」 · 식품의약품안전처 식품영양성분 DB 및 각 브랜드 공개 영양정보(서브웨이 등) · 대한신장학회. 기준 확인일 2026년 12월 18일.</p>
+  </section>
+
+  <section class="disclaimer" aria-labelledby="dis-title">
+    <h2 id="dis-title">꼭 확인해 주세요</h2>
+    <ul>
+      <li>이 도구의 계산과 식단 조합은 <b>일반 참고용</b>이에요. 진단·치료·영양 처방을 대신하지 않아요.</li>
+      <li><b>당뇨·고혈압·신장·심장 질환, 임신·수유, 섭식장애 병력, 18세 미만</b>이라면 식단을 바꾸기 전에 의사·임상영양사와 상의하세요.</li>
+      <li><b>기초대사량 미만의 절식은 금지</b>하세요. 어지러움·심한 피로·생리 불순·탈모가 오면 섭취를 늘리고 병원에 가세요.</li>
+      <li>식단 카드의 칼로리·영양소는 <b>1인분 참고값</b>이에요. 실제 제품 포장의 영양정보와 양을 우선 확인하세요.</li>
+      <li>물 섭취량은 음식 수분을 포함한 총수분 기준이에요. <b>콩팥·심장 질환·부종</b>이 있으면 수분 제한이 필요할 수 있어 의사와 상의하세요.</li>
+      <li>입력한 성별·나이·키·몸무게는 <b>서버로 전송되지 않고</b> 이 브라우저에만 저장돼요. <a href="privacy.html">개인정보처리방침</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">번제로 홈</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="../#life">생활·운세 도구</a>
+    </div>
+    <p class="contact"><b>광고·제휴·오류 문의</b> — <a href="mailto:nixt04@naver.com?subject=%5B%EB%AC%B4%EB%A3%8C%20%EB%8F%84%EA%B5%AC%ED%95%A8%5D%20%EB%8B%A4%EC%9D%B4%EC%96%B4%ED%8A%B8%20%EC%8B%9D%EB%8B%A8%20%EC%A1%B0%ED%95%A9%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></p>
+    <p class="copy">© 2026 번제로 (번거로움 ZERO) — 귀찮은 건 다 대신! 사주까지! · 이 도구는 공개된 영양·의학 자료를 참고한 일반 안내이며, 실제 진단·식이는 의료진 안내를 따릅니다.</p>
+    <p class="copy">© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/combos.js"></script>
+<script src="js/app.js"></script>
+<script src="../assets/pwa/register-sw.js"></script>
+
+<!-- 방문 통계: GoatCounter — 쿠키 없이 방문 경로만 집계합니다 (개인정보처리방침 3항 참고) -->
+<script>window.goatcounter={path:function(p){return String(p).split('?')[0];}};</script>
+<script data-goatcounter="https://kme17951.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="/assets/analytics.js"></script>
+</body>
+</html>
