@@ -59,8 +59,18 @@
     },
     {
       "@type": "Question",
+      "name": "소정근로시간에 점심시간과 연장근로를 포함하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "포함하지 않습니다. 소정근로시간은 근로계약서에 정한 1주일의 약속 근무시간으로, 점심·휴게시간과 연장·야간·휴일 초과근무는 제외합니다. 예를 들어 오전 9시부터 오후 6시까지 근무하고 점심·휴게 1시간을 주면 하루 8시간이며, 주 5일이면 40시간입니다. 연장근무를 더 했더라도 약속된 기본 근무시간만 입력합니다. 4주 평균 1주 소정근로시간이 15시간 미만이면 주휴수당·퇴직금 지급 대상에서 빠질 수 있습니다." }
+    },
+    {
+      "@type": "Question",
       "name": "퇴직금은 1년 미만 근무면 받을 수 없나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "계속근로기간이 1년 미만이면 법정 퇴직금 지급 대상이 아닙니다. 1년 이상 근무하고 4주 평균 1주 소정근로시간이 15시간 이상이어야 합니다. 다만 취업규칙이나 근로계약에서 별도로 정한 경우에는 그 기준을 따릅니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "원리금균등과 원금균등 상환은 무엇이 다른가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "원리금균등분할상환은 매달 내는 원금과 이자의 합계가 같은 방식이고, 원금균등분할상환은 매달 갚는 원금이 같아 이자가 줄어들면서 납입액도 줄어드는 방식입니다. 같은 금리·기간이면 원금균등의 총 이자가 더 적지만 첫 달 부담이 가장 큽니다. 만기일시상환은 매달 이자만 내다가 만기에 원금을 한 번에 갚는 방식으로 월 부담은 가장 낮고 총 이자는 가장 많습니다." }
     },
     {
       "@type": "Question",
@@ -129,15 +139,26 @@
 
     <div class="grid">
       <label class="field">
-        <span>시급 (원)</span>
+        <span>시급 (원 · 세전, 1시간당)</span>
         <input id="pay-wage" type="number" inputmode="numeric" min="0" step="10" value="10320">
-        <small>2026년 최저임금 10,320원 / 2027년 10,700원</small>
+        <small>1시간 일해서 받는 돈(세금 떼기 전) · 2026년 최저임금 10,320원 / 2027년 10,700원</small>
       </label>
       <label class="field">
-        <span>1주 소정근로시간 (시간)</span>
+        <span>1주 소정근로시간 <span class="paren">(점심·휴게시간 빼고)</span></span>
         <input id="pay-hours" type="number" inputmode="decimal" min="0" step="0.5" value="20">
-        <small>휴게시간을 뺀 실제 일하는 시간</small>
+        <small>근로계약서에 적힌 1주 약속 근무시간 · 휴게시간 제외</small>
       </label>
+
+      <div class="helpbox">
+        <p class="h">용어 쉬운 설명 — 1주 소정근로시간 · 주휴수당</p>
+        <ul>
+          <li><b>1주 소정근로시간</b> — 근로계약서에 적힌 <b>1주일 동안 실제 일하기로 약속한 시간</b>입니다. 더 일한 시간이 아니라 약속한 기본 근무시간입니다.</li>
+          <li><b>점심·쉬는 시간은 꼭 빼세요</b> — 오전 9시~오후 6시 근무라도 점심·휴게 1시간을 빼면 <b>하루 8시간 × 5일 = 40시간</b>입니다.</li>
+          <li><b>연장·야간·휴일 초과근무는 빼세요</b> — 약속된 기본 근무시간만 입력합니다(주 40시간을 넘는 시간은 주휴수당 산정에서 제외).</li>
+          <li><b>주휴수당</b> — 1주에 15시간 이상 일하고 <b>약속한 근무일을 모두 채우면</b>(개근) 쉬는 주휴일 하루치 임금을 <b>추가로</b> 받는 돈입니다(근로기준법 제55조). 시급만 받는 아르바이트도 조건을 채우면 받을 수 있습니다.</li>
+          <li><b>주 15시간 미만이면</b> — 예를 들어 1주 14시간이면 주휴수당이 나오지 않습니다(4주 평균 기준).</li>
+        </ul>
+      </div>
     </div>
 
     <div class="result" id="pay-result"></div>
@@ -181,33 +202,46 @@
 
     <div class="grid">
       <label class="field">
-        <span>입사일</span>
+        <span>입사일 <span class="paren">(첫 근무일)</span></span>
         <input id="sev-start" type="date" value="2023-01-01">
       </label>
       <label class="field">
-        <span>퇴사일</span>
+        <span>퇴사일 <span class="paren">(마지막 근무일)</span></span>
         <input id="sev-end" type="date" value="2025-12-31">
+        <small>이 두 날짜로 재직일수(입사일~퇴사일 총 일수)를 구합니다</small>
       </label>
       <label class="field">
-        <span>최근 3개월 급여 총액 (원)</span>
+        <span>최근 3개월 급여 총액 (원 · 세전)</span>
         <input id="sev-wage" type="number" inputmode="numeric" min="0" step="10000" value="9000000">
-        <small>세전 기본급 + 각종 수당의 3개월 합계</small>
+        <small>실수령액이 아니라 세전 금액 · 기본급+각종 수당의 3개월 합계(상여금은 아래 칸)</small>
       </label>
       <label class="field">
-        <span>연간 상여금 총액 (원, 선택)</span>
+        <span>연간 상여금 총액 (원, 선택 · 1년 합계)</span>
         <input id="sev-bonus" type="number" inputmode="numeric" min="0" step="10000" value="0">
-        <small>3개월분(×3/12)만 평균임금에 반영</small>
+        <small>1년 동안 받은 상여금 전액 · 3개월분(×3/12)만 평균임금에 반영</small>
       </label>
       <label class="field">
-        <span>연간 연차수당 (원, 선택)</span>
+        <span>연간 연차수당 (원, 선택 · 1년 합계)</span>
         <input id="sev-leave" type="number" inputmode="numeric" min="0" step="10000" value="0">
-        <small>미사용 연차수당 3개월분 반영</small>
+        <small>쓰지 못한 연차를 돈으로 받은 금액 · 3개월분(×3/12)만 반영</small>
       </label>
       <label class="field">
-        <span>1주 소정근로시간</span>
+        <span>1주 소정근로시간 <span class="paren">(점심·휴게시간 빼고)</span></span>
         <input id="sev-weekly" type="number" inputmode="decimal" min="0" step="1" value="40">
-        <small>4주 평균 15시간 미만이면 지급 대상 아님</small>
+        <small>근로계약서에 적힌 1주 약속 근무시간 · 4주 평균 15시간 미만이면 지급 대상 아님</small>
       </label>
+
+      <div class="helpbox">
+        <p class="h">1주 소정근로시간이란? — 무엇을 적는 칸인가요</p>
+        <ul>
+          <li><b>뜻</b> — 근로계약서에 적힌 <b>1주일 동안 실제 일하기로 약속한 시간</b>입니다. 실제로 더 일한 시간이 아니라 회사와 약속한 기본 근무시간을 적습니다.</li>
+          <li><b>점심·쉬는 시간은 반드시 빼세요</b> — 오전 9시~오후 6시 근무라도 점심·휴게 1시간을 빼면 <b>하루 8시간 × 5일 = 40시간</b>입니다. 점심시간까지 넣어 45시간으로 적으면 실제보다 많은 시간이 됩니다.</li>
+          <li><b>연장·야간·휴일 초과근무는 빼세요</b> — 주 40시간 계약에 연장근무 5시간을 더 했어도 <b>40시간</b>으로 입력합니다.</li>
+          <li><b>주 15시간 미만이면</b> — 4주 평균 1주 소정근로시간이 15시간 미만(예: 1주 14시간)이면 퇴직금·주휴수당 지급 대상에서 빠질 수 있습니다. 그렇게 입력하면 결과에 ‘지급 대상 아님’ 안내가 나옵니다.</li>
+          <li><b>재직일수</b> — 입사일부터 퇴사일까지의 <b>총 일수</b>입니다(입사일·퇴사일 모두 포함). 퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)로 계산합니다.</li>
+        </ul>
+        <p class="note">퇴직금 금액 자체는 위의 <b>최근 3개월 급여</b>로 계산됩니다. 이 칸은 <b>받을 자격이 되는지</b>(계속근로 1년 이상 + 4주 평균 1주 15시간 이상)를 판단하는 데 쓰입니다.</p>
+      </div>
     </div>
 
     <div class="result" id="sev-result"></div>
@@ -261,30 +295,44 @@
         <input id="ben-date" type="date" value="2026-12-31">
       </label>
       <label class="field">
-        <span>이직일 현재 만 나이</span>
+        <span>이직일 현재 만 나이 <span class="paren">(주민번호 기준 실제 나이)</span></span>
         <input id="ben-age" type="number" inputmode="numeric" min="15" max="99" step="1" value="35">
+        <small>50세 이상이면 받을 수 있는 일수(소정급여일수)가 늘어납니다</small>
       </label>
       <label class="field">
-        <span>고용보험 가입기간 (개월)</span>
+        <span>고용보험 가입기간 (개월 · 피보험기간)</span>
         <input id="ben-months" type="number" inputmode="numeric" min="0" step="1" value="36">
-        <small>이전 직장 합산 가능(3년 내)</small>
+        <small>고용보험료를 내고 일한 총 기간 · 1년=12, 3년=36 · 이전 직장 합산 가능(3년 내)</small>
       </label>
       <label class="field">
-        <span>이직 전 3개월 임금 총액 (원)</span>
+        <span>이직 전 3개월 임금 총액 (원 · 세전)</span>
         <input id="ben-wage" type="number" inputmode="numeric" min="0" step="10000" value="9000000">
+        <small>실수령액 아님 · 이 금액으로 하루치 평균임금(기초일액)을 냅니다</small>
       </label>
       <label class="field">
-        <span>연간 상여금 (원, 선택)</span>
+        <span>연간 상여금 (원, 선택 · 없으면 0)</span>
         <input id="ben-bonus" type="number" inputmode="numeric" min="0" step="10000" value="0">
+        <small>1년간 받은 상여금 전액 · 3개월분만 반영</small>
       </label>
       <label class="field">
-        <span>1일 소정근로시간</span>
+        <span>1일 소정근로시간 <span class="paren">(점심·휴게 빼고 하루 근무시간)</span></span>
         <input id="ben-hours" type="number" inputmode="decimal" min="1" max="8" step="0.5" value="8">
-        <small>하한액은 근로시간에 비례</small>
+        <small>보통 8시간 · 하한액은 근로시간에 비례(8시간 미만이면 하한액도 줄어듦)</small>
       </label>
     </div>
     <div class="checks">
       <label><input type="checkbox" id="ben-disabled"> 장애인(연령과 무관하게 50세 이상 기준 적용)</label>
+    </div>
+
+    <div class="helpbox">
+      <p class="h">어려운 용어 쉬운 설명</p>
+      <ul>
+        <li><b>피보험기간</b> — 고용보험료를 내고 일한 기간입니다. 4대보험에 가입한 직장에서 일한 햇수·개월 수를 적습니다(예: 3년 근무 = 36개월).</li>
+        <li><b>피보험단위기간 180일</b> — 이직 전 <b>18개월</b> 안에서 <b>임금을 받은 날(유급일)</b>을 합쳐 180일 이상이어야 한다는 조건입니다. 주 5일 근무라면 대략 8개월 정도면 채워집니다.</li>
+        <li><b>평균임금·기초일액</b> — 이직 전 3개월 동안 받은 <b>세전</b> 급여를 그 기간 총일수로 나눈 <b>하루치 평균 월급</b>입니다. 여기에 60%를 곱해 1일 구직급여를 냅니다.</li>
+        <li><b>상한액·하한액</b> — 하루에 받을 수 있는 최대·최소 금액입니다. 2026년은 상한 68,100원·하한 66,048원이라 대부분 하한액 구간에 해당합니다.</li>
+        <li><b>소정급여일수</b> — 실업급여를 받을 수 있는 <b>총 일수</b>입니다. 나이와 가입기간으로 정해지며(예: 35세·3년 근무 → 180일), 이 일수만큼만 지급되고 남은 일수는 사라집니다.</li>
+      </ul>
     </div>
 
     <div class="result" id="ben-result"></div>
@@ -341,35 +389,49 @@
 
     <div class="grid">
       <label class="field">
-        <span>대출금액 (원)</span>
+        <span>대출금액 (원 · 빌린 원금)</span>
         <input id="loan-amount" type="number" inputmode="numeric" min="0" step="1000000" value="10000000">
+        <small>이자·수수료를 뺀, 실제로 빌린 돈</small>
       </label>
       <label class="field">
-        <span>연 금리 (%)</span>
+        <span>연 금리 (%, 1년 기준)</span>
         <input id="loan-rate" type="number" inputmode="decimal" min="0" step="0.01" value="6">
+        <small>예: 6% = 100만원을 1년 빌리면 이자 6만원 · 변동금리는 오를 수 있음</small>
       </label>
       <label class="field">
-        <span>대출기간 (개월)</span>
+        <span>대출기간 (개월 · 갚는 전체 기간)</span>
         <input id="loan-months" type="number" inputmode="numeric" min="1" step="1" value="12">
         <small>1년=12 · 3년=36 · 5년=60 · 30년=360</small>
       </label>
       <label class="field">
-        <span>상환방식</span>
+        <span>상환방식 <span class="paren">(원금·이자를 갚는 방법)</span></span>
         <select id="loan-method">
-          <option value="equalPayment">원리금균등분할상환</option>
-          <option value="equalPrincipal">원금균등분할상환</option>
-          <option value="bullet">만기일시상환</option>
+          <option value="equalPayment">원리금균등분할상환 (매달 같은 금액)</option>
+          <option value="equalPrincipal">원금균등분할상환 (매달 같은 원금)</option>
+          <option value="bullet">만기일시상환 (이자만 내다 만기에 원금)</option>
         </select>
+        <small>매달 내는 돈이 일정한 게 편하면 원리금균등, 총 이자를 줄이려면 원금균등</small>
       </label>
       <label class="field">
-        <span>거치기간 (개월, 선택)</span>
+        <span>거치기간 (개월, 선택 · 원금 없이 이자만)</span>
         <input id="loan-grace" type="number" inputmode="numeric" min="0" step="1" value="0">
-        <small>이자만 내다가 만기 후 원금 상환</small>
+        <small>0이면 거치 없음 · 예: 6이면 앞 6개월은 이자만 냅니다</small>
       </label>
       <label class="field">
-        <span>중도상환·인지세 등 부대비용</span>
+        <span>중도상환·인지세 등 부대비용 <span class="paren">(이 계산기에는 미포함)</span></span>
         <span style="font-size:13px;color:var(--muted)">계산에 포함하지 않습니다</span>
       </label>
+
+      <div class="helpbox">
+        <p class="h">상환방식 3가지 — 이렇게 다릅니다</p>
+        <ul>
+          <li><b>원리금균등분할상환</b> — 매달 내는 <b>원금 + 이자 합계가 똑같은</b> 방식입니다. 월 납입액이 일정해 생활비 계획을 세우기 쉬워, 신용대출·주퀵담보대출에서 가장 흔합니다.</li>
+          <li><b>원금균등분할상환</b> — <b>원금을 매달 똑같이</b> 갚고 이자는 남은 잔액에 붙어 <b>점점 줄어드는</b> 방식입니다. 첫 달 부담이 가장 크지만, 같은 금리·기간이면 총 이자는 가장 적습니다.</li>
+          <li><b>만기일시상환</b> — 매달 <b>이자만</b> 내다가 마지막 날 원금을 <b>한 번에</b> 갚는 방식입니다. 매달 나가는 돈은 가장 적지만 총 이자는 가장 많습니다.</li>
+          <li><b>거치기간</b> — 대출 초반에 <b>원금은 갚지 않고 이자만 내는 유예 기간</b>입니다. 예: 1,000만원·연 6%·12개월에 거치 6개월이면 앞 6개월은 이자 5만원씩만 내고, 남은 6개월에 원금을 나누어 갚습니다.</li>
+          <li><b>연 이자율</b> — 1년 동안의 이자 비율(%)입니다. 6%면 100만원을 1년 빌릴 때 이자가 6만원이라는 뜻입니다.</li>
+        </ul>
+      </div>
     </div>
 
     <div class="result" id="loan-result"></div>
@@ -414,17 +476,18 @@
     <div class="tabpanel" id="panel-move" role="tabpanel" aria-labelledby="tab-move">
       <div class="grid three">
         <label class="field">
-          <span>집 평수</span>
+          <span>집 평수 <span class="paren">(전용면적 기준)</span></span>
           <input id="mv-pyeong" type="number" inputmode="numeric" min="1" max="200" step="1" value="10">
-          <small>전용면적 기준</small>
+          <small>벼·주차장을 뺀 실제 쓰는 면적 · 1평 ≒ 3.3㎡</small>
         </label>
         <label class="field">
-          <span>이사 방식</span>
+          <span>이사 방식 <span class="paren">(업체가 얼마나 해 주는지)</span></span>
           <select id="mv-method">
             <option value="full">포장이사 (업체가 전부 포장)</option>
             <option value="half">반포장·일반이사 (잔짐은 직접)</option>
             <option value="yongdal">용달 (짐 운반만)</option>
           </select>
+          <small>포장이 가장 편하고 비쌈 · 용달이 가장 저렴(아래 설명 참고)</small>
         </label>
         <label class="field">
           <span>이동 거리</span>
@@ -435,14 +498,17 @@
             <option value="far">장거리 (100~300km)</option>
             <option value="veryfar">장거리 (300km 이상)</option>
           </select>
+          <small>두 집 사이 거리 · 멀이질수록 차량·기사 시간이 늘어 비쌉니다</small>
         </label>
         <label class="field">
           <span>나가는 집 층수</span>
           <input id="mv-from-floor" type="number" inputmode="numeric" min="1" max="50" step="1" value="3">
+          <small>엘리베이터가 없으면 3층부터 사다리차 요금이 붙습니다</small>
         </label>
         <label class="field">
           <span>들어가는 집 층수</span>
           <input id="mv-to-floor" type="number" inputmode="numeric" min="1" max="50" step="1" value="3">
+          <small>올라가는 쪽도 엘리베이터가 없으면 요금이 더 붙습니다</small>
         </label>
         <label class="field">
           <span>짐 양</span>
@@ -451,6 +517,7 @@
             <option value="normal" selected>보통</option>
             <option value="heavy">많음 (가구·가전 많음)</option>
           </select>
+          <small>가구·가전·박스가 얼마나 되는지 · 많을수록 더 큰 차와 인원이 필요합니다</small>
         </label>
         <label class="field">
           <span>이사 날짜</span>
@@ -459,9 +526,10 @@
             <option value="weekend">주말</option>
             <option value="peak">손없는 날·월말·성수기</option>
           </select>
+          <small>손없는 날 = 음력 끝자리 9·0인 날 · 월말·성수기까지 이 날짜들은 요금이 15~30% 높습니다</small>
         </label>
         <label class="field">
-          <span>에어컨 이전설치 (대수)</span>
+          <span>에어컨 이전설치 (대수, 대당 15만~25만원)</span>
           <input id="mv-ac" type="number" inputmode="numeric" min="0" max="10" step="1" value="0">
         </label>
         <div class="field">
@@ -473,6 +541,18 @@
             <label><input type="checkbox" id="mv-waste"> 폐가구·폐기물 처리</label>
             <label><input type="checkbox" id="mv-clean"> 입주청소까지 함께 계산</label>
           </div>
+        </div>
+
+        <div class="helpbox">
+          <p class="h">이사 용어 쉬운 설명</p>
+          <ul>
+            <li><b>포장이사</b> — 업체가 그릇·옷·가전까지 <b>전부 포장해서 옮기고 새 집에 놓아주는</b> 방식입니다. 손 하나 대지 않아 가장 편하고, 가장 바쌍니다.</li>
+            <li><b>반포장·일반이사</b> — 큰 가구·가전은 업체가 옮기고 <b>잔짐·주방살림은 내가 박스에 싸는</b> 방식입니다. 포장이사보다 보통 20~30% 저렴합니다.</li>
+            <li><b>용달(짐 운반만)</b> — <b>차와 기사만</b> 빌리는 방식으로, 짐을 싣고 내리는 것은 직접 합니다. 원룸·투룸에 맞고 가장 저렴합니다.</li>
+            <li><b>사다리차</b> — 엘리베이터를 쓸 수 없거나 고층일 때 <b>창문으로 짐을 내리는 장비</b>입니다. 엘리베이터가 없고 3층 이상이면 한쪽당 12만~35만원이 더 붙습니다.</li>
+            <li><b>손없는 날</b> — 음력 날짜 <b>끝자리가 9나 0인 날</b>(음력 9·10·19·20·29·30일)로, 이사 수요가 몰려 요금이 15~30% 오릅니다.</li>
+            <li><b>예비비 10%</b> — 실제 현장에서 붙는 추가금(계단 운반·보양·폐기물·승강기 사용료)에 대비한 <b>여유분</b>입니다. 아래 <b>‘입주청소까지 함께 계산’</b>을 체크하면 예상 금액으로 함께 보여 줍니다.</li>
+          </ul>
         </div>
       </div>
       <div class="result" id="mv-result"></div>
@@ -515,8 +595,9 @@
     <div class="tabpanel" id="panel-clean" role="tabpanel" aria-labelledby="tab-clean" hidden>
       <div class="grid three">
         <label class="field">
-          <span>집 평수</span>
+          <span>집 평수 <span class="paren">(전용면적 기준)</span></span>
           <input id="cl-pyeong" type="number" inputmode="numeric" min="1" max="200" step="1" value="24">
+          <small>벼·주차장을 뺀 실제 청소하는 면적</small>
         </label>
         <label class="field">
           <span>청소 종류</span>
@@ -525,6 +606,7 @@
             <option value="living">거주청소 (짐 있음)</option>
             <option value="remodel">리모델링 후 청소</option>
           </select>
+          <small>빈집(입주 전)인지, 살고 있는 집인지에 따라 작업량이 달라집니다</small>
         </label>
         <label class="field">
           <span>건물 상태</span>
@@ -533,10 +615,12 @@
             <option value="old">구축 (거주 이력 있음)</option>
             <option value="afterRemodel">인테리어 직후</option>
           </select>
+          <small>신축이면 분진 위주, 구축이면 기름때·곰팡이 제거가 더해집니다</small>
         </label>
         <label class="field">
           <span>에어컨 내부청소 (대수)</span>
           <input id="cl-ac" type="number" inputmode="numeric" min="0" max="10" step="1" value="0">
+          <small>분해해서 세척 · 대당 8만~13만원 추가</small>
         </label>
         <div class="field" style="grid-column: span 2;">
           <span>추가 옵션</span>
@@ -546,6 +630,19 @@
             <label><input type="checkbox" id="cl-dust"> 분진 집중 제거</label>
             <label><input type="checkbox" id="cl-balcony"> 베란다 추가</label>
           </div>
+        </div>
+
+        <div class="helpbox">
+          <p class="h">청소 종류·옵션 쉬운 설명</p>
+          <ul>
+            <li><b>입주·이사청소(빈집)</b> — 짐을 모두 뺀 상태에서 새로 들어가기 전에 하는 청소입니다. 가장 기본형입니다.</li>
+            <li><b>거주청소</b> — 살고 있는 <b>짐이 있는 상태</b>의 청소로, 짐을 들어내는 작업이 더해져 비쌌니다.</li>
+            <li><b>외창</b> — 실내 유리가 아니라 <b>건물 바깥쪽 유리</b>입니다. 로프·안전장비가 필요해 5만~10만원이 더 붙습니다.</li>
+            <li><b>연무 소독·새집증후군</b> — 약품을 안개처럼 뿌려 <b>냄새·곰팡이·벌래를 잡는</b> 작업입니다(평당 4,000~6,000원).</li>
+            <li><b>분진 집중 제거</b> — 인테리어·이사 후 남은 <b>미세 먼지를 닦아내는</b> 작업입니다(평당 3,000~4,000원).</li>
+            <li><b>베이크아웃</b> — 실내 온도를 높여 새집증후군 원인 물질을 빨리 날려 보내는 방식으로, 청소업체가 아닌 별도 전문 업체가 하는 경우가 많습니다.</li>
+            <li><b>피톤치드</b> — 나무에서 나오는 물질을 뿌려 냄새를 줄이는 코팅으로, 보통 ‘연무 소독·새집증후군’ 옵션에 함께 들어갑니다.</li>
+          </ul>
         </div>
       </div>
       <div class="result" id="cl-result"></div>
@@ -590,8 +687,16 @@
       <div class="a">2026년 적용 최저임금은 시간급 <b>10,320원</b>입니다(고용노동부 고시, 2025.8.5). 일급(8시간) 82,560원, 월 환산액(주 40시간·월 209시간) 2,156,880원입니다. 2027년 적용 최저임금은 시간급 <b>10,700원</b>으로 확정·고시되었고(2026.8.5), 월 환산액은 2,236,300원입니다.</div>
     </details>
     <details>
+      <summary>소정근로시간에 점심시간과 연장근로를 포함하나요?</summary>
+      <div class="a">포함하지 않습니다. 소정근로시간은 근로계약서에 정한 <b>1주일의 약속 근무시간</b>이며, 점심·휴게시간과 연장·야간·휴일 초과근무는 제외합니다. 예를 들어 오전 9시부터 오후 6시까지 근무하고 점심·휴게 1시간을 주면 하루 8시간이고, 주 5일이면 <b>40시간</b>입니다. 연장근무를 더 했더라도 약속된 기본 근무시간만 입력합니다. 4주 평균 1주 소정근로시간이 15시간 미만이면 주휴수당·퇴직금 지급 대상에서 빠질 수 있습니다.</div>
+    </details>
+    <details>
       <summary>퇴직금은 1년 미만 근무면 받을 수 없나요?</summary>
       <div class="a">계속근로기간이 1년 미만이면 법정 퇴직금 지급 대상이 아닙니다. 1년 이상 근무하고 4주 평균 1주 소정근로시간이 15시간 이상이어야 합니다. 다만 취업규칙이나 근로계약에서 더 유리한 기준을 정했다면 그 기준을 따릅니다.</div>
+    </details>
+    <details>
+      <summary>원리금균등과 원금균등 상환은 무엇이 다른가요?</summary>
+      <div class="a"><b>원리금균등분할상환</b>은 매달 내는 원금과 이자의 <b>합계가 같은</b> 방식이고, <b>원금균등분할상환</b>은 매달 갚는 원금이 같아 이자가 줄면서 납입액도 <b>점점 줄어드는</b> 방식입니다. 같은 금리·기간이면 원금균등의 총 이자가 더 적지만 첫 달 부담이 가장 큽니다. <b>만기일시상환</b>은 매달 이자만 내다가 만기에 원금을 한 번에 갚는 방식으로 월 부담은 가장 낮고 총 이자는 가장 많습니다.</div>
     </details>
     <details>
       <summary>2026년 실업급여 상한액과 하한액은 얼마인가요?</summary>
