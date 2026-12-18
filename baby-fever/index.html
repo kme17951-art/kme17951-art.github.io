@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>아기 해열제 용량·교차복용 시간 계산기 — 타이레놀·부루펜·맥시부펜 mL | 번제로</title>
+<meta name="description" content="아기 몸무게(kg)만 넣으면 아세트아미노펜(타이레놀·챔프 빨강)·이부프로펜(부루펜·챔프 파랑)·덱시부프로펜(맥시부펜) 1회 적정 용량(mL)과 1일 최대 횟수를 바로 계산합니다. 방금 먹인 약과 시각을 누르면 같은 약 다음 복용 시간(4~6시간 뒤)과 다른 계열 교차복용 가능 시간(2시간 뒤)을 알려주고 복용 기록까지 기기에 저장해요. 생후 6개월 미만은 이부프로펜·덱시부프로펜 금지, 이부프로펜·덱시부프로펜 교차복용 절대 금지 경고. 식약처 허가사항 기준, 회원가입 없이 무료.">
+<meta name="keywords" content="아기 해열제, 해열제 용량 계산기, 아기 해열제 mL, 타이레놀 현탁액 용량, 어린이 타이레놀 용량, 챔프 시럽 용량, 부루펜 시럽 용량, 챔프이부펜, 맥시부펜 시럽, 덱시부프로펜 용량, 아세트아미노펜 용량, 이부프로펜 용량, 교차복용, 해열제 교차복용 시간, 해열제 번갈아 먹이기, 6개월 미만 해열제, 생후 3개월 미만 발열, 아기 열, 38도 해열제, 해열제 복용 기록, 1일 최대 횟수, 체중 용량 계산, 식약처 해열제 안내">
+<meta name="author" content="번제로 (번거로움 ZERO)">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="copyright" content="© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="아기 해열제 계산기">
+<link rel="canonical" href="https://kme17951-art.github.io/baby-fever/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="번제로 (번거로움 ZERO)">
+<meta property="og:title" content="💊 아기 해열제 용량·교차복용 시간 계산기 — 몸무게만 넣으면 몇 mL, 언제 또?">
+<meta property="og:description" content="아기 몸무게(kg)만 넣으면 아세트아미노펜·이부프로펜·덱시부프로펜 1회 용량(mL)이 3초에. 방금 먹인 약과 시각을 누르면 같은 약 다음 복용 시간과 다른 계열 교차복용 가능 시간(2시간 뒤)까지. 6개월 미만 NSAIDs 금지 경고, 복용 기록 저장.">
+<meta property="og:url" content="https://kme17951-art.github.io/baby-fever/">
+<meta property="og:image" content="https://kme17951-art.github.io/baby-fever/assets/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="💊 아기 해열제 용량·교차복용 시간 계산기 — 번제로">
+<meta name="twitter:description" content="몸무게만 넣으면 타이레놀·부루펜·맥시부펜 1회 용량(mL)과 다음 복용 시간·교차복용 가능 시간(2시간 뒤)을 3초에. 6개월 미만 경고·복용 기록 저장.">
+<meta name="twitter:image" content="https://kme17951-art.github.io/baby-fever/assets/og.png">
+
+<link rel="icon" type="image/png" sizes="64x64" href="assets/pwa/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/icon-192.png">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "💊 아기 해열제 교차복용·용량 계산기 — 번제로",
+  "url": "https://kme17951-art.github.io/baby-fever/",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "description": "아기 몸무게(kg)와 생후 개월 수를 넣으면 아세트아미노펜(타이레놀·챔프 빨강), 이부프로펜(부루펜·챔프 파랑), 덱시부프로펜(맥시부펜) 시럽의 1회 적정 용량(mL)과 1일 최대 횟수를 계산한다. 방금 먹인 약과 시각을 넣으면 같은 약의 다음 복용 가능 시각과 다른 계열 교차복용 가능 시각(2시간 뒤)을 보여주고, 복용 기록을 브라우저 localStorage에 저장한다. 생후 6개월 미만 이부프로펜·덱시부프로펜 사용 금지, 이부프로펜과 덱시부프로펜의 교차복용 금지, 생후 3개월 미만 38℃ 이상 즉시 진료 경고를 표시한다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "번제로 (번거로움 ZERO)" },
+  "featureList": [
+    "몸무게(kg) 기준 아세트아미노펜 10~15mg/kg·이부프로펜 5~10mg/kg·덱시부프로펜 5~7mg/kg 1회 용량(mL) 계산",
+    "제품별 시럽 농도 선택(타이레놀·챔프 32mg/mL, 부루펜·챔프이부펜 20mg/mL, 맥시부펜·맥시펜 12mg/mL)과 직접 입력",
+    "생후 6개월 미만 이부프로펜·덱시부프로펜 금지 경고, 생후 3개월 미만 38℃ 이상 즉시 119·응급실 경고",
+    "이부프로펜과 덱시부프로펜은 같은 NSAIDs 계열로 교차복용 절대 금지 배지",
+    "방금 먹인 약과 시각으로 같은 약 다음 복용 가능 시각(4~6시간/6~8시간)과 다른 계열 교차복용 가능 시각(2시간 뒤) 계산",
+    "복용 기록을 브라우저 localStorage에 저장하고 최근 24시간 성분별 복용 횟수와 1일 최대 횟수 초과를 경고"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "타이레놀(아세트아미노펜)과 부루펜(이부프로펜)을 번갈아 먹여도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "교차복용은 일반적으로 권장되지 않습니다. 질병관리청·대한소아청소년과학회 안내에 따르면 한 가지 해열제를 적정 용량으로 쓰는 것이 원칙입니다. 두 약을 번갈아 쓰면 체온이 조금 더 빨리 떨어질 수 있지만 복용 시각과 용량을 헷갈려 과량 복용할 위험이 있고 회복이 빨라지지도 않습니다. 한 가지 약을 충분히 사용했는데도 아이가 매우 힘들어할 때만, 식약처 안내대로 먹인 뒤 2시간 이상 지나 다른 계열을 2~3시간 간격으로 고려하세요. 각 약의 복용 간격(아세트아미노펜 4~6시간, 이부프로펜 6~8시간)과 1일 최대 횟수는 반드시 지켜야 합니다." } },
+    { "@type": "Question", "name": "이부프로펜과 덱시부프로펜을 교차복용해도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "절대 안 됩니다. 덱시부프로펜은 이부프로펜의 이성질체로 같은 NSAIDs(비스테로이드성 소염진통제) 계열이라, 서로 번갈아 먹이면 같은 계열 약을 겹쳐 과량이 될 수 있습니다. 교차복용은 아세트아미노펜 ↔ 이부프로펜 또는 아세트아미노펜 ↔ 덱시부프로펜 사이에서만 가능하며, 이부프로펜과 덱시부프로펜을 함께 먹이거나 번갈아 먹이면 안 됩니다." } },
+    { "@type": "Question", "name": "생후 6개월 미만 아기는 어떤 해열제를 먹이나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "생후 6개월 미만은 아세트아미노펜만 사용합니다. 이부프로펜과 덱시부프로펜은 생후 6개월 미만 영아에 대한 안전성·유효성이 확립되지 않아 사용하지 않습니다. 아세트아미노펜 시럽 허가사항도 생후 4개월부터이며, 생후 4개월 미만은 의사·약사와 상의해야 합니다. 생후 3개월 미만 아기가 38℃ 이상 열이 나면 해열제를 먹이지 말고 즉시 119 또는 응급실 진료를 받아야 합니다." } },
+    { "@type": "Question", "name": "생후 3개월 미만 아기가 열이 나면 어떻게 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "컨디션과 관계없이 38℃ 이상이면 즉시 119에 연락하거나 응급실로 가세요. 어린 영아는 면역력이 약해 패혈증·뇌수막염 같은 심각한 감염이 빠르게 진행될 수 있고 증상이 뚜렷하지 않을 수 있습니다. 집에서 해열제만 먹이면서 지켜보는 것은 권장되지 않습니다." } },
+    { "@type": "Question", "name": "아기 해열제 한 번에 몇 mL 먹이나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "몸무게(kg) × 1회 용량(mg/kg) ÷ 시럽 농도(mg/mL)로 계산합니다. 예를 들어 10kg 아기는 아세트아미노펜 10~15mg/kg(32mg/mL) 100~150mg → 3.1~4.7mL, 이부프로펜 5~10mg/kg(20mg/mL) 50~100mg → 2.5~5.0mL, 덱시부프로펜 5~7mg/kg(12mg/mL) 50~70mg → 4.2~5.8mL입니다. 제품 설명서에 연령별 용량표가 있으면 그 표를 우선하고, 계산값과 다르면 설명서와 약사 안내를 따르세요." } },
+    { "@type": "Question", "name": "38℃ 이상이면 꼭 해열제를 먹여야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 해열제는 체온을 정상으로 되돌리는 약이 아니라 아이가 힘들 때 편안하게 해 주는 약입니다. 38℃ 이상이어도 잘 놀고 잘 먹고 잘 자면 바로 먹이지 않아도 됩니다. 다만 생후 3개월 미만 38℃ 이상, 생후 3~6개월 39℃ 이상, 5일 이상 지속되는 발열, 아이가 처지거나 호흡이 가쁜 경우에는 진료가 필요합니다." } },
+    { "@type": "Question", "name": "같은 해열제는 몇 시간 뒤에 또 먹일 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아세트아미노펜은 4~6시간 간격으로 1일 최대 5회(75mg/kg 이하), 이부프로펜은 6~8시간 간격으로 1일 최대 4회(40mg/kg 이하), 덱시부프로펜은 6~8시간 간격으로 1일 최대 4회(28mg/kg 이하)입니다. 덱시부프로펜 허가사항에는 4~6시간 간격도 적혀 있으나 식약처 안내는 6~8시간 간격이므로 이 계산기는 안전하게 6시간 이상으로 계산합니다. 열이 다시 올라도 정해진 간격보다 자주 먹이면 과량 위험이 있습니다." } },
+    { "@type": "Question", "name": "집에 있는 시럽 농도가 계산기와 다른데요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "제품 상자나 병에 적힌 1mL 중 몇 mg인지 확인해 시럽 제품 선택에서 직접 입력을 고르세요. 계산기는 몸무게 × mg/kg ÷ 입력한 농도(mg/mL)로 다시 계산합니다. 국내 대표 제품은 어린이 타이레놀 현탁액·챔프 시럽 32mg/mL, 어린이 부루펜 시럽·챔프이부펜 시럽 20mg/mL, 맥시부펜·맥시펜 시럽 12mg/mL입니다." } },
+    { "@type": "Question", "name": "감기약이나 처방약과 함께 먹여도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "종합감기약이나 처방약에 아세트아미노펜·이부프로펜 성분이 들어 있을 수 있어 겹치면 과량이 됩니다. 함께 먹이기 전에 의사·약사에게 처방약에 해열제 성분이 있는지 확인하세요. 아스피린은 소아·청소년에게 라이증후군 위험이 있어 해열 목적으로 사용하지 않습니다." } },
+    { "@type": "Question", "name": "이 계산기를 믿고 해열제를 먹여도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "참고용 계산기입니다. 실제 용량은 아이의 체중·나이·상태와 제품 설명서, 의사·약사의 지시에 따라 달라집니다. 입력값은 서버로 전송되지 않고 브라우저에서만 계산되며, 복용 기록은 이 기기의 브라우저 저장소(localStorage)에만 남습니다. 아이가 처지거나, 호흡이 가쁘거나, 피부색이 변하거나, 5분 이상 경련하거나, 생후 3개월 미만에서 38℃ 이상 열이 나면 즉시 119·응급실로 가세요." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../" aria-label="번제로 홈">
+      <img class="brand-mark" src="../assets/logo.svg" alt="" width="30" height="30">
+      <span class="brand-text">번제로<small>번거로움 ZERO</small></span>
+    </a>
+    <nav class="topbar-nav" aria-label="이동">
+      <a href="../">도구함</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">💊 아기 해열제 교차복용·용량 계산기</span>
+    <h1>아기 열날 때,<br><em>몇 mL 먹이고 언제 또?</em></h1>
+    <p class="lead">아기 <b>몸무게(kg)</b>만 넣으면 <b>아세트아미노펜(타이레놀·챔프 빨강)</b>, <b>이부프로펜(부루펜·챔프 파랑)</b>, <b>덱시부프로펜(맥시부펜)</b> 시럽의 <b>1회 용량(mL)</b>과 <b>1일 최대 횟수</b>가 바로 나와요. 방금 먹인 약과 시각을 누르면 <b>같은 약 다음 복용 시각(4~6시간 뒤)</b>과 <b>다른 계열 교차복용 가능 시각(2시간 뒤)</b>까지 계산하고, 복용 기록은 이 기기에 남겨요.</p>
+    <div class="facts" aria-label="도구 요약">
+      <span class="fact">몸무게만 넣으면 <b>3초</b></span>
+      <span class="fact">식약처 허가사항 <b>기준</b></span>
+      <span class="fact">교차복용 <b>2시간 뒤</b></span>
+      <span class="fact">복용 기록 <b>기기 저장</b></span>
+      <span class="fact">로그인 <b>없음</b> · 무료</span>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       응급 안내 (상단 면책)
+       ===================================================================== -->
+  <section class="alert-emg" role="alert" aria-labelledby="emg-top-title">
+    <b class="emg-title" id="emg-top-title">🚨 해열제보다 진료가 먼저인 경우</b>
+    <p><b>생후 3개월 미만</b> 아기가 <b>38℃ 이상</b> 열이 나면 해열제를 먹이기 전에 <b>즉시 <a href="tel:119">119</a> · 응급실</b>로 가세요. 아이가 처지거나 깨우기 힘들 때, 숨이 가쁠 때, 입술·손톱이 파래질 때, 눌러도 안 사라지는 점 발진, <b>5분 이상 경련</b>도 즉시 119입니다.</p>
+    <p class="emg-note">이 도구는 <b>참고용 계산기</b>이며 진단·처방이 아닙니다. 아이의 상태가 다르면 의사·약사 안내와 제품 설명서를 우선하세요.</p>
+  </section>
+
+  <!-- =====================================================================
+       1. 몸무게 · 생후 개월 수
+       ===================================================================== -->
+  <section class="card step" aria-labelledby="s1-title">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">1</span>
+      <div>
+        <h2 id="s1-title">아기 몸무게만 알려 주세요</h2>
+        <p class="step-sub"><b>몸무게(kg)</b>로 1회 용량을 계산해요. <b>생후 개월 수</b>는 6개월 미만 경고에 쓰여요.</p>
+      </div>
+    </div>
+
+    <div class="field-grid">
+      <div class="amount-field amt-main">
+        <label for="weight">아기 몸무게 <span>kg · 모르면 최근 측정값이나 평균값으로</span></label>
+        <div class="amt-input-wrap">
+          <input type="text" id="weight" inputmode="decimal" autocomplete="off" placeholder="10" value="10" aria-describedby="weight-note">
+          <span class="unit">kg</span>
+        </div>
+        <div class="chip-row" role="group" aria-label="몸무게 빠른 선택">
+          <button type="button" class="chip" data-weight="5">5kg</button>
+          <button type="button" class="chip" data-weight="7">7kg</button>
+          <button type="button" class="chip" data-weight="9">9kg</button>
+          <button type="button" class="chip" data-weight="10">10kg</button>
+          <button type="button" class="chip" data-weight="12">12kg</button>
+          <button type="button" class="chip" data-weight="15">15kg</button>
+          <button type="button" class="chip" data-weight="20">20kg</button>
+        </div>
+        <p class="field-note" id="weight-note">몸무게는 <b>2.5~60kg</b> 사이로 넣어 주세요. 소수점(예: 9.5)도 괜찮아요.</p>
+      </div>
+
+      <div class="amount-field">
+        <label for="months">생후 개월 수 <span>개월 · 6개월 미만 경고에 사용</span></label>
+        <div class="amt-input-wrap">
+          <input type="text" id="months" inputmode="numeric" autocomplete="off" placeholder="12" value="12" aria-describedby="months-note">
+          <span class="unit">개월</span>
+        </div>
+        <div class="chip-row" role="group" aria-label="개월 수 빠른 선택">
+          <button type="button" class="chip" data-months="1">1개월</button>
+          <button type="button" class="chip" data-months="3">3개월</button>
+          <button type="button" class="chip" data-months="5">5개월</button>
+          <button type="button" class="chip" data-months="6">6개월</button>
+          <button type="button" class="chip" data-months="12">12개월</button>
+          <button type="button" class="chip" data-months="24">24개월</button>
+        </div>
+        <p class="field-note" id="months-note">12개월 이상이면 12처럼 넣으면 돼요. 개월 수가 맞는지 모르겠으면 비워도 계산은 돼요.</p>
+      </div>
+    </div>
+
+    <div class="age-alert" id="age-alert" role="status" hidden></div>
+  </section>
+
+  <!-- =====================================================================
+       2. 성분별 1회 용량
+       ===================================================================== -->
+  <section class="card step" aria-labelledby="s2-title">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">2</span>
+      <div>
+        <h2 id="s2-title">성분별 1회 적정 용량(mL)</h2>
+        <p class="step-sub">집에 있는 <b>시럽 제품·농도(mg/mL)</b>를 고르면 mL가 바로 바뀌어요. 제품 설명서의 연령별 용량표가 있으면 그 표를 우선하세요.</p>
+      </div>
+    </div>
+
+    <p class="nsaid-ban">⛔ <b>이부프로펜과 덱시부프로펜은 같은 NSAIDs 계열 — 절대 교차복용 금지!</b> 교차복용은 <b>아세트아미노펜 ↔ 이부프로펜</b> 또는 <b>아세트아미노펜 ↔ 덱시부프로펜</b> 사이에서만 가능해요.</p>
+
+    <div class="dose-head">
+      <h3>몸무게별 1회 용량</h3>
+      <span>1회 mg/kg × 몸무게 ÷ 시럽 농도(mg/mL)</span>
+    </div>
+
+    <div class="drug-grid">
+
+      <!-- 아세트아미노펜 -->
+      <article class="drug-card drug-acet" id="card-acet" data-drug="acet" aria-labelledby="h-acet">
+        <div class="drug-head">
+          <span class="dot dot-acet" aria-hidden="true"></span>
+          <div>
+            <h3 id="h-acet">1) 아세트아미노펜</h3>
+            <p class="drug-alias">타이레놀 · 챔프 빨강</p>
+          </div>
+          <span class="drug-cls">해열·진통</span>
+        </div>
+        <div class="prod-row">
+          <label for="prod-acet">시럽 제품·농도</label>
+          <select id="prod-acet" aria-label="아세트아미노펜 시럽 제품 선택"></select>
+          <div class="conc-custom" id="concwrap-acet" hidden>
+            <input type="text" id="conc-acet" inputmode="decimal" autocomplete="off" value="32" aria-label="아세트아미노펜 시럽 농도(mg/mL)">
+            <span>mg/mL</span>
+          </div>
+        </div>
+        <div class="dose-main">
+          <span class="dose-label">1회 용량</span>
+          <output class="dose-ml" id="dose-acet" for="weight">3.1~4.7mL</output>
+          <p class="dose-mg" id="dosemg-acet">100~150mg · 중간값 3.9mL</p>
+        </div>
+        <ul class="drug-facts">
+          <li><span>복용 간격</span><b>4~6시간</b></li>
+          <li><span>1일 최대</span><b id="max-acet">5회 · 750mg</b></li>
+          <li><span>사용 월령</span><b>생후 4개월부터</b></li>
+        </ul>
+        <p class="drug-caution" id="caution-acet" hidden>생후 4개월 미만 — 허가사항은 생후 4개월부터예요. 의사·약사 상담 후 사용하세요.</p>
+        <div class="drug-lock" id="lock-acet" hidden>
+          <b id="lock-title-acet">생후 6개월 미만 사용 금지</b>
+          <span id="lock-desc-acet">이부프로펜·덱시부프로펜은 생후 6개월 이상부터 사용해요.</span>
+        </div>
+      </article>
+
+      <!-- 이부프로펜 -->
+      <article class="drug-card drug-ibu" id="card-ibu" data-drug="ibu" aria-labelledby="h-ibu">
+        <div class="drug-head">
+          <span class="dot dot-ibu" aria-hidden="true"></span>
+          <div>
+            <h3 id="h-ibu">2) 이부프로펜</h3>
+            <p class="drug-alias">부루펜 · 챔프 파랑</p>
+          </div>
+          <span class="drug-cls">해열·진통·소염</span>
+        </div>
+        <div class="prod-row">
+          <label for="prod-ibu">시럽 제품·농도</label>
+          <select id="prod-ibu" aria-label="이부프로펜 시럽 제품 선택"></select>
+          <div class="conc-custom" id="concwrap-ibu" hidden>
+            <input type="text" id="conc-ibu" inputmode="decimal" autocomplete="off" value="20" aria-label="이부프로펜 시럽 농도(mg/mL)">
+            <span>mg/mL</span>
+          </div>
+        </div>
+        <div class="dose-main">
+          <span class="dose-label">1회 용량</span>
+          <output class="dose-ml" id="dose-ibu" for="weight">2.5~5.0mL</output>
+          <p class="dose-mg" id="dosemg-ibu">50~100mg · 중간값 3.8mL</p>
+        </div>
+        <ul class="drug-facts">
+          <li><span>복용 간격</span><b>6~8시간</b></li>
+          <li><span>1일 최대</span><b id="max-ibu">4회 · 400mg</b></li>
+          <li><span>사용 월령</span><b>생후 6개월부터</b></li>
+        </ul>
+        <div class="drug-lock" id="lock-ibu" hidden>
+          <b id="lock-title-ibu">생후 6개월 미만 사용 금지</b>
+          <span id="lock-desc-ibu">이부프로펜은 생후 6개월 이상부터 사용해요. 6개월 미만은 아세트아미노펜만 또는 의사 진료.</span>
+        </div>
+      </article>
+
+      <!-- 덱시부프로펜 -->
+      <article class="drug-card drug-dexi" id="card-dexi" data-drug="dexi" aria-labelledby="h-dexi">
+        <div class="drug-head">
+          <span class="dot dot-dexi" aria-hidden="true"></span>
+          <div>
+            <h3 id="h-dexi">3) 덱시부프로펜</h3>
+            <p class="drug-alias">맥시부펜 · 맥시펜</p>
+          </div>
+          <span class="drug-cls">해열·소염</span>
+        </div>
+        <div class="prod-row">
+          <label for="prod-dexi">시럽 제품·농도</label>
+          <select id="prod-dexi" aria-label="덱시부프로펜 시럽 제품 선택"></select>
+          <div class="conc-custom" id="concwrap-dexi" hidden>
+            <input type="text" id="conc-dexi" inputmode="decimal" autocomplete="off" value="12" aria-label="덱시부프로펜 시럽 농도(mg/mL)">
+            <span>mg/mL</span>
+          </div>
+        </div>
+        <div class="dose-main">
+          <span class="dose-label">1회 용량</span>
+          <output class="dose-ml" id="dose-dexi" for="weight">4.2~5.8mL</output>
+          <p class="dose-mg" id="dosemg-dexi">50~70mg · 중간값 5.0mL</p>
+        </div>
+        <ul class="drug-facts">
+          <li><span>복용 간격</span><b>6~8시간</b></li>
+          <li><span>1일 최대</span><b id="max-dexi">4회 · 280mg</b></li>
+          <li><span>사용 월령</span><b>생후 6개월부터</b></li>
+        </ul>
+        <div class="drug-lock" id="lock-dexi" hidden>
+          <b id="lock-title-dexi">생후 6개월 미만 사용 금지</b>
+          <span id="lock-desc-dexi">덱시부프로펜은 생후 6개월 이상부터 사용해요. 6개월 미만은 아세트아미노펜만 또는 의사 진료.</span>
+        </div>
+      </article>
+
+    </div>
+    <p class="field-note">표시한 mL는 <b>0.1mL 단위로 반올림</b>한 참고값이에요. 집에 있는 제품의 설명서·용량컵·주사기 눈금을 우선하고, 숟가락 대신 제품에 동봉된 계량컵이나 주사기를 사용하세요.</p>
+  </section>
+
+  <!-- =====================================================================
+       3. 방금 먹인 약 → 다음 복용 시각 · 교차복용 가능 시각
+       ===================================================================== -->
+  <section class="card step" aria-labelledby="s3-title" id="time-card">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">3</span>
+      <div>
+        <h2 id="s3-title">방금 먹인 약과 시각을 누르면, 다음 복용 시각이 나와요</h2>
+        <p class="step-sub">먹인 약과 시각을 고르면 <b>같은 약 다음 복용 가능 시각</b>과 <b>다른 계열 교차복용 가능 시각</b>을 계산해요. 밤 12시가 넘었으면 자동으로 어제로 계산해요.</p>
+      </div>
+    </div>
+
+    <div class="seg seg-3 pick-row" role="group" aria-label="방금 먹인 약 선택">
+      <button type="button" class="seg-btn pick-drug pick-acet" data-drug="acet" aria-pressed="true" data-gc="babyfever_pick_acet" data-gc-title="먹인 약 → 아세트아미노펜">
+        <b><span class="dot dot-acet" aria-hidden="true"></span>아세트아미노펜</b>
+        <span>타이레놀 · 챔프 빨강</span>
+      </button>
+      <button type="button" class="seg-btn pick-drug pick-ibu" data-drug="ibu" aria-pressed="false" data-gc="babyfever_pick_ibu" data-gc-title="먹인 약 → 이부프로펜">
+        <b><span class="dot dot-ibu" aria-hidden="true"></span>이부프로펜</b>
+        <span>부루펜 · 챔프 파랑</span>
+      </button>
+      <button type="button" class="seg-btn pick-drug pick-dexi" data-drug="dexi" aria-pressed="false" data-gc="babyfever_pick_dexi" data-gc-title="먹인 약 → 덱시부프로펜">
+        <b><span class="dot dot-dexi" aria-hidden="true"></span>덱시부프로펜</b>
+        <span>맥시부펜 · 맥시펜</span>
+      </button>
+    </div>
+
+    <div class="time-row">
+      <div class="time-field">
+        <label for="taken-time">먹인 시각</label>
+        <input type="time" id="taken-time" aria-describedby="taken-date-note">
+      </div>
+      <button type="button" class="btn-now" id="btn-now" data-gc="babyfever_time_now" data-gc-title="먹인 시각 → 지금">지금으로</button>
+    </div>
+    <p class="time-note" id="taken-date-note"></p>
+
+    <div class="time-grid">
+      <div class="tr-box">
+        <span class="tr-label">⏱ 같은 약 다음 복용 가능</span>
+        <output class="tr-time" id="next-same-time">--:--</output>
+        <p class="tr-range" id="next-same-range"></p>
+        <span class="cd-badge" id="next-same-countdown">--</span>
+        <p class="tr-sub" id="next-same-sub">가장 빠른 시각이에요. 아이가 힘들지 않으면 권장 간격 끝까지 기다려도 돼요.</p>
+      </div>
+      <div class="tr-box is-cross">
+        <span class="tr-label">🔁 다른 계열 교차복용 가능 (2시간 뒤)</span>
+        <output class="tr-time" id="cross-time">--:--</output>
+        <p class="tr-range" id="cross-range"></p>
+        <span class="cd-badge" id="cross-countdown">--</span>
+        <p class="tr-sub" id="cross-sub">한 가지 약으로 충분히 조절되지 않고 아이가 매우 힘들어할 때만 고려하세요.</p>
+      </div>
+    </div>
+
+    <p class="cross-rule" id="cross-rule">🚫 이부프로펜 ↔ 덱시부프로펜은 같은 NSAIDs 계열 — 절대 교차복용 금지!</p>
+    <p class="cross-note"><b>교차복용은 일반적으로 권장되지 않아요.</b> 질병관리청·대한소아청소년과학회 안내에 따르면 한 가지 해열제를 적정 용량으로 쓰는 것이 원칙입니다. 다른 계열을 쓸 때도 <b>그 약의 복용 간격(아세트아미노펜 4~6시간, 이부프로펜·덱시부프로펜 6~8시간)</b>과 <b>1일 최대 횟수</b>를 반드시 지켜야 해요.</p>
+
+    <div class="counts-row" aria-label="최근 24시간 성분별 복용 횟수">
+      <div class="count-pill" id="countpill-acet"><span>최근 24시간 아세트아미노펜</span><b id="count-acet">0 / 5회</b></div>
+      <div class="count-pill" id="countpill-ibu"><span>최근 24시간 이부프로펜</span><b id="count-ibu">0 / 4회</b></div>
+      <div class="count-pill" id="countpill-dexi"><span>최근 24시간 덱시부프로펜</span><b id="count-dexi">0 / 4회</b></div>
+    </div>
+
+    <div class="result-actions">
+      <button type="button" class="btn primary" id="save-record" data-gc="babyfever_save" data-gc-title="복용 기록 저장">💾 이 복용 기록 저장</button>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       복용 기록 (localStorage)
+       ===================================================================== -->
+  <section class="card" id="records-card" aria-labelledby="rec-title">
+    <div class="rec-head">
+      <div>
+        <h2 id="rec-title">📋 복용 기록 · 타이머</h2>
+        <p class="rec-sub">저장한 기록은 <b>이 기기의 브라우저 저장소(localStorage)</b>에만 남아요. 서버로 보내지 않아요.</p>
+      </div>
+      <button type="button" class="btn ghost" id="clear-records" data-gc="babyfever_clear" data-gc-title="복용 기록 전체 삭제">전체 삭제</button>
+    </div>
+    <p class="rec-empty" id="records-empty">아직 저장한 기록이 없어요. 위에서 약과 시각을 고르고 <b>‘이 복용 기록 저장’</b>을 누르면 여기에 쌓이고, 같은 약 다음 복용 시각까지 몇 분 남았는지 실시간으로 보여줘요.</p>
+    <ul class="rec-list" id="records-list"></ul>
+  </section>
+
+  <!-- =====================================================================
+       4. 응급 신호
+       ===================================================================== -->
+  <section class="card signs-card" id="emergency-signs" aria-labelledby="s4-title">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">4</span>
+      <div>
+        <h2 id="s4-title">이럴 땐 해열제보다 바로 진료!</h2>
+        <p class="step-sub">질병관리청 「소아 발열 대처법」의 신호등 기준을 알기 쉽게 정리했어요.</p>
+      </div>
+    </div>
+    <div class="tier tier-red">
+      <h3>🚨 즉시 119 · 응급실</h3>
+      <ul>
+        <li><b>생후 3개월 미만</b> 아기가 <b>38℃ 이상</b> — 컨디션과 관계없이 즉시</li>
+        <li>피부가 창백하거나 얼룩덜룩, 입술·손톱이 푸르스름함</li>
+        <li>잘 깨지 않거나 깨워도 반응이 약하고 늘어져 있음</li>
+        <li>숨쉬기 힘들어하거나 호흡이 매우 빠름(영아 분당 60회 이상)</li>
+        <li>눌러도 색이 옅어지지 않는 점 모양 발진</li>
+        <li><b>5분 이상</b> 경련이 지속되거나 경련 후 의식이 잘 돌아오지 않음</li>
+      </ul>
+    </div>
+    <div class="tier tier-yellow">
+      <h3>⚠ 소아청소년과 진료 (야간·휴일은 달빛어린이병원)</h3>
+      <ul>
+        <li><b>생후 3~6개월</b>에서 39℃ 이상 발열, 또는 <b>5일 이상</b> 발열이 계속됨</li>
+        <li>평소보다 처지고 잘 놀지 않음 / 잘 마시지 않고 6시간 이상 소변 없음</li>
+        <li>손발이 차고 피부를 눌렀을 때 핏기가 돌아오는 데 3초 이상</li>
+        <li>평소보다 호흡이 빠르거나 약간 가쁨 / 보호자가 보기에 평소와 분명히 다름</li>
+      </ul>
+    </div>
+    <div class="tier tier-green">
+      <h3>✅ 집에서 지켜봐도 되는 상태</h3>
+      <ul>
+        <li>평소처럼 잘 놀고 잘 웃고 잘 반응하고, 물을 잘 마시며 소변을 평소처럼 봄</li>
+        <li>피부색이 정상이고 호흡이 평온하며, 잘 자고 깰 때 컨디션이 괜찮음</li>
+      </ul>
+    </div>
+    <p class="signs-foot">체온 숫자만으로 판단하지 마세요. 39℃라도 잘 놀면 지켜볼 수 있고, 38℃라도 처지면 진료가 필요해요. 응급 상황이면 <a href="tel:119"><b>119</b></a>에 전화하세요.</p>
+  </section>
+
+  <!-- =====================================================================
+       기준 표
+       ===================================================================== -->
+  <section class="card" aria-labelledby="s5-title">
+    <h2 class="sec-h2" id="s5-title">📌 성분별 기준표 (식약처 허가사항·안내 기준)</h2>
+    <div class="law-table-wrap">
+      <table class="law-table">
+        <thead>
+          <tr><th>성분</th><th>사용 시작</th><th>1회 용량</th><th>복용 간격</th><th>1일 최대</th><th>대표 제품 · 농도</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="c-acet">아세트아미노펜</td>
+            <td>생후 4개월부터</td>
+            <td><b>10~15mg/kg</b></td>
+            <td><b>4~6시간</b></td>
+            <td><b>5회</b> · 75mg/kg 이하</td>
+            <td>어린이 타이레놀 현탁액 · 챔프 시럽 <b>32mg/mL</b></td>
+          </tr>
+          <tr>
+            <td class="c-ibu">이부프로펜</td>
+            <td>생후 6개월부터</td>
+            <td><b>5~10mg/kg</b></td>
+            <td><b>6~8시간</b></td>
+            <td><b>4회</b> · 40mg/kg 이하</td>
+            <td>어린이 부루펜 시럽 · 챔프이부펜 시럽 <b>20mg/mL</b> (고농도 40mg/mL 별도)</td>
+          </tr>
+          <tr>
+            <td class="c-dexi">덱시부프로펜</td>
+            <td>생후 6개월부터</td>
+            <td><b>5~7mg/kg</b></td>
+            <td><b>6~8시간</b></td>
+            <td><b>4회</b> · 28mg/kg 이하</td>
+            <td>맥시부펜 시럽 · 맥시펜 시럽 <b>12mg/mL</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note"><b>참고:</b> 덱시부프로펜 허가사항에는 1회 5~7mg/kg(12mg/mL 기준 0.4~0.6mL/kg)을 4~6시간 간격으로 적고 있으나, 식약처 보도참고자료(2025. 12. 26.)와 질병관리청 안내는 6~8시간 간격으로 안내하므로 이 계산기는 안전하게 <b>6시간 이상</b>으로 계산해요. 1회 최대량은 아세트아미노펜 640mg(만 12세·43kg 이상 허가 표 최대), 이부프로펜 250mg, 덱시부프로펜 300mg으로 제한했어요. 발열은 의사·약사 지시 없이 3일 이상, 통증은 소아 5일 이상 해열제를 계속 먹이지 마세요.</p>
+  </section>
+
+  <!-- =====================================================================
+       용어 풀이
+       ===================================================================== -->
+  <section class="glossary" aria-labelledby="gl-title">
+    <h2 id="gl-title">📖 괄호로 푼 용어</h2>
+    <dl class="glossary-grid">
+      <div class="gl"><dt>아세트아미노펜 (파라세타몰)</dt><dd>타이레놀·챔프 빨강의 성분. 해열·진통 효과가 있고 위장 자극이 적어 생후 4개월부터 쓰여요. 유럽에서 부르는 파라세타몰과 같은 성분이에요.</dd></div>
+      <div class="gl"><dt>이부프로펜</dt><dd>부루펜·챔프 파랑의 성분. 해열·진통에 더해 소염(염증 완화) 효과가 있고 생후 6개월부터 사용해요. 식사 후 복용을 권장해요.</dd></div>
+      <div class="gl"><dt>덱시부프로펜</dt><dd>맥시부펜의 성분. 이부프로펜의 이성질체(같은 화학식, 다른 약효 특성)로 해열·소염 효과가 있어요. 생후 6개월부터 사용해요.</dd></div>
+      <div class="gl"><dt>NSAIDs (비스테로이드성 소염진통제)</dt><dd>이부프로펜·덱시부프로펜처럼 염증을 줄이는 진통제 계열. 같은 계열끼리 겹쳐 먹으면 부작용·과량 위험이 커져요.</dd></div>
+      <div class="gl"><dt>교차복용</dt><dd>해열제를 한 가지씩 번갈아 먹이는 것. 아세트아미노펜 ↔ 이부프로펜/덱시부프로펜 사이만 가능하며, 먹인 뒤 2시간 이상(2~3시간) 지나서 고려해요. 일상적으로는 권장하지 않아요.</dd></div>
+      <div class="gl"><dt>mg/kg (체중 1kg당 mg)</dt><dd>아이 몸무게에 맞춰 약 양을 정하는 기준. 나이보다 몸무게가 더 정확해요. 예: 10~15mg/kg × 10kg = 100~150mg.</dd></div>
+      <div class="gl"><dt>mg/mL (시럽 농도)</dt><dd>시럽 1mL에 들어 있는 약의 양. 같은 '해열제 시럽'도 농도가 달라서 mL가 달라져요. 라벨의 '1mL 중 ○○mg'을 꼭 확인하세요.</dd></div>
+      <div class="gl"><dt>현탁액 · 시럽</dt><dd>약 성분이 액체에 골고루 퍼진 소아용 액상 약. 먹기 전에 잘 흔들고, 제품에 동봉된 계량컵·주사기로 재세요.</dd></div>
+      <div class="gl"><dt>1일 최대 횟수 · 1일 최대량</dt><dd>24시간 동안 넘으면 안 되는 횟수와 총량. 아세트아미노펜 5회·75mg/kg, 이부프로펜 4회·40mg/kg, 덱시부프로펜 4회·28mg/kg이에요.</dd></div>
+      <div class="gl"><dt>38℃ · 고열</dt><dd>일반적으로 38℃ 이상을 발열, 39℃ 이상을 고열이라고 해요. 측정 부위(겨드랑이·귀·입·직장)에 따라 정상 범위가 달라요.</dd></div>
+      <div class="gl"><dt>열성경련</dt><dd>발열과 함께 나타나는 경련. 대부분 짧게 끝나지만 5분 이상 이어지거나 경련 후 의식이 잘 돌아오지 않으면 즉시 119로 가세요.</dd></div>
+      <div class="gl"><dt>달빛어린이병원</dt><dd>야간·휴일에도 소아 진료를 받을 수 있는 병원. 야간에 아이 상태가 평소와 다르면 가까운 달빛어린이병원을 찾아보세요.</dd></div>
+    </dl>
+  </section>
+
+  <!-- =====================================================================
+       FAQ
+       ===================================================================== -->
+  <section class="faq-section" aria-labelledby="faq-title">
+    <h2 id="faq-title">❓ 자주 묻는 질문</h2>
+    <details class="faq"><summary>타이레놀(아세트아미노펜)과 부루펜(이부프로펜)을 번갈아 먹여도 되나요?</summary>
+      <p>교차복용은 일반적으로 권장되지 않아요. 질병관리청·대한소아청소년과학회 안내에 따르면 <b>한 가지 해열제를 적정 용량으로 쓰는 것이 원칙</b>입니다. 두 약을 번갈아 쓰면 체온이 조금 더 빨리 떨어질 수 있지만 복용 시각과 용량을 헷갈려 과량 복용할 위험이 있고 회복이 빨라지지도 않아요. 한 가지 약을 충분히 사용했는데도 아이가 매우 힘들어할 때만, 식약처 안내대로 먹인 뒤 <b>2시간 이상</b> 지나 다른 계열을 <b>2~3시간 간격</b>으로 고려하세요. 각 약의 복용 간격(아세트아미노펜 4~6시간, 이부프로펜 6~8시간)과 1일 최대 횟수는 반드시 지켜야 해요.</p></details>
+    <details class="faq"><summary>이부프로펜과 덱시부프로펜을 교차복용해도 되나요?</summary>
+      <p><b>절대 안 됩니다.</b> 덱시부프로펜은 이부프로펜의 이성질체로 같은 <b>NSAIDs 계열</b>이라, 서로 번갈아 먹이면 같은 계열 약을 겹쳐 과량이 될 수 있어요. 교차복용은 <b>아세트아미노펜 ↔ 이부프로펜</b> 또는 <b>아세트아미노펜 ↔ 덱시부프로펜</b> 사이에서만 가능해요.</p></details>
+    <details class="faq"><summary>생후 6개월 미만 아기는 어떤 해열제를 먹이나요?</summary>
+      <p><b>아세트아미노펜만</b> 사용해요. 이부프로펜·덱시부프로펜은 생후 6개월 미만 영아에 대한 안전성·유효성이 확립되지 않아 사용하지 않아요. 아세트아미노펜 시럽 허가사항도 <b>생후 4개월부터</b>이고, 4개월 미만은 의사·약사와 상의해야 해요. <b>생후 3개월 미만</b>에서 38℃ 이상 열이 나면 해열제를 먹이지 말고 즉시 119·응급실로 가세요.</p></details>
+    <details class="faq"><summary>생후 3개월 미만 아기가 열이 나면 어떻게 하나요?</summary>
+      <p>컨디션과 관계없이 <b>38℃ 이상이면 즉시 119 또는 응급실</b>로 가세요. 어린 영아는 면역력이 약해 패혈증·뇌수막염 같은 심각한 감염이 빠르게 진행될 수 있고 증상이 뚜렷하지 않을 수 있어요.</p></details>
+    <details class="faq"><summary>한 번에 몇 mL 먹이나요?</summary>
+      <p><b>몸무게(kg) × 1회 용량(mg/kg) ÷ 시럽 농도(mg/mL)</b>로 계산해요. 예를 들어 10kg 아기는 아세트아미노펜 10~15mg/kg(32mg/mL) 100~150mg → <b>3.1~4.7mL</b>, 이부프로펜 5~10mg/kg(20mg/mL) 50~100mg → <b>2.5~5.0mL</b>, 덱시부프로펜 5~7mg/kg(12mg/mL) 50~70mg → <b>4.2~5.8mL</b>예요. 제품 설명서의 연령별 용량표가 있으면 그 표를 우선하세요.</p></details>
+    <details class="faq"><summary>38℃ 이상이면 꼭 해열제를 먹여야 하나요?</summary>
+      <p>아니요. 해열제는 체온을 정상으로 되돌리는 약이 아니라 <b>아이가 힘들 때 편안하게 해 주는 약</b>이에요. 38℃ 이상이어도 잘 놀고 잘 먹고 잘 자면 바로 먹이지 않아도 돼요. 다만 생후 3개월 미만 38℃ 이상, 3~6개월 39℃ 이상, 5일 이상 발열, 처짐·호흡 가쁨이 있으면 진료가 필요해요.</p></details>
+    <details class="faq"><summary>같은 해열제는 몇 시간 뒤에 또 먹일 수 있나요?</summary>
+      <p>아세트아미노펜은 <b>4~6시간</b> 간격·1일 최대 5회(75mg/kg 이하), 이부프로펜은 <b>6~8시간</b> 간격·1일 최대 4회(40mg/kg 이하), 덱시부프로펜은 <b>6~8시간</b> 간격·1일 최대 4회(28mg/kg 이하)예요. 덱시부프로펜 허가사항에는 4~6시간 간격도 적혀 있지만 식약처 안내는 6~8시간이라 이 계산기는 6시간 이상으로 계산해요. 열이 다시 올라도 정해진 간격보다 자주 먹이면 과량 위험이 있어요.</p></details>
+    <details class="faq"><summary>집에 있는 시럽 농도가 계산기와 다른데요?</summary>
+      <p>제품 상자나 병에 적힌 <b>'1mL 중 ○○mg'</b>을 확인해 제품 선택에서 <b>직접 입력</b>을 고르세요. 몸무게 × mg/kg ÷ 입력한 농도로 다시 계산돼요. 대표 제품은 어린이 타이레놀 현탁액·챔프 시럽 32mg/mL, 어린이 부루펜 시럽·챔프이부펜 시럽 20mg/mL, 맥시부펜·맥시펜 시럽 12mg/mL예요.</p></details>
+    <details class="faq"><summary>감기약이나 처방약과 함께 먹여도 되나요?</summary>
+      <p>종합감기약·처방약에 아세트아미노펜·이부프로펜 성분이 들어 있을 수 있어 겹치면 과량이 돼요. 함께 먹이기 전에 <b>의사·약사에게 처방약에 해열제 성분이 있는지 확인</b>하세요. 아스피린은 소아·청소년에게 라이증후군 위험이 있어 해열 목적으로 쓰지 않아요.</p></details>
+    <details class="faq"><summary>이 계산기를 믿고 먹여도 되나요?</summary>
+      <p><b>참고용 계산기</b>예요. 실제 용량은 아이의 체중·나이·상태와 제품 설명서, 의사·약사의 지시에 따라 달라져요. 입력값은 서버로 전송되지 않고 브라우저에서만 계산되며, 복용 기록은 이 기기의 <b>localStorage에만</b> 저장돼요. 아이가 처지거나 호흡이 가쁘고, 피부색이 변하고, 5분 이상 경련하거나, 생후 3개월 미만 38℃ 이상이면 즉시 119·응급실로 가세요.</p></details>
+  </section>
+
+  <!-- =====================================================================
+       출처 · 면책
+       ===================================================================== -->
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">🧾 출처와 참고 기준</h2>
+    <p>이 계산기는 국내에서 많이 쓰는 소아용 시럽 농도와 식약처 허가사항·안내를 기준으로 만들었어요. 기준 확인일은 <b>2026년 12월 18일</b>이며, 허가사항·제품 성분은 바뀔 수 있어요.</p>
+    <p class="source">
+      근거: 식품의약품안전처 보도참고자료 「우리 아이 열날 때 당황하지 마세요」(2025. 12. 26.) · 식품의약품안전처 의약품안전나라 허가사항(어린이타이레놀현탁액, 챔프시럽, 어린이부루펜시럽, 챔프이부펜시럽, 맥시부펜시럽, 맥시펜시럽) · 질병관리청 국가건강정보포털 「소아 발열 대처법」(2026. 4. 30., 2026. 9. 29. 업데이트) · 대한소아청소년과학회 「소아 발열」 · 식품의약품안전처 「아이들을 위한 해열소염진통제, 안전하게 사용하기」(2023. 11. 17.) · 식약처 컨슈머 뉴스레터 「어린이 해열제 올바른 사용법」(2019. 10. 16.)
+    </p>
+  </section>
+
+  <section class="disclaimer" aria-labelledby="dis-title">
+    <h2 id="dis-title">⚠️ 꼭 읽어 주세요 (의료 면책)</h2>
+    <p><b>이 도구는 참고용 계산기이며 진단·처방이 아닙니다.</b> 실제 해열제의 종류와 용량은 아이의 체중·나이·건강 상태, 제품 설명서, 의사·약사의 지시에 따라 결정해야 해요.</p>
+    <ul>
+      <li><b>생후 3개월 미만</b> 아기가 38℃ 이상 열이 나거나, 아이가 <b>처지거나</b> 잘 깨지 않거나, 호흡이 가쁘거나, 입술·손톱이 파래지거나, 눌러도 안 사라지는 발진이 있거나, <b>5분 이상 경련</b>하면 즉시 <b>119</b> 또는 응급실로 가세요.</li>
+      <li>계산한 mL는 0.1mL 단위 반올림 값이에요. 제품 설명서의 연령별·체중별 용량표가 있으면 그 표를 우선하세요.</li>
+      <li>같은 성분(아세트아미노펜·이부프로펜·덱시부프로펜)이 든 다른 감기약·처방약과 겹치지 않게 의사·약사에게 확인하세요.</li>
+      <li>교차복용은 일반적으로 권장되지 않으며, <b>이부프로펜과 덱시부프로펜은 같은 NSAIDs 계열로 절대 교차복용하지 않습니다.</b></li>
+      <li>입력한 몸무게·개월 수와 복용 기록은 서버로 전송되지 않고 이 기기의 브라우저 저장소(localStorage)에만 저장돼요. <a href="privacy.html">개인정보처리방침</a>에서 자세히 볼 수 있어요.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">번제로 홈</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="../#life">생활·운세 도구</a>
+      <a href="../emergency-numbers/">긴급 전화번호 모음</a>
+    </div>
+    <p class="contact"><b>광고·제휴·오류 문의</b> — <a href="mailto:nixt04@naver.com?subject=%5B%EB%AC%B4%EB%A3%8C%20%EB%8F%84%EA%B5%AC%ED%95%A8%5D%20%EC%95%84%EA%B8%B0%20%ED%95%B4%EC%97%B4%EC%A0%9C%20%EA%B3%84%EC%82%B0%EA%B8%B0%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></p>
+    <p class="copy">© 2026 번제로 (번거로움 ZERO) — 귀찮은 건 다 대신! 사주까지! · 이 도구는 참고용 계산기이며 진단·처방이 아닙니다. 아이 상태에 따라 119·의료기관 진료를 우선하세요.</p>
+    <p class="copy">© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/app.js"></script>
+<script src="../assets/pwa/register-sw.js"></script>
+
+<!-- 방문 통계: GoatCounter — 쿠키 없이 방문 경로만 집계합니다 (개인정보처리방침 3항 참고) -->
+<script>window.goatcounter={path:function(p){return String(p).split('?')[0];}};</script>
+<script data-goatcounter="https://kme17951.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="/assets/analytics.js"></script>
+</body>
+</html>
