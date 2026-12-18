@@ -1,0 +1,38 @@
+{
+  "id": "./",
+  "name": "대한민국 긴급·필수 전화번호 모음 — 번제로",
+  "short_name": "긴급번호",
+  "description": "112·119·110·1332부터 자살예방 109, 여성긴급 1366, 보이스피싱 1394까지 — 상황 키워드로 1초 검색하고 바로 전화하는 공식 전화번호 도감.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": [
+    "utilities",
+    "reference",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "assets/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/pwa/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
