@@ -117,16 +117,23 @@
     padding:7px 12px; border-radius:999px}
   .fact b{color:var(--ink)}
 
-  /* quick launch (모바일에서 바로 누를 수 있는 4칸) */
-  .quick{display:none}
-  @media (max-width:760px){
-    .quick{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:20px 0 0}
-    .quick a{display:flex; align-items:center; gap:8px; text-decoration:none;
-      background:var(--paper2); border:1px solid var(--line); border-radius:14px;
-      padding:14px 12px; font-size:13px; font-weight:700; color:var(--ink);
-      box-shadow:0 1px 2px rgba(24,20,12,.04); min-height:52px}
-    .quick a span{font-size:16px}
-    .quick a:active{transform:scale(.98)}
+  /* 카테고리 탭 (전체 / 돈·보험 / 직장·사업자 / 생활·운세) */
+  .tabs{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 0 22px}
+  .tab{appearance:none; font-family:inherit; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    background:var(--paper2); border:1px solid var(--line); color:var(--ink2);
+    font-size:14px; font-weight:800; letter-spacing:-.01em; padding:11px 16px; border-radius:999px; min-height:46px;
+    box-shadow:0 1px 2px rgba(24,20,12,.04); white-space:nowrap;
+    transition:background .15s ease, color .15s ease, border-color .15s ease, transform .12s ease}
+  .tab .cnt{font-size:11.5px; font-weight:800; padding:1px 7px; border-radius:999px; background:#f1ebdd; color:var(--muted); min-width:22px; text-align:center; line-height:1.5}
+  .tab:hover{border-color:#d7cdb8}
+  .tab:active{transform:scale(.97)}
+  .tab:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
+  .tab[aria-selected="true"]{background:var(--ink); border-color:var(--ink); color:#fdfbf4; box-shadow:0 12px 24px -16px rgba(24,20,12,.7)}
+  .tab[aria-selected="true"] .cnt{background:rgba(255,253,248,.2); color:#fdfbf4}
+  @media (max-width:560px){
+    .tabs{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 16px}
+    .tab{padding:12px 6px; font-size:13.5px; min-height:50px; gap:5px}
+    .tab .cnt{min-width:20px; padding:1px 6px}
   }
 
   /* cards */
@@ -146,6 +153,10 @@
   .card-top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
   .ico{width:44px; height:44px; border-radius:13px; display:grid; place-items:center; flex:0 0 auto}
   .ico svg{width:23px; height:23px; display:block}
+  .card[hidden]{display:none !important}
+  .card-tags{display:flex; flex-direction:column; align-items:flex-end; gap:6px}
+  .cat-badge{font-size:11px; font-weight:800; letter-spacing:.01em; padding:4px 9px; border-radius:999px; white-space:nowrap;
+    background:#f4efe4; border:1px solid var(--line); color:var(--ink2)}
   .tag{font-size:11.5px; font-weight:700; letter-spacing:.02em; padding:5px 10px; border-radius:999px; white-space:nowrap}
   .card h2{margin:0; font-size:20px; letter-spacing:-.02em; font-weight:800; line-height:1.35}
   .card p{margin:0; color:var(--ink2); font-size:14px}
@@ -229,44 +240,28 @@
     <span class="fact">로그인 <b>없음</b></span>
     <span class="fact">휴대폰·PC <b>모두</b> 지원</span>
   </div>
-  <nav class="quick" aria-label="도구 바로가기">
-    <a href="saju-2027/"><span aria-hidden="true">🌙</span> 사주 · 신년운세</a>
-    <a href="money-calc/"><span aria-hidden="true">🧮</span> 돈 계산기</a>
-    <a href="year-end-2026/"><span aria-hidden="true">🧾</span> 연말정산 영수증</a>
-    <a href="biz-tools/"><span aria-hidden="true">📄</span> 견적서 · 리뷰 답글</a>
-    <a href="talk-helper/"><span aria-hidden="true">😅</span> 카톡·문자 생성기</a>
-    <a href="holiday-2027/"><span aria-hidden="true">🗓️</span> 2027 황금연휴</a>
-    <a href="excel-helper/"><span aria-hidden="true">📊</span> 엑셀 수식 3초</a>
-    <a href="silson/"><span aria-hidden="true">🏥</span> 실손보험 청구</a>
-  </nav>
 </div>
 
 <main class="wrap">
-  <div class="grid">
+  <nav class="tabs" role="tablist" aria-label="도구 카테고리">
+    <button type="button" class="tab" role="tab" id="tab-all" aria-selected="true" aria-controls="tool-grid" data-cat="all" data-gc="portal_tab_all" data-gc-title="포털 탭 → 전체">전체 <span class="cnt">8</span></button>
+    <button type="button" class="tab" role="tab" id="tab-money" aria-selected="false" aria-controls="tool-grid" data-cat="money" tabindex="-1" data-gc="portal_tab_money" data-gc-title="포털 탭 → 돈·보험"><span aria-hidden="true">💰</span> 돈·보험 <span class="cnt">2</span></button>
+    <button type="button" class="tab" role="tab" id="tab-biz" aria-selected="false" aria-controls="tool-grid" data-cat="biz" tabindex="-1" data-gc="portal_tab_biz" data-gc-title="포털 탭 → 직장·사업자"><span aria-hidden="true">💼</span> 직장·사업자 <span class="cnt">2</span></button>
+    <button type="button" class="tab" role="tab" id="tab-life" aria-selected="false" aria-controls="tool-grid" data-cat="life" tabindex="-1" data-gc="portal_tab_life" data-gc-title="포털 탭 → 생활·운세"><span aria-hidden="true">📅</span> 생활·운세 <span class="cnt">4</span></button>
+  </nav>
 
-    <a class="card c-saju" href="saju-2027/" data-gc="portal_saju" data-gc-title="포털 → 정미 사주">
-      <div class="card-top">
-        <span class="ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 4.5 4.5 0 0 0 0-9 4.5 4.5 0 0 1 0-9z"/>
-          </svg>
-        </span>
-        <span class="tag">운세 · 사주</span>
-      </div>
-      <h2>정미 사주 — 2027 신년운세</h2>
-      <p>생년월일시로 만세력을 계산해 사주팔자 8글자, 오행 분포, 십성과 2027 정미년 재물·연애·직업운을 풀이합니다.</p>
-      <ul class="bullets"><li>입춘·절기 반영</li><li>2027 월별 운세</li><li>결과 카드 저장</li></ul>
-      <div class="go"><span>내 사주 보기</span><span class="url">/saju-2027/ <span class="arrow" aria-hidden="true">→</span></span></div>
-    </a>
-
-    <a class="card c-money" href="money-calc/" data-gc="portal_money" data-gc-title="포털 → 돈 계산기">
+  <div class="grid" id="tool-grid" role="tabpanel" aria-labelledby="tab-all">
+    <a class="card c-money" data-cat="money" href="money-calc/" data-gc="portal_money" data-gc-title="포털 → 돈 계산기">
       <div class="card-top">
         <span class="ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 18.5h8"/>
           </svg>
         </span>
-        <span class="tag">돈 · 급여</span>
+        <div class="card-tags">
+          <span class="cat-badge">💰 돈·보험</span>
+          <span class="tag">돈 · 급여</span>
+        </div>
       </div>
       <h2>한국인 돈 계산기</h2>
       <p>2026년 최저임금 10,320원 기준 주휴수당, 퇴직금, 실업급여, 대출 이자, 이사·청소 견적을 법령 공식 그대로 계산합니다.</p>
@@ -274,29 +269,37 @@
       <div class="go"><span>계산해 보기</span><span class="url">/money-calc/ <span class="arrow" aria-hidden="true">→</span></span></div>
     </a>
 
-    <a class="card c-year" href="year-end-2026/" data-gc="portal_yearend" data-gc-title="포털 → 연말정산">
+
+    <a class="card c-silson" data-cat="money" href="silson/" data-gc="portal_silson" data-gc-title="포털 → 실손보험 청구 도우미">
       <div class="card-top">
         <span class="ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 2.5h12v19l-6-3.2-6 3.2z"/><path d="M9.5 8h5M9.5 11.5h5"/>
+            <path d="M9 3h6v4h4v6h-4v4H9v-4H5V7h4z"/><path d="M4 20h16"/>
           </svg>
         </span>
-        <span class="tag">연말 · 기록</span>
+        <div class="card-tags">
+          <span class="cat-badge">💰 돈·보험</span>
+          <span class="tag">실손 · 병원비</span>
+        </div>
       </div>
-      <h2>2026 인생 연말정산</h2>
-      <p>올해 어디에 얼마를 썼는지 10문항 1분이면 정리됩니다. 결과는 ‘2026 인생 연말정산 영수증’과 2027 신년 키워드 카드로.</p>
-      <ul class="bullets"><li>10문항 · 1분</li><li>영수증 카드 저장</li><li>공유 링크</li></ul>
-      <div class="go"><span>내 1년 정산하기</span><span class="url">/year-end-2026/ <span class="arrow" aria-hidden="true">→</span></span></div>
+      <h2>🏥 실손보험 청구 도우미</h2>
+      <p>가입 시기로 1~5세대를 고르고 병원비를 넣으면 예상 돌려받는 금액과 공제금액 빼고 0원인지 바로 계산합니다. 금액·진료별 준비 서류 체크리스트와 실손24·소멸시효 3년 안내까지.</p>
+      <ul class="bullets"><li>1~5세대 · 2026년 기준</li><li>예상 환급액·이유</li><li>준비 서류 3초 체크</li></ul>
+      <div class="go"><span>환급액 계산하기</span><span class="url">/silson/ <span class="arrow" aria-hidden="true">→</span></span></div>
     </a>
 
-    <a class="card c-biz" href="biz-tools/" data-gc="portal_biz" data-gc-title="포털 → 1분 사무실">
+
+    <a class="card c-biz" data-cat="biz" href="biz-tools/" data-gc="portal_biz" data-gc-title="포털 → 1분 사무실">
       <div class="card-top">
         <span class="ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 3.5h9l5 5v12H5z"/><path d="M14 3.5v5h5"/><path d="M8.5 13h7M8.5 16.5h4"/>
           </svg>
         </span>
-        <span class="tag">사업 · 소상공인</span>
+        <div class="card-tags">
+          <span class="cat-badge">💼 직장·사업자</span>
+          <span class="tag">사업 · 소상공인</span>
+        </div>
       </div>
       <h2>1분 사무실 — 견적서 · 리뷰 답변</h2>
       <p>사업자 정보와 품목만 넣으면 A4 견적서·거래명세서가 완성됩니다. 배달·네이버 리뷰 답글은 별점만 고르면 3초에 3가지.</p>
@@ -304,44 +307,18 @@
       <div class="go"><span>견적서 만들기</span><span class="url">/biz-tools/ <span class="arrow" aria-hidden="true">→</span></span></div>
     </a>
 
-    <a class="card c-talk" href="talk-helper/" data-gc="portal_talk" data-gc-title="포털 → 카톡·문자 생성기">
-      <div class="card-top">
-        <span class="ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 5.5h16a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-8l-4.5 3.5V16.5H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z"/><path d="M7.5 10h.01M12 10h.01M16.5 10h.01"/>
-          </svg>
-        </span>
-        <span class="tag">카톡 · 문자</span>
-      </div>
-      <h2>눈치 보이는 카톡·문자 3초 생성기</h2>
-      <p>헬스장 환불, 집주인 수리 요청, 층간소음 쪽지, 퇴사·연차, 네고 거절, 소개팅 거절, 알바 그만두기까지. 상황과 말투만 고르면 완성본 3가지가 바로 나옵니다.</p>
-      <ul class="bullets"><li>상황 11가지</li><li>말투 3단계</li><li>원클릭 복사</li></ul>
-      <div class="go"><span>문자 만들기</span><span class="url">/talk-helper/ <span class="arrow" aria-hidden="true">→</span></span></div>
-    </a>
 
-    <a class="card c-holiday" href="holiday-2027/" data-gc="portal_holiday" data-gc-title="포털 → 2027 황금연휴">
-      <div class="card-top">
-        <span class="ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14.5h2.5M13.5 14.5H16M8 18h2.5"/>
-          </svg>
-        </span>
-        <span class="tag">2027 · 연차</span>
-      </div>
-      <h2>2027 연차 뽑뽑이 — 황금연휴 조합기</h2>
-      <p>2027년 공휴일·대체공휴일 24일을 반영해 연차 1~5일을 어디에 쓸지 효율순으로 추천합니다. 직접 날짜를 찍어 총 연휴 일수를 계산하고 이미지로 저장·공유하세요.</p>
-      <ul class="bullets"><li>공휴일 달력</li><li>연차별 추천 코스</li><li>결과 이미지 저장</li></ul>
-      <div class="go"><span>연휴 계산하기</span><span class="url">/holiday-2027/ <span class="arrow" aria-hidden="true">→</span></span></div>
-    </a>
-
-    <a class="card c-excel" href="excel-helper/" data-gc="portal_excel" data-gc-title="포털 → 엑셀 수식 3초 해결기">
+    <a class="card c-excel" data-cat="biz" href="excel-helper/" data-gc="portal_excel" data-gc-title="포털 → 엑셀 수식 3초 해결기">
       <div class="card-top">
         <span class="ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9.5h18M3 15h18M9 4v16M15 4v16"/>
           </svg>
         </span>
-        <span class="tag">엑셀 · 오피스</span>
+        <div class="card-tags">
+          <span class="cat-badge">💼 직장·사업자</span>
+          <span class="tag">엑셀 · 오피스</span>
+        </div>
       </div>
       <h2>📊 엑셀 수식·함수 3초 해결기</h2>
       <p>VLOOKUP·SUMIFS·IF·IFERROR·DATEDIF·RANK.EQ부터 필수 단축키까지 12가지 실무 상황. 내 시트 칸 주소만 바꾸면 완성 수식이 바로 나오고, 원클릭 복사로 끝납니다.</p>
@@ -349,19 +326,80 @@
       <div class="go"><span>엑셀 수식 만들기</span><span class="url">/excel-helper/ <span class="arrow" aria-hidden="true">→</span></span></div>
     </a>
 
-    <a class="card c-silson" href="silson/" data-gc="portal_silson" data-gc-title="포털 → 실손보험 청구 도우미">
+
+    <a class="card c-saju" data-cat="life" href="saju-2027/" data-gc="portal_saju" data-gc-title="포털 → 정미 사주">
       <div class="card-top">
         <span class="ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 3h6v4h4v6h-4v4H9v-4H5V7h4z"/><path d="M4 20h16"/>
+            <circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 4.5 4.5 0 0 0 0-9 4.5 4.5 0 0 1 0-9z"/>
           </svg>
         </span>
-        <span class="tag">실손 · 병원비</span>
+        <div class="card-tags">
+          <span class="cat-badge">📅 생활·운세</span>
+          <span class="tag">운세 · 사주</span>
+        </div>
       </div>
-      <h2>🏥 실손보험 청구 도우미</h2>
-      <p>가입 시기로 1~5세대를 고르고 병원비를 넣으면 예상 돌려받는 금액과 공제금액 빼고 0원인지 바로 계산합니다. 금액·진료별 준비 서류 체크리스트와 실손24·소멸시효 3년 안내까지.</p>
-      <ul class="bullets"><li>1~5세대 · 2026년 기준</li><li>예상 환급액·이유</li><li>준비 서류 3초 체크</li></ul>
-      <div class="go"><span>환급액 계산하기</span><span class="url">/silson/ <span class="arrow" aria-hidden="true">→</span></span></div>
+      <h2>정미 사주 — 2027 신년운세</h2>
+      <p>생년월일시로 만세력을 계산해 사주팔자 8글자, 오행 분포, 십성과 2027 정미년 재물·연애·직업운을 풀이합니다.</p>
+      <ul class="bullets"><li>입춘·절기 반영</li><li>2027 월별 운세</li><li>결과 카드 저장</li></ul>
+      <div class="go"><span>내 사주 보기</span><span class="url">/saju-2027/ <span class="arrow" aria-hidden="true">→</span></span></div>
+    </a>
+
+
+    <a class="card c-year" data-cat="life" href="year-end-2026/" data-gc="portal_yearend" data-gc-title="포털 → 연말정산">
+      <div class="card-top">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2.5h12v19l-6-3.2-6 3.2z"/><path d="M9.5 8h5M9.5 11.5h5"/>
+          </svg>
+        </span>
+        <div class="card-tags">
+          <span class="cat-badge">📅 생활·운세</span>
+          <span class="tag">연말 · 기록</span>
+        </div>
+      </div>
+      <h2>2026 인생 연말정산</h2>
+      <p>올해 어디에 얼마를 썼는지 10문항 1분이면 정리됩니다. 결과는 ‘2026 인생 연말정산 영수증’과 2027 신년 키워드 카드로.</p>
+      <ul class="bullets"><li>10문항 · 1분</li><li>영수증 카드 저장</li><li>공유 링크</li></ul>
+      <div class="go"><span>내 1년 정산하기</span><span class="url">/year-end-2026/ <span class="arrow" aria-hidden="true">→</span></span></div>
+    </a>
+
+
+    <a class="card c-talk" data-cat="life" href="talk-helper/" data-gc="portal_talk" data-gc-title="포털 → 카톡·문자 생성기">
+      <div class="card-top">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5.5h16a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-8l-4.5 3.5V16.5H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z"/><path d="M7.5 10h.01M12 10h.01M16.5 10h.01"/>
+          </svg>
+        </span>
+        <div class="card-tags">
+          <span class="cat-badge">📅 생활·운세</span>
+          <span class="tag">카톡 · 문자</span>
+        </div>
+      </div>
+      <h2>눈치 보이는 카톡·문자 3초 생성기</h2>
+      <p>헬스장 환불, 집주인 수리 요청, 층간소음 쪽지, 퇴사·연차, 네고 거절, 소개팅 거절, 알바 그만두기까지. 상황과 말투만 고르면 완성본 3가지가 바로 나옵니다.</p>
+      <ul class="bullets"><li>상황 11가지</li><li>말투 3단계</li><li>원클릭 복사</li></ul>
+      <div class="go"><span>문자 만들기</span><span class="url">/talk-helper/ <span class="arrow" aria-hidden="true">→</span></span></div>
+    </a>
+
+
+    <a class="card c-holiday" data-cat="life" href="holiday-2027/" data-gc="portal_holiday" data-gc-title="포털 → 2027 황금연휴">
+      <div class="card-top">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14.5h2.5M13.5 14.5H16M8 18h2.5"/>
+          </svg>
+        </span>
+        <div class="card-tags">
+          <span class="cat-badge">📅 생활·운세</span>
+          <span class="tag">2027 · 연차</span>
+        </div>
+      </div>
+      <h2>2027 연차 뽑뽑이 — 황금연휴 조합기</h2>
+      <p>2027년 공휴일·대체공휴일 24일을 반영해 연차 1~5일을 어디에 쓸지 효율순으로 추천합니다. 직접 날짜를 찍어 총 연휴 일수를 계산하고 이미지로 저장·공유하세요.</p>
+      <ul class="bullets"><li>공휴일 달력</li><li>연차별 추천 코스</li><li>결과 이미지 저장</li></ul>
+      <div class="go"><span>연휴 계산하기</span><span class="url">/holiday-2027/ <span class="arrow" aria-hidden="true">→</span></span></div>
     </a>
 
   </div>
@@ -407,6 +445,71 @@
 </footer>
 
 <script src="/assets/pwa/register-sw.js"></script>
+<script>
+/* 카테고리 탭 필터 — #money · #biz · #life · #all 또는 ?cat=money 로 바로 열기 (기본: 전체) */
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs .tab'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#tool-grid .card'));
+  var grid = document.getElementById('tool-grid');
+  if (!tabs.length || !grid) return;
+  var valid = {};
+  tabs.forEach(function (t) { valid[t.getAttribute('data-cat')] = t; });
+
+  function readKey() {
+    var h = (location.hash || '').replace(/^#/, '').toLowerCase();
+    if (h.indexOf('cat=') === 0) h = h.slice(4);
+    if (h === 'all' || valid[h]) return h;
+    var m = /[?&]cat=([a-z]+)/.exec(location.search || '');
+    if (m && (m[1] === 'all' || valid[m[1]])) return m[1];
+    return 'all';
+  }
+
+  function apply(key, syncUrl) {
+    if (key !== 'all' && !valid[key]) key = 'all';
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-cat') === key;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('tabindex', on ? '0' : '-1');
+    });
+    cards.forEach(function (c) {
+      if (key === 'all' || c.getAttribute('data-cat') === key) c.removeAttribute('hidden');
+      else c.setAttribute('hidden', '');
+    });
+    grid.setAttribute('aria-labelledby', 'tab-' + key);
+    grid.setAttribute('data-active', key);
+    if (syncUrl && window.history && history.replaceState) {
+      try {
+        var qs = '';
+        if (location.search) {
+          var sp = new URLSearchParams(location.search);
+          sp.delete('cat');
+          qs = sp.toString();
+        }
+        var url = location.pathname + (qs ? '?' + qs : '') + (key === 'all' ? '' : '#' + key);
+        history.replaceState(null, '', url);
+      } catch (e) { /* URL을 못 바꿔도 필터는 그대로 동작 */ }
+    }
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { apply(t.getAttribute('data-cat'), true); });
+    t.addEventListener('keydown', function (e) {
+      var next = -1;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next < 0) return;
+      e.preventDefault();
+      tabs[next].focus();
+      apply(tabs[next].getAttribute('data-cat'), true);
+    });
+  });
+
+  window.addEventListener('hashchange', function () { apply(readKey(), false); });
+  apply(readKey(), false);
+})();
+</script>
 <script>
 (function () {
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
