@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "전월세 계약·복비·특약 안전점검 — 번제로",
+  "short_name": "전월세 점검",
+  "description": "복비 계산, 전세·반전세·월세 전환율 법정 상한 체크, HUG 보증 가입 가능성·전세가율 안전 점검, 전세사기 예방 필수 특약 8종 복사.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["utilities", "finance", "lifestyle"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
