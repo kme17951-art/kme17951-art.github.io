@@ -1,4 +1,4 @@
-/* 무료 도구함 — Service Worker 등록 (모든 페이지 공용)
+/* 번제로 — Service Worker 등록 (모든 페이지 공용)
  * 이 파일 위치: /assets/pwa/register-sw.js  →  ../../sw.js = 사이트 루트 /sw.js
  */
 (function () {

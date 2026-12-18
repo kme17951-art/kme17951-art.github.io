@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "2027 연차 뽑뽑이 — 황금연휴 조합기",
+  "short_name": "2027 황금연휴",
+  "description": "2027년 공휴일·대체공휴일로 연차 N일 쓰면 총 M일 연휴가 되는 코스를 추천하고, 직접 날짜를 계산해 이미지로 저장합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["utilities", "productivity", "lifestyle"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
