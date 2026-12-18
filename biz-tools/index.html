@@ -255,11 +255,11 @@
               <span class="total">합계 <i>(받을 돈)</i> <b id="tot-total">0원</b></span>
             </div>
             <div class="preview-actions">
-              <button type="button" class="btn btn-primary js-print">
+              <button type="button" class="btn btn-primary js-print" data-gc="biz_quote_print" data-gc-title="견적서 인쇄·PDF 저장">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
                 인쇄 · PDF 저장
               </button>
-              <button type="button" class="btn js-png">
+              <button type="button" class="btn js-png" data-gc="biz_quote_png" data-gc-title="견적서 PNG 저장">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
                 PNG 저장
               </button>
@@ -602,5 +602,10 @@
 <script src="./js/review.js"></script>
 <script src="./js/app.js"></script>
 <script src="../assets/pwa/register-sw.js"></script>
+
+<!-- 방문 통계: GoatCounter — 쿠키 없이 방문 경로만 집계합니다 (개인정보처리방침 3항 참고) -->
+<script>window.goatcounter={path:function(p){return String(p).split('?')[0];}};</script>
+<script data-goatcounter="https://kme17951.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="/assets/analytics.js"></script>
 </body>
 </html>

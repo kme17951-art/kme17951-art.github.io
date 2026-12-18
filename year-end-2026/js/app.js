@@ -434,6 +434,7 @@
     try {
       history.replaceState(null, '', '?r=' + result.code);
     } catch (e) { /* file:// 등에서 실패해도 무시 */ }
+    if (window.gcEvent) window.gcEvent('yearend_result', '연말정산 결과 · ' + result.type.name);
   }
 
   /* ------------------------------------------------------------ 공유 */
