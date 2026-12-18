@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "육아휴직 급여·출산지원금 3초 계산기 — 번제로",
+  "short_name": "육아휴직·지원금",
+  "description": "월 통상임금과 사용 기간, 첫째/둘째만 고르면 2026년 기준 육아휴직 급여(1~3개월 250만·4~6개월 200만·7개월~ 160만, 하한 70만, 사후지급금 폐지)를 월별로 계산합니다. 6+6 부모함께육아휴직제 부부 합산, 배우자 출산휴가 20일(상한 1,684,210원), 첫만남이용권·부모급여·아동수당 총액까지.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["utilities", "finance", "lifestyle"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
