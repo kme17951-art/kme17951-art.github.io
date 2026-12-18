@@ -316,7 +316,7 @@
       return '예전 기후동행카드 30일권은 <b>' + fmt(old) + '원</b>(따릉이 포함 ' + fmt(oldWithBike) + '원)이었고, 2026년 10월 1일 운영이 끝났어요. 횟수를 넣으면 지금과 비교해 드려요.';
     }
     var diff = r.pay - old;
-    var s = '옛 30일권은 <span class="old-num">' + fmt(old) + '원</span>(따릉이 포함 ' + fmt(oldWithBike) + '원)에 서울 시내를 무제한으로 탔어요. 지금 계산한 실부담은 <span class="old-num">' + fmt(r.pay) + '원</span> — ';
+    var s = '옛 30일권은 <span class="old-num">' + fmt(old) + '원</span>(따릉이 포함 ' + fmt(oldWithBike) + '원)에 <b>서울 시내 지하철·버스</b>를 무제한으로 탔어요(신분당선·광역버스·GTX 제외). 지금 계산한 실부담은 <span class="old-num">' + fmt(r.pay) + '원</span> — ';
     if (diff > 0) s += '옛 30일권보다 <b>' + fmt(diff) + '원 더</b> 내요. 대신 전국 대중교통과 광역버스·GTX까지 환급 대상이에요.';
     else if (diff < 0) s += '옛 30일권보다 <b>' + fmt(-diff) + '원 덜</b> 내요. 여기에 전국·광역 이용까지 되니 그만큼 이득이에요.';
     else s += '옛 30일권과 <b>똑같아요</b>. 같은 돈으로 전국·광역까지 되는 셈이에요.';
