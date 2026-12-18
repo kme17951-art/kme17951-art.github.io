@@ -99,7 +99,7 @@
 
       <form id="saju-form" novalidate>
         <div class="field">
-          <span class="field-label">양력 / 음력</span>
+          <span class="field-label">양력 / 음력 <span class="hint">(<b>양력</b>: 주민등록 생일 · <b>음력</b>: 설·추석 기준 달력 · <b>윤달</b>: 같은 음력 달이 한 번 더 있는 해)</span></span>
           <div class="segmented" role="radiogroup" aria-label="달력 종류">
             <label><input type="radio" name="calendar" value="solar" checked><span>양력</span></label>
             <label><input type="radio" name="calendar" value="lunar"><span>음력</span></label>
@@ -108,7 +108,7 @@
         </div>
 
         <div class="field">
-          <span class="field-label">생년월일</span>
+          <span class="field-label">생년월일 <span class="hint">(주민등록에 적힌 생일 그대로)</span></span>
           <div class="field-row date">
             <div class="field year" style="margin:0">
               <label class="sr-only" for="birth-year">출생 연도</label>
@@ -129,33 +129,32 @@
           <span class="field-label">태어난 시각 <span class="hint">모르면 그대로 두세요</span></span>
           <div class="field-row">
             <div class="field" style="margin:0">
-              <label class="sr-only" for="birth-time">출생 시각</label>
-              <select id="birth-time" name="time">
+              <label class="sr-only" for="birth-hour">출생 시</label>
+              <select id="birth-hour" name="hour">
                 <option value="">시간 모름</option>
               </select>
+            </div>
+            <div class="field" style="margin:0">
+              <label class="sr-only" for="birth-minute">출생 분</label>
+              <select id="birth-minute" name="minute"></select>
             </div>
           </div>
           <div class="custom-time" id="custom-time" hidden>
             <div class="time-inputs">
               <label class="time-input">
-                <span class="sr-only">출생 시 (0~23)</span>
-                <input type="number" id="birth-hour-input" name="hour" inputmode="numeric" min="0" max="23" step="1" placeholder="14">
-                <span class="time-unit" aria-hidden="true">시</span>
-              </label>
-              <label class="time-input">
-                <span class="sr-only">출생 분 (0~59)</span>
-                <input type="number" id="birth-minute-input" name="minute" inputmode="numeric" min="0" max="59" step="1" placeholder="23">
+                <span class="sr-only">분 직접 입력 (0~59)</span>
+                <input type="number" id="birth-minute-input" name="minuteCustom" inputmode="numeric" min="0" max="59" step="1" placeholder="23">
                 <span class="time-unit" aria-hidden="true">분</span>
               </label>
             </div>
-            <p class="time-echo" id="time-echo"></p>
-            <p class="hint" style="margin:6px 0 0">시는 0~23, 분은 0~59까지 숫자로 적어 주세요. 분을 비우면 0분으로 계산합니다.</p>
+            <p class="hint" style="margin:6px 0 0">0~59 사이 1분 단위</p>
           </div>
-          <p class="hint" id="hour-hint" style="margin-top:6px">5분 단위로 고르거나, 목록 맨 아래 <b>직접 설정</b>에서 시·분을 직접 적을 수 있습니다. 시각을 모르면 시주(時柱)를 빼고 6글자로 풀이하며, 태어난 날이 절기일이면 시각에 따라 월주가 달라질 수 있습니다.</p>
+          <p class="time-echo" id="time-echo"></p>
+          <p class="hint" id="hour-hint" style="margin-top:6px">시(00~23)를 고르고 분을 5분 단위로 고르면 바로 계산됩니다. 목록에 없는 분은 맨 아래 <b>직접 설정</b>에서 1분 단위로 적으세요. 시간을 모르면 <b>시간 모름</b>으로 두면 <b>시주(時柱 · 태어난 시간으로 정해지는 기둥)</b>를 빼고 6글자로 풀이합니다.</p>
         </div>
 
         <div class="field">
-          <span class="field-label">성별 <span class="hint">대운의 순행·역행에 사용</span></span>
+          <span class="field-label">성별 <span class="hint">(<b>대운</b>: 10년 단위로 바뀌는 큰 운의 흐름 · 남녀에 따라 세는 방향이 달라져 필요합니다)</span></span>
           <div class="segmented" role="radiogroup" aria-label="성별">
             <label><input type="radio" name="gender" value="m" checked><span>남성</span></label>
             <label><input type="radio" name="gender" value="f"><span>여성</span></label>
@@ -168,18 +167,18 @@
         </div>
 
         <details class="advanced">
-          <summary>고급 설정 (일주 기준 · 진태양시)</summary>
+          <summary>고급 설정 — 일주 기준 · 진태양시 <span class="hint">(일주: 태어난 날의 두 글자 · 진태양시: 출생지에서 해가 실제로 그 자리에 있던 시각)</span></summary>
           <div class="field">
-            <label for="boundary">일주가 바뀌는 시각</label>
+            <label for="boundary">일주가 바뀌는 시각 <span class="hint">(하루를 어디서 끊어 새 날로 보는지 — 밤 11시~12시 사이 출생자만 결과가 달라집니다)</span></label>
             <select id="boundary" name="boundary">
-              <option value="ja" selected>밤 11시 (조자시, 전통 기준)</option>
-              <option value="midnight">자정 12시 (야자시 기준)</option>
+              <option value="ja" selected>밤 11시 (조자시 · 전통 방식은 자시에 날짜가 바뀜)</option>
+              <option value="midnight">자정 12시 (야자시 · 달력처럼 0시에 바뀜)</option>
             </select>
           </div>
           <div class="field">
             <div class="checkline">
               <input type="checkbox" id="true-solar" name="trueSolar">
-              <label for="true-solar">진태양시(경도) 보정 적용</label>
+              <label for="true-solar">진태양시(경도) 보정 적용 <span class="hint">(표준시와 출생지 태양 시각의 차이만큼 시각을 당겨 시주를 정함)</span></label>
             </div>
             <div id="city-wrap" style="display:none;margin-top:10px">
               <label for="city" class="sr-only">출생 지역</label>
@@ -206,7 +205,7 @@
       <h2 class="card-title" id="about-title">이 사주는 어떻게 계산되나요</h2>
       <p class="card-sub">믿을 수 있는 계산을 위해 절기와 음력을 직접 확인했습니다.</p>
       <div class="prose">
-        <p>사주의 네 기둥은 태어난 해·달·날·시각의 천간과 지지로 세워집니다. 이 중 해(年)와 달(月)의 경계는 달력의 1월 1일이 아니라 <b>절기</b>입니다. 한 해의 간지는 입춘(立春)에, 달의 간지는 소한·입춘·경칩 같은 열두 절(節)에 바뀝니다. 그래서 입춘 전날과 다음 날은 같은 해로 보이지만 사주에서는 서로 다른 해가 됩니다.</p>
+        <p>사주의 네 기둥은 태어난 해·달·날·시각의 천간(하늘 기운)과 지지(땅 기운)로 세워집니다. 이 중 해(年)와 달(月)의 경계는 달력의 1월 1일이 아니라 <b>절기</b>(계절이 바뀌는 기준점)입니다. 한 해의 간지는 입춘(立春)에, 달의 간지는 소한·입춘·경칩 같은 열두 절(節)에 바뀝니다. 그래서 입춘 전날과 다음 날은 같은 해로 보이지만 사주에서는 서로 다른 해가 됩니다.</p>
         <p>이 서비스는 한국천문연구원(우주항공청) 달력자료의 24절기 시각을 분 단위로 반영하고, 음력 변환에는 1900~2050년 한국 음력 테이블을 사용합니다. 일주(日柱)는 율리우스일에서 이어지는 60갑자 순환으로 계산하며, 밤 11시(조자시)를 날짜의 경계로 봅니다. 설정에서 자정 기준으로 바꿀 수 있습니다.</p>
         <p>계산 결과는 검증 스크립트로 확인했습니다. 24절기 시각은 한국천문연구원 달력자료 72개 값과, 일진은 1,200여 개 날짜와, 음양력 변환은 1,400여 건을 대조했습니다. 자세한 기준은 <a href="guide.html">사주 기초</a> 페이지에 정리해 두었습니다.</p>
       </div>
@@ -216,6 +215,12 @@
       <h2 class="card-title" id="faq-title">자주 묻는 질문</h2>
       <p class="card-sub">입력 전에 가장 많이 확인하시는 내용입니다.</p>
       <div id="faq-list"></div>
+    </section>
+
+    <section class="card" id="glossary" aria-labelledby="glossary-title" style="margin-top:26px">
+      <h2 class="card-title" id="glossary-title">사주 용어, 이렇게 읽으면 됩니다</h2>
+      <p class="card-sub">결과 화면에 나오는 어려운 말을 괄호 안 설명과 함께 한 번에 정리했습니다.</p>
+      <div id="glossary-list"></div>
     </section>
   </div>
 </main>

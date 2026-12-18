@@ -47,16 +47,14 @@
     mSel.value = '1';
     fillDays();
 
-    // 태어난 시각: 5분 단위 목록(00:00~23:55) + 맨 아래 '직접 설정'
-    var tSel = $('#birth-time');
-    for (var h = 0; h < 24; h++) {
-      for (var mi = 0; mi < 60; mi += 5) {
-        tSel.appendChild(el('option', { value: pad2(h) + ':' + pad2(mi) }, pad2(h) + ':' + pad2(mi)));
-      }
-    }
-    tSel.appendChild(el('option', { value: CUSTOM_TIME }, '직접 설정 (시·분 직접 입력)'));
-    tSel.value = '';
-    setCustomVisible(false);
+    // 태어난 시각: 시 드롭다운(00~23) + 분 드롭다운(5분 단위) + 맨 아래 '직접 설정'
+    var hSel = $('#birth-hour'), mSel = $('#birth-minute');
+    for (var h = 0; h < 24; h++) hSel.appendChild(el('option', { value: h }, pad2(h) + '시'));
+    hSel.value = '';
+    for (var mi = 0; mi < 60; mi += 5) mSel.appendChild(el('option', { value: mi }, pad2(mi) + '분'));
+    mSel.appendChild(el('option', { value: CUSTOM_TIME }, '직접 설정'));
+    mSel.value = '0';
+    syncTimeSelects();
 
     var citySel = $('#city');
     CITIES.forEach(function (c) { citySel.appendChild(el('option', { value: c[1] }, c[0] + ' (' + c[1] + '°)')); });
@@ -67,75 +65,100 @@
 
   function branchIndexOf(hour) { return Math.floor(((hour + 1) % 24) / 2); }
 
+  /* '시간 모름'이면 분 선택을 잠그고, 분에서 '직접 설정'을 고르면 입력칸을 연다 */
+  function syncTimeSelects() {
+    var hSel = $('#birth-hour'), mSel = $('#birth-minute');
+    if (!hSel || !mSel) return;
+    var unknown = hSel.value === '';
+    mSel.disabled = unknown;
+    if (unknown) {
+      setCustomVisible(false);
+      return;
+    }
+    setCustomVisible(mSel.value === CUSTOM_TIME);
+  }
+
   /* 직접 설정 입력칸 표시/숨김 (숨길 때는 입력도 비활성화) */
   function setCustomVisible(on) {
     var box = $('#custom-time');
     if (!box) return;
     box.hidden = !on;
     box.style.display = on ? '' : 'none';
-    var hIn = $('#birth-hour-input'), mIn = $('#birth-minute-input');
-    if (hIn) hIn.disabled = !on;
+    var mIn = $('#birth-minute-input');
     if (mIn) mIn.disabled = !on;
   }
 
-  /* 직접 설정할 때 시진이 어떻게 잡히는지 미리 보여 준다 */
+  /* 고른 시각이 어느 시진으로 잡히는지 미리 보여 준다 */
   function updateTimeEcho() {
     var echo = $('#time-echo');
-    var tSel = $('#birth-time');
-    if (!echo || !tSel) return;
-    if (tSel.value !== CUSTOM_TIME) { echo.textContent = ''; return; }
-    var hRaw = $('#birth-hour-input').value.trim();
-    var mRaw = $('#birth-minute-input').value.trim();
-    var h = Number(hRaw);
-    if (hRaw === '' || !isFinite(h) || h < 0 || h > 23) {
-      echo.textContent = '시(0~23)를 적으면 시진이 표시됩니다.';
-      return;
+    var hSel = $('#birth-hour'), mSel = $('#birth-minute');
+    if (!echo || !hSel || !mSel) return;
+    if (hSel.value === '') { echo.textContent = ''; return; }
+    var h = Number(hSel.value);
+    var m;
+    if (mSel.value === CUSTOM_TIME) {
+      var mRaw = $('#birth-minute-input').value.trim();
+      if (mRaw === '') {
+        var b0 = BRANCH_NAMES[branchIndexOf(h)];
+        echo.textContent = '→ ' + pad2(h) + ':00 · ' + b0 + '시생 (분을 적으면 그 시각으로 바뀝니다)';
+        return;
+      }
+      m = Number(mRaw);
+      if (!isFinite(m) || m < 0 || m > 59) {
+        echo.textContent = '분은 0부터 59 사이 숫자로 적어 주세요.';
+        return;
+      }
+    } else {
+      m = Number(mSel.value) || 0;
     }
-    var m = mRaw === '' ? 0 : Number(mRaw);
-    var mLbl = (isFinite(m) && m >= 0 && m <= 59) ? pad2(Math.floor(m)) : '—';
     var b = BRANCH_NAMES[branchIndexOf(h)];
-    echo.textContent = '→ ' + pad2(Math.floor(h)) + ':' + mLbl + ' · ' + b + '시생 (시주는 ' + b + '시로 계산)';
+    echo.textContent = '→ ' + pad2(h) + ':' + pad2(Math.floor(m)) + ' · ' + b + '시생 (시주는 ' + b + '시로 계산)';
   }
 
   /* 입력 폼의 태어난 시각을 {hour, minute}로 읽는다 (모르면 hour=null) */
   function readTime() {
-    var tSel = $('#birth-time');
-    var v = tSel ? tSel.value : '';
-    if (!v) return { hour: null, minute: 0 };
-    if (v === CUSTOM_TIME) {
-      var hRaw = $('#birth-hour-input').value.trim();
+    var hSel = $('#birth-hour'), mSel = $('#birth-minute');
+    if (!hSel || hSel.value === '') return { hour: null, minute: 0 };
+    var h = Number(hSel.value);
+    if (!isFinite(h) || h < 0 || h > 23) {
+      throw new Error('태어난 시각의 시는 목록에서 00시부터 23시 사이로 골라 주세요.');
+    }
+    if (!mSel) return { hour: h, minute: 0 };
+    if (mSel.value === CUSTOM_TIME) {
       var mRaw = $('#birth-minute-input').value.trim();
-      if (hRaw === '') throw new Error('태어난 시각을 직접 입력하려면 시(0~23)를 적어 주세요. 시각을 모르면 목록 맨 위의 “시간 모름”을 골라 주세요.');
-      var h = Number(hRaw);
-      var m = mRaw === '' ? 0 : Number(mRaw);
-      if (!isFinite(h) || h < 0 || h > 23) throw new Error('태어난 시각의 시는 0부터 23 사이 숫자로 적어 주세요.');
-      if (!isFinite(m) || m < 0 || m > 59) throw new Error('태어난 시각의 분은 0부터 59 사이 숫자로 적어 주세요.');
+      if (mRaw === '') return { hour: h, minute: 0 };
+      var m = Number(mRaw);
+      if (!isFinite(m) || m < 0 || m > 59) {
+        throw new Error('태어난 시각의 분은 0부터 59 사이 숫자로 적어 주세요. 5분 단위로 충분하면 분 목록에서 바로 고르세요.');
+      }
       return { hour: Math.floor(h), minute: Math.floor(m) };
     }
-    var parts = v.split(':');
-    return { hour: Number(parts[0]), minute: Number(parts[1]) || 0 };
+    return { hour: h, minute: Number(mSel.value) || 0 };
   }
 
-  /* 주소 파라미터(h/n)를 시각 UI에 반영한다. 5분 배수가 아니면 직접 설정으로 연다. */
+  /* 주소 파라미터(h/n)를 시각 UI에 반영한다. 5분 배수가 아니면 분을 '직접 설정'으로 연다. */
   function applyTimeQuery(hour, minute) {
-    var tSel = $('#birth-time');
-    if (!tSel) return;
+    var hSel = $('#birth-hour'), mSel = $('#birth-minute');
+    if (!hSel || !mSel) return;
     if (hour === null || hour === undefined || hour === '') {
-      tSel.value = '';
-      setCustomVisible(false);
+      hSel.value = '';
+      mSel.value = '0';
+      syncTimeSelects();
+      updateTimeEcho();
       return;
     }
     var h = Number(hour), m = Number(minute) || 0;
+    if (!isFinite(h) || h < 0 || h > 23) h = 0;
+    hSel.value = String(h);
     if (m % 5 === 0) {
-      tSel.value = pad2(h) + ':' + pad2(m);
-      setCustomVisible(false);
+      mSel.value = String(m);
     } else {
-      tSel.value = CUSTOM_TIME;
-      setCustomVisible(true);
-      $('#birth-hour-input').value = String(h);
-      $('#birth-minute-input').value = pad2(m);
-      updateTimeEcho();
+      mSel.value = CUSTOM_TIME;
+      var mIn = $('#birth-minute-input');
+      if (mIn) mIn.value = String(m);
     }
+    syncTimeSelects();
+    updateTimeEcho();
   }
 
   function fillDays() {
@@ -152,6 +175,20 @@
   function currentCalendar() {
     var checked = $('input[name="calendar"]:checked');
     return checked ? checked.value : 'solar';
+  }
+
+  /* ---------------------------------------------------------------- 용어 풀이 */
+  function glossaryHtml() {
+    if (!C.glossary || !C.glossary.length) return '';
+    return '<dl class="gloss-list">' + C.glossary.map(function (g) {
+      return '<div class="gi"><dt>' + esc(g.term) + '</dt><dd>' + esc(g.desc) + '</dd></div>';
+    }).join('') + '</dl>';
+  }
+
+  function renderGlossary() {
+    var box = $('#glossary-list');
+    if (!box) return;
+    box.innerHTML = glossaryHtml();
   }
 
   /* ---------------------------------------------------------------- FAQ */
@@ -232,22 +269,23 @@
 
     /* --- 원국 */
     html += '<section class="card rise">' +
-      '<div class="section-label">四柱原局 · 사주 원국</div>' +
+      '<div class="section-label">四柱原局 · 사주 원국 <em>(태어난 연·월·일·시로 세운 여덟 글자)</em></div>' +
       '<div class="pillars ' + (r.input.hourKnown ? '' : 'cols-3') + '">' +
       (r.input.hourKnown ? pillarCell(r, 'time') : '') +
       pillarCell(r, 'day') + pillarCell(r, 'month') + pillarCell(r, 'year') +
       '</div>' +
       '<div class="pillar-legend">' +
-      '천간 위 글자는 <b>십성</b>, 아래는 <b>십이운성</b>입니다. ' +
-      '일간(日干) ' + esc(r.dayMaster.hanja) + '(' + esc(dm.element) + ')는 나를 뜻하는 글자입니다.<br>' +
-      '이달의 월건은 ' + esc(r.sajuMonthLabel) + ' · 절기 ' + esc(r.monthStart ? r.monthStart.name + ' ' + r.monthStart.time : '-') + ' 이후 출생' +
-      (r.input.hourKnown ? '' : '<br>태어난 시각을 몰라 <b>시주(時柱)는 비웠습니다.</b>') +
+      '기둥마다 위 글자는 <b>천간</b>(하늘 기운), 아래 글자는 <b>지지</b>(땅 기운)입니다. ' +
+      '옆의 작은 글자는 <b>십성</b>(나와 그 글자의 관계), 맨 아래는 <b>십이운성</b>(기운이 어느 단계에 있는지)입니다. ' +
+      '가운데 <b>일간(日干)</b> ' + esc(r.dayMaster.hanja) + '(' + esc(dm.element) + ')는 여덟 글자 중 <b>나를 대표하는 글자</b>입니다.<br>' +
+      '이달의 <b>월건</b>(그 달을 대표하는 간지)은 ' + esc(r.sajuMonthLabel) + ' · <b>절기</b>(계절이 바뀌는 기준점) ' + esc(r.monthStart ? r.monthStart.name + ' ' + r.monthStart.time : '-') + ' 이후 출생' +
+      (r.input.hourKnown ? '' : '<br>태어난 시각을 몰라 <b>시주(時柱 · 태어난 시간으로 정해지는 기둥)는 비웠습니다.</b>') +
       '</div>' +
       '</section>';
 
     /* --- 일간 */
     html += '<section class="card rise">' +
-      '<div class="section-label">日干 · 나의 중심</div>' +
+      '<div class="section-label">日干 · 나의 중심 <em>(나를 대표하는 글자)</em></div>' +
       '<div class="daymaster">' +
       '<div class="badge"><div><div class="h">' + esc(dm.hanja) + '</div><div class="k">' + esc(dm.elementHanja) + ' ' + esc(dm.yinYang) + '</div></div></div>' +
       '<div class="txt"><h3>' + esc(stemInfo.title || dm.hanja) + '</h3><p>' + esc(stemInfo.image || '') + '</p></div>' +
@@ -258,6 +296,9 @@
       '<span class="tag">' + esc(r.strength.label) + ' ' + r.strength.score + '</span>' +
       '<span class="tag">정미년 ' + esc(seun.stemSipsin) + '·' + esc(seun.branchSipsin) + '</span>' +
       '</div>' +
+      '<p class="term-note"><b>격국</b>(' + esc(r.gyeokguk.split('(')[0]) + ') = 사주 전체의 짜임새를 한 이름으로 부른 것 · ' +
+      '<b>신강·신약</b> = 내 기운이 스스로 서는 편인지(신강), 주변의 도움을 받아야 하는 편인지(신약) — 뒤 숫자가 클수록 내 기운이 강합니다 · ' +
+      '<b>세운</b> = 한 해의 운</p>' +
       '<div class="prose" style="margin-top:14px"><p>' + esc(stemInfo.traits || '') + '</p></div>' +
       '<div class="sub-list">' +
       subItem('강점', stemInfo.strength) +
@@ -271,9 +312,9 @@
 
     /* --- 오행 */
     html += '<section class="card rise">' +
-      '<div class="section-label">五行 · 오행의 균형</div>' +
+      '<div class="section-label">五行 · 오행의 균형 <em>(목·화·토·금·수 다섯 기운의 분포)</em></div>' +
       '<h3 class="card-title" style="font-size:17px">가장 강한 기운은 ' + esc(oh.strongest) + ', 가장 약한 기운은 ' + esc(oh.weakest) + '</h3>' +
-      '<p class="card-sub">천간 1점 + 지지 지장간(본기 0.6·중기 0.3·여기 0.1) 가중치로 계산했습니다.</p>' +
+      '<p class="card-sub">천간 1점 + 지지 지장간(숨은 천간 — 본기 0.6·중기 0.3·여기 0.1) 가중치로 계산했습니다.</p>' +
       '<div class="ohaeng">' +
       oh.scores.map(function (s) {
         return '<div class="oh-row' + (s.element === oh.strongest ? ' strong' : '') + '">' +
@@ -285,7 +326,7 @@
       }).join('') +
       '</div>' +
       '<div class="oh-note">' +
-      '보완이 필요한 오행은 <b>' + esc(yong) + '(' + esc(oh.yongsinHanja) + ')</b>입니다. ' +
+      '보완이 필요한 오행, 곧 <b>용신(用神 · 내 사주 균형을 맞춰 주는 가장 필요한 기운)</b>은 <b>' + esc(yong) + '(' + esc(oh.yongsinHanja) + ')</b>입니다. ' +
       esc(yongInfo.nature || '') + '. ' +
       (yongPercent < 15 ? esc(yongInfo.weak || '') : esc(yongInfo.strong || '')) +
       '</div>' +
@@ -294,8 +335,8 @@
 
     /* --- 십성 */
     html += '<section class="card rise">' +
-      '<div class="section-label">十星 · 관계의 결</div>' +
-      '<p class="card-sub">일간과 다른 글자의 관계를 열 가지로 나눈 것입니다. 개수보다 <b>어디에 몰려 있는지</b>가 중요합니다.</p>' +
+      '<div class="section-label">十星 · 관계의 결 <em>(나와 다른 글자의 관계를 열 가지로 나눈 것)</em></div>' +
+      '<p class="card-sub">다섯 묶음으로 보면 쉽습니다 — <b>비겁</b>(비견·겁재)은 자아·경쟁, <b>식상</b>(식신·상관)은 표현·재능, <b>재성</b>(정재·편재)은 재물·성과, <b>관성</b>(정관·편관)은 직장·책임, <b>인성</b>(정인·편인)은 학업·문서·도움입니다. 개수보다 <b>어디에 몰려 있는지</b>가 중요합니다.</p>' +
       '<div class="tags">' +
       Object.keys(r.sipsin.count).filter(function (k) { return r.sipsin.count[k] > 0; })
         .sort(function (a, b) { return r.sipsin.count[b] - r.sipsin.count[a]; })
@@ -304,8 +345,8 @@
       '<div class="sub-list" style="margin-top:16px">' +
       (C.sipsin[sipsinMain] ? subItem(sipsinMain + '의 기운', C.sipsin[sipsinMain].essence + ' — ' + C.sipsin[sipsinMain].light) : '') +
       (C.sipsin[sipsinMain] ? subItem('주의할 점', C.sipsin[sipsinMain].shadow) : '') +
-      '<div class="sub-item"><h4>공망 · 천을귀인</h4><p>공망은 ' + esc(r.gongmang.join('·')) + '입니다. ' +
-      (r.cheoneul.length ? '천을귀인이 ' + esc(r.cheoneul.join(', ')) + '에 있어 어려울 때 도움을 주는 사람이 따릅니다.' : '천을귀인은 사주 안에 없지만, 흐름에 따라 들어오는 해가 있습니다.') +
+      '<div class="sub-item"><h4>공망 · 천을귀인</h4><p><b>공망</b>(空亡 · 기운이 비어 있다고 보는 두 글자)은 ' + esc(r.gongmang.join('·')) + '입니다. ' +
+      (r.cheoneul.length ? '<b>천을귀인</b>(天乙貴人 · 어려울 때 도와주는 사람이 따른다고 보는 길성)이 ' + esc(r.cheoneul.join(', ')) + '에 있어 어려울 때 도움을 주는 사람이 따릅니다.' : '천을귀인은 사주 안에 없지만, 흐름에 따라 들어오는 해가 있습니다.') +
       '</p></div>' +
       '</div>' +
       '</section>';
@@ -314,7 +355,7 @@
 
     /* --- 2027 세운 */
     html += '<section class="card rise" id="seun">' +
-      '<div class="section-label">歲運 · 2027 정미년</div>' +
+      '<div class="section-label">歲運 · 2027 정미년 <em>(한 해의 운)</em></div>' +
       '<div class="seun-head">' +
       '<span class="gz">' + esc(seun.ganzhi) + '</span>' +
       '<span class="lbl">정미년 · ' + esc(seun.stemSipsin) + '(천간) · ' + esc(seun.branchSipsin) + '(지지) · 세운 점수 ' + seun.scores.overall + '점</span>' +
@@ -338,7 +379,7 @@
 
     /* --- 월별 */
     html += '<section class="card rise">' +
-      '<div class="section-label">月運 · 2027년 월별 흐름</div>' +
+      '<div class="section-label">月運 · 2027년 월별 흐름 <em>(절기 기준 12달)</em></div>' +
       '<p class="card-sub">절기 기준으로 나눈 12개월입니다. 달력의 1일이 아니라 입춘·경칩 같은 절기에 달이 바뀝니다.</p>' +
       '<div class="table-scroll"><table class="month-table"><thead><tr>' +
       '<th>월건</th><th>기간</th><th>간지</th><th>십성</th><th>조언</th>' +
@@ -356,8 +397,8 @@
     /* --- 대운 */
     if (CFG.features === undefined || CFG.features.daeun) {
       html += '<section class="card rise">' +
-        '<div class="section-label">大運 · 10년의 흐름</div>' +
-        '<p class="card-sub">' + esc(r.daeun.note) + ' · 대운수 ' + esc(r.daeun.startAge.text) + ' (만 나이 기준)</p>' +
+        '<div class="section-label">大運 · 10년의 흐름 <em>(10년마다 바뀌는 큰 운)</em></div>' +
+        '<p class="card-sub">' + esc(r.daeun.note) + ' · <b>대운수</b>(첫 대운이 시작되는 나이) ' + esc(r.daeun.startAge.text) + ' (만 나이 기준)</p>' +
         '<div class="daeun-scroll">' +
         r.daeun.steps.map(function (s) {
           var now = 2027;
@@ -375,6 +416,14 @@
     }
 
     /* --- 유료 리포트 CTA */
+    /* --- 용어 풀이 */
+    if (C.glossary && C.glossary.length) {
+      html += '<section class="card rise">' +
+        '<div class="section-label">用語 · 여기 나온 말 다시 보기</div>' +
+        '<details class="glossary"><summary>결과에 나오는 사주 용어 풀이 펼쳐 보기</summary>' + glossaryHtml() + '</details>' +
+        '</section>';
+    }
+
     html += paidCta();
 
     /* --- 제휴 */
@@ -693,19 +742,24 @@
   function bindForm() {
     $('#birth-year').addEventListener('change', fillDays);
     $('#birth-month').addEventListener('change', fillDays);
-    $('#birth-time').addEventListener('change', function () {
-      var isCustom = this.value === CUSTOM_TIME;
-      setCustomVisible(isCustom);
+    $('#birth-hour').addEventListener('change', function () {
+      syncTimeSelects();
       updateTimeEcho();
-      if (isCustom) {
-        var hIn = $('#birth-hour-input');
-        if (hIn && hIn.value.trim() === '') hIn.focus({ preventScroll: true });
+      var mIn = $('#birth-minute-input');
+      if (this.value !== '' && $('#birth-minute').value === CUSTOM_TIME && mIn && mIn.value.trim() === '') {
+        mIn.focus({ preventScroll: true });
       }
     });
-    ['#birth-hour-input', '#birth-minute-input'].forEach(function (sel) {
-      var node = $(sel);
-      if (node) node.addEventListener('input', updateTimeEcho);
+    $('#birth-minute').addEventListener('change', function () {
+      syncTimeSelects();
+      updateTimeEcho();
+      if (this.value === CUSTOM_TIME) {
+        var mIn = $('#birth-minute-input');
+        if (mIn && mIn.value.trim() === '') mIn.focus({ preventScroll: true });
+      }
     });
+    var mInput = $('#birth-minute-input');
+    if (mInput) mInput.addEventListener('input', updateTimeEcho);
     $('#true-solar').addEventListener('change', function () {
       $('#city-wrap').style.display = this.checked ? 'block' : 'none';
     });
@@ -750,6 +804,7 @@
     }
     initSelects();
     renderFaq();
+    renderGlossary();
     bindForm();
 
     var contact = $('#contact-link');
