@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kme17951-art.github.io/review-writer/sitemap.xml

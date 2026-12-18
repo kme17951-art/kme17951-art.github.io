@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "배달·영수증·쇼핑 리뷰 3초 대신 써주기 — 번제로",
+  "short_name": "리뷰 3초 작성기",
+  "description": "배달앱·네이버 영수증·지도·쇼핑몰·숙소 리뷰 이벤트용 후기를 3초 만에. 어디 리뷰인지·메뉴·별점·장점 칩·말투만 고르면 자연스러운 후기 3종이 바로, 글자 수 기준(네이버 10자·쇼핑몰 포토리뷰 50자) 표시와 원클릭 복사까지.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["lifestyle", "shopping", "utilities"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

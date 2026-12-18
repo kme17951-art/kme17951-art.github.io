@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://kme17951-art.github.io/pw-gen/sitemap.xml
