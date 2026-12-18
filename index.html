@@ -139,7 +139,7 @@
   .hero h1{margin:8px 0 0; font-size:clamp(24px,4vw,38px); line-height:1.24; letter-spacing:-.035em; font-weight:800; text-wrap:balance}
   .hero h1 em{font-style:normal; background:linear-gradient(transparent 62%, #f2e3c2 62%)}
   .hero p.lead{margin:6px auto 0; max-width:600px; color:var(--ink2); font-size:clamp(13px,1.9vw,15.5px); line-height:1.55}
-  .trust-badges{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:9px auto 0}
+  .trust-badges{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:13px auto 0}
   .trust{display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:999px; border:1px solid transparent;
     font-size:12.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; line-height:1.35}
   .trust .e{font-size:15px; line-height:1}
@@ -210,10 +210,6 @@
   .fav-sub{font-size:11.5px; font-weight:700; color:#9a6a00}
   .fav-section .tool-row{background:#fffdf8}
 
-  /* 카테고리 안 한 줄 배너 */
-  .cat-banner{margin:0 0 8px; padding:8px 12px; border-radius:10px; text-align:center; font-size:12.5px; font-weight:800; letter-spacing:-.01em; line-height:1.4}
-  .cat-banner.b-biz{background:#eaf1ff; border:1px solid #c4d5ff; color:#1e3a8a}
-  .cat-banner.b-child{background:#fff0f7; border:1px solid #f8c7e0; color:#9d174d}
 
   /* 검색 결과 */
   .search-results{padding-top:2px}
@@ -229,7 +225,7 @@
   .tool-item .ico{width:40px; height:40px; border-radius:12px; display:grid; place-items:center; flex:none; background:var(--acc-soft); color:var(--acc)}
   .tool-item .ico svg{width:21px; height:21px; display:block}
   .ti-body{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
-  .ti-cat{display:none; align-self:flex-start; font-size:10px; font-weight:800; color:var(--acc); background:var(--acc-soft); border-radius:999px; padding:1px 7px; line-height:1.6}
+  .ti-cat{display:none; align-self:flex-start; font-size:10.5px; font-weight:800; color:var(--acc); background:var(--acc-soft); border-radius:999px; padding:1px 7px; line-height:1.6}
   #search-list .ti-cat, #fav-list .ti-cat{display:inline-block}
   .ti-title{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
     font-size:15px; font-weight:800; letter-spacing:-.02em; line-height:1.35; color:var(--ink)}
@@ -280,6 +276,9 @@
   .c-pwgen{--acc:#0f766e; --acc-soft:#e3f5f2}
   .c-dutchpay{--acc:#0f766e; --acc-soft:#e0f5f2}
   .c-reviewwriter{--acc:#7e22ce; --acc-soft:#f3e8ff}
+  .c-babyfever{--acc:#c0262d; --acc-soft:#fdeae8}
+  .c-babyfood{--acc:#c2410c; --acc-soft:#fdeee3}
+  .c-stainrecycle{--acc:#15803d; --acc-soft:#e7f6ec}
 
   /* 모바일 (기본 규칙 뒤에 와서 확실히 덮어씀) */
   @media (max-width:560px){
@@ -300,9 +299,10 @@
     .cats{gap:6px}
     .cat-head{padding:7px 10px; gap:8px}
     .cat-emoji{width:32px; height:32px; border-radius:10px; font-size:17px}
-    .cat-name{font-size:13.5px}
-    .cat-kw{font-size:10.5px}
-    .cat-toggle{font-size:10.5px; padding:4px 7px}
+    .cat-name{font-size:14px}
+    .cat-count{font-size:11px}
+    .cat-kw{font-size:11.5px}
+    .cat-toggle{font-size:11px; padding:4px 8px}
     .cat-panel{padding:0 7px 7px}
     .tool-list{gap:6px}
     .tool-row{padding:7px 7px 7px 9px; gap:3px}
@@ -311,6 +311,7 @@
     .tool-item .ico svg{width:18px; height:18px}
     .ti-title{font-size:14px}
     .ti-desc{font-size:11.5px}
+    .ti-arrow{display:none}
     .fav-btn{width:34px; height:34px; font-size:17px}
   }
   /* how */
@@ -359,20 +360,20 @@
       <img class="mark" src="/assets/logo.svg" alt="" width="36" height="36">
       <span>번제로<small>번거로움 ZERO</small></span>
     </a>
-    <span class="top-note">귀찮은 건 다 대신! 사주까지! · 로그인 없음 · 무료</span>
+    <span class="top-note">입력값 서버 저장 0 · 100% 브라우저 처리</span>
   </div>
 </header>
 
 <div class="hero wrap">
   <p class="eyebrow">귀찮은 건 다 대신! 사주까지!</p>
+  <h1>일상에 필요한 모든 것</h1>
+  <p class="lead">복잡한 계산·검색·서류를 브라우저에서 3초 만에 끝내고, 입력한 내용은 서버에 저장하지 않아요.</p>
   <div class="trust-badges" role="list" aria-label="번제로 특징">
     <span class="trust t-free" role="listitem"><span class="e" aria-hidden="true">💸</span> 0원 · 완전 무료</span>
-    <span class="trust t-install" role="listitem"><span class="e" aria-hidden="true">📲</span> 설치·다운 없음</span>
-    <span class="trust t-login" role="listitem"><span class="e" aria-hidden="true">🔓</span> 로그인·가입 없음</span>
-    <span class="trust t-more" role="listitem"><span class="e" aria-hidden="true">🚀</span> 37종+ 계속 추가 중</span>
+    <span class="trust t-install" role="listitem"><span class="e" aria-hidden="true">📲</span> 설치 없음</span>
+    <span class="trust t-login" role="listitem"><span class="e" aria-hidden="true">🔓</span> 로그인 없음</span>
+    <span class="trust t-more" role="listitem"><span class="e" aria-hidden="true">🚀</span> 도구 37개 · 계속 추가</span>
   </div>
-  <h1>일상에 필요한 모든 것</h1>
-  <p class="lead">일상에 필요한 모든 것을 브라우저에서 3초 만에 해결하세요.<br>입력한 내용은 서버에 저장되지 않아요.</p>
 </div>
 
 <main class="wrap">
@@ -398,7 +399,7 @@
     <div class="tool-list" id="fav-list"></div>
   </section>
 
-  <p class="list-hint" id="list-hint">👆 카테고리를 누르면 도구 목록이 펼쳐져요</p>
+  <p class="list-hint" id="list-hint">카테고리를 누르면 도구 목록이 펼쳐져요 · 총 37개</p>
 
   <div class="cats" id="cats">
     <section class="cat" data-cat="money">
@@ -413,7 +414,7 @@
       <div class="cat-panel" id="panel-money" role="region" aria-labelledby="cat-head-money" hidden>
         <div class="tool-list">
             <div class="tool-row" data-cat="money">
-              <a class="tool-item c-money" href="money-calc/" data-cat="money" data-gc="portal_money" data-gc-title="포털 → 돈 계산기" data-tags="" data-search="💰 돈·보험 돈 · 급여 한국인 돈 계산기 2026년 최저임금 10,320원 기준 주휴수당, 퇴직금, 실업급여, 대출 이자, 이사·청소 견적을 법령 공식 그대로 계산합니다. 계산기 5종 2026년 기준 근거 조문 표시 계산해 보기 /money-calc/ →">
+              <a class="tool-item c-money" href="money-calc/" data-cat="money" data-gc="portal_money" data-gc-title="포털 → 돈 계산기" data-tags="" data-search="돈 · 급여 한국인 돈 계산기 2026년 최저임금 10,320원 기준 주휴수당, 퇴직금, 실업급여, 대출 이자, 이사·청소 견적을 법령 공식 그대로 계산합니다. 계산기 5종 2026년 기준 근거 조문 표시 계산해 보기 /money-calc/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 18.5h8"/>
           </svg></span>
@@ -427,13 +428,13 @@
               <button type="button" class="fav-btn" data-fav="money-calc/" data-name="한국인 돈 계산기" aria-pressed="false" aria-label="즐겨찾기 추가: 한국인 돈 계산기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 한국인 돈 계산기">☆</button>
             </div>
             <div class="tool-row" data-cat="money">
-              <a class="tool-item c-tax" href="tax-refund/" data-cat="money" data-gc="portal_taxrefund" data-gc-title="포털 → 진짜 연말정산 환급 계산기" data-tags="" data-search="💰 돈·보험 연말정산 · 환급 🧾 진짜 연말정산 환급 계산기 2026년 귀속 총급여·부양가족·카드·월세·연금저축·IRP·병원비를 넣으면 예상 환급액을 1분에 계산합니다. 기납부세액을 몰라도 2026년 간이세액표로 자동 추정하고, 놓친 공제 12종 체크리스트와 카드 황금비율 팁까지. 2026년 귀속 기준 간이세액표 자동 추정 놓친 공제 12종 환급액 계산하기 /tax-refund/ →">
+              <a class="tool-item c-tax" href="tax-refund/" data-cat="money" data-gc="portal_taxrefund" data-gc-title="포털 → 진짜 연말정산 환급 계산기" data-tags="" data-search="연말정산 · 환급 🧾 진짜 연말정산 환급 계산기 2026년 귀속 총급여·부양가족·카드·월세·연금저축·IRP·병원비를 넣으면 예상 환급액을 1분에 계산합니다. 기납부세액을 몰라도 2026년 간이세액표로 자동 추정하고, 놓친 공제 12종 체크리스트와 카드 황금비율 팁까지. 2026년 귀속 기준 간이세액표 자동 추정 놓친 공제 12종 환급액 계산하기 /tax-refund/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 11.5h6M9 15h3"/>
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">💰 돈·세금·연말정산</span>
-                  <span class="ti-title">🧾 진짜 연말정산 환급 계산기</span>
+                  <span class="ti-title">진짜 연말정산 환급 계산기</span>
                   <span class="ti-desc">연말정산 환급금·더 낼 세금 3초 확인</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
@@ -441,32 +442,32 @@
               <button type="button" class="fav-btn" data-fav="tax-refund/" data-name="진짜 연말정산 환급 계산기" aria-pressed="false" aria-label="즐겨찾기 추가: 진짜 연말정산 환급 계산기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 진짜 연말정산 환급 계산기">☆</button>
             </div>
             <div class="tool-row" data-cat="money">
-              <a class="tool-item c-salary" href="salary-tax/" data-cat="money" data-gc="portal_salarytax" data-gc-title="포털 → 연봉 실수령액·3.3%·부가세 계산기" data-tags="" data-search="💼 직장·사업자 급여 · 세금 💰 연봉 실수령액·3.3%·부가세 계산기 2027년 4대보험 요율(국민연금 5.0%·장기요양 13.9%)과 간이세액표로 월 실수령액을 3초에. 2026 vs 2027 비교, 비과세 식대·부양가족 반영, 프리랜서 3.3% 세전↔세후 역산, 부가세 10% 별도/포함 분리와 간이과세자 부가가치율까지. 2026 vs 2027 비교 프리랜서 3.3% 역산 부가세 10% 분리·복사 실수령액 계산하기 /salary-tax/ →">
+              <a class="tool-item c-salary" href="salary-tax/" data-cat="money" data-gc="portal_salarytax" data-gc-title="포털 → 연봉 실수령액·3.3%·부가세 계산기" data-tags="" data-search="급여 · 세금 💰 연봉 실수령액·3.3%·부가세 계산기 2027년 4대보험 요율(국민연금 5.0%·장기요양 13.9%)과 간이세액표로 월 실수령액을 3초에. 2026 vs 2027 비교, 비과세 식대·부양가족 반영, 프리랜서 3.3% 세전↔세후 역산, 부가세 10% 별도/포함 분리와 간이과세자 부가가치율까지. 2026 vs 2027 비교 프리랜서 3.3% 역산 부가세 10% 분리·복사 실수령액 계산하기 /salary-tax/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18"/><path d="M7 15h4"/><path d="M15 3.5v3M19 3.5v3M11 3.5v3"/>
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">💰 돈·세금·연말정산</span>
-                  <span class="ti-title">💰 연봉 실수령액·3.3%·부가세 계산기</span>
+                  <span class="ti-title">연봉 실수령액·3.3% 계산기</span>
                   <span class="ti-desc">연봉 실수령액·3.3%·부가세 계산</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="salary-tax/" data-name="연봉 실수령액·3.3%·부가세 계산기" aria-pressed="false" aria-label="즐겨찾기 추가: 연봉 실수령액·3.3%·부가세 계산기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 연봉 실수령액·3.3%·부가세 계산기">☆</button>
+              <button type="button" class="fav-btn" data-fav="salary-tax/" data-name="연봉 실수령액·3.3% 계산기" aria-pressed="false" aria-label="즐겨찾기 추가: 연봉 실수령액·3.3% 계산기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 연봉 실수령액·3.3%·부가세 계산기">☆</button>
             </div>
             <div class="tool-row" data-cat="money">
-              <a class="tool-item c-cartax" href="car-tax/" data-cat="money" data-gc="portal_cartax" data-gc-title="포털 → 자동차세 1월 연납·유지비 계산기" data-tags="" data-search="💰 돈·보험 자동차세 · 유지비 🚗 자동차세 1월 연납·유지비 계산기 배기량과 최초 등록연도만 넣으면 지방교육세·차령 경감(최대 50%)을 반영한 2027년 자동차세와 1월·3월·6월·9월 연납 실납부액, 아끼는 돈을 한눈에 비교합니다. 월 유류비·보험료를 더한 연간 유지비와 위택스(서울 ETAX) 납부 일정까지. 1월 연납 약 4.58% 절약 차령 경감·전기차 13만 원 유류비·보험료 유지비 연납 계산하기 /car-tax/ →">
+              <a class="tool-item c-cartax" href="car-tax/" data-cat="money" data-gc="portal_cartax" data-gc-title="포털 → 자동차세 1월 연납·유지비 계산기" data-tags="" data-search="자동차세 · 유지비 🚗 자동차세 1월 연납·유지비 계산기 배기량과 최초 등록연도만 넣으면 지방교육세·차령 경감(최대 50%)을 반영한 2027년 자동차세와 1월·3월·6월·9월 연납 실납부액, 아끼는 돈을 한눈에 비교합니다. 월 유류비·보험료를 더한 연간 유지비와 위택스(서울 ETAX) 납부 일정까지. 1월 연납 약 4.58% 절약 차령 경감·전기차 13만 원 유류비·보험료 유지비 연납 계산하기 /car-tax/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4.5 13.5 6 8.8A2 2 0 0 1 7.9 7.4h8.2A2 2 0 0 1 18 8.8l1.5 4.7"/><path d="M3.5 13.5h17v4.2a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="18.7" r="1.4"/><circle cx="16.5" cy="18.7" r="1.4"/><path d="M9.5 4.2h5"/>
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">💰 돈·세금·연말정산</span>
-                  <span class="ti-title">🚗 자동차세 1월 연납·유지비 계산기</span>
+                  <span class="ti-title">자동차세 연납·유지비 계산기</span>
                   <span class="ti-desc">1월 연납 4.58%·자동차세 유지비 계산</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="car-tax/" data-name="자동차세 1월 연납·유지비 계산기" aria-pressed="false" aria-label="즐겨찾기 추가: 자동차세 1월 연납·유지비 계산기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 자동차세 1월 연납·유지비 계산기">☆</button>
+              <button type="button" class="fav-btn" data-fav="car-tax/" data-name="자동차세 연납·유지비 계산기" aria-pressed="false" aria-label="즐겨찾기 추가: 자동차세 연납·유지비 계산기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 자동차세 1월 연납·유지비 계산기">☆</button>
             </div>
             <div class="tool-row" data-cat="money">
               <a class="tool-item c-dutchpay" href="dutch-pay/" data-cat="money" data-gc="portal_dutchpay" data-gc-title="포털 → 모임 더치페이·회비 1초 정산기" data-tags="더치페이 정산 회비 1/N 모임 회식 카톡 계산기 더치페이계산기 회비정산 회비계산기 N분의1 1/N계산기 술값 술값분리 차등더치페이 차수별정산 1차 2차 3차 선결제 상계 최소이체 카톡정산문구 카톡복사 계좌번호 모임회비 회식비 여행경비 동창모임 MT회비 백원올림 십원단위 1원단위 올림 내림 반올림 참석자별정산 결제자" data-search="더치페이 정산 회비 1/N 모임 회식 카톡 계산기 더치페이계산기 회비정산 회비계산기 N분의1 1/N계산기 술값 술값분리 차등더치페이 차수별정산 1차 2차 3차 선결제 상계 최소이체 카톡정산문구 카톡복사 계좌번호 모임회비 회식비 여행경비 동창모임 MT회비 백원올림 십원단위 1원단위 올림 내림 반올림 참석자별정산 결제자 📅 생활·운세 모임 · 회비 · 더치페이 🧾 모임 더치페이·회비 1초 정산기 총 금액과 인원만 넣으면 1/N 더치페이가 1초에 끝나요. 술 마신 사람만 더 내기(차등 분담), 백원·십원 단위 올림·내림 정리까지. 1차·2차·3차 차수별·참석자별 정산과 선결제 자동 상계로 누가 누구에게 얼마 보낼지 최소 이체 횟수로 정리해 카톡 단톡방에 바로 붙여넣는 정산표를 만들어 드려요. 1/N 1초 컷 · 술값 분리 · 백원 정리 1차·2차·3차 정산 · 선결제 자동 상계 최소 이체 정리 · 카톡 정산표 복사 회비 정산 1초에 끝내기 /dutch-pay/ →">
@@ -475,12 +476,12 @@
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">💰 돈·세금·연말정산</span>
-                  <span class="ti-title">🧾 모임 더치페이·회비 1초 정산기</span>
+                  <span class="ti-title">모임 더치페이·회비 정산기</span>
                   <span class="ti-desc">1/N·술값 분리·차수별 정산표 복사</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="dutch-pay/" data-name="모임 더치페이·회비 1초 정산기" aria-pressed="false" aria-label="즐겨찾기 추가: 모임 더치페이·회비 1초 정산기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 모임 더치페이·회비 1초 정산기">☆</button>
+              <button type="button" class="fav-btn" data-fav="dutch-pay/" data-name="모임 더치페이·회비 정산기" aria-pressed="false" aria-label="즐겨찾기 추가: 모임 더치페이·회비 정산기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 모임 더치페이·회비 1초 정산기">☆</button>
             </div>
         </div>
       </div>
@@ -497,13 +498,13 @@
       <div class="cat-panel" id="panel-health" role="region" aria-labelledby="cat-head-health" hidden>
         <div class="tool-list">
             <div class="tool-row" data-cat="health">
-              <a class="tool-item c-silson" href="silson/" data-cat="health" data-gc="portal_silson" data-gc-title="포털 → 실손보험 청구 도우미" data-tags="" data-search="💰 돈·보험 실손 · 병원비 🏥 실손보험 청구 도우미 가입 시기로 1~5세대를 고르고 병원비를 넣으면 예상 돌려받는 금액과 공제금액 빼고 0원인지 바로 계산합니다. 금액·진료별 준비 서류 체크리스트와 실손24·소멸시효 3년 안내까지. 1~5세대 · 2026년 기준 예상 환급액·이유 준비 서류 3초 체크 환급액 계산하기 /silson/ →">
+              <a class="tool-item c-silson" href="silson/" data-cat="health" data-gc="portal_silson" data-gc-title="포털 → 실손보험 청구 도우미" data-tags="" data-search="실손 · 병원비 🏥 실손보험 청구 도우미 가입 시기로 1~5세대를 고르고 병원비를 넣으면 예상 돌려받는 금액과 공제금액 빼고 0원인지 바로 계산합니다. 금액·진료별 준비 서류 체크리스트와 실손24·소멸시효 3년 안내까지. 1~5세대 · 2026년 기준 예상 환급액·이유 준비 서류 3초 체크 환급액 계산하기 /silson/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 3h6v4h4v6h-4v4H9v-4H5V7h4z"/><path d="M4 20h16"/>
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">🏥 보험·건강·다이어트</span>
-                  <span class="ti-title">🏥 실손보험 청구 도우미</span>
+                  <span class="ti-title">실손보험 청구 도우미</span>
                   <span class="ti-desc">1~5세대 실손보험 청구 서류·금액 확인</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
@@ -511,18 +512,18 @@
               <button type="button" class="fav-btn" data-fav="silson/" data-name="실손보험 청구 도우미" aria-pressed="false" aria-label="즐겨찾기 추가: 실손보험 청구 도우미" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 실손보험 청구 도우미">☆</button>
             </div>
             <div class="tool-row" data-cat="health">
-              <a class="tool-item c-hins" href="health-insurance/" data-cat="health" data-gc="portal_hins" data-gc-title="포털 → 건보료 피부양자 탈락 체크·지역가입자 계산기" data-tags="" data-search="💰 돈·보험 건강보험 · 건보료 🏥 건보료 피부양자 탈락 체크·지역가입자 계산기 사업자등록·연소득·재산만 넣으면 2026~2027년 기준 피부양자 유지 가능 여부를 30초에 판정합니다. 탈락하면 지역가입자로 내는 월 건보료(소득분 7.19% + 재산 60등급 점수×211.5원 + 장기요양)를 계산하고, 퇴직 전 임의계속가입(36개월)과 비교합니다. 피부양자 30초 진단 소득 2,000만 · 재산 5.4억 임의계속가입 36개월 비교 피부양자 진단하기 /health-insurance/ →">
+              <a class="tool-item c-hins" href="health-insurance/" data-cat="health" data-gc="portal_hins" data-gc-title="포털 → 건보료 피부양자 탈락 체크·지역가입자 계산기" data-tags="" data-search="건강보험 · 건보료 🏥 건보료 피부양자 탈락 체크·지역가입자 계산기 사업자등록·연소득·재산만 넣으면 2026~2027년 기준 피부양자 유지 가능 여부를 30초에 판정합니다. 탈락하면 지역가입자로 내는 월 건보료(소득분 7.19% + 재산 60등급 점수×211.5원 + 장기요양)를 계산하고, 퇴직 전 임의계속가입(36개월)과 비교합니다. 피부양자 30초 진단 소득 2,000만 · 재산 5.4억 임의계속가입 36개월 비교 피부양자 진단하기 /health-insurance/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3 4.5 6v5.2c0 4.4 3.1 8.2 7.5 9.8 4.4-1.6 7.5-5.4 7.5-9.8V6z"/><path d="M12 8.5v7M8.5 12h7"/>
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">🏥 보험·건강·다이어트</span>
-                  <span class="ti-title">🏥 건보료 피부양자 탈락 체크·지역가입자 계산기</span>
+                  <span class="ti-title">건보료 피부양자 탈락 체크</span>
                   <span class="ti-desc">피부양자 탈락·지역가입자 건보료 계산</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="health-insurance/" data-name="건보료 피부양자 탈락 체크·지역가입자 계산기" aria-pressed="false" aria-label="즐겨찾기 추가: 건보료 피부양자 탈락 체크·지역가입자 계산기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 건보료 피부양자 탈락 체크·지역가입자 계산기">☆</button>
+              <button type="button" class="fav-btn" data-fav="health-insurance/" data-name="건보료 피부양자 탈락 체크" aria-pressed="false" aria-label="즐겨찾기 추가: 건보료 피부양자 탈락 체크" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 건보료 피부양자 탈락 체크·지역가입자 계산기">☆</button>
             </div>
             <div class="tool-row" data-cat="health">
               <a class="tool-item c-dietcombo" href="diet-combo/" data-cat="health" data-gc="portal_dietcombo" data-gc-title="포털 → 다이어트 식단 꿀조합·기초대사량·BMI·물 3초 체크" data-tags="다이어트 식단 편의점 조합 기초대사량 BMI 칼로리 물 건강 다이어트식단 다이어트꿀조합 편의점다이어트 서브웨이 포케 마라탕 떡볶이 치킨 닭가슴살 컵누들 그릭요거트 BMR TDEE 감량칼로리 체질량지수 물섭취량 생수 붓기 저염 고단백 야식" data-search="다이어트 식단 편의점 조합 기초대사량 BMI 칼로리 물 건강 다이어트식단 다이어트꿀조합 편의점다이어트 서브웨이 포케 마라탕 떡볶이 치킨 닭가슴살 컵누들 그릭요거트 BMR TDEE 감량칼로리 체질량지수 물섭취량 생수 붓기 저염 고단백 야식 📅 생활·운세 건강 · 다이어트 🥗 다이어트 식단 꿀조합 + 기초대사량·BMI·물 3초 체크 편의점(CU·GS25·세븐)·배달·외식·집밥·야식에서 살이 덜 찌는 꿀조합 34개를 상황·목표·검색으로 1초에 찾아요. 닭가슴살+구운란+컵누들, 서브웨이 위트, 포케, 마라탕 다이어트 조합까지 예상 칼로리·단백질·탄단지 밸런스·꿀팁 포함. 성별·나이·키·몸무게·활동량만 넣으면 기초대사량(BMR)·하루 목표 칼로리(TDEE)·BMI·물 섭취량(500mL 생수 N병)도 3초 계산. 편의점·배달·집밥 꿀조합 34개 1초 검색 칼로리·단백질·탄단지 밸런스·꿀팁 기초대사량·목표 칼로리·BMI·물 N병 다이어트 조합·칼로리 확인하기 /diet-combo/ →">
@@ -531,12 +532,12 @@
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">🏥 보험·건강·다이어트</span>
-                  <span class="ti-title">🥗 다이어트 식단 꿀조합 + 기초대사량·BMI·물 3초 체크</span>
+                  <span class="ti-title">다이어트 식단 꿀조합·BMI</span>
                   <span class="ti-desc">다이어트 꿀조합 34개 + BMR·BMI·물</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="diet-combo/" data-name="다이어트 식단 꿀조합 + 기초대사량·BMI·물 3초 체크" aria-pressed="false" aria-label="즐겨찾기 추가: 다이어트 식단 꿀조합 + 기초대사량·BMI·물 3초 체크" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 다이어트 식단 꿀조합 + 기초대사량·BMI·물 3초 체크">☆</button>
+              <button type="button" class="fav-btn" data-fav="diet-combo/" data-name="다이어트 식단 꿀조합·BMI" aria-pressed="false" aria-label="즐겨찾기 추가: 다이어트 식단 꿀조합·BMI" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 다이어트 식단 꿀조합 + 기초대사량·BMI·물 3초 체크">☆</button>
             </div>
         </div>
       </div>
@@ -551,30 +552,29 @@
         <span class="cat-toggle" aria-hidden="true"><span class="cat-toggle-txt">펼치기</span> <span class="chev">▼</span></span>
       </button>
       <div class="cat-panel" id="panel-biz" role="region" aria-labelledby="cat-head-biz" hidden>
-        <div class="cat-banner b-biz">📌 사무직·사업자·대학생 필수 세트</div>
         <div class="tool-list">
             <div class="tool-row" data-cat="biz">
-              <a class="tool-item c-biz" href="biz-tools/" data-cat="biz" data-gc="portal_biz" data-gc-title="포털 → 1분 사무실" data-tags="" data-search="💼 직장·사업자 사업 · 소상공인 1분 사무실 — 견적서 · 리뷰 답변 사업자 정보와 품목만 넣으면 A4 견적서·거래명세서가 완성됩니다. 배달·네이버 리뷰 답글은 별점만 고르면 3초에 3가지. PDF · PNG 저장 부가세 포함/별도 리뷰 답글 3종 견적서 만들기 /biz-tools/ →">
+              <a class="tool-item c-biz" href="biz-tools/" data-cat="biz" data-gc="portal_biz" data-gc-title="포털 → 1분 사무실" data-tags="" data-search="사업 · 소상공인 1분 사무실 — 견적서 · 리뷰 답변 사업자 정보와 품목만 넣으면 A4 견적서·거래명세서가 완성됩니다. 배달·네이버 리뷰 답글은 별점만 고르면 3초에 3가지. PDF · PNG 저장 부가세 포함/별도 리뷰 답글 3종 견적서 만들기 /biz-tools/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 3.5h9l5 5v12H5z"/><path d="M14 3.5v5h5"/><path d="M8.5 13h7M8.5 16.5h4"/>
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">💼 직장·사업자</span>
-                  <span class="ti-title">1분 사무실 — 견적서 · 리뷰 답변</span>
+                  <span class="ti-title">1분 사무실 — 견적서·리뷰 답변</span>
                   <span class="ti-desc">견적서 PDF·고객 리뷰 답변 1분 완성</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="biz-tools/" data-name="1분 사무실 — 견적서 · 리뷰 답변" aria-pressed="false" aria-label="즐겨찾기 추가: 1분 사무실 — 견적서 · 리뷰 답변" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 1분 사무실 — 견적서 · 리뷰 답변">☆</button>
+              <button type="button" class="fav-btn" data-fav="biz-tools/" data-name="1분 사무실 — 견적서·리뷰 답변" aria-pressed="false" aria-label="즐겨찾기 추가: 1분 사무실 — 견적서·리뷰 답변" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 1분 사무실 — 견적서 · 리뷰 답변">☆</button>
             </div>
             <div class="tool-row" data-cat="biz">
-              <a class="tool-item c-excel" href="excel-helper/" data-cat="biz" data-gc="portal_excel" data-gc-title="포털 → 엑셀 수식 3초 해결기" data-tags="" data-search="💼 직장·사업자 엑셀 · 오피스 📊 엑셀 수식·함수 3초 해결기 VLOOKUP·SUMIFS·IF·IFERROR·DATEDIF·RANK.EQ부터 필수 단축키까지 12가지 실무 상황. 내 시트 칸 주소만 바꾸면 완성 수식이 바로 나오고, 원클릭 복사로 끝납니다. 상황 12가지 원클릭 복사 Before→After 예시 엑셀 수식 만들기 /excel-helper/ →">
+              <a class="tool-item c-excel" href="excel-helper/" data-cat="biz" data-gc="portal_excel" data-gc-title="포털 → 엑셀 수식 3초 해결기" data-tags="" data-search="엑셀 · 오피스 📊 엑셀 수식·함수 3초 해결기 VLOOKUP·SUMIFS·IF·IFERROR·DATEDIF·RANK.EQ부터 필수 단축키까지 12가지 실무 상황. 내 시트 칸 주소만 바꾸면 완성 수식이 바로 나오고, 원클릭 복사로 끝납니다. 상황 12가지 원클릭 복사 Before→After 예시 엑셀 수식 만들기 /excel-helper/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9.5h18M3 15h18M9 4v16M15 4v16"/>
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">💼 직장·사업자</span>
-                  <span class="ti-title">📊 엑셀 수식·함수 3초 해결기</span>
+                  <span class="ti-title">엑셀 수식·함수 3초 해결기</span>
                   <span class="ti-desc">VLOOKUP·SUMIFS 등 수식 상황별 해결</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
@@ -582,27 +582,27 @@
               <button type="button" class="fav-btn" data-fav="excel-helper/" data-name="엑셀 수식·함수 3초 해결기" aria-pressed="false" aria-label="즐겨찾기 추가: 엑셀 수식·함수 3초 해결기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 엑셀 수식·함수 3초 해결기">☆</button>
             </div>
             <div class="tool-row" data-cat="biz">
-              <a class="tool-item c-sign" href="sign-maker/" data-cat="biz" data-gc="portal_signmaker" data-gc-title="포털 → 투명 배경 싸인·도장 PNG 만들기" data-tags="" data-search="💼 직장·사업자 싸인 · 도장 PNG ✍️ 투명 배경 싸인·도장 PNG 만들기 손가락·마우스로 손글씨 싸인을 그리거나 이름·상호를 넣어 회사·개인 도장(직인)을 만들고 투명 배경 PNG로 3초 만에 저장합니다. 속도에 따라 굵기가 변하는 펜, 여백 자동 트림, 원형·타원·사각 도장, 인주 색상 조절까지. 투명 배경 PNG 여백 자동 트림 원형·타원·사각 직인 싸인·도장 만들기 /sign-maker/ →">
+              <a class="tool-item c-sign" href="sign-maker/" data-cat="biz" data-gc="portal_signmaker" data-gc-title="포털 → 투명 배경 싸인·도장 PNG 만들기" data-tags="" data-search="싸인 · 도장 PNG ✍️ 투명 배경 싸인·도장 PNG 만들기 손가락·마우스로 손글씨 싸인을 그리거나 이름·상호를 넣어 회사·개인 도장(직인)을 만들고 투명 배경 PNG로 3초 만에 저장합니다. 속도에 따라 굵기가 변하는 펜, 여백 자동 트림, 원형·타원·사각 도장, 인주 색상 조절까지. 투명 배경 PNG 여백 자동 트림 원형·타원·사각 직인 싸인·도장 만들기 /sign-maker/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 20c2.5-.5 4-2 5.5-4.5C11.8 11.6 13 6 15.6 4.4c1.9-1.2 3.7.6 3 2.8-.8 2.6-4.3 4.7-7 5.9-1.8.8-3.4 1.4-5.2 3.3"/><path d="M13.5 20h6.5"/><circle cx="18.2" cy="17.2" r="2.6"/>
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">💼 직장·사업자</span>
-                  <span class="ti-title">✍️ 투명 배경 싸인·도장 PNG 만들기</span>
+                  <span class="ti-title">투명 배경 싸인·도장 만들기</span>
                   <span class="ti-desc">손글씨 서명·직인 투명 PNG 3초 생성</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="sign-maker/" data-name="투명 배경 싸인·도장 PNG 만들기" aria-pressed="false" aria-label="즐겨찾기 추가: 투명 배경 싸인·도장 PNG 만들기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 투명 배경 싸인·도장 PNG 만들기">☆</button>
+              <button type="button" class="fav-btn" data-fav="sign-maker/" data-name="투명 배경 싸인·도장 만들기" aria-pressed="false" aria-label="즐겨찾기 추가: 투명 배경 싸인·도장 만들기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 투명 배경 싸인·도장 PNG 만들기">☆</button>
             </div>
             <div class="tool-row" data-cat="biz">
-              <a class="tool-item c-blur" href="photo-blur/" data-cat="biz" data-gc="portal_photoblur" data-gc-title="포털 → 사진 개인정보 3초 모자이크" data-tags="" data-search="💼 직장·사업자 사진 · 개인정보 🔒 사진 개인정보 3초 모자이크 신분증·통장사본·계약서·차량번호판·얼굴 사진을 올리고 문지르거나 사각형으로 드래그하면 모자이크·부드러운 블러·검은 가림막으로 3초 만에 가려요. 서버 전송 없이 100% 브라우저에서만 처리하고, 저장할 때 촬영 위치·기기 정보(EXIF)까지 자동으로 지워 고화질 PNG·JPG로 저장합니다. 서버 전송 0 · 브라우저 처리 모자이크·블러·검은 가림막 EXIF 자동 제거 · PNG/JPG 사진 가리기 열기 /photo-blur/ →">
+              <a class="tool-item c-blur" href="photo-blur/" data-cat="biz" data-gc="portal_photoblur" data-gc-title="포털 → 사진 개인정보 3초 모자이크" data-tags="" data-search="사진 · 개인정보 🔒 사진 개인정보 3초 모자이크 신분증·통장사본·계약서·차량번호판·얼굴 사진을 올리고 문지르거나 사각형으로 드래그하면 모자이크·부드러운 블러·검은 가림막으로 3초 만에 가려요. 서버 전송 없이 100% 브라우저에서만 처리하고, 저장할 때 촬영 위치·기기 정보(EXIF)까지 자동으로 지워 고화질 PNG·JPG로 저장합니다. 서버 전송 0 · 브라우저 처리 모자이크·블러·검은 가림막 EXIF 자동 제거 · PNG/JPG 사진 가리기 열기 /photo-blur/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3.5" width="18" height="17" rx="2.5"/><path d="M7.5 8h3v3h-3zM13.5 8h3v3h-3zM7.5 13h3v3h-3zM13.5 13h3v3h-3z"/>
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">💼 직장·사업자</span>
-                  <span class="ti-title">🔒 사진 개인정보 3초 모자이크</span>
+                  <span class="ti-title">사진 개인정보 3초 모자이크</span>
                   <span class="ti-desc">사진 모자이크 + EXIF 위치 제거</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
@@ -610,46 +610,46 @@
               <button type="button" class="fav-btn" data-fav="photo-blur/" data-name="사진 개인정보 3초 모자이크" aria-pressed="false" aria-label="즐겨찾기 추가: 사진 개인정보 3초 모자이크" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 사진 개인정보 3초 모자이크">☆</button>
             </div>
             <div class="tool-row" data-cat="biz">
-              <a class="tool-item c-imgres" href="image-resize/" data-cat="biz" data-gc="portal_imageresize" data-gc-title="포털 → 이미지 용량 줄이기·JPG/PNG/WebP 변환" data-tags="" data-search="💼 직장·사업자 이미지 압축 · 변환 🖼️ 이미지 용량 줄이기·JPG/PNG/WebP 변환 이력서·관공서·당근·쇼핑몰에 올릴 사진을 1MB·500KB·200KB 이하로 3초 만에 줄이고 JPG·PNG·WebP로 변환합니다. 여러 장 드래그&amp;드롭, 원본 비율 유지 자동 맞춤, 원본 4.2MB → 변환 480KB 한눈에 비교, EXIF 회전 보정·촬영 위치 제거까지. 1MB 이하 자동 맞춤 JPG · PNG · WebP 여러 장 한 번에 이미지 줄이고 변환하기 /image-resize/ →">
+              <a class="tool-item c-imgres" href="image-resize/" data-cat="biz" data-gc="portal_imageresize" data-gc-title="포털 → 이미지 용량 줄이기·JPG/PNG/WebP 변환" data-tags="" data-search="이미지 압축 · 변환 🖼️ 이미지 용량 줄이기·JPG/PNG/WebP 변환 이력서·관공서·당근·쇼핑몰에 올릴 사진을 1MB·500KB·200KB 이하로 3초 만에 줄이고 JPG·PNG·WebP로 변환합니다. 여러 장 드래그&amp;드롭, 원본 비율 유지 자동 맞춤, 원본 4.2MB → 변환 480KB 한눈에 비교, EXIF 회전 보정·촬영 위치 제거까지. 1MB 이하 자동 맞춤 JPG · PNG · WebP 여러 장 한 번에 이미지 줄이고 변환하기 /image-resize/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="4" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 15.5l4.5-4 3.5 3.2L15.5 11l4.5 4"/><path d="M12 19v3.2M9.6 20.6L12 23l2.4-2.4"/>
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">💼 직장·사업자</span>
-                  <span class="ti-title">🖼️ 이미지 용량 줄이기·JPG/PNG/WebP 변환</span>
-                  <span class="ti-desc">1MB·500KB 이하로 줄이고 형식 변환</span>
+                  <span class="ti-title">이미지 용량 줄이기·형식 변환</span>
+                  <span class="ti-desc">JPG·PNG·WebP 변환·용량 줄이기</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="image-resize/" data-name="이미지 용량 줄이기·JPG/PNG/WebP 변환" aria-pressed="false" aria-label="즐겨찾기 추가: 이미지 용량 줄이기·JPG/PNG/WebP 변환" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 이미지 용량 줄이기·JPG/PNG/WebP 변환">☆</button>
+              <button type="button" class="fav-btn" data-fav="image-resize/" data-name="이미지 용량 줄이기·형식 변환" aria-pressed="false" aria-label="즐겨찾기 추가: 이미지 용량 줄이기·형식 변환" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 이미지 용량 줄이기·JPG/PNG/WebP 변환">☆</button>
             </div>
             <div class="tool-row" data-cat="biz">
-              <a class="tool-item c-annual" href="annual-leave/" data-cat="biz" data-gc="portal_annualleave" data-gc-title="포털 → 연차·미사용 연차수당 3초 계산기" data-tags="" data-search="💼 직장·사업자 연차 · 연차수당 🏖️ 연차·미사용 연차수당 3초 계산기 입사일만 넣으면 근로기준법 제60조 기준 올해 발생 연차와 남은 연차를 3초에 계산합니다. 1년 미만 월차(최대 11일)·1년 이상 15일+2년마다 1일(최대 25일), 이미 쓴 연차를 빼고, 월 통상임금을 넣으면 1일 통상임금(월급÷209시간×8시간)과 미사용 연차수당까지. 입사일만 넣으면 3초 미사용 연차수당 계산 회계연도 vs 입사일 비교 연차 계산하기 /annual-leave/ →">
+              <a class="tool-item c-annual" href="annual-leave/" data-cat="biz" data-gc="portal_annualleave" data-gc-title="포털 → 연차·미사용 연차수당 3초 계산기" data-tags="" data-search="연차 · 연차수당 🏖️ 연차·미사용 연차수당 3초 계산기 입사일만 넣으면 근로기준법 제60조 기준 올해 발생 연차와 남은 연차를 3초에 계산합니다. 1년 미만 월차(최대 11일)·1년 이상 15일+2년마다 1일(최대 25일), 이미 쓴 연차를 빼고, 월 통상임금을 넣으면 1일 통상임금(월급÷209시간×8시간)과 미사용 연차수당까지. 입사일만 넣으면 3초 미사용 연차수당 계산 회계연도 vs 입사일 비교 연차 계산하기 /annual-leave/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M8 14.5l2.4 2.4 4.6-4.8"/><path d="M17.5 18.5h2.5"/>
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">💼 직장·사업자</span>
-                  <span class="ti-title">🏖️ 연차·미사용 연차수당 3초 계산기</span>
+                  <span class="ti-title">연차·미사용 연차수당 계산기</span>
                   <span class="ti-desc">발생 연차·남은 연차수당 3초 계산</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="annual-leave/" data-name="연차·미사용 연차수당 3초 계산기" aria-pressed="false" aria-label="즐겨찾기 추가: 연차·미사용 연차수당 3초 계산기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 연차·미사용 연차수당 3초 계산기">☆</button>
+              <button type="button" class="fav-btn" data-fav="annual-leave/" data-name="연차·미사용 연차수당 계산기" aria-pressed="false" aria-label="즐겨찾기 추가: 연차·미사용 연차수당 계산기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 연차·미사용 연차수당 3초 계산기">☆</button>
             </div>
             <div class="tool-row" data-cat="biz">
-              <a class="tool-item c-qr" href="qr-maker/" data-cat="biz" data-gc="portal_qrmaker" data-gc-title="포털 → 매장 와이파이·링크 QR코드 3초 생성기" data-tags="" data-search="💼 직장·사업자 와이파이 · QR 📱 매장 와이파이·링크 QR코드 3초 생성기 카페·식당·사무실 와이파이 QR은 손님이 카메라만 대면 비밀번호 없이 바로 연결! 인스타·유튜브·메뉴판·명함 링크 QR도 로그인·워터마크·만료 없이 3초 만에 만들어 고화질 PNG·벡터 SVG로 저장하고, 매장 부착용 A4·미니 안내 카드로 바로 인쇄합니다. 와이파이·링크·텍스트 3모드 512~2048px PNG · 벡터 SVG A4·미니 안내 카드 인쇄 QR 3초 만에 만들기 /qr-maker/ →">
+              <a class="tool-item c-qr" href="qr-maker/" data-cat="biz" data-gc="portal_qrmaker" data-gc-title="포털 → 매장 와이파이·링크 QR코드 3초 생성기" data-tags="" data-search="와이파이 · QR 📱 매장 와이파이·링크 QR코드 3초 생성기 카페·식당·사무실 와이파이 QR은 손님이 카메라만 대면 비밀번호 없이 바로 연결! 인스타·유튜브·메뉴판·명함 링크 QR도 로그인·워터마크·만료 없이 3초 만에 만들어 고화질 PNG·벡터 SVG로 저장하고, 매장 부착용 A4·미니 안내 카드로 바로 인쇄합니다. 와이파이·링크·텍스트 3모드 512~2048px PNG · 벡터 SVG A4·미니 안내 카드 인쇄 QR 3초 만에 만들기 /qr-maker/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM18.5 18.5h2.5M14 20.5h1M20.5 14v2"/>
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">💼 직장·사업자</span>
-                  <span class="ti-title">📱 매장 와이파이·링크 QR코드 3초 생성기</span>
+                  <span class="ti-title">와이파이·링크 QR코드 생성기</span>
                   <span class="ti-desc">와이파이·링크 QR코드 3초 생성</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="qr-maker/" data-name="매장 와이파이·링크 QR코드 3초 생성기" aria-pressed="false" aria-label="즐겨찾기 추가: 매장 와이파이·링크 QR코드 3초 생성기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 매장 와이파이·링크 QR코드 3초 생성기">☆</button>
+              <button type="button" class="fav-btn" data-fav="qr-maker/" data-name="와이파이·링크 QR코드 생성기" aria-pressed="false" aria-label="즐겨찾기 추가: 와이파이·링크 QR코드 생성기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 매장 와이파이·링크 QR코드 3초 생성기">☆</button>
             </div>
             <div class="tool-row" data-cat="biz">
               <a class="tool-item c-pwgen" href="pw-gen/" data-cat="biz" data-gc="portal_pwgen" data-gc-title="포털 → 뚫리지 않는 비밀번호 생성기·안전도 체크" data-tags="비밀번호 생성기 보안 패스워드 안전도 체크 개인정보" data-search="비밀번호 생성기 보안 패스워드 안전도 체크 개인정보 💼 직장·사업자 보안 · 비밀번호 🔐 뚫리지 않는 비밀번호 생성기·안전도 체크 1초 만에 뚫리지 않는 비밀번호를 만들어요. crypto.getRandomValues 암호학적 난수로 8~32자 랜덤 비밀번호(대문자·소문자·숫자·특수문자 조합, 헷갈리는 글자 0/O·1/l/I 제외)와 기억하기 쉬운 한국어·영문 문장형 패스프레이즈(파란-사과-기차-482!)를 즉시 생성·복사. 내 비밀번호는 예상 해킹 시간·흔한 패턴 경고·안전도 점수 게이지까지 3초에 점검합니다. crypto 난수 · 8~32자 · 헷갈리는 글자 제외 한국어·영문 문장형 패스프레이즈 예상 해킹 시간 · 패턴 경고 · 안전도 점수 안전한 비밀번호 1초에 만들기 /pw-gen/ →">
@@ -658,12 +658,12 @@
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">💼 직장·사업자</span>
-                  <span class="ti-title">🔐 뚫리지 않는 비밀번호 생성기·안전도 체크</span>
+                  <span class="ti-title">비밀번호 생성기·안전도 체크</span>
                   <span class="ti-desc">안전한 비밀번호 생성 + 안전도 체크</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="pw-gen/" data-name="뚫리지 않는 비밀번호 생성기·안전도 체크" aria-pressed="false" aria-label="즐겨찾기 추가: 뚫리지 않는 비밀번호 생성기·안전도 체크" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 뚫리지 않는 비밀번호 생성기·안전도 체크">☆</button>
+              <button type="button" class="fav-btn" data-fav="pw-gen/" data-name="비밀번호 생성기·안전도 체크" aria-pressed="false" aria-label="즐겨찾기 추가: 비밀번호 생성기·안전도 체크" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 뚫리지 않는 비밀번호 생성기·안전도 체크">☆</button>
             </div>
         </div>
       </div>
@@ -678,7 +678,6 @@
         <span class="cat-toggle" aria-hidden="true"><span class="cat-toggle-txt">펼치기</span> <span class="chev">▼</span></span>
       </button>
       <div class="cat-panel" id="panel-student" role="region" aria-labelledby="cat-head-student" hidden>
-        <div class="cat-banner b-biz">📌 사무직·사업자·대학생 필수 세트</div>
         <div class="tool-list">
             <div class="tool-row" data-cat="student">
               <a class="tool-item c-textcounter" href="text-counter/" data-cat="student" data-gc="portal_textcounter" data-gc-title="포털 → 자소서·레포트 글자수·바이트 세기" data-tags="학생 취준생 자소서 레포트 글자수 바이트 공백 정리" data-search="학생 취준생 자소서 레포트 글자수 바이트 공백 정리 💼 직장·사업자 글자수 · 바이트 📝 자소서·레포트 글자수·바이트 세기 자소서·레포트를 붙여넣으면 공백 포함·공백 제외 글자 수, 2바이트(한글 2byte), UTF-8 바이트, 단어·줄·원고지 매수·읽기·말하기 시간이 실시간으로 나와요. 500·1,000·1,500·2,000자 목표를 넘으면 빨간 경고, 연속 공백·줄바꿈·HTML 태그·특수문자·영문 대소문자도 버튼 한 번으로 정리합니다. 공백 포함·제외 · 2바이트 · UTF-8 목표 초과 경고 · 말하기 시간 정리 5종 · 복사 · 자동 임시저장 글자수 세러 가기 /text-counter/ →">
@@ -687,12 +686,12 @@
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">🎓 대학생·글쓰기</span>
-                  <span class="ti-title">📝 자소서·레포트 글자수·바이트 세기</span>
+                  <span class="ti-title">자소서·레포트 글자수 세기</span>
                   <span class="ti-desc">글자수·2바이트·UTF-8 즉시 계산</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="text-counter/" data-name="자소서·레포트 글자수·바이트 세기" aria-pressed="false" aria-label="즐겨찾기 추가: 자소서·레포트 글자수·바이트 세기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 자소서·레포트 글자수·바이트 세기">☆</button>
+              <button type="button" class="fav-btn" data-fav="text-counter/" data-name="자소서·레포트 글자수 세기" aria-pressed="false" aria-label="즐겨찾기 추가: 자소서·레포트 글자수 세기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 자소서·레포트 글자수·바이트 세기">☆</button>
             </div>
             <div class="tool-row" data-cat="student">
               <a class="tool-item c-gpa" href="gpa-calc/" data-cat="student" data-gc="portal_gpacalc" data-gc-title="포털 → 학점·목표학점·결석 허용 계산기" data-tags="대학생 학생 학점 GPA 결석 허용 F학점 성적 학점계산기 목표학점 4.5 4.3 학점환산 100점환산 전공학점 결석횟수 지각" data-search="대학생 학생 학점 GPA 결석 허용 F학점 성적 학점계산기 목표학점 4.5 4.3 학점환산 100점환산 전공학점 결석횟수 지각 📅 생활·운세 대학생 · 학점·결석 🎓 학점·목표학점·결석 허용 계산기 수강 과목의 학점·등급만 고르면 4.5/4.3 만점 학점(GPA)과 전공 학점, 100점 환산이 바로! 목표 졸업 학점(예: 4.0)을 맞추려면 남은 학기에 평균 몇 점을 받아야 하는지 역산하고, 총 수업의 1/4·1/3 초과 결석 시 F 기준 최대 결석 허용 횟수와 지각 3회=결석 1회 환산까지 3초에 계산해요. 4.5 ↔ 4.3 ↔ 100점 변환표 포함. 4.5/4.3 GPA · 전공 학점 · 100점 환산 목표 학점 역산 · 남은 학기 평균 결석 허용 횟수 · 지각 3회=결석 1회 학점·결석 3초 계산하기 /gpa-calc/ →">
@@ -701,12 +700,12 @@
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">🎓 대학생·글쓰기</span>
-                  <span class="ti-title">🎓 학점·목표학점·결석 허용 계산기</span>
+                  <span class="ti-title">학점·목표학점·결석 계산기</span>
                   <span class="ti-desc">4.5/4.3 GPA·목표학점·결석 계산</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="gpa-calc/" data-name="학점·목표학점·결석 허용 계산기" aria-pressed="false" aria-label="즐겨찾기 추가: 학점·목표학점·결석 허용 계산기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 학점·목표학점·결석 허용 계산기">☆</button>
+              <button type="button" class="fav-btn" data-fav="gpa-calc/" data-name="학점·목표학점·결석 계산기" aria-pressed="false" aria-label="즐겨찾기 추가: 학점·목표학점·결석 계산기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 학점·목표학점·결석 허용 계산기">☆</button>
             </div>
             <div class="tool-row" data-cat="student">
               <a class="tool-item c-citation" href="citation-cover/" data-cat="student" data-gc="portal_citationcover" data-gc-title="포털 → 레포트 참고문헌(APA·MLA) + 표지 10초 생성기" data-tags="학생 대학생 레포트 표지 참고문헌 인용 APA MLA 과제" data-search="학생 대학생 레포트 표지 참고문헌 인용 APA MLA 과제 💼 직장·사업자 학생 · 레포트 · 인용 📚 레포트 참고문헌(APA·MLA) + 표지 10초 생성기 책·논문·웹·유튜브 정보를 넣으면 APA 7판·MLA 9판·한국어(국내 학회) 참고문헌으로 즉시 바꿔 주고 원클릭 복사·가나다/ABC순 자동 정렬까지. 학교명·과목명·제목·학번·이름만 넣으면 A4 레포트 표지도 10초에 완성해 PDF·고화질 PNG(300dpi)로 저장해요. APA·MLA·한국어 3종 양식 원클릭 복사 · 자동 정렬 A4 표지 · PDF · PNG 300dpi 참고문헌·표지 10초 만들기 /citation-cover/ →">
@@ -715,12 +714,12 @@
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">🎓 대학생·글쓰기</span>
-                  <span class="ti-title">📚 레포트 참고문헌(APA·MLA) + 표지 10초 생성기</span>
+                  <span class="ti-title">레포트 참고문헌·표지 생성기</span>
                   <span class="ti-desc">APA·MLA 참고문헌 + A4 표지 PDF</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="citation-cover/" data-name="레포트 참고문헌(APA·MLA) + 표지 10초 생성기" aria-pressed="false" aria-label="즐겨찾기 추가: 레포트 참고문헌(APA·MLA) + 표지 10초 생성기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 레포트 참고문헌(APA·MLA) + 표지 10초 생성기">☆</button>
+              <button type="button" class="fav-btn" data-fav="citation-cover/" data-name="레포트 참고문헌·표지 생성기" aria-pressed="false" aria-label="즐겨찾기 추가: 레포트 참고문헌·표지 생성기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 레포트 참고문헌(APA·MLA) + 표지 10초 생성기">☆</button>
             </div>
         </div>
       </div>
@@ -735,22 +734,21 @@
         <span class="cat-toggle" aria-hidden="true"><span class="cat-toggle-txt">펼치기</span> <span class="chev">▼</span></span>
       </button>
       <div class="cat-panel" id="panel-baby" role="region" aria-labelledby="cat-head-baby" hidden>
-        <div class="cat-banner b-child">📌 맘카페·살림 입소문 필수 세트</div>
         <div class="tool-list">
             <div class="tool-row" data-cat="baby">
-              <a class="tool-item c-baby" href="baby-checkup/" data-cat="baby" data-gc="portal_babycheckup" data-gc-title="포털 → 아기 예방접종·영유아 건강검진 일정 계산기" data-tags="" data-search="📅 생활·운세 예방접종 · 건강검진 🍼 아기 예방접종·영유아 건강검진 일정 계산기 생년월일만 넣으면 국가필수예방접종(출생~만 12세)과 영유아 건강검진 1~8차·구강검진 1~4차 기간이 날짜로 바뀌어요. 지남·지금(D-day)·예정 배지로 한눈에, 캘린더(.ics) 저장과 체크 자동 저장까지. 생년월일만 넣으면 3초 검진 마감일까지 계산 캘린더(.ics) 저장 아기 일정 확인하기 /baby-checkup/ →">
+              <a class="tool-item c-baby" href="baby-checkup/" data-cat="baby" data-gc="portal_babycheckup" data-gc-title="포털 → 아기 예방접종·영유아 건강검진 일정 계산기" data-tags="" data-search="예방접종 · 건강검진 🍼 아기 예방접종·영유아 건강검진 일정 계산기 생년월일만 넣으면 국가필수예방접종(출생~만 12세)과 영유아 건강검진 1~8차·구강검진 1~4차 기간이 날짜로 바뀌어요. 지남·지금(D-day)·예정 배지로 한눈에, 캘린더(.ics) 저장과 체크 자동 저장까지. 생년월일만 넣으면 3초 검진 마감일까지 계산 캘린더(.ics) 저장 아기 일정 확인하기 /baby-checkup/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>
             <path d="M12 18.2c-1.9-1.2-3-2.3-3-3.6a1.7 1.7 0 0 1 3-1.05A1.7 1.7 0 0 1 15 14.6c0 1.3-1.1 2.4-3 3.6z"/>
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">👶 육아·맘카페</span>
-                  <span class="ti-title">🍼 아기 예방접종·영유아 건강검진 일정 계산기</span>
+                  <span class="ti-title">아기 예방접종·영유아 검진 일정</span>
                   <span class="ti-desc">예방접종·영유아 검진 날짜 3초 계산</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="baby-checkup/" data-name="아기 예방접종·영유아 건강검진 일정 계산기" aria-pressed="false" aria-label="즐겨찾기 추가: 아기 예방접종·영유아 건강검진 일정 계산기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 아기 예방접종·영유아 건강검진 일정 계산기">☆</button>
+              <button type="button" class="fav-btn" data-fav="baby-checkup/" data-name="아기 예방접종·영유아 검진 일정" aria-pressed="false" aria-label="즐겨찾기 추가: 아기 예방접종·영유아 검진 일정" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 아기 예방접종·영유아 건강검진 일정 계산기">☆</button>
             </div>
             <div class="tool-row" data-cat="baby">
               <a class="tool-item c-babyfever" href="baby-fever/" data-cat="baby" data-gc="portal_babyfever" data-gc-title="포털 → 아기 해열제 교차복용·용량 계산기" data-tags="육아 맘 아기 해열제 타이레놀 부루펜 맥시부펜 교차복용 용량" data-search="육아 맘 아기 해열제 타이레놀 부루펜 맥시부펜 교차복용 용량 📅 생활·운세 육아 · 아기 해열제 💊 아기 해열제 교차복용·용량 계산기 아기 몸무게(kg)만 넣으면 타이레놀·챔프 빨강(아세트아미노펜), 부루펜·챔프 파랑(이부프로펜), 맥시부펜(덱시부프로펜) 시럽의 1회 적정 용량(mL)과 1일 최대 횟수를 3초에 계산해요. 방금 먹인 약과 시각을 누르면 같은 약 다음 복용(4~6시간 뒤)과 다른 계열 교차복용 가능 시각(2시간 뒤)까지. 6개월 미만 NSAIDs 금지 경고와 복용 기록 저장까지. 몸무게만 넣으면 3초 mL 계산 교차복용 2시간 뒤 · NSAIDs 금지 6개월 미만 경고 · 기록 저장 해열제 용량 계산하기 /baby-fever/ →">
@@ -759,7 +757,7 @@
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">👶 육아·맘카페</span>
-                  <span class="ti-title">💊 아기 해열제 교차복용·용량 계산기</span>
+                  <span class="ti-title">아기 해열제 교차복용·용량 계산기</span>
                   <span class="ti-desc">타이레놀·부루펜 용량·교차복용 시각</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
@@ -773,12 +771,12 @@
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">👶 육아·맘카페</span>
-                  <span class="ti-title">👶 육아휴직 급여·부모급여·출산지원금 3초 계산기</span>
+                  <span class="ti-title">육아휴직·부모급여 계산기</span>
                   <span class="ti-desc">육아휴직 급여·부모급여·출산지원금 계산</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="parental-leave/" data-name="육아휴직 급여·부모급여·출산지원금 3초 계산기" aria-pressed="false" aria-label="즐겨찾기 추가: 육아휴직 급여·부모급여·출산지원금 3초 계산기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 육아휴직 급여·부모급여·출산지원금 3초 계산기">☆</button>
+              <button type="button" class="fav-btn" data-fav="parental-leave/" data-name="육아휴직·부모급여 계산기" aria-pressed="false" aria-label="즐겨찾기 추가: 육아휴직·부모급여 계산기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 육아휴직 급여·부모급여·출산지원금 3초 계산기">☆</button>
             </div>
             <div class="tool-row" data-cat="baby">
               <a class="tool-item c-babyfood" href="baby-food/" data-cat="baby" data-gc="portal_babyfood" data-gc-title="포털 → 이유식 월령별 가능·금지 음식 1초 표" data-tags="육아 맘 이유식 이유식월령 꿀 달걀 소고기 새우 치즈 딸기 소금 생우유 분유량 아기 이유식 재료" data-search="육아 맘 이유식 이유식월령 꿀 달걀 소고기 새우 치즈 딸기 소금 생우유 분유량 아기 이유식 재료 📅 생활·운세 육아 · 이유식 🍼 이유식 월령별 가능·금지 음식 1초 표 재료 이름만 치면 우리 아기 생월에 맞는 이유식 가능·알레르기 테스트 후·아직·금지 여부와 이유, 손질 팁이 1초에 떠요. 꿀·생우유·소금은 돌 전 금지, 달걀 흰자·치즈·새우·딸기는 테스트 후 소량부터. 초기·중기·후기·완료기 단계별 표와 하루 분유·모유량·이유식 횟수 계산까지. 재료 125종 1초 검색 · 생월 필터 꿀·생우유·소금 돌 전 금지 경고 하루 분유·모유량 · 이유식 횟수 이유식 재료 확인하기 /baby-food/ →">
@@ -787,12 +785,12 @@
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">👶 육아·맘카페</span>
-                  <span class="ti-title">🍼 이유식 월령별 가능·금지 음식 1초 표</span>
+                  <span class="ti-title">이유식 월령별 가능·금지 음식</span>
                   <span class="ti-desc">이유식 가능·금지 음식 1초 확인</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="baby-food/" data-name="이유식 월령별 가능·금지 음식 1초 표" aria-pressed="false" aria-label="즐겨찾기 추가: 이유식 월령별 가능·금지 음식 1초 표" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 이유식 월령별 가능·금지 음식 1초 표">☆</button>
+              <button type="button" class="fav-btn" data-fav="baby-food/" data-name="이유식 월령별 가능·금지 음식" aria-pressed="false" aria-label="즐겨찾기 추가: 이유식 월령별 가능·금지 음식" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 이유식 월령별 가능·금지 음식 1초 표">☆</button>
             </div>
         </div>
       </div>
@@ -807,30 +805,29 @@
         <span class="cat-toggle" aria-hidden="true"><span class="cat-toggle-txt">펼치기</span> <span class="chev">▼</span></span>
       </button>
       <div class="cat-panel" id="panel-home" role="region" aria-labelledby="cat-head-home" hidden>
-        <div class="cat-banner b-child">📌 맘카페·살림 입소문 필수 세트</div>
         <div class="tool-list">
             <div class="tool-row" data-cat="home">
-              <a class="tool-item c-jeonse" href="jeonse-check/" data-cat="home" data-gc="portal_jeonse" data-gc-title="포털 → 전월세 계약·복비·특약 안전점검" data-tags="" data-search="💰 돈·보험 전월세 · 복비 🏠 전월세 계약·복비·특약 안전점검 부동산 복비가 과다 청구인지 2026년 법정 상한요율·한도액·부가세까지 계산합니다. 전세·반전세·월세 실질 월 부담과 전환율 5.25% 초과 경고, HUG 보증 가입 가능성·전세가율, 필수 특약 8종 원클릭 복사까지. 복비 상한 자동 계산 전환율·전세가율 경고 필수 특약 8종 복사 전월세 점검하기 /jeonse-check/ →">
+              <a class="tool-item c-jeonse" href="jeonse-check/" data-cat="home" data-gc="portal_jeonse" data-gc-title="포털 → 전월세 계약·복비·특약 안전점검" data-tags="" data-search="전월세 · 복비 🏠 전월세 계약·복비·특약 안전점검 부동산 복비가 과다 청구인지 2026년 법정 상한요율·한도액·부가세까지 계산합니다. 전세·반전세·월세 실질 월 부담과 전환율 5.25% 초과 경고, HUG 보증 가입 가능성·전세가율, 필수 특약 8종 원클릭 복사까지. 복비 상한 자동 계산 전환율·전세가율 경고 필수 특약 8종 복사 전월세 점검하기 /jeonse-check/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/><circle cx="12" cy="11" r="1.3"/>
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">🏠 집·살림·이사</span>
-                  <span class="ti-title">🏠 전월세 계약·복비·특약 안전점검</span>
+                  <span class="ti-title">전월세 계약·복비 안전점검</span>
                   <span class="ti-desc">복비·전월세 전환율·특약 8종 안전점검</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="jeonse-check/" data-name="전월세 계약·복비·특약 안전점검" aria-pressed="false" aria-label="즐겨찾기 추가: 전월세 계약·복비·특약 안전점검" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 전월세 계약·복비·특약 안전점검">☆</button>
+              <button type="button" class="fav-btn" data-fav="jeonse-check/" data-name="전월세 계약·복비 안전점검" aria-pressed="false" aria-label="즐겨찾기 추가: 전월세 계약·복비 안전점검" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 전월세 계약·복비·특약 안전점검">☆</button>
             </div>
             <div class="tool-row" data-cat="home">
-              <a class="tool-item c-rental" href="rental-telecom/" data-cat="home" data-gc="portal_rental" data-gc-title="포털 → 정수기·통신비 3년 총액 비교기" data-tags="" data-search="💰 돈·보험 렌탈 · 통신비 💧 정수기·통신비 3년 총액 비교기 정수기·공기청정기 렌탈과 일시불 구매의 총액·손익분기점·중도 해지 위약금(잔여 임대료 10%)을 계산합니다. 자급제+알뜰폰 vs 통신사 약정(선택약정 25%)과 인터넷 3년 약정 사은품·할인반환금도 3년 총액으로 비교. 손익분기점 자동 계산 중도 해지 위약금 10% 통신비 3년 총액·회수 개월 총액 비교하기 /rental-telecom/ →">
+              <a class="tool-item c-rental" href="rental-telecom/" data-cat="home" data-gc="portal_rental" data-gc-title="포털 → 정수기·통신비 3년 총액 비교기" data-tags="" data-search="렌탈 · 통신비 💧 정수기·통신비 3년 총액 비교기 정수기·공기청정기 렌탈과 일시불 구매의 총액·손익분기점·중도 해지 위약금(잔여 임대료 10%)을 계산합니다. 자급제+알뜰폰 vs 통신사 약정(선택약정 25%)과 인터넷 3년 약정 사은품·할인반환금도 3년 총액으로 비교. 손익분기점 자동 계산 중도 해지 위약금 10% 통신비 3년 총액·회수 개월 총액 비교하기 /rental-telecom/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3c3.2 4.1 5.5 7.2 5.5 10.2A5.5 5.5 0 0 1 12 18.7a5.5 5.5 0 0 1-5.5-5.5C6.5 10.2 8.8 7.1 12 3z"/><path d="M9.5 13.5c.3 1.4 1.3 2.3 2.7 2.5"/>
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">🏠 집·살림·이사</span>
-                  <span class="ti-title">💧 정수기·통신비 3년 총액 비교기</span>
+                  <span class="ti-title">정수기·통신비 3년 총액 비교기</span>
                   <span class="ti-desc">정수기·통신비 3년 총액 비교</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
@@ -838,32 +835,32 @@
               <button type="button" class="fav-btn" data-fav="rental-telecom/" data-name="정수기·통신비 3년 총액 비교기" aria-pressed="false" aria-label="즐겨찾기 추가: 정수기·통신비 3년 총액 비교기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 정수기·통신비 3년 총액 비교기">☆</button>
             </div>
             <div class="tool-row" data-cat="home">
-              <a class="tool-item c-moving" href="moving-day/" data-cat="home" data-gc="portal_movingday" data-gc-title="포털 → 이사 D-day 체크리스트·손없는날 달력" data-tags="" data-search="📅 생활·운세 이사 · 손없는날 📦 이사 D-day 체크리스트 + 손없는날 달력 이사 날짜만 고르면 음력으로 바꿔 손없는날인지 바로 판정하고, 2026~2027년 손없는날 달력과 D-30~D+7 이사 행정 타임라인(견적·사다리차·폐기물 스티커·관리비 정산·우편물 주소이전·전입신고·확정일자·대항력·임대차 신고·장기수선충당금 반환)을 자동으로 만들어요. 체크 저장·진행률·결과 복사까지. 손없는날 음력 자동 판정 D-30~D+7 23개 체크 진행률 저장·결과 복사 이사 체크리스트 열기 /moving-day/ →">
+              <a class="tool-item c-moving" href="moving-day/" data-cat="home" data-gc="portal_movingday" data-gc-title="포털 → 이사 D-day 체크리스트·손없는날 달력" data-tags="" data-search="이사 · 손없는날 📦 이사 D-day 체크리스트 + 손없는날 달력 이사 날짜만 고르면 음력으로 바꿔 손없는날인지 바로 판정하고, 2026~2027년 손없는날 달력과 D-30~D+7 이사 행정 타임라인(견적·사다리차·폐기물 스티커·관리비 정산·우편물 주소이전·전입신고·확정일자·대항력·임대차 신고·장기수선충당금 반환)을 자동으로 만들어요. 체크 저장·진행률·결과 복사까지. 손없는날 음력 자동 판정 D-30~D+7 23개 체크 진행률 저장·결과 복사 이사 체크리스트 열기 /moving-day/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5"/><path d="M12 12v9"/><path d="M7.7 5.3 16.2 9.8"/>
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">🏠 집·살림·이사</span>
-                  <span class="ti-title">📦 이사 D-day 체크리스트 + 손없는날 달력</span>
+                  <span class="ti-title">이사 D-day 체크리스트·손없는날</span>
                   <span class="ti-desc">손없는날·이사 D-day 타임라인 체크</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="moving-day/" data-name="이사 D-day 체크리스트 + 손없는날 달력" aria-pressed="false" aria-label="즐겨찾기 추가: 이사 D-day 체크리스트 + 손없는날 달력" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 이사 D-day 체크리스트 + 손없는날 달력">☆</button>
+              <button type="button" class="fav-btn" data-fav="moving-day/" data-name="이사 D-day 체크리스트·손없는날" aria-pressed="false" aria-label="즐겨찾기 추가: 이사 D-day 체크리스트·손없는날" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 이사 D-day 체크리스트 + 손없는날 달력">☆</button>
             </div>
             <div class="tool-row" data-cat="home">
-              <a class="tool-item c-kitchen" href="kitchen-guide/" data-cat="home" data-gc="portal_kitchenguide" data-gc-title="포털 → 요리 계량·소비기한 1초 검색기" data-tags="" data-search="📅 생활·운세 주방 · 계량 · 소비기한 🍳 요리 계량·소비기한 1초 검색기 종이컵 1컵이 몇 mL인지, 달걀·우유·냉동 삼겹살은 언제까지 먹는지, 찌개가 짤 때·냄비가 탔을 때 어떻게 복구하는지 — 검색창에 한 단어만 치면 1초 만에 딱 한 줄 정답과 팁이 떠요. 계량 변환(종이컵 180mL·계량컵 200mL·밥숟가락 15mL·티스푼 5mL ↔ g/mL, 재료 비중 반영), 소비기한·보관법 40종, 응급복구 꿀팁 20가지. 종이컵·밥숟가락 ↔ g/mL 변환 소비기한·보관법 40종 주방 응급복구·꿀팁 20가지 1초 만에 검색하기 /kitchen-guide/ →">
+              <a class="tool-item c-kitchen" href="kitchen-guide/" data-cat="home" data-gc="portal_kitchenguide" data-gc-title="포털 → 요리 계량·소비기한 1초 검색기" data-tags="" data-search="주방 · 계량 · 소비기한 🍳 요리 계량·소비기한 1초 검색기 종이컵 1컵이 몇 mL인지, 달걀·우유·냉동 삼겹살은 언제까지 먹는지, 찌개가 짤 때·냄비가 탔을 때 어떻게 복구하는지 — 검색창에 한 단어만 치면 1초 만에 딱 한 줄 정답과 팁이 떠요. 계량 변환(종이컵 180mL·계량컵 200mL·밥숟가락 15mL·티스푼 5mL ↔ g/mL, 재료 비중 반영), 소비기한·보관법 40종, 응급복구 꿀팁 20가지. 종이컵·밥숟가락 ↔ g/mL 변환 소비기한·보관법 40종 주방 응급복구·꿀팁 20가지 1초 만에 검색하기 /kitchen-guide/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 14.5a6.5 6.5 0 0 0 11.1 4.6L19.5 21l2-2-4.9-4.4A6.5 6.5 0 1 0 4 14.5z"/><circle cx="9.2" cy="12.8" r="2.3"/><path d="M8.5 4c0 1-.8 1.2-.8 2.2M12 3c0 1-.8 1.2-.8 2.2"/>
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">🏠 집·살림·이사</span>
-                  <span class="ti-title">🍳 요리 계량·소비기한 1초 검색기</span>
+                  <span class="ti-title">요리 계량·소비기한 검색기</span>
                   <span class="ti-desc">계량 변환·소비기한 40종 1초 검색</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="kitchen-guide/" data-name="요리 계량·소비기한 1초 검색기" aria-pressed="false" aria-label="즐겨찾기 추가: 요리 계량·소비기한 1초 검색기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 요리 계량·소비기한 1초 검색기">☆</button>
+              <button type="button" class="fav-btn" data-fav="kitchen-guide/" data-name="요리 계량·소비기한 검색기" aria-pressed="false" aria-label="즐겨찾기 추가: 요리 계량·소비기한 검색기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 요리 계량·소비기한 1초 검색기">☆</button>
             </div>
             <div class="tool-row" data-cat="home">
               <a class="tool-item c-stainrecycle" href="stain-recycle/" data-cat="home" data-gc="portal_stainrecycle" data-gc-title="포털 → 얼룩 지우기·분리수거 1초 찾기" data-tags="얼룩 분리수거 재활용 김치 피 볼펜 아이스팩 영수증 약병 깨진유리" data-search="얼룩 분리수거 재활용 김치 피 볼펜 아이스팩 영수증 약병 깨진유리 📅 생활·운세 생활 · 얼룩·분리수거 🧺 얼룩 지우기·분리수거 1초 찾기 아이 옷에 묻은 김치·카레·커피·피·볼펜 얼룩은 뭘로 지우지? 아이스팩·깨진 유리·약병·칫솔·고무장갑·영수증·피자박스·코팅 프라이팬은 일반쓰레기야 재활용이야? 단어 하나만 치면 1초 만에 정답과 주의사항이 나와요. 찬물/따뜻한 물 구분·절대 금지 경고까지. 얼룩 28종 + 분리수거 40종. 김치·피·볼펜 얼룩 28종 아이스팩·영수증·약병 40종 찬물·주의사항 배지 1초 검색 1초 검색하기 /stain-recycle/ →">
@@ -872,12 +869,12 @@
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">🏠 집·살림·이사</span>
-                  <span class="ti-title">🧺 얼룩 지우기·분리수거 1초 찾기</span>
+                  <span class="ti-title">얼룩 지우기·분리수거 찾기</span>
                   <span class="ti-desc">얼룩 28종·분리수거 40종 1초 검색</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="stain-recycle/" data-name="얼룩 지우기·분리수거 1초 찾기" aria-pressed="false" aria-label="즐겨찾기 추가: 얼룩 지우기·분리수거 1초 찾기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 얼룩 지우기·분리수거 1초 찾기">☆</button>
+              <button type="button" class="fav-btn" data-fav="stain-recycle/" data-name="얼룩 지우기·분리수거 찾기" aria-pressed="false" aria-label="즐겨찾기 추가: 얼룩 지우기·분리수거 찾기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 얼룩 지우기·분리수거 1초 찾기">☆</button>
             </div>
         </div>
       </div>
@@ -900,7 +897,7 @@
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">🧳 여행·교통·생활</span>
-                  <span class="ti-title">🧳 여행지 추천·기내반입 체크</span>
+                  <span class="ti-title">여행지 추천·기내반입 체크</span>
                   <span class="ti-desc">조건 4개로 여행지 TOP 5 + 기내반입</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
@@ -908,32 +905,32 @@
               <button type="button" class="fav-btn" data-fav="travel-pick/" data-name="여행지 추천·기내반입 체크" aria-pressed="false" aria-label="즐겨찾기 추가: 여행지 추천·기내반입 체크" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 여행지 추천·기내반입 체크">☆</button>
             </div>
             <div class="tool-row" data-cat="life">
-              <a class="tool-item c-transit" href="transit-pass/" data-cat="life" data-gc="portal_transit" data-gc-title="포털 → K-패스·기후동행패스·택시비 비교기" data-tags="" data-search="📅 생활·운세 교통 · 환급 🚇 K-패스·기후동행패스·택시비 비교기 한 달에 몇 번, 얼마씩 타는지만 넣으면 모두의카드(K-패스)가 정률형·정액형 중 유리한 쪽으로 얼마를 돌려주는지 10초에. 서울 기후동행패스 혜택, 2026년 10월 운영 종료된 기후동행카드 30일권과 비교, 심야 할증 20%·40% 반영한 택시비까지. 정률·정액 자동 비교 서울 기후동행패스 심야 택시 20%·40% 교통비 비교하기 /transit-pass/ →">
+              <a class="tool-item c-transit" href="transit-pass/" data-cat="life" data-gc="portal_transit" data-gc-title="포털 → K-패스·기후동행패스·택시비 비교기" data-tags="" data-search="교통 · 환급 🚇 K-패스·기후동행패스·택시비 비교기 한 달에 몇 번, 얼마씩 타는지만 넣으면 모두의카드(K-패스)가 정률형·정액형 중 유리한 쪽으로 얼마를 돌려주는지 10초에. 서울 기후동행패스 혜택, 2026년 10월 운영 종료된 기후동행카드 30일권과 비교, 심야 할증 20%·40% 반영한 택시비까지. 정률·정액 자동 비교 서울 기후동행패스 심야 택시 20%·40% 교통비 비교하기 /transit-pass/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14"/><path d="M9 6.5h.01M15 6.5h.01"/><path d="M8 16l-1.5 3M16 16l1.5 3"/><path d="M6.5 19h11"/>
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">🧳 여행·교통·생활</span>
-                  <span class="ti-title">🚇 K-패스·기후동행패스·택시비 비교기</span>
+                  <span class="ti-title">K-패스·기후동행패스·택시비 비교</span>
                   <span class="ti-desc">K-패스·기후동행패스·택시비 비교</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="transit-pass/" data-name="K-패스·기후동행패스·택시비 비교기" aria-pressed="false" aria-label="즐겨찾기 추가: K-패스·기후동행패스·택시비 비교기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 K-패스·기후동행패스·택시비 비교기">☆</button>
+              <button type="button" class="fav-btn" data-fav="transit-pass/" data-name="K-패스·기후동행패스·택시비 비교" aria-pressed="false" aria-label="즐겨찾기 추가: K-패스·기후동행패스·택시비 비교" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 K-패스·기후동행패스·택시비 비교기">☆</button>
             </div>
             <div class="tool-row" data-cat="life">
-              <a class="tool-item c-talk" href="talk-helper/" data-cat="life" data-gc="portal_talk" data-gc-title="포털 → 카톡·문자 생성기" data-tags="" data-search="📅 생활·운세 카톡 · 문자 눈치 보이는 카톡·문자 3초 생성기 헬스장 환불, 집주인 수리 요청, 층간소음 쪽지, 퇴사·연차, 네고 거절, 소개팅 거절, 알바 그만두기까지. 상황과 말투만 고르면 완성본 3가지가 바로 나옵니다. 상황 11가지 말투 3단계 원클릭 복사 문자 만들기 /talk-helper/ →">
+              <a class="tool-item c-talk" href="talk-helper/" data-cat="life" data-gc="portal_talk" data-gc-title="포털 → 카톡·문자 생성기" data-tags="" data-search="카톡 · 문자 눈치 보이는 카톡·문자 3초 생성기 헬스장 환불, 집주인 수리 요청, 층간소음 쪽지, 퇴사·연차, 네고 거절, 소개팅 거절, 알바 그만두기까지. 상황과 말투만 고르면 완성본 3가지가 바로 나옵니다. 상황 11가지 말투 3단계 원클릭 복사 문자 만들기 /talk-helper/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 5.5h16a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-8l-4.5 3.5V16.5H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z"/><path d="M7.5 10h.01M12 10h.01M16.5 10h.01"/>
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">🧳 여행·교통·생활</span>
-                  <span class="ti-title">눈치 보이는 카톡·문자 3초 생성기</span>
+                  <span class="ti-title">눈치 보이는 카톡·문자 생성기</span>
                   <span class="ti-desc">상황에 맞는 카톡·문자 3초 생성</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="talk-helper/" data-name="눈치 보이는 카톡·문자 3초 생성기" aria-pressed="false" aria-label="즐겨찾기 추가: 눈치 보이는 카톡·문자 3초 생성기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 눈치 보이는 카톡·문자 3초 생성기">☆</button>
+              <button type="button" class="fav-btn" data-fav="talk-helper/" data-name="눈치 보이는 카톡·문자 생성기" aria-pressed="false" aria-label="즐겨찾기 추가: 눈치 보이는 카톡·문자 생성기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 눈치 보이는 카톡·문자 3초 생성기">☆</button>
             </div>
             <div class="tool-row" data-cat="life">
               <a class="tool-item c-reviewwriter" href="review-writer/" data-cat="life" data-gc="portal_reviewwriter" data-gc-title="포털 → 배달·영수증·쇼핑 리뷰 3초 대신 써주기" data-tags="리뷰 후기 배달 영수증 쇼핑몰 작성 생성기 배민 쿠팡이츠 요기요 네이버영수증 네이버지도 포토리뷰 50자 리뷰이벤트 별점 장점칩 말투 숙소 펜션" data-search="리뷰 후기 배달 영수증 쇼핑몰 작성 생성기 배민 쿠팡이츠 요기요 네이버영수증 네이버지도 포토리뷰 50자 리뷰이벤트 별점 장점칩 말투 숙소 펜션 📅 생활·운세 리뷰 · 후기 · 별점 ✍️ 배달·영수증·쇼핑 리뷰 3초 대신 써주기 배달앱(배민·쿠팡이츠·요기요), 네이버 영수증·지도(식당·카페·미용실·병원), 쇼핑몰·쿠팡·스마트스토어, 숙소·펜션·여행 리뷰 이벤트! 어디 리뷰인지·별점·장점 칩·말투만 누르면 자연스러운 후기 3종이 3초에 나와요. 글자 수와 네이버 영수증 10자·쇼핑몰 포토리뷰 50자 기준 충족까지 표시하고, 부족하면 문장을 보태 50자를 채워요. 배달·영수증·쇼핑몰·숙소 4종 장점 칩 10 · 말투 3 · 후기 3종 글자 수 기준 배지 · 50자 채우기 리뷰 3초에 쓰기 /review-writer/ →">
@@ -942,49 +939,49 @@
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">🧳 여행·교통·생활</span>
-                  <span class="ti-title">✍️ 배달·영수증·쇼핑 리뷰 3초 대신 써주기</span>
+                  <span class="ti-title">배달·영수증·쇼핑 리뷰 써주기</span>
                   <span class="ti-desc">배달·영수증·쇼핑·숙소 리뷰 3초 생성</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="review-writer/" data-name="배달·영수증·쇼핑 리뷰 3초 대신 써주기" aria-pressed="false" aria-label="즐겨찾기 추가: 배달·영수증·쇼핑 리뷰 3초 대신 써주기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 배달·영수증·쇼핑 리뷰 3초 대신 써주기">☆</button>
+              <button type="button" class="fav-btn" data-fav="review-writer/" data-name="배달·영수증·쇼핑 리뷰 써주기" aria-pressed="false" aria-label="즐겨찾기 추가: 배달·영수증·쇼핑 리뷰 써주기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 배달·영수증·쇼핑 리뷰 3초 대신 써주기">☆</button>
             </div>
             <div class="tool-row" data-cat="life">
-              <a class="tool-item c-holiday" href="holiday-2027/" data-cat="life" data-gc="portal_holiday" data-gc-title="포털 → 2027 황금연휴" data-tags="" data-search="📅 생활·운세 2027 · 연차 2027 연차 뽑뽑이 — 황금연휴 조합기 2027년 공휴일·대체공휴일 24일을 반영해 연차 1~5일을 어디에 쓸지 효율순으로 추천합니다. 직접 날짜를 찍어 총 연휴 일수를 계산하고 이미지로 저장·공유하세요. 공휴일 달력 연차별 추천 코스 결과 이미지 저장 연휴 계산하기 /holiday-2027/ →">
+              <a class="tool-item c-holiday" href="holiday-2027/" data-cat="life" data-gc="portal_holiday" data-gc-title="포털 → 2027 황금연휴" data-tags="" data-search="2027 · 연차 2027 연차 뽑뽑이 — 황금연휴 조합기 2027년 공휴일·대체공휴일 24일을 반영해 연차 1~5일을 어디에 쓸지 효율순으로 추천합니다. 직접 날짜를 찍어 총 연휴 일수를 계산하고 이미지로 저장·공유하세요. 공휴일 달력 연차별 추천 코스 결과 이미지 저장 연휴 계산하기 /holiday-2027/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14.5h2.5M13.5 14.5H16M8 18h2.5"/>
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">🧳 여행·교통·생활</span>
-                  <span class="ti-title">2027 연차 뽑뽑이 — 황금연휴 조합기</span>
+                  <span class="ti-title">2027 황금연휴 연차 조합기</span>
                   <span class="ti-desc">2027 황금연휴 연차 조합 찾기</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="holiday-2027/" data-name="2027 연차 뽑뽑이 — 황금연휴 조합기" aria-pressed="false" aria-label="즐겨찾기 추가: 2027 연차 뽑뽑이 — 황금연휴 조합기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 2027 연차 뽑뽑이 — 황금연휴 조합기">☆</button>
+              <button type="button" class="fav-btn" data-fav="holiday-2027/" data-name="2027 황금연휴 연차 조합기" aria-pressed="false" aria-label="즐겨찾기 추가: 2027 황금연휴 연차 조합기" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 2027 연차 뽑뽑이 — 황금연휴 조합기">☆</button>
             </div>
             <div class="tool-row" data-cat="life">
-              <a class="tool-item c-emg" href="emergency-numbers/" data-cat="life" data-gc="portal_emergency" data-gc-title="포털 → 대한민국 긴급·필수 전화번호 모음" data-tags="" data-search="📅 생활·운세 긴급 · 신고 · 민원 🚨 대한민국 긴급·필수 전화번호 모음 112·119·110·1332부터 109 자살예방, 1366 여성긴급, 1394 보이스피싱, 1533-8119 전세피해, 1661-2642 층간소음, 1350 임금체불까지 공식 전화번호 51개를 상황 키워드로 1초 검색하고, 버튼 한 번으로 바로 전화하세요. 괄호 풀이·운영시간·문자/수어 신고·공식 출처까지. 공식 번호 51개 상황 키워드 1초 검색 tel: 원터치 전화 번호 찾아 바로 걸기 /emergency-numbers/ →">
+              <a class="tool-item c-emg" href="emergency-numbers/" data-cat="life" data-gc="portal_emergency" data-gc-title="포털 → 대한민국 긴급·필수 전화번호 모음" data-tags="" data-search="긴급 · 신고 · 민원 🚨 대한민국 긴급·필수 전화번호 모음 112·119·110·1332부터 109 자살예방, 1366 여성긴급, 1394 보이스피싱, 1533-8119 전세피해, 1661-2642 층간소음, 1350 임금체불까지 공식 전화번호 51개를 상황 키워드로 1초 검색하고, 버튼 한 번으로 바로 전화하세요. 괄호 풀이·운영시간·문자/수어 신고·공식 출처까지. 공식 번호 51개 상황 키워드 1초 검색 tel: 원터치 전화 번호 찾아 바로 걸기 /emergency-numbers/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 4h3.5l2 4.6-2.2 1.5a11.5 11.5 0 0 0 5.1 5.1l1.5-2.2 4.6 2V19a2 2 0 0 1-2.2 2A16 16 0 0 1 3 6.2 2 2 0 0 1 5 4z"/>
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">🧳 여행·교통·생활</span>
-                  <span class="ti-title">🚨 대한민국 긴급·필수 전화번호 모음</span>
+                  <span class="ti-title">대한민국 긴급전화 번호 모음</span>
                   <span class="ti-desc">공식 긴급 번호 51개 1초 검색·전화</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
               </a>
-              <button type="button" class="fav-btn" data-fav="emergency-numbers/" data-name="대한민국 긴급·필수 전화번호 모음" aria-pressed="false" aria-label="즐겨찾기 추가: 대한민국 긴급·필수 전화번호 모음" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 대한민국 긴급·필수 전화번호 모음">☆</button>
+              <button type="button" class="fav-btn" data-fav="emergency-numbers/" data-name="대한민국 긴급전화 번호 모음" aria-pressed="false" aria-label="즐겨찾기 추가: 대한민국 긴급전화 번호 모음" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 대한민국 긴급·필수 전화번호 모음">☆</button>
             </div>
             <div class="tool-row" data-cat="life">
-              <a class="tool-item c-gyeongjo" href="gyeongjosa/" data-cat="life" data-gc="portal_gyeongjosa" data-gc-title="포털 → 경조사비·봉투·문자 키트" data-tags="" data-search="📅 생활·운세 경조사 · 봉투 💐 경조사비·봉투·문자 키트 축의금·조의금 얼마? 상황·관계·친밀도만 고르면 30초에 추천하고 4·9만 원 금기 금액은 자동 회피. 한자 봉투(祝結婚·賻儀) 앞·뒷면 PNG 저장과 축하·위로·답례 문자 원클릭 복사까지. 4·9만 원 자동 회피 봉투 PNG 저장 문자 원클릭 복사 경조사비 계산하기 /gyeongjosa/ →">
+              <a class="tool-item c-gyeongjo" href="gyeongjosa/" data-cat="life" data-gc="portal_gyeongjosa" data-gc-title="포털 → 경조사비·봉투·문자 키트" data-tags="" data-search="경조사 · 봉투 💐 경조사비·봉투·문자 키트 축의금·조의금 얼마? 상황·관계·친밀도만 고르면 30초에 추천하고 4·9만 원 금기 금액은 자동 회피. 한자 봉투(祝結婚·賻儀) 앞·뒷면 PNG 저장과 축하·위로·답례 문자 원클릭 복사까지. 4·9만 원 자동 회피 봉투 PNG 저장 문자 원클릭 복사 경조사비 계산하기 /gyeongjosa/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/><path d="M12 13v6"/>
           </svg></span>
                 <span class="ti-body">
                   <span class="ti-cat">🧳 여행·교통·생활</span>
-                  <span class="ti-title">💐 경조사비·봉투·문자 키트</span>
+                  <span class="ti-title">경조사비·봉투·문자 키트</span>
                   <span class="ti-desc">축의금·조의금·봉투 한자·답례 문자</span>
                 </span>
                 <span class="ti-arrow" aria-hidden="true">→</span>
@@ -1006,7 +1003,7 @@
       <div class="cat-panel" id="panel-fun" role="region" aria-labelledby="cat-head-fun" hidden>
         <div class="tool-list">
             <div class="tool-row" data-cat="fun">
-              <a class="tool-item c-saju" href="saju-2027/" data-cat="fun" data-gc="portal_saju" data-gc-title="포털 → 정미 사주" data-tags="" data-search="📅 생활·운세 운세 · 사주 정미 사주 — 2027 신년운세 생년월일시로 만세력을 계산해 사주팔자 8글자, 오행 분포, 십성과 2027 정미년 재물·연애·직업운을 풀이합니다. 입춘·절기 반영 2027 월별 운세 결과 카드 저장 내 사주 보기 /saju-2027/ →">
+              <a class="tool-item c-saju" href="saju-2027/" data-cat="fun" data-gc="portal_saju" data-gc-title="포털 → 정미 사주" data-tags="" data-search="운세 · 사주 정미 사주 — 2027 신년운세 생년월일시로 만세력을 계산해 사주팔자 8글자, 오행 분포, 십성과 2027 정미년 재물·연애·직업운을 풀이합니다. 입춘·절기 반영 2027 월별 운세 결과 카드 저장 내 사주 보기 /saju-2027/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 4.5 4.5 0 0 0 0-9 4.5 4.5 0 0 1 0-9z"/>
           </svg></span>
@@ -1020,7 +1017,7 @@
               <button type="button" class="fav-btn" data-fav="saju-2027/" data-name="정미 사주 — 2027 신년운세" aria-pressed="false" aria-label="즐겨찾기 추가: 정미 사주 — 2027 신년운세" title="즐겨찾기 추가" data-gc="portal_fav" data-gc-title="포털 → 즐겨찾기 정미 사주 — 2027 신년운세">☆</button>
             </div>
             <div class="tool-row" data-cat="fun">
-              <a class="tool-item c-year" href="year-end-2026/" data-cat="fun" data-gc="portal_yearend" data-gc-title="포털 → 연말정산" data-tags="" data-search="📅 생활·운세 연말 · 기록 2026 인생 연말정산 올해 어디에 얼마를 썼는지 10문항 1분이면 정리됩니다. 결과는 ‘2026 인생 연말정산 영수증’과 2027 신년 키워드 카드로. 10문항 · 1분 영수증 카드 저장 공유 링크 내 1년 정산하기 /year-end-2026/ →">
+              <a class="tool-item c-year" href="year-end-2026/" data-cat="fun" data-gc="portal_yearend" data-gc-title="포털 → 연말정산" data-tags="" data-search="연말 · 기록 2026 인생 연말정산 올해 어디에 얼마를 썼는지 10문항 1분이면 정리됩니다. 결과는 ‘2026 인생 연말정산 영수증’과 2027 신년 키워드 카드로. 10문항 · 1분 영수증 카드 저장 공유 링크 내 1년 정산하기 /year-end-2026/ →">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 2.5h12v19l-6-3.2-6 3.2z"/><path d="M9.5 8h5M9.5 11.5h5"/>
           </svg></span>
@@ -1107,7 +1104,7 @@
       cat: row.getAttribute('data-cat'),
       idx: ((a ? a.textContent : '') + ' ' + (a ? (a.getAttribute('data-tags') || '') : '') + ' ' +
             (a ? (a.getAttribute('data-search') || '') : '') + ' ' + (a ? (a.getAttribute('href') || '') : ''))
-            .toLowerCase().replace(/\s+/g, '')
+            .toLowerCase().replace(/[\s·•\-_/(),]+/g, '')
     };
   });
 
@@ -1214,7 +1211,7 @@
   // ── 1초 실시간 검색 ──
   function runSearch() {
     var rawQ = searchInput ? searchInput.value.trim() : '';
-    var q = rawQ.toLowerCase().replace(/\s+/g, '');
+    var q = rawQ.toLowerCase().replace(/[\s·•\-_/(),]+/g, '');
     var searching = q.length > 0;
 
     if (searching) {
