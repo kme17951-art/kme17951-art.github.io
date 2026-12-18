@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K-패스·기후동행패스·심야 택시비 비교기 — 내 교통비 10초 계산 | 번제로</title>
+<meta name="description" content="한 달에 몇 번, 얼마씩 타는지만 넣으면 2026년 12월 기준 모두의카드(K-패스) 정률·정액 환급액과 실제 부담이 10초에 나옵니다. 서울이면 기후동행패스 혜택까지, 막차 놓친 밤에는 심야 할증 20%·40% 반영한 예상 택시비와 심야버스·따릉이 대비 차액까지. 회원가입 없이 무료.">
+<meta name="keywords" content="K-패스 계산기, 모두의카드, 기후동행패스, 기후동행카드, 기후동행카드 30일권 종료, 대중교통 환급 계산기, 정액형 기준금액, 62000원, 55000원, 청년 30%, 저소득 53.3%, 월 15회, 출퇴근 시차시간, 심야 택시비 계산기, 서울 택시 기본요금 4800원, 심야할증 40%, 23시 할증, 올빼미버스 2500원, 따릉이 1000원">
+<meta name="author" content="번제로 (번거로움 ZERO)">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="copyright" content="© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="교통비 비교">
+<link rel="canonical" href="https://kme17951-art.github.io/transit-pass/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="번제로 (번거로움 ZERO)">
+<meta property="og:title" content="K-패스 vs 기후동행패스 vs 일반카드 — 내 교통비 10초 승자 찾기">
+<meta property="og:description" content="2026년 12월 기준 모두의카드(K-패스) 정률·정액 환급과 기후동행패스 혜택을 10초에 비교. 막차 놓친 밤 심야 택시비까지.">
+<meta property="og:url" content="https://kme17951-art.github.io/transit-pass/">
+<meta property="og:image" content="https://kme17951-art.github.io/transit-pass/assets/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="K-패스·기후동행패스·심야 택시비 비교기 — 10초 계산">
+<meta name="twitter:description" content="한 달 이용 횟수와 평균 요금만 넣으면 모두의카드 환급액과 실부담이 바로. 심야 할증 반영 택시비도.">
+<meta name="twitter:image" content="https://kme17951-art.github.io/transit-pass/assets/og.png">
+
+<link rel="icon" type="image/png" sizes="64x64" href="assets/pwa/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/icon-192.png">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "K-패스·기후동행패스·심야 택시비 비교기 — 번제로",
+  "url": "https://kme17951-art.github.io/transit-pass/",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "description": "2026년 12월 기준 모두의카드(K-패스)의 정률형·정액형(일반형·플러스형) 환급액을 자동 비교해 한 달 교통비 실부담을 계산하고, 서울시민은 기후동행패스 혜택과 기존 기후동행카드 30일권(2026년 10월 운영 종료)과 비교한다. 심야 할증 20%·40%를 반영한 서울 중형택시 예상 요금과 심야버스·따릉이 대비 차액도 계산한다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "번제로 (번거로움 ZERO)" },
+  "featureList": [
+    "거주지역·이용자 유형·한 달 편도 횟수·평균 요금으로 모두의카드 정률형/정액 일반형/정액 플러스형 환급액 자동 비교",
+    "서울시민 기후동행패스(모두의카드+서울 혜택)와 비서울 이용 가능 여부 안내",
+    "2026년 10월 1일 운영 종료된 기후동행카드 30일권(62,000원)과 실부담 비교",
+    "월 15회 조건, 2026년 12월 31일까지 출퇴근 시차시간 환급률 +30%p 반영",
+    "서울 중형택시 주간·심야(20%·40%) 예상 요금과 심야버스·따릉이·지하철 대비 차액"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "기후동행카드는 지금도 살 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 기후동행카드 30일권(일반 62,000원, 청년 55,000원)은 2026년 10월 1일부로 운영이 끝났습니다. 선불 30일권은 2026년 8월 31일까지 충전해 9월 29일까지 쓸 수 있었고, 후불 할인은 9월 30일까지였습니다. 2026년 9월 1일부터는 정부 모두의카드에 서울시 혜택을 더한 기후동행패스로 바뀌었고, 서울시민은 기존 모두의카드(K-패스)를 그대로 쓰면 혜택이 자동 적용됩니다. 관광객용 기후동행카드 단기권(1·2·3·5·7일권)은 계속 팝니다." } },
+    { "@type": "Question", "name": "모두의카드는 정률형과 정액형 중 무엇을 고르나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "고르지 않습니다. 한 달 이용 내역으로 기본형(정률형), 정액 일반형, 정액 플러스형을 각각 계산해 가장 큰 금액 하나를 시스템이 자동 적용합니다. 정률형은 이용금액의 20~53.3%, 정액형은 지역·유형별 기준금액을 넘은 금액을 전액 돌려줍니다. 수도권 일반 기준 일반형 62,000원, 플러스형 100,000원입니다." } },
+    { "@type": "Question", "name": "환급 기준금액은 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 10월 이용분부터 수도권 일반은 일반형 62,000원·플러스형 100,000원, 청년·2자녀·어르신은 일반형 55,000원·플러스형 90,000원, 3자녀 이상·저소득은 일반형 45,000원·플러스형 80,000원입니다. 일반 지방권은 55,000/95,000원, 우대지원지역은 50,000/90,000원, 특별지원지역은 45,000/85,000원(일반 기준)입니다. 2026년 4~9월에 적용된 반값 기준금액은 9월 이용분으로 끝났습니다." } },
+    { "@type": "Question", "name": "월 15회를 못 채우면 환급이 없나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 매월 1일부터 말일까지 15회 이상 이용해야 환급금이 지급됩니다. 여기서 1회는 승차 1번이 아니라 환승까지 묶은 1통행입니다. 가입한 첫 달만 15회 미만이어도 지급됩니다. 2026년 1월 이용분부터 월 60회 제한, 월 20만 원 상한, 하루 2회 제한은 폐지됐습니다." } },
+    { "@type": "Question", "name": "출퇴근 시차시간 혜택은 언제까지인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "오전 5시 30분~6시 30분, 9시~10시, 오후 4시~5시, 7시~8시에 승차하면 정률형 환급률에 30%포인트를 더해 줍니다. 2026년 12월 31일까지 운영되며(승차 시각 기준), 2027년 예산안에도 관련 예산이 반영됐습니다. 반면 정액형 기준금액을 절반으로 낮춘 반값 혜택은 2026년 9월 이용분까지만 적용됐습니다." } },
+    { "@type": "Question", "name": "광역버스·신분당선·GTX도 환급되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "됩니다. 모두의카드는 시내·마을·광역버스, 수도권 도시철도, 신분당선, GTX, 공항철도, 한강버스까지 환급 대상입니다. 다만 정액 일반형은 환승 포함 1통행 요금이 3,000원 미만인 통행만 계산하고, 3,000원 이상 통행은 플러스형(기준금액이 더 높음)이나 정률형으로 계산됩니다. 시외·고속·공항버스, KTX·SRT는 제외됩니다." } },
+    { "@type": "Question", "name": "서울 밖에 살면 기후동행패스를 쓸 수 없나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "기후동행패스의 서울시 특화 혜택은 주민등록상 주소지가 서울인 만 13세 이상 시민에게만 적용됩니다. 경기·인천은 더경기패스·인천 I-패스처럼 지자체 추가 환급이 따로 있고, 기본 환급은 전국 어디서나 모두의카드로 받을 수 있습니다." } },
+    { "@type": "Question", "name": "심야 택시비는 왜 23시에 갑자기 오르나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "서울 중형택시는 22~23시와 02~04시에 20%, 23~02시에는 40% 할증이 붙습니다. 기본요금만 오르는 게 아니라 거리요금과 시간요금 단가도 함께 올라서, 10km 기준 주간 약 11,300원이 23~02시에는 약 15,800원이 됩니다. 22시 59분에 타면 20%, 23시 1분에 타면 40%가 적용됩니다." } },
+    { "@type": "Question", "name": "계산 결과만 믿고 환급·요금을 확정해도 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "참고용 모의 계산입니다. 실제 환급액은 카드사 정산, 환승·거리 추가요금, 지자체 추가 환급, 시차시간 승차 비중에 따라 달라지고, 택시 요금은 정체 시간요금·호출료·통행료·탄력요금에 따라 달라집니다. 모두의카드 누리집·앱의 예상환급금계산기와 카드사 안내, 택시 미터기를 최종 기준으로 확인하세요." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../" aria-label="번제로 홈">
+      <img class="brand-mark" src="../assets/logo.svg" alt="" width="30" height="30">
+      <span class="brand-text">번제로<small>번거로움 ZERO</small></span>
+    </a>
+    <nav class="topbar-nav" aria-label="이동">
+      <a href="../">도구함</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">🚇 대중교통비 · 심야 택시비 · 2026년 12월 기준</span>
+    <h1>내 교통비,<br><em>어느 카드가 제일 이득일까?</em></h1>
+    <p class="lead">한 달에 <b>몇 번, 얼마씩</b> 타는지만 넣으면 <b>모두의카드(K-패스)</b>가 정률형·정액형 중 유리한 쪽으로 얼마를 돌려주는지 10초에 나와요. 서울이면 <b>기후동행패스</b> 혜택까지, 막차 놓친 밤엔 <b>심야 할증 20%·40%</b>를 반영한 예상 택시비까지.<br>어려운 말은 전부 괄호로 풀었어요.</p>
+    <div class="facts" aria-label="도구 요약">
+      <span class="fact">정률·정액 <b>자동 비교</b></span>
+      <span class="fact">2026년 10월 <b>기준금액</b> 반영</span>
+      <span class="fact">심야 할증 <b>20%·40%</b></span>
+      <span class="fact">로그인 <b>없음</b> · 무료</span>
+    </div>
+  </section>
+
+  <nav class="mode-tabs" role="tablist" aria-label="계산기 종류">
+    <button type="button" class="mode-tab" role="tab" id="tab-pass" aria-selected="true" aria-controls="panel-pass" data-tab="pass" data-gc="transit_tab_pass" data-gc-title="탭 → 교통비 승자 찾기">
+      🚇 교통비 승자 찾기
+      <small>K-패스 vs 기후동행패스</small>
+    </button>
+    <button type="button" class="mode-tab" role="tab" id="tab-taxi" aria-selected="false" aria-controls="panel-taxi" tabindex="-1" data-tab="taxi" data-gc="transit_tab_taxi" data-gc-title="탭 → 심야 택시비">
+      🚕 심야 택시비
+      <small>막차 놓쳤을 때</small>
+    </button>
+    <button type="button" class="mode-tab" role="tab" id="tab-guide" aria-selected="false" aria-controls="panel-guide" tabindex="-1" data-tab="guide" data-gc="transit_tab_guide" data-gc-title="탭 → 용어·기준">
+      📖 용어 · 기준
+      <small>괄호로 푼 설명</small>
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       탭 1 — 🚇 교통비 승자 찾기
+       ===================================================================== -->
+  <div id="panel-pass" role="tabpanel" aria-labelledby="tab-pass">
+
+    <section class="card step" aria-labelledby="p1-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="p1-title">어디 살고, 어떤 유형인가요?</h2>
+          <p class="step-sub">주소지에 따라 <b>정액형 기준금액</b>(이만큼 넘게 쓰면 넘은 만큼 돌려주는 선)이 달라져요. 유형은 회원가입 때 자동 확인됩니다.</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">사는 곳 <span>주민등록 주소지 기준</span></p>
+        <div class="seg seg-2" id="region-seg" role="group" aria-label="거주 지역">
+          <button type="button" class="seg-btn" data-region="seoul" aria-pressed="true" data-gc="transit_region_seoul" data-gc-title="지역 → 서울">
+            <b>서울</b>
+            <span>수도권 · 기후동행패스 대상</span>
+          </button>
+          <button type="button" class="seg-btn" data-region="metro" aria-pressed="false" data-gc="transit_region_metro" data-gc-title="지역 → 경기·인천">
+            <b>경기 · 인천</b>
+            <span>수도권 · 더경기패스/I-패스 별도</span>
+          </button>
+          <button type="button" class="seg-btn" data-region="local" aria-pressed="false" data-gc="transit_region_local" data-gc-title="지역 → 지방">
+            <b>지방</b>
+            <span>일반 지방권 기준금액</span>
+          </button>
+          <button type="button" class="seg-btn" data-region="support" aria-pressed="false" data-gc="transit_region_support" data-gc-title="지역 → 우대·특별지원">
+            <b>우대 · 특별지원지역</b>
+            <span>인구 감소 지역 등 (기준금액 더 낮음)</span>
+          </button>
+        </div>
+        <p class="field-note" id="region-note">서울은 <b>기후동행패스</b>라서 환급액은 모두의카드와 같고, 청년 만 39세·서울식물원 할인 같은 서울 혜택이 더해져요.</p>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">이용자 유형 <span>복수에 해당하면 유리한(높은) 쪽 적용</span></p>
+        <div class="seg seg-3" id="type-seg" role="group" aria-label="이용자 유형">
+          <button type="button" class="seg-btn" data-type="general" aria-pressed="true" data-gc="transit_type_general" data-gc-title="유형 → 일반">
+            <b>일반</b>
+            <span>만 35~64세 · 환급 20%</span>
+          </button>
+          <button type="button" class="seg-btn" data-type="youth" aria-pressed="false" data-gc="transit_type_youth" data-gc-title="유형 → 청년">
+            <b>청년</b>
+            <span>만 19~34세 (서울 39세) · 30%</span>
+          </button>
+          <button type="button" class="seg-btn" data-type="multi2" aria-pressed="false" data-gc="transit_type_multi2" data-gc-title="유형 → 2자녀">
+            <b>2자녀 부모</b>
+            <span>미성년 자녀 2명 · 30%</span>
+          </button>
+          <button type="button" class="seg-btn" data-type="multi3" aria-pressed="false" data-gc="transit_type_multi3" data-gc-title="유형 → 3자녀 이상">
+            <b>3자녀 이상</b>
+            <span>미성년 자녀 3명 이상 · 50%</span>
+          </button>
+          <button type="button" class="seg-btn" data-type="senior" aria-pressed="false" data-gc="transit_type_senior" data-gc-title="유형 → 어르신">
+            <b>어르신</b>
+            <span>만 65세 이상 · 30%</span>
+          </button>
+          <button type="button" class="seg-btn" data-type="low" aria-pressed="false" data-gc="transit_type_low" data-gc-title="유형 → 저소득">
+            <b>저소득</b>
+            <span>기초수급·차상위 · 53.3%</span>
+          </button>
+        </div>
+        <p class="field-note" id="type-note">2026년 12월 1일부터 <b>만 13세 이상 청소년</b>도 모두의카드에 가입할 수 있어요(청소년은 정률 20% · 정액 62,000원).</p>
+      </div>
+    </section>
+
+    <section class="card step" aria-labelledby="p2-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h2 id="p2-title">한 달에 몇 번, 얼마씩 타나요?</h2>
+          <p class="step-sub"><b>편도 1회</b>는 환승해서 버스→지하철로 갈아타도 <b>1회</b>로 세요. 출근·퇴근이면 하루 2회, 한 달 20일이면 40회예요.</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <div class="slider-box">
+          <div class="slider-top">
+            <label for="tripsRange">한 달 편도 횟수 <span class="sr-only">(환승은 1회)</span></label>
+            <output class="slider-out" id="tripsOut" for="tripsRange">40<small>회</small></output>
+          </div>
+          <input type="range" id="tripsRange" min="0" max="120" step="1" value="40" aria-describedby="tripsHelp">
+          <div class="slider-scale" aria-hidden="true"><span>0</span><span>30</span><span>60</span><span>90</span><span>120회</span></div>
+          <div class="num-row">
+            <div class="amt-input-wrap">
+              <input type="number" id="tripsNum" min="0" max="200" step="1" value="40" inputmode="numeric" aria-label="한 달 편도 횟수 직접 입력">
+              <span class="won">회</span>
+            </div>
+            <div class="stepper-mini">
+              <button type="button" class="step-btn" id="tripsMinus" aria-label="1회 줄이기">−</button>
+              <button type="button" class="step-btn" id="tripsPlus" aria-label="1회 늘리기">+</button>
+            </div>
+          </div>
+        </div>
+        <p class="field-note" id="tripsHelp">월 <b>15회 미만</b>이면 환급금이 나오지 않아요(가입 첫 달만 예외). 2026년부터 <b>월 60회·20만 원 상한은 폐지</b>되어 많이 탈수록 그대로 다 계산됩니다.</p>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">1회 평균 요금 <span>환승으로 합쳐진 1통행 요금</span></p>
+        <div class="amt-input-wrap">
+          <input type="number" id="fareInput" min="0" max="20000" step="10" value="1550" inputmode="numeric" aria-label="1회 평균 요금">
+          <span class="won">원</span>
+        </div>
+        <div class="chip-row" role="group" aria-label="평균 요금 빠른 선택">
+          <button type="button" class="chip" data-fare="1500" data-gc="transit_fare_bus" data-gc-title="평균요금 → 시내버스 1500">시내버스 1,500</button>
+          <button type="button" class="chip" data-fare="1550" aria-pressed="true" data-gc="transit_fare_subway" data-gc-title="평균요금 → 지하철 1550">지하철 1,550</button>
+          <button type="button" class="chip" data-fare="3000" data-gc="transit_fare_wide" data-gc-title="평균요금 → 광역버스 3000">광역버스 3,000</button>
+        </div>
+        <p class="field-note">서울 기준 2026년 12월 요금은 <b>지하철 1,550원</b>(10km까지, 교통카드), <b>간선·지선버스 1,500원</b>, <b>광역버스 3,000원</b>, <b>마을버스 1,200원</b>이에요.</p>
+      </div>
+
+      <div class="field-block">
+        <div class="switch-row">
+          <input type="checkbox" id="premiumOn" aria-describedby="premiumHelp">
+          <label for="premiumOn">광역버스 · 신분당선 · GTX도 타요
+            <span id="premiumHelp">1통행 3,000원 이상 통행이 있으면 정액 <b>일반형</b> 계산에서 빠지고 <b>플러스형</b>과 비교해요.</span>
+          </label>
+        </div>
+        <div id="premiumBlock" hidden>
+          <div class="slider-box" style="margin-top:8px">
+            <div class="slider-top">
+              <label for="premRange">그중 3,000원 이상 통행</label>
+              <output class="slider-out" id="premOut" for="premRange">8<small>회</small></output>
+            </div>
+            <input type="range" id="premRange" min="0" max="40" step="1" value="8">
+            <div class="slider-scale" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40회</span></div>
+          </div>
+          <p class="fb-title" style="margin-top:10px">광역 1회 요금 <span>광역버스 3,000원 · 신분당선·GTX는 거리마다 달라요</span></p>
+          <div class="amt-input-wrap">
+            <input type="number" id="premFare" min="3000" max="20000" step="100" value="3000" inputmode="numeric" aria-label="광역 1회 요금">
+            <span class="won">원</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">출퇴근 시차시간에 타나요? <span>2026년 12월 31일까지 +30%p</span></p>
+        <div class="seg seg-3" id="peak-seg" role="group" aria-label="출퇴근 시차시간 이용 비중">
+          <button type="button" class="seg-btn" data-peak="0" aria-pressed="true" data-gc="transit_peak_none" data-gc-title="시차 → 안 탐">
+            <b>안 타요</b>
+            <span>정률 그대로</span>
+          </button>
+          <button type="button" class="seg-btn" data-peak="0.5" aria-pressed="false" data-gc="transit_peak_half" data-gc-title="시차 → 절반">
+            <b>절반쯤</b>
+            <span>정률 +15%p</span>
+          </button>
+          <button type="button" class="seg-btn" data-peak="1" aria-pressed="false" data-gc="transit_peak_all" data-gc-title="시차 → 거의 다">
+            <b>거의 다</b>
+            <span>정률 +30%p</span>
+          </button>
+        </div>
+        <p class="field-note">오전 <b>5:30~6:30, 9:00~10:00</b> · 오후 <b>16:00~17:00, 19:00~20:00</b> 승차분이 대상이에요. 정률형 환급률에만 붙고 정액형에는 붙지 않아요.</p>
+      </div>
+    </section>
+
+    <section class="card result-card" aria-labelledby="p3-title">
+      <div class="result-hero" id="passHero">
+        <div class="res-badge-row">
+          <span class="rh-label" data-gc="transit_result_show" data-gc-title="결과 → 이번 달 승자">이번 달 승자</span>
+          <span class="rh-label rh-sub" id="passMethodBadge">정률 · 정액 자동 비교</span>
+        </div>
+        <strong class="rh-title" id="passTitle">한 달에 40회, 1,550원씩 타면</strong>
+        <span class="rh-amount"><span id="passAmount">0</span><small>원</small></span>
+        <p class="rh-korean" id="passKorean">교통비를 입력하면 바로 계산돼요</p>
+        <p class="rh-oneline" id="passOneline">한 달 교통비 <b id="passTotal">0원</b> · 돌려받는 돈 <b id="passRefund">0원</b> · <span id="passRegion">서울</span> 기준</p>
+      </div>
+
+      <div class="cmp3" aria-label="세 가지 방식 실부담 비교">
+        <div class="cmp-card" id="cmpGeneral">
+          <span class="cmp-name">일반 교통카드<small>환급 없음</small></span>
+          <b class="cmp-pay" id="cmpGeneralPay">0원</b>
+          <em>그대로 다 냄</em>
+        </div>
+        <div class="cmp-card" id="cmpModu">
+          <span class="cmp-name">모두의카드<small>K-패스 · 전국</small></span>
+          <b class="cmp-pay" id="cmpModuPay">0원</b>
+          <em class="is-plus" id="cmpModuRefund">0원 돌려받음</em>
+        </div>
+        <div class="cmp-card" id="cmpClimate">
+          <span class="cmp-name">기후동행패스<small>서울시민 전용</small></span>
+          <b class="cmp-pay" id="cmpClimatePay">0원</b>
+          <em class="is-plus" id="cmpClimateRefund">같은 환급 + 서울 혜택</em>
+        </div>
+      </div>
+
+      <div class="bd-list" aria-label="환급 계산 내역">
+        <p class="bd-title">이렇게 계산했어요</p>
+        <div class="bd-row">
+          <div class="bd-l"><b>한 달 대중교통 이용금액</b><em id="bdSpendNote">40회 × 1,550원</em></div>
+          <b id="bdSpend">62,000원</b>
+        </div>
+        <div class="bd-row" id="rowBasic">
+          <div class="bd-l"><b>① 정률형 (기본형)</b><em id="bdBasicNote">이용금액 × 20%</em></div>
+          <b id="bdBasic">12,400원</b>
+        </div>
+        <div class="bd-row" id="rowFlatN">
+          <div class="bd-l"><b>② 정액 일반형</b><em id="bdFlatNNote">(3,000원 미만 통행 합계 − 62,000원)</em></div>
+          <b id="bdFlatN">0원</b>
+        </div>
+        <div class="bd-row" id="rowFlatP">
+          <div class="bd-l"><b>③ 정액 플러스형</b><em id="bdFlatPNote">전체 이용금액 − 100,000원</em></div>
+          <b id="bdFlatP">0원</b>
+        </div>
+        <div class="bd-row is-pick" id="rowPick">
+          <div class="bd-l"><b id="bdPickLabel">가장 큰 금액 자동 적용</b><em>셋 중 하나만, 신청 없이 자동</em></div>
+          <b id="bdPick">12,400원</b>
+        </div>
+        <div class="bd-row is-total">
+          <div class="bd-l"><b id="bdTotalLabel">내가 실제로 내는 돈</b><em>이용금액 − 돌려받는 돈</em></div>
+          <b id="bdTotal">49,600원</b>
+        </div>
+      </div>
+
+      <div class="insight" id="insightBox">
+        <h3>💡 이번 달 포인트</h3>
+        <p id="insightText">입력값을 바꾸면 그때그때 다시 계산돼요.</p>
+      </div>
+
+      <div class="old-pass" id="oldPassBox">
+        <h3>🕰️ 예전 기후동행카드 30일권과 비교하면</h3>
+        <p id="oldPassText">기후동행카드 30일권(일반 62,000원)은 2026년 10월 1일 운영이 끝났어요. 같은 돈을 쓴다고 보고 비교해 드릴게요.</p>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn primary" id="copyResult" data-gc="transit_copy_result" data-gc-title="결과 복사">결과 복사</button>
+        <button type="button" class="btn" id="resetPass" data-gc="transit_reset_pass" data-gc-title="입력 초기화">입력 비우기</button>
+      </div>
+      <p class="res-note">실제 환급액은 카드사 정산·환승 거리 추가요금·지자체 추가 환급에 따라 달라질 수 있어요. 모두의카드 누리집·앱의 예상환급금계산기로 최종 확인하세요.</p>
+    </section>
+
+    <div class="tip-box">
+      <h3>📌 2026년 12월, 이것만은 알고 타세요</h3>
+      <ul>
+        <li><b>기후동행카드 30일권은 끝났어요.</b> 2026년 10월 1일 운영 종료. 서울시민은 모두의카드(K-패스)를 그대로 쓰면 기후동행패스 혜택이 자동 적용돼요.</li>
+        <li><b>반값 기준금액도 끝났어요.</b> 2026년 4~9월 이용분까지였고, 10월 이용분부터 수도권 일반 62,000원으로 돌아왔어요.</li>
+        <li><b>출퇴근 시차시간 +30%p는 12월 31일까지.</b> 23시 이후 귀가라면 다음 날 아침 9~10시 승차로 바꾸는 것만으로 환급률이 확 올라요.</li>
+        <li><b>환급은 다음 달</b> 카드사 정산(약 7~9영업일) 뒤 카드 대금에서 차감되거나 계좌로 들어와요.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       탭 2 — 🚕 심야 택시비
+       ===================================================================== -->
+  <div id="panel-taxi" role="tabpanel" aria-labelledby="tab-taxi" hidden>
+
+    <section class="card step" aria-labelledby="t1-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="t1-title">얼마나 가고, 몇 시에 타나요?</h2>
+          <p class="step-sub">서울 <b>중형택시</b>(카카오T 일반택시) 기준이에요. 2023년 2월 1일부터 적용된 서울시 신고요금으로, 2026년 12월 현재까지 같아요.</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <div class="slider-box">
+          <div class="slider-top">
+            <label for="distRange">예상 거리</label>
+            <output class="slider-out" id="distOut" for="distRange">8.0<small>km</small></output>
+          </div>
+          <input type="range" id="distRange" min="1" max="40" step="0.5" value="8">
+          <div class="slider-scale" aria-hidden="true"><span>1km</span><span>10</span><span>20</span><span>30</span><span>40km</span></div>
+          <div class="num-row">
+            <div class="amt-input-wrap">
+              <input type="number" id="distNum" min="1" max="60" step="0.5" value="8" inputmode="decimal" aria-label="예상 거리 직접 입력">
+              <span class="won">km</span>
+            </div>
+            <div class="stepper-mini">
+              <button type="button" class="step-btn" id="distMinus" aria-label="0.5km 줄이기">−</button>
+              <button type="button" class="step-btn" id="distPlus" aria-label="0.5km 늘리기">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="chip-row" role="group" aria-label="거리 빠른 선택">
+          <button type="button" class="chip" data-dist="3" data-gc="transit_dist_3" data-gc-title="거리 → 3km">3km · 동네</button>
+          <button type="button" class="chip" data-dist="5" data-gc="transit_dist_5" data-gc-title="거리 → 5km">5km</button>
+          <button type="button" class="chip" data-dist="8" data-gc="transit_dist_8" data-gc-title="거리 → 8km">8km</button>
+          <button type="button" class="chip" data-dist="12" data-gc="transit_dist_12" data-gc-title="거리 → 12km">12km · 도심 횡단</button>
+          <button type="button" class="chip" data-dist="20" data-gc="transit_dist_20" data-gc-title="거리 → 20km">20km · 외곽</button>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">타는 시간대 <span>승차 시각 기준</span></p>
+        <div class="seg seg-3" id="time-seg" role="group" aria-label="택시 시간대">
+          <button type="button" class="seg-btn" data-time="day" aria-pressed="true" data-gc="transit_time_day" data-gc-title="시간 → 주간">
+            <b>주간 04~22시</b>
+            <span>기본 4,800원</span>
+          </button>
+          <button type="button" class="seg-btn is-night" data-time="n20" aria-pressed="false" data-gc="transit_time_n20" data-gc-title="시간 → 심야 20%">
+            <b>22~23시 · 02~04시</b>
+            <span>+20% · 기본 5,800원</span>
+          </button>
+          <button type="button" class="seg-btn is-night" data-time="n40" aria-pressed="false" data-gc="transit_time_n40" data-gc-title="시간 → 심야 40%">
+            <b>23~02시</b>
+            <span>+40% · 기본 6,700원</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <div class="switch-row">
+          <input type="checkbox" id="callChk">
+          <label for="callChk">전화로 불렀어요 (+호출료)
+            <span>서울시 안내 기준 전화 호출 <b>주간 1,000원 · 야간 2,000원</b>. 앱 호출료는 앱마다 달라요.</span>
+          </label>
+        </div>
+        <div class="switch-row">
+          <input type="checkbox" id="outChk">
+          <label for="outChk">서울 밖으로 나가요 (+20%)
+            <span>시계외 할증. 심야와 겹치면 중형택시는 <b>최대 60%</b>까지만 붙어요.</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card result-card" aria-labelledby="t2-title">
+      <div class="result-hero is-night" id="taxiHero">
+        <div class="res-badge-row">
+          <span class="rh-label" id="taxiBadge">주간 · 04~22시</span>
+          <span class="rh-label rh-sub">서울 중형택시</span>
+        </div>
+        <strong class="rh-title" id="taxiTitle">8km · 주간 예상 요금</strong>
+        <span class="rh-amount"><span id="taxiAmount">11,300</span><small>원</small></span>
+        <p class="rh-korean" id="taxiKorean">만 천삼백 원</p>
+        <p class="rh-oneline" id="taxiOneline">같은 거리를 낮에 타면 <b id="taxiDay">11,300원</b> · 심야라 <b id="taxiExtra">0원</b> 더</p>
+      </div>
+
+      <div class="bd-list" aria-label="택시 요금 계산 내역">
+        <p class="bd-title">이렇게 계산했어요</p>
+        <div class="bd-row">
+          <div class="bd-l"><b id="tbBaseLabel">기본요금 (1.6km까지)</b><em id="tbBaseNote">주간 단가</em></div>
+          <b id="tbBase">4,800원</b>
+        </div>
+        <div class="bd-row">
+          <div class="bd-l"><b>거리요금</b><em id="tbDistNote">1.6km 초과 6.4km · 131m당 100원</em></div>
+          <b id="tbDist">6,500원</b>
+        </div>
+        <div class="bd-row" id="tbCallRow" hidden>
+          <div class="bd-l"><b>호출료</b><em>전화 호출</em></div>
+          <b id="tbCall">0원</b>
+        </div>
+        <div class="bd-row" id="tbOutRow" hidden>
+          <div class="bd-l"><b>시계외 할증 20%</b><em>서울 경계를 벗어나는 구간</em></div>
+          <b id="tbOut">0원</b>
+        </div>
+        <div class="bd-row is-total">
+          <div class="bd-l"><b>예상 요금</b><em>십원 단위 반올림 · 통행료 별도</em></div>
+          <b id="tbTotal">11,300원</b>
+        </div>
+      </div>
+
+      <div class="alt-list" aria-label="대안 교통수단과 비교">
+        <div class="alt">
+          <div class="alt-l"><b>🚌 심야버스(올빼미버스)</b><em>23~06시 · N13~N75 · 2,500원</em></div>
+          <b id="altNight">8,800원 아껴요</b>
+        </div>
+        <div class="alt">
+          <div class="alt-l"><b>🚲 따릉이 1시간권</b><em>1,000원 · 60분 초과 5분당 200원</em></div>
+          <b id="altBike">10,300원 아껴요</b>
+        </div>
+        <div class="alt">
+          <div class="alt-l"><b>🚇 지하철 (막차 전)</b><em>1,550원 · 10km까지</em></div>
+          <b id="altSubway">9,750원 아껴요</b>
+        </div>
+      </div>
+
+      <div class="insight" id="taxiTip">
+        <h3>💡 이 밤, 이렇게 하면 아껴요</h3>
+        <p id="taxiTipText">22시 59분과 23시 01분은 20%와 40% 차이예요. 10분만 일찍 나오면 요금이 확 줄어요.</p>
+      </div>
+
+      <p class="res-note">정체가 심하면 <b>시간요금(30초당 100~140원)</b>이 함께 붙어 실제 요금은 계산보다 높을 수 있어요. 통행료·앱 탄력요금(0.7~4.0배)은 빠져 있어요.</p>
+    </section>
+
+    <div class="tip-box">
+      <h3>🌙 심야 택시, 이렇게 아끼세요</h3>
+      <ul>
+        <li><b>23시 전에 타면 20%</b>, 23시 넘으면 40%예요. 10분 차이로 10km 기준 2,000원 넘게 벌어져요.</li>
+        <li><b>02시가 지나면 다시 20%</b>로 내려가요. 술자리가 길어졌다면 2시 이후를 노리는 것도 방법이에요.</li>
+        <li><b>심야버스 14개 노선</b>이 23~06시에 다녀요. 주요 노선은 10~30분 간격이고 요금은 2,500원이에요.</li>
+        <li><b>따릉이는 1시간 1,000원</b>이지만 4시간 넘게 두면 분실로 처리될 수 있으니 꼭 반납하세요.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       탭 3 — 📖 용어 · 기준
+       ===================================================================== -->
+  <div id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+
+    <section class="card">
+      <h2 class="sec-h2">한눈에 보는 2026년 12월 기준</h2>
+      <p class="step-sub" style="margin-top:6px">숫자만 먼저 보고 싶은 분을 위한 표예요. 아래로 내려가면 말뜻을 하나씩 풀어 썼어요.</p>
+
+      <p class="fb-title" style="margin-top:16px">정액형 환급 기준금액 <span>이 금액을 넘게 쓰면 넘은 만큼 전액 환급</span></p>
+      <div class="law-table-wrap">
+        <table class="law-table">
+          <caption class="sr-only">지역·유형별 모두의카드 정액형 환급 기준금액</caption>
+          <thead>
+            <tr><th scope="col">지역</th><th scope="col">일반</th><th scope="col">청년·2자녀·어르신</th><th scope="col">3자녀 이상·저소득</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>수도권 (서울·경기·인천)</td><td>62,000 / 100,000</td><td>55,000 / 90,000</td><td>45,000 / 80,000</td></tr>
+            <tr><td>일반 지방권</td><td>55,000 / 95,000</td><td>50,000 / 85,000</td><td>40,000 / 75,000</td></tr>
+            <tr><td>우대지원지역</td><td>50,000 / 90,000</td><td>45,000 / 80,000</td><td>35,000 / 70,000</td></tr>
+            <tr><td>특별지원지역</td><td>45,000 / 85,000</td><td>40,000 / 75,000</td><td>30,000 / 65,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field-note">앞이 <b>일반형</b>(1통행 3,000원 미만만 계산), 뒤가 <b>플러스형</b>(전체 통행) 기준금액이에요. 단위는 원. 2026년 10월 이용분부터 적용되는 금액이에요.</p>
+
+      <p class="fb-title" style="margin-top:18px">정률형 환급률 <span>이용금액 × 환급률</span></p>
+      <div class="law-table-wrap">
+        <table class="law-table">
+          <thead>
+            <tr><th scope="col">유형</th><th scope="col">대상</th><th scope="col">환급률</th><th scope="col">시차시간 (12/31까지)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>일반</td><td>만 35~64세</td><td>20%</td><td>50%</td></tr>
+            <tr><td>청년·2자녀·어르신</td><td>만 19~34세(서울 39세), 미성년 2자녀 부모, 만 65세 이상</td><td>30%</td><td>60%</td></tr>
+            <tr><td>3자녀 이상</td><td>미성년 자녀 3명 이상 부모</td><td>50%</td><td>80%</td></tr>
+            <tr><td>저소득</td><td>기초생활수급자·차상위계층</td><td>53.3%</td><td>83.3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="fb-title" style="margin-top:18px">서울 대중교통·택시 요금 <span>2026년 12월 현재</span></p>
+      <div class="law-table-wrap">
+        <table class="law-table">
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">요금</th><th scope="col">비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>지하철</td><td>1,550원</td><td>10km까지 · 10~50km 5km마다 100원</td></tr>
+            <tr><td>간선·지선버스</td><td>1,500원</td><td>현금 동일</td></tr>
+            <tr><td>마을버스</td><td>1,200원</td><td>차등 노선 1,400원</td></tr>
+            <tr><td>광역버스</td><td>3,000원</td><td>경기·인천 방면 좌석형</td></tr>
+            <tr><td>심야버스(올빼미)</td><td>2,500원</td><td>23~06시 · N13~N75</td></tr>
+            <tr><td>따릉이</td><td>1시간 1,000원</td><td>2시간 2,000원 · 30일 정기권 5,000원</td></tr>
+            <tr><td>택시(중형) 주간</td><td>4,800원</td><td>1.6km까지 · 131m당 100원</td></tr>
+            <tr><td>택시(중형) 22~23·02~04시</td><td>5,800원</td><td>+20% · 131m당 120원</td></tr>
+            <tr><td>택시(중형) 23~02시</td><td>6,700원</td><td>+40% · 131m당 140원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field-note">조조할인: 첫차~06:30 승차 시 지하철 기본운임 20% 할인(환승 제외). 2026년 3월 7일부터 수도권 도시철도는 <b>하차 태그</b>를 하지 않으면 다음 승차 때 기본운임이 한 번 더 붙어요.</p>
+    </section>
+
+    <section class="glossary">
+      <h2>말뜻 풀이</h2>
+      <dl class="glossary-grid">
+        <div class="gl"><dt>모두의카드 (K-패스)</dt><dd>정부(국토교통부 대도시권광역교통위원회)가 운영하는 대중교통비 환급 제도예요. 카드 이름이 아니라 <b>환급 방식의 이름</b>이고, 기존 K-패스 카드를 그대로 쓰면 돼요.</dd></div>
+        <div class="gl"><dt>정률형 (기본형)</dt><dd>한 달 이용금액의 <b>20~53.3%</b>를 돌려줘요. 교통비가 적게 나온 달에 유리해요.</dd></div>
+        <div class="gl"><dt>정액형 (일반형·플러스형)</dt><dd><b>기준금액을 넘은 금액을 전액</b> 돌려줘요. 많이 탈수록 유리하고 상한이 없어요. 예전 기후동행카드처럼 "이 금액만 내고 무제한" 구조예요.</dd></div>
+        <div class="gl"><dt>기준금액</dt><dd>정액형에서 내가 부담하는 선이에요. 수도권 일반이면 일반형 62,000원, 플러스형 100,000원. 이보다 적게 쓰면 정액형 환급은 0원이에요.</dd></div>
+        <div class="gl"><dt>일반형 vs 플러스형</dt><dd>일반형은 <b>환승 포함 1통행 3,000원 미만</b> 통행만 계산해요. 광역버스·신분당선·GTX처럼 3,000원 이상인 통행까지 넣는 게 플러스형이고, 대신 기준금액이 38,000원 더 높아요.</dd></div>
+        <div class="gl"><dt>1통행 (1회)</dt><dd>승차 1번이 아니라 <b>환승까지 묶은 이동 1묶음</b>이에요. 수도권은 최대 4회 환승(5회 탑승)까지 1회로 세요.</dd></div>
+        <div class="gl"><dt>월 15회 조건</dt><dd>매월 1일~말일 15회 이상 타야 환급금이 나와요. 가입 첫 달만 예외예요. 환승은 1회로 세니 출퇴근 왕복이면 하루 2회예요.</dd></div>
+        <div class="gl"><dt>출퇴근 시차시간</dt><dd>오전 5:30~6:30·9:00~10:00, 오후 16:00~17:00·19:00~20:00 승차분에 정률형 환급률을 <b>30%p 더</b> 줘요. 2026년 12월 31일까지예요.</dd></div>
+        <div class="gl"><dt>기후동행패스</dt><dd>모두의카드에 서울시 혜택을 더한 <b>서울시민 전용</b> 서비스예요. 2026년 9월 1일 출시. 환급액은 모두의카드와 같고, 청년 만 39세·서울식물원 할인·제대군인 청년 할인이 붙어요.</dd></div>
+        <div class="gl"><dt>기후동행카드 30일권 (종료)</dt><dd>서울시의 무제한 정기권이었어요. 일반 62,000원·청년 55,000원·따릉이 포함 +3,000원. <b>2026년 10월 1일 운영 종료</b>됐고, 지금은 새로 충전할 수 없어요.</dd></div>
+        <div class="gl"><dt>기후동행카드 단기권</dt><dd>관광객용 1·2·3·5·7일권은 계속 팔아요. 1일 5,000원 / 2일 8,000원 / 3일 10,000원 / 5일 15,000원 / 7일 20,000원, 서울시 안에서만 쓸 수 있어요.</dd></div>
+        <div class="gl"><dt>더경기패스 · I-패스</dt><dd>경기·인천이 모두의카드 위에 지역 예산을 더해 주는 추가 환급이에요. 같은 금액을 타도 지자체에 따라 환급이 더 클 수 있어요.</dd></div>
+        <div class="gl"><dt>심야할증</dt><dd>서울 중형택시는 22~23시·02~04시 <b>20%</b>, 23~02시 <b>40%</b>가 붙어요. 기본요금·거리요금·시간요금 단가가 모두 올라요.</dd></div>
+        <div class="gl"><dt>시계외 할증</dt><dd>서울에서 출발해 시 경계를 벗어나면 <b>20%</b>가 더 붙어요. 심야와 겹치면 중형택시는 최대 60%까지예요.</dd></div>
+        <div class="gl"><dt>시간요금</dt><dd>차가 15km/h보다 느리게 움직일 때 거리 대신 시간으로 붙는 요금이에요. 30초당 100원(심야 120·140원). 정체가 심하면 예상보다 비싸져요.</dd></div>
+        <div class="gl"><dt>따릉이</dt><dd>서울 공공자전거. 1시간권 1,000원, 2시간권 2,000원, 3시간권 3,000원이고 30일 정기권은 5,000원이에요. 기본 시간을 넘기면 5분마다 200원이 붙어요.</dd></div>
+      </dl>
+    </section>
+
+    <section class="faq-section">
+      <h2>자주 묻는 질문</h2>
+      <details class="faq">
+        <summary>기후동행카드, 지금은 아예 없어진 건가요?</summary>
+        <p>30일권은 <b>2026년 10월 1일부로 운영이 끝났어요</b>. 선불 30일권은 8월 31일까지 충전해 9월 29일까지 쓸 수 있었고, 후불 할인은 9월 30일까지였어요. 다만 관광객용 <b>단기권(1·2·3·5·7일권)</b>은 계속 운영돼요. 서울시민이라면 모두의카드(K-패스)를 그대로 쓰면 기후동행패스 혜택이 자동으로 붙어요.</p>
+      </details>
+      <details class="faq">
+        <summary>정률형과 정액형, 제가 고르면 되나요?</summary>
+        <p>고르지 않아요. 한 달 이용 내역으로 셋을 각각 계산해 <b>가장 큰 금액 하나를 자동 적용</b>해요. 그래서 "이번 달은 정액형으로 신청" 같은 게 없어요.</p>
+      </details>
+      <details class="faq">
+        <summary>왜 62,000원을 넘게 타면 실부담이 62,000원에서 멈추나요?</summary>
+        <p>정액 일반형이 기준금액 초과분을 전액 돌려주기 때문이에요. 62,000원을 넘은 금액이 그대로 환급되니 내 부담은 62,000원에 고정돼요. 예전 기후동행카드 30일권과 같은 구조라서, 두 제도가 하나로 합쳐진 거예요. 청년이면 그 선이 55,000원이에요.</p>
+      </details>
+      <details class="faq">
+        <summary>광역버스를 자주 타면 어떤 방식이 유리한가요?</summary>
+        <p>3,000원 이상 통행이 많으면 <b>플러스형</b>이 유리한 경우가 많아요. 일반형은 3,000원 이상 통행을 아예 빼고 계산하기 때문이에요. 다만 플러스형 기준금액이 수도권 일반 100,000원으로 높아서, 한 달 10만 원을 넘게 써야 환급이 생겨요.</p>
+      </details>
+      <details class="faq">
+        <summary>월 15회를 못 채우면 그 달은 어떻게 되나요?</summary>
+        <p>환급금이 나오지 않아요(가입 첫 달만 예외). 말일에 탄 게 정산에 늦게 들어가 15회로 확인되면 다음 달 재정산에서 지급되기도 해요.</p>
+      </details>
+      <details class="faq">
+        <summary>환급금은 언제, 어떻게 들어오나요?</summary>
+        <p>이용한 다음 달 <b>약 7~9영업일</b> 뒤에 카드사가 카드 이용대금에서 차감하거나 연결 계좌로 입금해요. 카드사마다 날짜가 달라요.</p>
+      </details>
+      <details class="faq">
+        <summary>택시 요금이 계산기와 다르게 나왔어요.</summary>
+        <p>계산기는 <b>거리요금만</b> 계산해요. 실제로는 정체 때 시간요금(30초당 100~140원), 통행료, 앱 호출료·탄력요금(0.7~4.0배), 심야·시계외 중복할증이 붙어 더 나올 수 있어요. 대략적인 예산을 잡는 용도로 봐 주세요.</p>
+      </details>
+      <details class="faq">
+        <summary>모두의카드에 가입하려면 어떻게 하나요?</summary>
+        <p>카드사에서 신용·체크카드형 모두의카드를 받거나, 편의점·지하철 키오스크에서 선불카드를 산 뒤 <b>① 카드 발급기관(티머니 등)에 카드번호·환급계좌 등록 → ② 모두의카드(K-패스) 누리집·앱에 카드 등록</b> 순서로 하면 돼요. 2026년 12월 1일부터 만 13세 이상 청소년도 가입할 수 있어요.</p>
+      </details>
+    </section>
+
+    <section class="about">
+      <h2>이 도구는 이렇게 만들었어요</h2>
+      <p>입력한 횟수·요금·거리로 아래 계산을 <b>브라우저 안에서만</b> 수행합니다. 서버로 보내지 않아요.</p>
+      <p><b>① 정률형</b> = 한 달 이용금액 × 환급률(시차시간 비중만큼 +30%p)<br>
+         <b>② 정액 일반형</b> = max(0, 3,000원 미만 통행 합계 − 일반형 기준금액)<br>
+         <b>③ 정액 플러스형</b> = max(0, 전체 이용금액 − 플러스형 기준금액)<br>
+         <b>환급액</b> = 15회 미만이면 0, 그 외 ①②③ 중 최댓값</p>
+      <p><b>택시</b> = 기본요금 + ⌈(거리 − 1.6km) ÷ 131m⌉ × 단가(100·120·140원) → 시계외 20% → 호출료 → 십원 단위 반올림</p>
+      <p class="source">출처: 모두의카드(korea-pass.kr) 사업소개·적립안내, 국토교통부 보도자료(2025.12.15 / 2026.9.28), 서울특별시 교통 누리집 「기후동행카드(30일권) 운영종료 FAQ」·「기후동행패스 FAQ」·「서울 택시요금」·「서울시 대중교통요금」, 서울시설공단 따릉이 안내. 기준일 2026년 12월 18일.</p>
+    </section>
+
+    <section class="disclaimer">
+      <h2>참고용 안내 · 책임 한계</h2>
+      <ul>
+        <li>이 계산기는 <b>참고용 모의 계산</b>이에요. 실제 환급액·요금과 다를 수 있어요.</li>
+        <li>환급액은 카드사 정산, 환승·거리 추가요금, 지자체 추가 환급, 시차시간 승차 비중에 따라 달라져요. 최종 확인은 <b>모두의카드 누리집·앱</b>과 카드사 안내로 해 주세요.</li>
+        <li>택시 요금은 정체 시간요금·통행료·호출료·탄력요금에 따라 달라져요. 최종 기준은 <b>미터기</b>예요.</li>
+        <li>제도·요금은 정부·서울시 고시에 따라 바뀔 수 있어요. 결제·충전 전에 공식 안내를 다시 확인해 주세요.</li>
+        <li>문의: <a href="mailto:nixt04@naver.com?subject=%5B%EA%B5%90%ED%86%B5%EB%B9%84%20%EB%B9%84%EA%B5%90%EA%B8%B0%5D%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></li>
+      </ul>
+    </section>
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">도구함</a>
+      <a href="../privacy.html">통합 개인정보처리방침</a>
+      <a href="privacy.html">이 도구 개인정보</a>
+      <a href="../sitemap.xml">사이트맵</a>
+    </div>
+    <p class="contact"><b>광고·제휴·오류 문의</b> — <a href="mailto:nixt04@naver.com?subject=%5B%EB%AC%B4%EB%A3%8C%20%EB%8F%84%EA%B5%AC%ED%95%A8%5D%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></p>
+    <p class="copy">© 2026 번제로 (번거로움 ZERO) — 귀찮은 건 다 대신! 사주까지! · 계산 결과는 참고용이며, 환급·요금의 최종 기준은 운영기관 안내입니다.<br>© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/pwa/register-sw.js"></script>
+<script src="js/app.js"></script>
+<script>window.goatcounter={path:function(p){return String(p).split('?')[0];}};</script>
+<script data-goatcounter="https://kme17951.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="/assets/analytics.js"></script>
+</body>
+</html>
