@@ -250,6 +250,16 @@ details.more table { margin-top: 8px; }
 .modal-panel .close { position: sticky; top: 0; float: right; border: 0; background: #f1f3f8; border-radius: 999px; width: 32px; height: 32px; font-size: 16px; cursor: pointer; color: var(--ink-2); }
 .modal-panel .prose { font-size: 13.5px; }
 
+/* ---------------- 맨 위로 ---------------- */
+.to-top {
+  position: fixed; right: 14px; bottom: 16px; z-index: 60;
+  width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 999px;
+  background: #fff; color: var(--brand); font-size: 19px; font-weight: 800;
+  box-shadow: 0 6px 18px rgba(16, 24, 40, .18); cursor: pointer;
+  display: none;
+}
+.to-top.show { display: grid; place-items: center; }
+
 /* ---------------- misc ---------------- */
 .subpage { max-width: 760px; margin: 0 auto; padding: 30px 18px 60px; }
 .subpage h1 { font-size: 26px; margin: 0 0 6px; }
@@ -274,6 +284,7 @@ details.more table { margin-top: 8px; }
   .explain { font-size: 12.6px; }
   .btn.small { padding: 11px 14px; }
   .cta .btn { min-height: 44px; }
+  .to-top { width: 50px; height: 50px; bottom: 18px; }
 }
 
 /* ── 애드센스 승인 전에는 빈 광고 자리(AD 박스)를 보이지 않게 합니다.

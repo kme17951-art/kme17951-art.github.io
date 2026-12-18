@@ -413,6 +413,21 @@
   document.addEventListener('change', syncWonHints);
   syncWonHints();
 
+  /* 긴 페이지에서 바로 맨 위로 (모바일 기준 700px 내려가면 표시) */
+  var toTop = $('to-top');
+  if (toTop) {
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    if (window.addEventListener) {
+      window.addEventListener('scroll', function () {
+        if (toTop.classList && toTop.classList.toggle) {
+          toTop.classList.toggle('show', window.pageYOffset > 700);
+        }
+      });
+    }
+  }
+
   /* 탭 */
   var tabMove = $('tab-move');
   var tabClean = $('tab-clean');
