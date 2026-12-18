@@ -288,7 +288,7 @@
         var need = be - r.total;
         if (need > 0) {
           var moreTrips = Math.ceil(need / Math.max(1, r.fare));
-          parts.push('정액형이 이걸 넘어서려면 한 달 <b>' + fmt(be) + '원</b> 이상 타야 해요. 지금은 <b>' + fmt(need) + '원</b>(약 ' + moreTrips + '회) 남았어요.');
+          parts.push('정액형이 정률형보다 커지려면 한 달 <b>' + fmt(be) + '원</b> 이상 타야 해요. 지금은 <b>' + fmt(need) + '원</b>(약 ' + moreTrips + '회) 남았어요.');
         }
       } else {
         parts.push('광역 통행이 섞여 있어 정액 일반형은 ' + fmt(r.flatN) + '원, 플러스형은 ' + fmt(r.flatP) + '원이에요.');
