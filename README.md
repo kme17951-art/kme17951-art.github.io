@@ -2,7 +2,7 @@
 
 > **저작권 보호 고지** — © 2026 번제로 (번거로움 ZERO) · 미니멀페이퍼. All Rights Reserved. 본 사이트의 디자인·소스코드·콘텐츠·문구의 무단 복제, 재배포, 미러링 및 상업적 도용을 금지합니다. ([COPYRIGHT.txt](COPYRIGHT.txt)) 
 
-로그인·설치 없이 브라우저에서 바로 쓰는 한국형 생활 도구 6종. 모든 계산·생성은 이용자 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.
+로그인·설치 없이 브라우저에서 바로 쓰는 한국형 생활 도구 7종. 모든 계산·생성은 이용자 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.
 
 **사이트:** https://kme17951-art.github.io/  
 **브랜드:** 번제로 (번거로움 ZERO) — 귀찮은 건 다 대신! 사주까지! (짧은 표기: 번제로)
@@ -18,6 +18,7 @@
 | 1분 사무실 | https://kme17951-art.github.io/biz-tools/ | 소상공인·1인 사업자용 견적서 PDF 작성과 고객 리뷰 답글 문장 생성 |
 | 눈치 보이는 카톡·문자 3초 생성기 | https://kme17951-art.github.io/talk-helper/ | 상황 11가지 × 말투 3단계로 카톡·문자 완성본 3가지를 만들고 원클릭 복사 |
 | 2027 연차 뽑뽑이 — 황금연휴 조합기 | https://kme17951-art.github.io/holiday-2027/ | 2027 공휴일·대체공휴일 기준 연차별 황금연휴 추천, 직접 계산·이미지 저장·링크 복사 |
+| 📊 엑셀 수식·함수 3초 해결기 | https://kme17951-art.github.io/excel-helper/ | VLOOKUP·SUMIFS·IF·IFERROR·DATEDIF·RANK.EQ·필수 단축키 등 12가지 상황별 완성 엑셀 수식 생성과 원클릭 복사 |
 
 ## 특징
 
@@ -33,7 +34,7 @@
 
 ## PWA (홈 화면 앱 설치)
 
-포털(`/`)과 각 도구(`/saju-2027/`, `/money-calc/`, `/year-end-2026/`, `/biz-tools/`, `/talk-helper/`, `/holiday-2027/`)는 PWA로 설치할 수 있습니다. 앱스토어 결제나 별도 빌드는 필요 없습니다.
+포털(`/`)과 각 도구(`/saju-2027/`, `/money-calc/`, `/year-end-2026/`, `/biz-tools/`, `/talk-helper/`, `/holiday-2027/`, `/excel-helper/`)는 PWA로 설치할 수 있습니다. 앱스토어 결제나 별도 빌드는 필요 없습니다.
 
 - 매니페스트: 루트 `/manifest.webmanifest`, 각 도구 폴더의 `manifest.webmanifest`(앱별 이름·아이콘·`start_url`)
 - 서비스 워커: 루트 `/sw.js` (네트워크 우선 + 오프라인 캐시 폴백, 버전 변경 시 이전 캐시 자동 삭제)
