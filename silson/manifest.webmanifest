@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "실손보험 청구 도우미 — 번제로",
+  "short_name": "실손 청구 도우미",
+  "description": "2026년 기준 실손의료보험 1~5세대 자기부담률과 통원 최소 공제금액으로 병원비 예상 환급액과 준비 서류를 계산합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["utilities", "finance", "health"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
