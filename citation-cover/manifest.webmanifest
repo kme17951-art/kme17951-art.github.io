@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "레포트 참고문헌(APA·MLA) + 표지 10초 생성기 — 번제로",
+  "short_name": "참고문헌·표지",
+  "description": "책·학술논문·웹사이트·유튜브 정보를 APA 7판·MLA 9판·한국어(국내 학회) 참고문헌으로 즉시 생성하고 원클릭 복사·가나다/ABC순 자동 정렬까지. 학교명·과목명·제목·학번·이름만 넣으면 A4 레포트 표지를 10초에 만들어 인쇄/PDF·고화질 PNG(300dpi)로 저장합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
