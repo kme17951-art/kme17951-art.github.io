@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>모임 더치페이·회비 1초 정산기 (1/N · 술값 분리 · 차수별 상계 · 카톡 복사) | 번제로</title>
+<meta name="description" content="모임·회식·여행 끝나고 3초 컷! 총 금액과 인원만 넣으면 1/N 더치페이가 1초에 끝나고, 술 마신 사람만 더 내기(차등 분담)와 백원·십원 단위 올림·내림 정리, 1차·2차·3차 차수별·참석자별 정산과 선결제 자동 상계까지 한 번에. 누가 누구에게 얼마 보낼지 최소 이체 횟수로 정리해 카카오톡 단톡방에 바로 붙여넣는 정산표를 만들어 드려요. 계좌번호는 선택 입력, 100% 브라우저 로컬 처리(서버 전송 0).">
+<meta name="keywords" content="더치페이, 더치페이 계산기, 회비 정산, 회비 계산기, 모임 회비 정산, 1/N 계산기, N분의 1, 회식비 계산, 술값 분리, 술 마신 사람, 차등 더치페이, 차수별 정산, 1차 2차 3차 정산, 선결제 상계, 최소 이체, 카톡 정산 문구, 카톡에 붙여넣기, 계좌번호 정산, 모임 정산표, 동창 모임 회비, 여행 경비 정산, MT 회비 정산, 백원 단위 올림, 십원 단위 정리, 1원 단위 정리, 올림 내림 반올림, 참석자별 정산, 결제자 상계">
+<meta name="author" content="번제로 (번거로움 ZERO)">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="copyright" content="© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="더치페이 정산기">
+<link rel="canonical" href="https://kme17951-art.github.io/dutch-pay/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="번제로 (번거로움 ZERO)">
+<meta property="og:title" content="🧾 모임 더치페이·회비 1초 정산기 (1/N · 차수별 상계 · 카톡 복사) | 번제로">
+<meta property="og:description" content="총 금액과 인원만 넣으면 1/N 더치페이 1초 컷. 술 마신 사람만 더 내기, 백원·십원 단위 정리, 1차·2차·3차 차수별 정산과 선결제 자동 상계, 최소 이체 정리, 카톡 단톡방에 바로 붙여넣는 정산표까지. 100% 브라우저 처리.">
+<meta property="og:url" content="https://kme17951-art.github.io/dutch-pay/">
+<meta property="og:image" content="https://kme17951-art.github.io/dutch-pay/assets/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🧾 모임 더치페이·회비 1초 정산기 — 번제로">
+<meta name="twitter:description" content="1/N 더치페이 1초 컷 · 술값 분리 · 백원 단위 정리 · 차수별 정산·선결제 상계 · 카톡 복사. 계좌번호는 로컬 전용, 서버 전송 0.">
+<meta name="twitter:image" content="https://kme17951-art.github.io/dutch-pay/assets/og.png">
+
+<link rel="icon" type="image/png" sizes="64x64" href="assets/pwa/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/icon-192.png">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "🧾 모임 더치페이·회비 1초 정산기 — 번제로",
+  "url": "https://kme17951-art.github.io/dutch-pay/",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "description": "모임·회식·여행 후 회비 정산을 1초에 끝내는 도구. 총 금액과 인원수만 넣으면 1/N 더치페이와 술값 같은 추가 항목 분리(차등 분담), 10원·100원·1,000원 단위 올림/내림/반올림 정리를 즉시 계산하고 카톡 복사용 문구를 만든다. 두 번째 탭에서는 참석자와 1차·2차·3차 항목(금액·결제자·나눠 낼 사람)을 등록해 선결제를 자동 상계하고, 누가 누구에게 얼마를 보낼지 최소 이체 횟수로 정리한 정산표와 카톡 공유 문구를 만든다. 계좌번호는 선택 입력이며 모든 계산·저장은 브라우저 localStorage에서만 처리한다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "번제로 (번거로움 ZERO)" },
+  "featureList": [
+    "빠른 1/N 더치페이: 총 금액 ÷ 인원수 즉시 계산",
+    "술·추가 항목 분리(선택): 술 마신 사람만 더 내기·늦게 온 사람 차등 분담",
+    "10원·100원·1,000원 단위 올림·내림·반올림 정리와 걷는 총액·차액 표시",
+    "차수별·참석자별 정확 정산: 참석자 이름, 1차·2차·3차 항목, 결제자, 나눠 낼 사람 선택",
+    "선결제 자동 상계 및 최소 이체 횟수 정리(누가 누구에게 얼마)",
+    "카카오톡 단톡방에 바로 붙여넣는 정산표 문구 원클릭 복사",
+    "계좌번호(은행·계좌번호·예금주) 선택 입력 — 이 기기 브라우저에만 저장, 서버 전송 0"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "더치페이 1/N은 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "총 결제 금액을 인원수로 나누면 1인당 금액입니다. 예를 들어 240,000원을 4명이 나누면 1인당 60,000원입니다. 이 도구의 빠른 1/N 모드에서는 총 금액과 인원만 넣으면 1초에 계산되고, 술값 같은 추가 항목을 따로 떼어 차등 분담하는 것도 지원합니다." } },
+    { "@type": "Question", "name": "술 마신 사람만 더 내는 건 어떻게 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "빠른 1/N 모드에서 ‘술·추가 항목 나눠 내기’를 켜고 항목 이름(예: 술값)·금액·나눌 인원(술 마신 사람 수)을 넣으면, 전체 인원은 (총액 − 추가 항목 금액) ÷ 전체 인원을, 추가 항목을 나누는 사람은 여기에 추가 항목 금액 ÷ 나눌 인원을 더합니다. 예를 들어 총 315,000원 · 4명 · 술값 120,000원 · 2명이면 기본 48,750원에 술값 60,000원을 더해 술 마신 분은 1인당 108,750원, 안 마신 분은 48,750원입니다(1원 단위 정리 전)." } },
+    { "@type": "Question", "name": "백원·십원 단위로 올림·내림하는 건 왜인가요? 차액은 누가 부담하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "계좌이체나 현금으로 나눌 때 1원 단위까지 딱 맞추기 번거로워 10원·100원·1,000원 단위로 정리하는 경우가 많습니다. 올림하면 실제 결제액보다 조금 더 걷히고(+차액), 내림하면 조금 덜 걷힙니다(−차액). 결과에 걷는 총액과 차액을 함께 보여 주니, 차액은 모임 대표가 부담하거나 다음 모임에 남겨 두면 됩니다." } },
+    { "@type": "Question", "name": "계좌번호를 넣으면 어디로 전송되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 입력한 은행·계좌번호·예금주는 서버로 전송되지 않고 이 기기 브라우저 저장소(localStorage)에만 저장됩니다. 카톡 문구에만 들어가며 외부로 자동 전송되는 일은 없습니다. 공용 PC라면 입력하지 않거나, 사용 후 개인정보처리방침의 ‘저장값 지우기’로 삭제하세요." } },
+    { "@type": "Question", "name": "차수별·참석자별 정산은 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "참석자 이름을 등록하고 1차·2차·3차 항목마다 금액·결제자·나눠 낼 사람을 선택하면, 항목마다 참석한 사람 수로 나눠 각자의 ‘부담할 금액’을 구합니다. 결제한 사람은 ‘낸 돈’에 더해지고, ‘낸 돈 − 부담할 금액’이 음수면 보낼 사람, 양수면 받을 사람이 됩니다." } },
+    { "@type": "Question", "name": "선결제·대신 결제한 금액은 어떻게 상계되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "항목마다 결제자 한 명을 지정하면 그 사람이 먼저 낸 것으로 계산됩니다. 각자의 차액(낸 돈 − 부담할 금액)을 합쳐 서로 상계하기 때문에 결제한 사람끼리도 받을 돈과 보낼 돈이 자동으로 정리됩니다. 예를 들어 영희가 2차를 냈지만 본인 부담을 빼고 받을 돈만 남으면 그 차액만 받는 사람으로 표시됩니다." } },
+    { "@type": "Question", "name": "이체 횟수는 어떻게 최소로 정리되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "보낼 사람(차액이 음수)과 받을 사람(차액이 양수)을 큰 금액부터 짝지어 상계합니다. 이 방식이면 참석자 N명일 때 보통 최대 N−1건으로 정산이 끝나고, 사람이 많지 않은 모임에서는 최소에 가까운 횟수가 됩니다." } },
+    { "@type": "Question", "name": "나누어떨어지지 않는 1원 단위는 어떻게 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "차수별 정산에서는 각 항목 금액을 참석자 수로 나눈 뒤 나누어떨어지지 않는 나머지 1원을 참석자 순서대로 한 명씩 더합니다. 그래서 항목별 부담 합계는 항상 항목 금액과 정확히 같습니다. 빠른 1/N 모드에서는 원하는 단위(10·100·1,000원)와 올림·내림·반올림을 고를 수 있습니다." } },
+    { "@type": "Question", "name": "참석자 이름과 금액이 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네, 편의를 위해 이 기기 브라우저(localStorage, 키 bunzero.dutchPay.v1)에만 저장됩니다. 서버로 보내지 않으므로 다른 기기와 공유되지 않습니다. 개인정보처리방침 페이지의 ‘저장값 지우기’로 언제든 지울 수 있습니다." } },
+    { "@type": "Question", "name": "계산이 맞는지 확인하려면 어떻게 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "차수별 결과의 ‘항목별’에서 각 항목의 (1인 부담 × 인원) 합이 항목 금액과 같은지, ‘참석자별 정산’에서 받을 금액 합계와 보낼 금액 합계가 같은지 확인하면 됩니다. 실제 송금 전에 한 번 더 확인하세요." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../" aria-label="번제로 홈">
+      <img class="brand-mark" src="../assets/logo.svg" alt="" width="30" height="30">
+      <span class="brand-text">번제로<small>번거로움 ZERO</small></span>
+    </a>
+    <nav class="topbar-nav" aria-label="이동">
+      <a href="../">도구함</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">🧾 모임 더치페이·회비 1초 정산기 · 카톡 복사</span>
+    <h1>모임 끝나고 계산 고민 끝,<br><em>회비 정산 1초 컷</em></h1>
+    <p class="lead">총 금액과 인원만 넣으면 <b>1/N 더치페이가 1초에 끝</b>나요. 술 마신 사람만 더 내기, 백원·십원 단위 정리,
+      1차·2차·3차 <b>차수별·참석자별 정산과 선결제 자동 상계</b>까지 한 번에 계산해서
+      <b>카카오톡 단톡방에 바로 붙여넣는 깔끔한 정산표</b>를 만들어 드려요.</p>
+    <div class="facts" aria-label="도구 요약">
+      <span class="fact">2가지 모드</span>
+      <span class="fact">카톡 복사 <b>1클릭</b></span>
+      <span class="fact">최소 이체 <b>자동 정리</b></span>
+      <span class="fact">계좌번호 <b>로컬 전용</b></span>
+      <span class="fact">로그인 <b>없음</b> · 무료</span>
+    </div>
+  </section>
+
+  <aside class="alert-priv" aria-label="개인정보 안내">
+    <b class="al-title">🔒 입력한 내용은 서버로 보내지 않아요</b>
+    <p>금액·참석자 이름·<b>계좌번호(선택)</b>는 이 기기 브라우저 저장소(localStorage)에만 저장되고 어디로도 전송되지 않아요.
+      카톡 문구에 계좌번호를 넣는 건 선택이에요. 공용 기기에서는 사용 후 <a href="privacy.html">개인정보처리방침</a>의 ‘저장값 지우기’로 삭제하세요.</p>
+  </aside>
+
+  <nav class="tabs" role="tablist" aria-label="정산 모드 선택">
+    <button type="button" class="tab-btn" role="tab" id="tab-quick" aria-selected="true" aria-controls="panel-quick" data-tab="quick"><span class="tab-main">⚡ 빠른 1/N 더치페이</span><small>총액 ÷ 인원 · 술값 분리</small></button>
+    <button type="button" class="tab-btn" role="tab" id="tab-split" aria-selected="false" aria-controls="panel-split" data-tab="split" tabindex="-1"><span class="tab-main">🍻 차수별·참석자별 정산</span><small>1차·2차·3차 · 선결제 상계</small></button>
+  </nav>
+
+  <!-- =====================================================================
+       TAB 1 — ⚡ 빠른 1/N 더치페이 (1초 컷)
+       ===================================================================== -->
+  <div id="panel-quick" role="tabpanel" aria-labelledby="tab-quick">
+
+    <section class="card step" aria-labelledby="q1-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="q1-title">총 금액과 인원만 넣어 주세요</h2>
+          <p class="step-sub">값을 바꾸면 <b>1인당 금액이 바로 다시 계산</b>돼요. 술값처럼 일부만 더 내는 항목이 있으면 아래를 켜세요.</p>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <div class="field-box field-full">
+          <label for="q-total">총 결제 금액<span>원</span></label>
+          <div class="inp-wrap">
+            <input type="number" id="q-total" inputmode="numeric" min="0" step="100" placeholder="예: 315000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+        </div>
+
+        <div class="field-box">
+          <label for="q-count">전체 인원<span>명</span></label>
+          <div class="stepper" role="group" aria-label="전체 인원 조절">
+            <button type="button" class="step-btn" id="q-count-minus" aria-label="전체 인원 1명 줄이기">−</button>
+            <input type="number" id="q-count" inputmode="numeric" min="1" max="99" step="1" placeholder="4">
+            <button type="button" class="step-btn" id="q-count-plus" aria-label="전체 인원 1명 늘리기">＋</button>
+            <span class="unit">명</span>
+          </div>
+        </div>
+
+        <div class="field-box">
+          <span class="flabel" id="q-unit-label">1원 단위 정리<span>나누어떨어질 때</span></span>
+          <div class="chip-row" id="q-unit-chips" role="group" aria-labelledby="q-unit-label">
+            <button type="button" class="chip" data-unit="1" aria-pressed="false">1원 그대로</button>
+            <button type="button" class="chip" data-unit="10" aria-pressed="false">10원</button>
+            <button type="button" class="chip" data-unit="100" aria-pressed="false">100원</button>
+            <button type="button" class="chip" data-unit="1000" aria-pressed="false">1,000원</button>
+          </div>
+        </div>
+
+        <div class="field-box field-full" id="q-mode-box">
+          <span class="flabel" id="q-mode-label">정리 방법<span>1원 단위를 고르면 그대로 계산해요</span></span>
+          <div class="chip-row" id="q-mode-chips" role="group" aria-labelledby="q-mode-label">
+            <button type="button" class="chip chip-strong" data-mode="ceil" aria-pressed="false">올림 ↑</button>
+            <button type="button" class="chip chip-strong" data-mode="floor" aria-pressed="false">내림 ↓</button>
+            <button type="button" class="chip chip-strong" data-mode="round" aria-pressed="false">반올림 ≈</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toggle-box">
+        <label class="switch-row" for="q-extra-on">
+          <span class="switch-txt">
+            <b>🍺 술·추가 항목 나눠 내기</b>
+            <small>술 마신 사람만 더 내기 · 늦게 온 사람 차등 분담 (선택)</small>
+          </span>
+          <span class="switch"><input type="checkbox" id="q-extra-on"><span class="slider" aria-hidden="true"></span></span>
+        </label>
+
+        <div class="extra-grid" id="q-extra-fields" hidden>
+          <div class="field-box">
+            <label for="q-extra-name">항목 이름</label>
+            <div class="inp-wrap"><input type="text" id="q-extra-name" maxlength="14" placeholder="예: 술값" autocomplete="off"></div>
+          </div>
+          <div class="field-box">
+            <label for="q-extra-amount">추가 항목 금액<span>원</span></label>
+            <div class="inp-wrap">
+              <input type="number" id="q-extra-amount" inputmode="numeric" min="0" step="100" placeholder="예: 120000">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field-box field-full">
+            <label for="q-extra-count">이 항목 나눌 인원<span>술 마신 사람 수</span></label>
+            <div class="stepper" role="group" aria-label="추가 항목 나눌 인원 조절">
+              <button type="button" class="step-btn" id="q-extra-minus" aria-label="추가 항목 나눌 인원 1명 줄이기">−</button>
+              <input type="number" id="q-extra-count" inputmode="numeric" min="1" max="99" step="1" placeholder="2">
+              <button type="button" class="step-btn" id="q-extra-plus" aria-label="추가 항목 나눌 인원 1명 늘리기">＋</button>
+              <span class="unit">명</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="example-note">예시 값(총 315,000원 · 4명 · 술값 120,000원 · 2명 · 100원 올림)이 채워져 있어요. 내 모임 숫자로 바꿔 보세요. <button type="button" id="q-reset">예시로 되돌리기</button></p>
+    </section>
+
+    <section class="card" aria-labelledby="q2-title">
+      <h2 class="sec-h2" id="q2-title">⚡ 1초 정산 결과</h2>
+      <p class="step-sub">총액에서 추가 항목을 뺀 기본 금액과 추가 항목을 각각 1인당으로 나눈 뒤, 고른 단위로 정리했어요.</p>
+
+      <div class="result-box">
+        <div class="result-head">
+          <span class="result-label">1인당 내야 할 금액</span>
+          <span class="hint-chip" id="q-round-chip">100원 단위 올림</span>
+        </div>
+
+        <div class="big-grid" id="q-groups"></div>
+        <div class="bd-list" id="q-breakdown"></div>
+        <div class="collect-line" id="q-collect"></div>
+        <div class="warn-box" id="q-warn" hidden></div>
+      </div>
+
+      <div class="acct-box">
+        <div class="acct-head">💳 입금 계좌 넣기 <span class="opt">선택 · 로컬 전용</span></div>
+        <div class="acct-grid">
+          <div><label for="a1-bank">은행</label><div class="inp-wrap is-acct"><input type="text" id="a1-bank" data-acct="bank" maxlength="20" placeholder="예: 국민은행" autocomplete="off"></div></div>
+          <div class="acct-wide"><label for="a1-number">계좌번호</label><div class="inp-wrap is-acct"><input type="text" id="a1-number" data-acct="number" maxlength="34" placeholder="예: 123-456-7890-12" autocomplete="off" inputmode="text"></div></div>
+          <div><label for="a1-holder">예금주</label><div class="inp-wrap is-acct"><input type="text" id="a1-holder" data-acct="holder" maxlength="20" placeholder="예: 홍길동" autocomplete="off"></div></div>
+        </div>
+        <p class="acct-note">🔒 계좌번호는 이 기기 브라우저에만 저장되고 서버로 전송되지 않아요. 비워 두면 카톡 문구에 계좌 줄이 빠져요.</p>
+      </div>
+
+      <div class="kakao-box">
+        <div class="kakao-head">
+          <span class="result-label">💬 카톡 단톡방에 붙여넣을 정산 문구</span>
+          <button type="button" class="copy-btn" id="q-copy">📋 카톡 문구 복사</button>
+        </div>
+        <pre class="kakao-text" id="q-text" tabindex="0" aria-label="카톡 정산 문구 미리보기"></pre>
+        <p class="kakao-foot">복사 버튼을 누르면 클립보드에 들어가요. 카톡 단톡방에 그대로 붙여넣으면 끝!</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="q-tip-title">
+      <h2 class="sec-h2" id="q-tip-title">💡 이럴 때는 차수별·참석자별 정산으로</h2>
+      <p class="step-sub">1차·2차·3차로 장소를 옮겼거나, 누군가를 빼고 계산해야 하거나, 중간에 선결제한 사람이 여러 명일 때는
+        위의 <b>🍻 차수별·참석자별 정산</b> 탭에서 참석자·항목·결제자를 넣으면 <b>누가 누구에게 얼마 보낼지 최소 이체 횟수</b>로 정리해 드려요.</p>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       TAB 2 — 🍻 차수별·참석자별 정확 정산 (1차/2차/3차 · 선결제 자동 상계)
+       ===================================================================== -->
+  <div id="panel-split" role="tabpanel" aria-labelledby="tab-split" hidden>
+
+    <section class="card step" aria-labelledby="s1-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="s1-title">누가 왔나요? 참석자 이름</h2>
+          <p class="step-sub">이름을 넣고 <b>＋ 추가</b>를 누르면 참석자 칩이 생겨요. 쉼표·띄어쓰기로 여러 명을 한 번에 넣어도 돼요.</p>
+        </div>
+      </div>
+
+      <div class="add-row">
+        <label class="sr-only" for="p-input">참석자 이름</label>
+        <input type="text" id="p-input" placeholder="예: 철수, 영희, 민수, 지수" autocomplete="off" enterkeyhint="done">
+        <button type="button" class="add-btn" id="p-add">＋ 추가</button>
+      </div>
+      <p class="hint">최대 20명까지 · 이름을 눌러 <b>✕</b>를 누르면 그 참석자를 모든 항목에서 지워요.</p>
+      <div class="people" id="p-list" aria-live="polite"></div>
+      <p class="example-note">예시(철수·영희·민수·지수) <button type="button" id="s-reset">예시로 되돌리기</button></p>
+    </section>
+
+    <section class="card step" aria-labelledby="s2-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h2 id="s2-title">차수별 비용과 결제자</h2>
+          <p class="step-sub">항목마다 <b>금액 · 먼저 낸 사람(결제자) · 나눠 낼 사람</b>을 정해 주세요. 체크를 끄면 그 항목에서 빠져요(예: 2차에서 지수 제외).</p>
+        </div>
+      </div>
+
+      <div class="items" id="item-list"></div>
+      <button type="button" class="add-item-btn" id="item-add">＋ 항목 추가 (1차·2차·3차…)</button>
+      <p class="hint">1원 단위가 나누어떨어지지 않으면 <b>참석자 순서대로 1원씩</b> 더해요. 항목별 부담 합계는 항상 항목 금액과 같아요.</p>
+    </section>
+
+    <section class="card" aria-labelledby="s3-title">
+      <h2 class="sec-h2" id="s3-title">🍻 정산 결과 · 최소 이체 정리</h2>
+      <p class="step-sub">낸 돈과 부담할 금액을 상계해서 <b>누가 누구에게 얼마 보내면 끝나는지</b> 자동으로 정리했어요.</p>
+
+      <div class="result-box">
+        <div class="result-head">
+          <span class="result-label" id="s-summary-label">총 168,000원 · 4명</span>
+          <span class="hint-chip" id="s-transfer-chip">이체 3건</span>
+        </div>
+
+        <div class="transfer-list" id="s-transfers"></div>
+        <div id="s-warn-slot"></div>
+
+        <div class="bd-title" style="margin-top:12px">참석자별 정산 (결제 · 부담 · 받을/보낼 돈)</div>
+        <div class="net-grid" id="s-nets"></div>
+
+        <div class="bd-list" id="s-breakdown"></div>
+      </div>
+
+      <div class="acct-box">
+        <div class="acct-head">💳 입금 계좌 넣기 <span class="opt">선택 · 로컬 전용</span></div>
+        <div class="acct-grid">
+          <div><label for="a2-bank">은행</label><div class="inp-wrap is-acct"><input type="text" id="a2-bank" data-acct="bank" maxlength="20" placeholder="예: 국민은행" autocomplete="off"></div></div>
+          <div class="acct-wide"><label for="a2-number">계좌번호</label><div class="inp-wrap is-acct"><input type="text" id="a2-number" data-acct="number" maxlength="34" placeholder="예: 123-456-7890-12" autocomplete="off" inputmode="text"></div></div>
+          <div><label for="a2-holder">예금주</label><div class="inp-wrap is-acct"><input type="text" id="a2-holder" data-acct="holder" maxlength="20" placeholder="예: 홍길동" autocomplete="off"></div></div>
+        </div>
+        <p class="acct-note">🔒 계좌번호는 이 기기 브라우저에만 저장되고 서버로 전송되지 않아요. 빠른 1/N 탭과 같은 계좌를 함께 써요.</p>
+      </div>
+
+      <div class="kakao-box">
+        <div class="kakao-head">
+          <span class="result-label">💬 카톡 단톡방에 붙여넣을 정산표</span>
+          <button type="button" class="copy-btn" id="s-copy">📋 정산표 복사</button>
+        </div>
+        <pre class="kakao-text" id="s-text" tabindex="0" aria-label="카톡 정산표 미리보기"></pre>
+        <p class="kakao-foot">복사 버튼을 누르면 클립보드에 들어가요. 카톡 단톡방에 그대로 붙여넣으면 끝!</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- FAQ -->
+  <section class="faq-section" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+
+    <details class="faq"><summary>더치페이 1/N은 어떻게 계산하나요?</summary>
+      <p>총 결제 금액을 인원수로 나누면 1인당 금액이에요. 예를 들어 240,000원을 4명이 나누면 1인당 60,000원이에요. <b>빠른 1/N</b> 탭에서는 총 금액과 인원만 넣으면 1초에 계산되고, 술값 같은 추가 항목을 따로 떼어 차등 분담하는 것도 지원해요.</p>
+    </details>
+
+    <details class="faq"><summary>술 마신 사람만 더 내는 건 어떻게 하나요?</summary>
+      <p><b>빠른 1/N</b> 탭에서 ‘🍺 술·추가 항목 나눠 내기’를 켜고 항목 이름(예: 술값)·금액·나눌 인원(술 마신 사람 수)을 넣으면, 전체 인원은 <b>(총액 − 추가 항목 금액) ÷ 전체 인원</b>을, 추가 항목을 나누는 사람은 여기에 <b>추가 항목 금액 ÷ 나눌 인원</b>을 더해요. 예를 들어 총 315,000원 · 4명 · 술값 120,000원 · 2명이면 기본 48,750원에 술값 60,000원을 더해 술 마신 분은 1인당 108,750원, 안 마신 분은 48,750원이에요(1원 단위 정리 전).</p>
+    </details>
+
+    <details class="faq"><summary>백원·십원 단위로 올림·내림하는 건 왜인가요? 차액은 누가 부담하나요?</summary>
+      <p>계좌이체나 현금으로 나눌 때 1원 단위까지 딱 맞추기 번거로워 <b>10원·100원·1,000원 단위</b>로 정리하는 경우가 많아요. 올림하면 실제 결제액보다 조금 더 걷히고(+차액), 내림하면 조금 덜 걷혀요(−차액). 결과에 <b>걷는 총액과 차액</b>을 함께 보여 주니, 차액은 모임 대표가 부담하거나 다음 모임에 남겨 두면 돼요.</p>
+    </details>
+
+    <details class="faq"><summary>계좌번호를 넣으면 어디로 전송되나요?</summary>
+      <p>아니요. 입력한 <b>은행·계좌번호·예금주</b>는 서버로 전송되지 않고 이 기기 브라우저 저장소(localStorage)에만 저장돼요. 카톡 문구에만 들어가며 외부로 자동 전송되는 일은 없어요. 공용 PC라면 입력하지 않거나, 사용 후 <a href="privacy.html">개인정보처리방침</a>의 ‘저장값 지우기’로 삭제하세요.</p>
+    </details>
+
+    <details class="faq"><summary>차수별·참석자별 정산은 어떻게 계산하나요?</summary>
+      <p>참석자 이름을 등록하고 <b>1차·2차·3차 항목</b>마다 금액·결제자·나눠 낼 사람을 선택하면, 항목마다 참석한 사람 수로 나눠 각자의 ‘부담할 금액’을 구해요. 결제한 사람은 ‘낸 돈’에 더해지고, <b>‘낸 돈 − 부담할 금액’</b>이 음수면 보낼 사람, 양수면 받을 사람이 돼요.</p>
+    </details>
+
+    <details class="faq"><summary>선결제·대신 결제한 금액은 어떻게 상계되나요?</summary>
+      <p>항목마다 <b>결제자 한 명</b>을 지정하면 그 사람이 먼저 낸 것으로 계산돼요. 각자의 차액(낸 돈 − 부담할 금액)을 합쳐 서로 상계하기 때문에 결제한 사람끼리도 받을 돈과 보낼 돈이 자동으로 정리돼요. 예를 들어 영희가 2차를 냈지만 본인 부담을 빼고 받을 돈만 남으면 그 차액만 받는 사람으로 표시돼요.</p>
+    </details>
+
+    <details class="faq"><summary>이체 횟수는 어떻게 최소로 정리되나요?</summary>
+      <p><b>보낼 사람</b>(차액이 음수)과 <b>받을 사람</b>(차액이 양수)을 큰 금액부터 짝지어 상계해요. 이 방식이면 참석자 N명일 때 보통 <b>최대 N−1건</b>으로 정산이 끝나고, 사람이 많지 않은 모임에서는 최소에 가까운 횟수가 돼요.</p>
+    </details>
+
+    <details class="faq"><summary>나누어떨어지지 않는 1원 단위는 어떻게 하나요?</summary>
+      <p>차수별 정산에서는 각 항목 금액을 참석자 수로 나눈 뒤, 나누어떨어지지 않는 나머지 1원을 <b>참석자 순서대로</b> 한 명씩 더해요. 그래서 항목별 부담 합계는 항상 항목 금액과 정확히 같아요. 빠른 1/N 모드에서는 원하는 단위(10·100·1,000원)와 <b>올림·내림·반올림</b>을 고를 수 있어요.</p>
+    </details>
+
+    <details class="faq"><summary>참석자 이름과 금액이 저장되나요?</summary>
+      <p>네, 편의를 위해 이 기기 브라우저(localStorage, 키 <code>bunzero.dutchPay.v1</code>)에만 저장돼요. 서버로 보내지 않으므로 다른 기기와 공유되지 않아요. <a href="privacy.html">개인정보처리방침</a> 페이지의 <b>‘저장값 지우기’</b>로 언제든 지울 수 있어요.</p>
+    </details>
+
+    <details class="faq"><summary>계산이 맞는지 확인하려면 어떻게 하나요?</summary>
+      <p>차수별 결과의 ‘항목별’에서 각 항목의 <b>(1인 부담 × 인원) 합이 항목 금액</b>과 같은지, ‘참석자별 정산’에서 <b>받을 금액 합계와 보낼 금액 합계</b>가 같은지 확인하면 돼요. 실제 송금 전에 한 번 더 확인하세요.</p>
+    </details>
+  </section>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">이 도구는 이렇게 계산해요</h2>
+    <p><b>① 빠른 1/N 더치페이</b> — 기본 금액 = (총 결제 금액 − 추가 항목 금액) ÷ 전체 인원. 추가 항목을 나누는 사람 1인 = 기본 금액 + (추가 항목 금액 ÷ 나눌 인원). 기본 금액과 추가 항목을 각각 1인당으로 나눈 뒤 선택한 단위(10·100·1,000원)와 방식(올림·내림·반올림)으로 정리해요.</p>
+    <p><b>② 차수별·참석자별 정산</b> — 항목별 1인 부담 = 항목 금액 ÷ 그 항목을 나눠 낼 사람 수(나누어떨어지지 않는 나머지 1원은 참석자 순서대로 1원씩 배분). 각자 <b>부담 합계</b> = 모든 항목 부담의 합, <b>결제액</b> = 각자 결제한 항목 금액의 합, <b>차액</b> = 결제액 − 부담 합계. 차액이 +면 받을 돈, −면 보낼 돈이에요.</p>
+    <p><b>③ 최소 이체 정리(상계)</b> — 차액이 −인 사람(보낼 사람)과 +인 사람(받을 사람)을 큰 금액부터 짝지어 상계해요. 이체 건수는 참석자 N명일 때 보통 최대 N−1건이에요.</p>
+    <p><b>④ 계좌번호</b> — 은행·계좌번호·예금주는 카톡 정산 문구에 넣기 위한 선택 입력이며, 이 기기 브라우저에만 저장돼요(서버 전송 0).</p>
+    <p><b>⑤ 저장</b> — 마지막에 고른 탭, 빠른 1/N 입력값, 참석자·항목·계좌번호는 이 기기 브라우저의 localStorage(<code>bunzero.dutchPay.v1</code>)에만 저장돼요.</p>
+    <p class="source">참고 — 별도 외부 통계 기준이 필요한 계산이 아니라, 합계 보존 배분(나머지 1원 배분)·최소 이체 상계라는 일반적인 회비 정산 산술 방식으로 계산해요. 기준 확인일 2026년 12월 18일.</p>
+  </section>
+
+  <section class="disclaimer" aria-labelledby="dis-title">
+    <h2 id="dis-title">꼭 확인해 주세요</h2>
+    <ul>
+      <li>계산 결과는 <b>참고용</b>이에요. 실제 결제 금액·영수증·참석 여부를 확인한 뒤 송금하세요.</li>
+      <li><b>1원 단위 배분·올림/내림 차액</b>이 생길 수 있어요. 정산 결과의 ‘걷는 총액’과 ‘차액’, ‘항목별’ 금액을 꼭 확인하세요.</li>
+      <li>입력한 <b>참석자 이름·금액·계좌번호</b>는 서버로 전송되지 않고 이 브라우저에만 저장돼요. 공용 기기에서는 사용 후 <a href="privacy.html">개인정보처리방침</a>의 ‘저장값 지우기’로 삭제하세요.</li>
+      <li>카톡 문구 복사는 클립보드에 들어가요. 계좌번호 등 민감한 내용이 있으면 붙여넣기 전에 한 번 더 확인하세요.</li>
+      <li>송금은 직접 확인 후 보내세요. 이 도구는 송금·이체를 대신하지 않아요.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">번제로 홈</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="../#life">생활·운세 도구</a>
+    </div>
+    <p class="contact"><b>광고·제휴·오류 문의</b> — <a href="mailto:nixt04@naver.com?subject=%5B%EB%AC%B4%EB%A3%8C%20%EB%8F%84%EA%B5%AC%ED%95%A8%5D%20%EB%AA%A8%EC%9E%84%20%EB%8D%94%EC%B9%98%ED%8E%98%EC%9D%B4%20%C2%B7%20%ED%9A%8C%EB%B9%84%201%EC%B4%88%20%EC%A0%95%EC%82%B0%EA%B8%B0%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></p>
+    <p class="copy">© 2026 번제로 (번거로움 ZERO) — 귀찮은 건 다 대신! 사주까지! · 이 도구의 계산 결과는 참고용이며, 실제 송금 전 금액을 확인해 주세요.</p>
+    <p class="copy">© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+<script src="../assets/pwa/register-sw.js"></script>
+
+<!-- 방문 통계: GoatCounter — 쿠키 없이 방문 경로만 집계합니다 (개인정보처리방침 3항 참고) -->
+<script>window.goatcounter={path:function(p){return String(p).split('?')[0];}};</script>
+<script data-goatcounter="https://kme17951.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="/assets/analytics.js"></script>
+</body>
+</html>

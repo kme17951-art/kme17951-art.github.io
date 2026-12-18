@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "모임 더치페이·회비 1초 정산기 — 번제로",
+  "short_name": "더치페이 정산",
+  "description": "총 금액·인원만 넣으면 1/N 더치페이 1초 컷. 술 마신 사람만 더 내기(차등 분담), 백원·십원 단위 정리, 1차·2차·3차 차수별 정산과 선결제 자동 상계, 최소 이체 정리, 카톡 단톡방에 붙여넣는 정산표 복사.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["finance", "lifestyle", "utilities"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
