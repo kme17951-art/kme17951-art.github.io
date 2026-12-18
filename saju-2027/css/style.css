@@ -128,6 +128,28 @@ input:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgb
 .field-row.date { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; }
 .field-row.date .field { min-width: 0; }
 
+/* 태어난 시각 직접 설정 */
+.custom-time {
+  margin-top: 9px; padding: 12px 13px 11px; border: 1px dashed var(--line);
+  border-radius: 11px; background: var(--cream);
+}
+.time-inputs { display: flex; gap: 8px; }
+.time-input { position: relative; flex: 1 1 0; min-width: 0; display: block; margin: 0; }
+.time-input input {
+  text-align: center; font-weight: 600; letter-spacing: .04em;
+  padding-left: 30px; padding-right: 30px; font-size: 17px;
+  -moz-appearance: textfield;
+}
+.time-input input::-webkit-outer-spin-button,
+.time-input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.time-input input::placeholder { font-weight: 400; color: #b9b0a0; }
+.time-unit {
+  position: absolute; right: 13px; top: 50%; transform: translateY(-50%);
+  font-size: 13px; color: var(--muted); pointer-events: none;
+}
+.time-echo { margin: 9px 0 0; font-size: 12.5px; font-weight: 600; color: var(--gold); min-height: 1em; }
+.time-echo:empty { display: none; }
+
 .segmented { display: flex; background: var(--cream); border: 1px solid var(--line); border-radius: 11px; padding: 3px; gap: 3px; }
 .segmented label { flex: 1; text-align: center; }
 .segmented input { position: absolute; opacity: 0; pointer-events: none; }

@@ -28,6 +28,8 @@
   var ELEM_EMOJI_DOT = { '목': '#4c7a5b', '화': '#b04a3a', '토': '#b08a4f', '금': '#8a8f98', '수': '#3f5e7a' };
   var STEM_ELEM = { '甲': '목', '乙': '목', '丙': '화', '丁': '화', '戊': '토', '己': '토', '庚': '금', '辛': '금', '壬': '수', '癸': '수' };
   var BRANCH_ELEM = { '子': '수', '丑': '토', '寅': '목', '卯': '목', '辰': '토', '巳': '화', '午': '화', '未': '토', '申': '금', '酉': '금', '戌': '토', '亥': '수' };
+  var CUSTOM_TIME = '__custom__';
+  var BRANCH_NAMES = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'];
   var CITIES = [
     ['서울', 126.98], ['부산', 129.08], ['대구', 128.57], ['인천', 126.71], ['광주', 126.85],
     ['대전', 127.38], ['울산', 129.31], ['세종', 127.29], ['수원', 127.02], ['청주', 127.49],
@@ -45,16 +47,16 @@
     mSel.value = '1';
     fillDays();
 
-    var hSel = $('#birth-hour');
-    var branchNames = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'];
+    // 태어난 시각: 5분 단위 목록(00:00~23:55) + 맨 아래 '직접 설정'
+    var tSel = $('#birth-time');
     for (var h = 0; h < 24; h++) {
-      var b = branchNames[Math.floor(((h + 1) % 24) / 2)];
-      hSel.appendChild(el('option', { value: h }, pad2(h) + '시 (' + b + '시)'));
+      for (var mi = 0; mi < 60; mi += 5) {
+        tSel.appendChild(el('option', { value: pad2(h) + ':' + pad2(mi) }, pad2(h) + ':' + pad2(mi)));
+      }
     }
-    var miSel = $('#birth-minute');
-    for (var mi = 0; mi < 60; mi += 5) miSel.appendChild(el('option', { value: mi }, pad2(mi) + '분'));
-    miSel.value = '0';
-    miSel.disabled = true;
+    tSel.appendChild(el('option', { value: CUSTOM_TIME }, '직접 설정 (시·분 직접 입력)'));
+    tSel.value = '';
+    setCustomVisible(false);
 
     var citySel = $('#city');
     CITIES.forEach(function (c) { citySel.appendChild(el('option', { value: c[1] }, c[0] + ' (' + c[1] + '°)')); });
@@ -62,6 +64,79 @@
   }
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function branchIndexOf(hour) { return Math.floor(((hour + 1) % 24) / 2); }
+
+  /* 직접 설정 입력칸 표시/숨김 (숨길 때는 입력도 비활성화) */
+  function setCustomVisible(on) {
+    var box = $('#custom-time');
+    if (!box) return;
+    box.hidden = !on;
+    box.style.display = on ? '' : 'none';
+    var hIn = $('#birth-hour-input'), mIn = $('#birth-minute-input');
+    if (hIn) hIn.disabled = !on;
+    if (mIn) mIn.disabled = !on;
+  }
+
+  /* 직접 설정할 때 시진이 어떻게 잡히는지 미리 보여 준다 */
+  function updateTimeEcho() {
+    var echo = $('#time-echo');
+    var tSel = $('#birth-time');
+    if (!echo || !tSel) return;
+    if (tSel.value !== CUSTOM_TIME) { echo.textContent = ''; return; }
+    var hRaw = $('#birth-hour-input').value.trim();
+    var mRaw = $('#birth-minute-input').value.trim();
+    var h = Number(hRaw);
+    if (hRaw === '' || !isFinite(h) || h < 0 || h > 23) {
+      echo.textContent = '시(0~23)를 적으면 시진이 표시됩니다.';
+      return;
+    }
+    var m = mRaw === '' ? 0 : Number(mRaw);
+    var mLbl = (isFinite(m) && m >= 0 && m <= 59) ? pad2(Math.floor(m)) : '—';
+    var b = BRANCH_NAMES[branchIndexOf(h)];
+    echo.textContent = '→ ' + pad2(Math.floor(h)) + ':' + mLbl + ' · ' + b + '시생 (시주는 ' + b + '시로 계산)';
+  }
+
+  /* 입력 폼의 태어난 시각을 {hour, minute}로 읽는다 (모르면 hour=null) */
+  function readTime() {
+    var tSel = $('#birth-time');
+    var v = tSel ? tSel.value : '';
+    if (!v) return { hour: null, minute: 0 };
+    if (v === CUSTOM_TIME) {
+      var hRaw = $('#birth-hour-input').value.trim();
+      var mRaw = $('#birth-minute-input').value.trim();
+      if (hRaw === '') throw new Error('태어난 시각을 직접 입력하려면 시(0~23)를 적어 주세요. 시각을 모르면 목록 맨 위의 “시간 모름”을 골라 주세요.');
+      var h = Number(hRaw);
+      var m = mRaw === '' ? 0 : Number(mRaw);
+      if (!isFinite(h) || h < 0 || h > 23) throw new Error('태어난 시각의 시는 0부터 23 사이 숫자로 적어 주세요.');
+      if (!isFinite(m) || m < 0 || m > 59) throw new Error('태어난 시각의 분은 0부터 59 사이 숫자로 적어 주세요.');
+      return { hour: Math.floor(h), minute: Math.floor(m) };
+    }
+    var parts = v.split(':');
+    return { hour: Number(parts[0]), minute: Number(parts[1]) || 0 };
+  }
+
+  /* 주소 파라미터(h/n)를 시각 UI에 반영한다. 5분 배수가 아니면 직접 설정으로 연다. */
+  function applyTimeQuery(hour, minute) {
+    var tSel = $('#birth-time');
+    if (!tSel) return;
+    if (hour === null || hour === undefined || hour === '') {
+      tSel.value = '';
+      setCustomVisible(false);
+      return;
+    }
+    var h = Number(hour), m = Number(minute) || 0;
+    if (m % 5 === 0) {
+      tSel.value = pad2(h) + ':' + pad2(m);
+      setCustomVisible(false);
+    } else {
+      tSel.value = CUSTOM_TIME;
+      setCustomVisible(true);
+      $('#birth-hour-input').value = String(h);
+      $('#birth-minute-input').value = pad2(m);
+      updateTimeEcho();
+    }
+  }
 
   function fillDays() {
     var y = Number($('#birth-year').value);
@@ -564,14 +639,15 @@
   /* ---------------------------------------------------------------- 폼 */
   function readForm() {
     var cal = currentCalendar();
+    var time = readTime();
     return {
       calendar: cal === 'solar' ? 'solar' : 'lunar',
       leap: cal === 'lunar-leap',
       year: Number($('#birth-year').value),
       month: Number($('#birth-month').value),
       day: Number($('#birth-day').value),
-      hour: $('#birth-hour').value === '' ? null : Number($('#birth-hour').value),
-      minute: Number($('#birth-minute').value) || 0,
+      hour: time.hour,
+      minute: time.minute,
       gender: ($('input[name="gender"]:checked') || {}).value || 'm',
       dayBoundary: $('#boundary').value,
       trueSolar: $('#true-solar').checked,
@@ -591,7 +667,13 @@
   function submit(e) {
     if (e) e.preventDefault();
     clearError();
-    var input = readForm();
+    var input;
+    try {
+      input = readForm();
+    } catch (err) {
+      showError(err && err.message ? err.message : '태어난 시각을 확인해 주세요.');
+      return;
+    }
     var btn = $('#submit-btn');
     btn.disabled = true;
     btn.textContent = '만세력 계산 중…';
@@ -611,8 +693,18 @@
   function bindForm() {
     $('#birth-year').addEventListener('change', fillDays);
     $('#birth-month').addEventListener('change', fillDays);
-    $('#birth-hour').addEventListener('change', function () {
-      $('#birth-minute').disabled = this.value === '';
+    $('#birth-time').addEventListener('change', function () {
+      var isCustom = this.value === CUSTOM_TIME;
+      setCustomVisible(isCustom);
+      updateTimeEcho();
+      if (isCustom) {
+        var hIn = $('#birth-hour-input');
+        if (hIn && hIn.value.trim() === '') hIn.focus({ preventScroll: true });
+      }
+    });
+    ['#birth-hour-input', '#birth-minute-input'].forEach(function (sel) {
+      var node = $(sel);
+      if (node) node.addEventListener('input', updateTimeEcho);
     });
     $('#true-solar').addEventListener('change', function () {
       $('#city-wrap').style.display = this.checked ? 'block' : 'none';
@@ -635,9 +727,7 @@
     $('#birth-month').value = String(q.month);
     fillDays();
     $('#birth-day').value = String(q.day);
-    $('#birth-hour').value = q.hour === null ? '' : String(q.hour);
-    $('#birth-minute').disabled = q.hour === null;
-    if (q.hour !== null) $('#birth-minute').value = String(Math.floor(Number(q.minute) / 5) * 5);
+    applyTimeQuery(q.hour, q.minute);
     var g = $('input[name="gender"][value="' + q.gender + '"]');
     if (g) g.checked = true;
     $('#boundary').value = q.boundary === 'midnight' ? 'midnight' : 'ja';
