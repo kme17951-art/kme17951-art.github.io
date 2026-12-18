@@ -517,6 +517,7 @@ input::placeholder, textarea::placeholder { color: #A9B2C1; }
 }
 .preview-totals b { color: var(--ink); font-size: 13.5px; }
 .preview-totals .total b { color: var(--accent); font-size: 15px; }
+.preview-totals span { display: flex; align-items: baseline; gap: 4px; }
 .preview-totals i { font-style: normal; color: var(--muted); font-size: 10.5px; font-weight: 500; }
 .preview-actions { display: flex; gap: 8px; }
 .preview-actions .btn-zoom { border: 1px solid var(--line); background: #fff; color: var(--ink2); }
