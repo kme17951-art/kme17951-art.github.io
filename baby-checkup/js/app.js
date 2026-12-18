@@ -389,7 +389,7 @@
       if (it.status === 'past' && !it.done) return;   /* 이미 지난 일정은 캘린더에 넣지 않아요 */
       var longSpan = it.span > 31 || it.annual;   /* 두 달 넘는 기간·매년 접종은 시작일에 하루 일정으로 */
       var summary = (it.done ? '✓ ' : '') + kindIcon(it.kind) + ' ' + itemTitle(it) +
-        (longSpan && !it.annual ? ' (마감 ' + C.fmtDot(it.end) + ')' : (it.annual ? ' (매년)' : ''));
+        (longSpan && !it.annual ? ' (마감 ' + C.fmtDot(it.end) + ')' : '');
       var desc = '표준 시기: ' + it.timing + ' / 기간: ' + periodText(it) +
         (it.note ? ' / ' + it.note : '') + ' — 번제로 아기 접종·검진 계산기';
       out.push('BEGIN:VEVENT');
