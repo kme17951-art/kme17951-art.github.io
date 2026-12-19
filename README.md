@@ -2,7 +2,7 @@
 
 > **저작권 보호 고지** — © 2026 번제로 (번거로움 ZERO) · 미니멀페이퍼. All Rights Reserved. 본 사이트의 디자인·소스코드·콘텐츠·문구의 무단 복제, 재배포, 미러링 및 상업적 도용을 금지합니다. ([COPYRIGHT.txt](COPYRIGHT.txt)) 
 
-로그인·설치 없이 브라우저에서 바로 쓰는 한국형 생활 도구 39종. 모든 계산·생성은 이용자 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.
+로그인·설치 없이 브라우저에서 바로 쓰는 한국형 생활 도구 40종. 모든 계산·생성은 이용자 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.
 
 **사이트:** https://kme17951-art.github.io/  
 **브랜드:** 번제로 (번거로움 ZERO) — 일상의 번거로움은 0, 필요한 건 전부 여기. (짧은 표기: 번제로)
@@ -53,6 +53,7 @@
 | ✍️ 배달·영수증·쇼핑 리뷰 3초 대신 써주기 | https://kme17951-art.github.io/review-writer/ | 배달앱(배민·쿠팡이츠·요기요)·네이버 영수증·지도(식당·카페·미용실·병원)·쇼핑몰·쿠팡·스마트스토어·숙소·펜션 리뷰 이벤트용 후기를 리뷰 종류·메뉴·별점(5/4/3점)·장점 칩 10종·말투 3종(담백·솔직 / 다정·이모지 / 짧고 굵게 2줄) 선택으로 자연스러운 후기 3종 즉시 생성·원클릭 복사. 글자 수 표시와 네이버 영수증 10자 이상·쇼핑몰 포토리뷰 50자 이상 기준 배지, 부족하면 문장 보태기, 다른 3개 다시 뽑기, 100% 브라우저 로컬 처리 |
 | 📅 만 나이·띠·별자리·디데이·평일 계산기 | https://kme17951-art.github.io/age-dday/ | 생년월일만 넣으면 만 나이·연 나이·한국 나이(참고)·띠·별자리·다음 생일 D-day를 1초에 계산. 초등학교 입학 연도(출생연도+7)·조기입학(빠른 입학)·입학 연기, 성년·선거권·운전면허·음주 가능일·병역판정검사·국민연금 수령 연도·경로우대 시기까지 한눈에. 기념일·D-day 계산기(100일·200일·300일·1주년·500일·1,000일 날짜, 캘린더 .ics 저장, 결과 카드 복사), 두 날짜 사이 일수·주수·평일·영업일 계산. 100% 브라우저 로컬 처리, 입력값 localStorage(키 bunzero.ageDday.v1) 저장. |
 | 💸 근로·자녀장려금 자가진단·예상액 계산기 | https://kme17951-art.github.io/eitc-calc/ | 가구 유형·총급여액 등·재산·부양자녀 수로 2026~2027년 국세청 기준 근로장려금(단독 165만·홑벌이 285만·맞벌이 330만)·자녀장려금(1인당 최대 100만) 자격 자가진단과 예상액 계산(점증·평탄·점감 산정식). 재산 2.4억 미만·1.7억 이상 50% 감액, 기한 후 95%, 최소지급 규칙, 2027년 확대 기준(180·310·360만), 신청 기간(5월 정기·3·9월 반기), 감액·제외 사유, 업종별 조정률. 입력값은 브라우저 localStorage(키 bunzero.eitcCalc.v1)에만 저장. |
+| 📄 PDF 합치기·나누기·페이지 추출 | https://kme17951-art.github.io/pdf-tools/ | PDF 합치기(여러 PDF 순서 변경 후 하나로), 나누기·페이지 추출(1-3, 5, 8-10), 모든 페이지 낱장 분리 ZIP, 페이지 삭제·회전, PDF→JPG/PNG(1x·2x·3x, 품질 조절), 이미지(JPG·PNG·WebP)→PDF, 페이지 수·용량·종이 크기 미리보기, 결과 파일명 지정. 파일은 서버로 전송되지 않고 100% 브라우저에서만 처리(pdf-lib·PDF.js·fflate 로컬 번들). |
 
 ## 특징
 
@@ -68,7 +69,7 @@
 
 ## PWA (홈 화면 앱 설치)
 
-포털(`/`)과 각 도구(`/saju-2027/`, `/money-calc/`, `/year-end-2026/`, `/biz-tools/`, `/talk-helper/`, `/holiday-2027/`, `/excel-helper/`, `/silson/`, `/tax-refund/`, `/gyeongjosa/`, `/jeonse-check/`, `/salary-tax/`, `/rental-telecom/`, `/car-tax/`, `/transit-pass/`, `/moving-day/`, `/health-insurance/`, `/sign-maker/`, `/photo-blur/`, `/emergency-numbers/`, `/image-resize/`, `/annual-leave/`, `/qr-maker/`, `/baby-checkup/`, `/baby-fever/`, `/kitchen-guide/`, `/stain-recycle/`, `/baby-food/`, `/gpa-calc/`, `/diet-combo/`, `/travel-pick/`, `/dutch-pay/`, `/pw-gen/`, `/review-writer/`, `/age-dday/`, `/eitc-calc/`)는 PWA로 설치할 수 있습니다. 앱스토어 결제나 별도 빌드는 필요 없습니다.
+포털(`/`)과 각 도구(`/saju-2027/`, `/money-calc/`, `/year-end-2026/`, `/biz-tools/`, `/talk-helper/`, `/holiday-2027/`, `/excel-helper/`, `/silson/`, `/tax-refund/`, `/gyeongjosa/`, `/jeonse-check/`, `/salary-tax/`, `/rental-telecom/`, `/car-tax/`, `/transit-pass/`, `/moving-day/`, `/health-insurance/`, `/sign-maker/`, `/photo-blur/`, `/emergency-numbers/`, `/image-resize/`, `/annual-leave/`, `/qr-maker/`, `/baby-checkup/`, `/baby-fever/`, `/kitchen-guide/`, `/stain-recycle/`, `/baby-food/`, `/gpa-calc/`, `/diet-combo/`, `/travel-pick/`, `/dutch-pay/`, `/pw-gen/`, `/review-writer/`, `/age-dday/`, `/eitc-calc/`, `/pdf-tools/`)는 PWA로 설치할 수 있습니다. 앱스토어 결제나 별도 빌드는 필요 없습니다.
 
 - 매니페스트: 루트 `/manifest.webmanifest`, 각 도구 폴더의 `manifest.webmanifest`(앱별 이름·아이콘·`start_url`)
 - 서비스 워커: 루트 `/sw.js` (네트워크 우선 + 오프라인 캐시 폴백, 버전 변경 시 이전 캐시 자동 삭제)

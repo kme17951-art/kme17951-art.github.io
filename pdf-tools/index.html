@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PDF 합치기·나누기·페이지 추출·JPG 변환 — 무료 | 번제로</title>
+<meta name="description" content="PDF 합치기(여러 파일을 순서대로 하나로), PDF 나누기·페이지 추출(1-3, 5, 8-10), 낱장 분리 ZIP, 페이지 삭제·회전, PDF→JPG/PNG 변환, 이미지→PDF를 회원가입 없이 무료로. 파일은 서버로 전송되지 않고 100% 브라우저에서만 처리합니다.">
+<meta name="keywords" content="PDF 합치기, PDF 나누기, PDF 페이지 추출, PDF 합치는법, PDF 합치기 사이트, PDF 합치기 무료, PDF 분할, PDF 자르기, PDF 병합, PDF 합치기 프로그램, PDF 회전, PDF 페이지 삭제, PDF 낱장 분리, PDF ZIP, PDF 순서 변경, PDF 페이지 추출 방법, PDF JPG 변환, PDF 이미지 변환, PDF PNG 변환, PDF 사진 변환, JPG PDF 변환, 이미지 PDF로, 사진 PDF 변환, 여러 이미지 PDF, PDF 용량 확인, PDF 페이지 수 확인, PDF 미리보기, 무료 PDF 편집, 브라우저 PDF, PDF 합치기 아이폰, PDF 합치기 안드로이드, PDF 합치기 갤럭시, 로그인 없는 PDF, 서버 업로드 없는 PDF">
+<meta name="author" content="번제로 (번거로움 ZERO)">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="copyright" content="© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="PDF 도구">
+<link rel="canonical" href="https://kme17951-art.github.io/pdf-tools/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="번제로 (번거로움 ZERO)">
+<meta property="og:title" content="PDF 합치기·나누기·페이지 추출·JPG 변환 — 무료 | 번제로">
+<meta property="og:description" content="PDF 합치기(순서대로 하나로)·나누기·페이지 추출(1-3, 5, 8-10)·낱장 분리 ZIP·페이지 삭제·회전·PDF→JPG/PNG·이미지→PDF를 회원가입 없이 무료로. 파일은 서버로 전송되지 않고 100% 브라우저에서만 처리합니다.">
+<meta property="og:url" content="https://kme17951-art.github.io/pdf-tools/">
+<meta property="og:image" content="https://kme17951-art.github.io/pdf-tools/assets/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDF 합치기·나누기·페이지 추출·JPG 변환 — 번제로">
+<meta name="twitter:description" content="PDF 합치기·페이지 추출(1-3, 5, 8-10)·낱장 분리 ZIP·삭제·회전·JPG/PNG 변환까지 무료. 파일은 서버로 올라가지 않고 100% 브라우저에서만 처리.">
+<meta name="twitter:image" content="https://kme17951-art.github.io/pdf-tools/assets/og.png">
+
+<link rel="icon" type="image/png" sizes="64x64" href="assets/pwa/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/icon-192.png">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "📄 PDF 합치기·나누기·페이지 추출 — 번제로",
+  "url": "https://kme17951-art.github.io/pdf-tools/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "description": "PDF 합치기(여러 PDF를 순서대로 하나로), PDF 나누기·페이지 추출(1-3, 5, 8-10 입력), 모든 페이지 낱장 PDF/ZIP 분리, 불필요한 페이지 삭제·회전, PDF 페이지를 JPG/PNG 이미지로 변환, 이미지(JPG·PNG·WebP)를 PDF로 변환하는 무료 웹 도구. PDF 페이지 수·용량·종이 크기 미리보기와 결과 파일명 지정을 지원하며, 파일은 서버로 전송되지 않고 100% 브라우저에서만 처리한다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "번제로 (번거로움 ZERO)" },
+  "featureList": [
+    "PDF 합치기 — 여러 PDF 파일을 올리고 드래그·↑↓ 화살표로 순서를 바꿔 하나의 PDF로 병합",
+    "PDF 나누기·페이지 추출 — 1-3, 5, 8-10 형식으로 페이지를 지정해 추출, 입력한 순서대로 배열",
+    "PDF 낱장 분리 — 모든 페이지를 1페이지짜리 PDF로 나눠 ZIP으로 한 번에 다운로드",
+    "PDF 페이지 삭제·회전 — 불필요한 페이지를 빼고, 페이지마다 90°씩 회전해 저장",
+    "PDF ↔ 이미지 — PDF 페이지를 JPG·PNG로 변환(2x·3x 고화질), JPG·PNG·WebP 이미지를 PDF로 변환",
+    "PDF 페이지 미리보기 — 페이지 수·용량·종이 크기(A4 등)와 페이지 썸네일 확인",
+    "결과 파일명 지정 — 원하는 파일 이름으로 저장",
+    "파일은 서버로 전송되지 않음 — 100% 브라우저 로컬 처리, 로그인·설치·회원가입 없음, 무료"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "PDF 파일이 서버로 업로드되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 올린 PDF는 서버로 전혀 전송되지 않고 이 브라우저 안(메모리)에서만 열고 처리해요. 합치기·나누기·추출·이미지 변환 모두 내 기기에서 끝나고, 페이지를 새로고침하거나 닫으면 파일은 사라져요. 로그인·설치·회원가입도 없고 100% 무료예요." } },
+    { "@type": "Question", "name": "PDF 합치기 순서는 어떻게 바꾸나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "PDF 여러 개를 올리면 목록이 나와요. 컴퓨터에서는 행 왼쪽의 ⋮⋮ 손잡이를 끌어다 놓아 순서를 바꾸고, 휴대폰이나 컴퓨터 모두 각 행의 ↑ ↓ 버튼으로 한 칸씩 움직일 수 있어요. ✕를 누르면 목록에서 뺄 수 있어요." } },
+    { "@type": "Question", "name": "PDF 나누기에서 페이지 번호는 어떻게 입력하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "예를 들어 1-3, 5, 8-10 처럼 범위와 쉼표를 써요. 페이지를 누르면 숫자 범위가 자동으로 채워지고, 직접 입력해도 돼요. 입력한 순서대로 결과 PDF에 담기며, 같은 페이지를 두 번 써도 한 번만 들어가요." } },
+    { "@type": "Question", "name": "PDF를 낱장 PDF로 모두 나눌 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 나누기·추출 탭에서 '낱장으로 모두 분리 (ZIP)'를 고르면 모든 페이지가 1페이지짜리 PDF로 나뉘어 ZIP 파일 하나로 다운로드돼요. 페이지마다 회전을 바꿨다면 그 회전도 그대로 반영돼요." } },
+    { "@type": "Question", "name": "PDF에서 필요 없는 페이지를 삭제하거나 회전할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 페이지를 선택한 뒤 '선택 페이지 삭제'를 고르면 고른 페이지만 빠진 PDF가 만들어져요. 페이지마다 ↺ ↻ 버튼으로 90도씩 회전하고, '회전만 적용해 저장'으로 모든 페이지를 그대로 저장할 수 있어요." } },
+    { "@type": "Question", "name": "PDF를 JPG나 PNG 이미지로 바꿀 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. PDF ↔ 이미지 탭의 'PDF → 이미지'에서 페이지를 고르고 JPG 또는 PNG를 선택하면 돼요. 해상도는 1x(72dpi)·2x(144dpi)·3x(216dpi) 중에 고르고, JPG는 품질도 조절할 수 있어요. 여러 페이지는 ZIP 하나로 받아요." } },
+    { "@type": "Question", "name": "여러 장의 사진(JPG·PNG)을 하나의 PDF로 만들 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. '이미지 → PDF'에서 사진을 여러 장 올리고 순서를 정한 뒤 A4 자동 방향이나 이미지 크기 그대로 중 하나를 고르면 한 개의 PDF로 묶여요. WebP 같은 형식도 자동으로 변환해서 넣어요." } },
+    { "@type": "Question", "name": "비밀번호가 걸린 PDF도 처리되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "비밀번호로 암호화된 PDF는 열 수 없어요. 비밀번호를 먼저 풀거나 인쇄·저장 권한이 있는 사본을 만든 뒤 다시 올려 주세요. 손상된 파일도 열리지 않을 수 있어요." } },
+    { "@type": "Question", "name": "큰 파일이나 페이지가 많은 PDF도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "고정된 용량 제한은 없지만, 파일을 내 기기 메모리에서 처리하므로 수십~수백 MB나 아주 많은 페이지는 기기에 따라 느려지거나 메모리 부족으로 실패할 수 있어요. 그럴 때는 범위를 나눠 처리해 주세요." } },
+    { "@type": "Question", "name": "휴대폰(아이폰·안드로이드)에서도 쓸 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 최신 사파리·크롬·엣지·삼성 인터넷에서 화면 폭 390px 휴대폰에 맞춰 동작해요. 파일 앱에서 PDF를 고르면 되고, 설치나 앱스토어 결제는 필요 없어요." } },
+    { "@type": "Question", "name": "결과 파일은 어디에 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "완성된 파일은 브라우저 다운로드 폴더에 저장돼요. 도구는 결과를 서버나 클라우드에 보관하지 않으며, 원본 파일은 수정되지 않아요. 다운로드 후에는 원본 PDF를 그대로 보관하시길 권해요." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../" aria-label="번제로 홈">
+      <img class="brand-mark" src="../assets/logo.svg" alt="" width="30" height="30">
+      <span class="brand-text">번제로<small>번거로움 ZERO</small></span>
+    </a>
+    <nav class="topbar-nav" aria-label="이동">
+      <a href="../">도구함</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">📄 PDF 도구 · 100% 브라우저 처리</span>
+    <h1>PDF 합치고 나누고<br><em>JPG로 바꾸기까지</em></h1>
+    <p class="lead">여러 PDF를 <b>하나로 합치거나</b>, 원하는 페이지만 <b>뽑아내고 낱장으로 나누고</b>, 페이지를 <b>JPG·PNG로 바꿔요</b>.
+      페이지 삭제·회전, 이미지 → PDF까지 3초면 끝. 페이지 수·용량·종이 크기 미리보기와 결과 파일명 지정도 돼요.</p>
+    <div class="privacy-banner" id="privacy-banner" role="note">
+      <span class="pb-ico" aria-hidden="true">🔒</span>
+      <span class="pb-txt"><b>서버 업로드 0 · 파일 외부 유출 0 — PDF는 인터넷으로 어디에도 보내지 않아요.</b><br>올린 파일은 이 브라우저 안에서만 열고 처리해요(로컬 번들 pdf-lib·PDF.js). 로그인·설치·회원가입 없음, 100% 무료.</span>
+    </div>
+    <div class="facts" aria-label="도구 요약">
+      <span class="fact">PDF <b>합치기 · 나누기 · 추출</b></span>
+      <span class="fact">낱장 분리 <b>ZIP</b> · <b>삭제 · 회전</b></span>
+      <span class="fact">PDF → <b>JPG/PNG</b> · 이미지 → <b>PDF</b></span>
+      <span class="fact"><b>서버 업로드 0</b></span>
+      <span class="fact">로그인 <b>없음</b> · 무료</span>
+    </div>
+  </section>
+
+  <nav class="mode-tabs" role="tablist" aria-label="메뉴">
+    <button type="button" class="mode-tab" role="tab" id="tab-merge" aria-selected="true" aria-controls="panel-merge" data-tab="merge" data-gc="pdf_tab_merge" data-gc-title="탭 → PDF 합치기">
+      🔗 PDF 합치기
+      <small>여러 개 → 하나로</small>
+    </button>
+    <button type="button" class="mode-tab" role="tab" id="tab-split" aria-selected="false" aria-controls="panel-split" tabindex="-1" data-tab="split" data-gc="pdf_tab_split" data-gc-title="탭 → 나누기·페이지 추출">
+      ✂️ 나누기·추출
+      <small>추출 · 삭제 · 회전</small>
+    </button>
+    <button type="button" class="mode-tab" role="tab" id="tab-img" aria-selected="false" aria-controls="panel-img" tabindex="-1" data-tab="img" data-gc="pdf_tab_img" data-gc-title="탭 → PDF ↔ 이미지">
+      🖼️ PDF ↔ 이미지
+      <small>JPG · PNG 변환</small>
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       탭 1 — 🔗 PDF 합치기
+       ===================================================================== -->
+  <div id="panel-merge" role="tabpanel" aria-labelledby="tab-merge">
+
+    <section class="card step" aria-labelledby="m-h1">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="m-h1">PDF 파일을 올려 주세요</h2>
+          <p class="step-sub">여러 개를 한 번에 고르거나 끌어다 놓으면 순서대로 담겨요. <b>파일은 서버로 전송되지 않아요.</b></p>
+        </div>
+      </div>
+
+      <div class="dropzone" id="mz" role="button" tabindex="0" aria-label="PDF 파일 선택 또는 여기로 끌어다 놓기">
+        <div class="dz-ico" aria-hidden="true">📄</div>
+        <b>PDF 파일을 여기로 끌어다 놓거나 <u>눌러서 선택</u></b>
+        <span>여러 개 선택 가능 · PDF만 · 휴대폰 파일 앱에서도 OK</span>
+      </div>
+      <input type="file" id="m-file" accept="application/pdf,.pdf" multiple hidden>
+      <p class="err" id="m-error" role="alert" hidden></p>
+      <p class="list-empty" id="m-empty">아직 올린 PDF가 없어요. 파일을 올리면 <b>페이지 수·용량·종이 크기</b>가 여기에 표시돼요.</p>
+      <div class="file-list" id="m-list" aria-live="polite"></div>
+    </section>
+
+    <section class="card step" id="m-step2" aria-labelledby="m-h2" hidden>
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h2 id="m-h2">순서를 정하고 하나로 합치기</h2>
+          <p class="step-sub">요약: <b id="m-summary">—</b> · 컴퓨터는 <b>⋮⋮ 끌어서</b>, 휴대폰은 <b>↑ ↓ 버튼</b>으로 순서를 바꿔요.</p>
+        </div>
+      </div>
+
+      <div class="amount-field">
+        <label for="m-name">결과 파일 이름 <span>.pdf 는 자동으로 붙어요 · 결과 파일명 지정</span></label>
+        <input type="text" id="m-name" class="text-input" maxlength="60" value="합친PDF" autocomplete="off" placeholder="예: 합친PDF">
+      </div>
+
+      <button type="button" class="btn primary big" id="m-go" data-gc="pdf_merge_go" data-gc-title="PDF 합치기 실행">🔗 하나로 합치기</button>
+      <p class="hint-line" id="m-hint"></p>
+      <div class="result" id="m-result" aria-live="polite" hidden></div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       탭 2 — ✂️ PDF 나누기·페이지 추출
+       ===================================================================== -->
+  <div id="panel-split" role="tabpanel" aria-labelledby="tab-split" hidden>
+
+    <section class="card step" aria-labelledby="s-h1">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="s-h1">나눌 PDF 한 개를 올려 주세요</h2>
+          <p class="step-sub">페이지 수·용량·종이 크기를 먼저 보여 드려요. <b>파일은 서버로 전송되지 않아요.</b></p>
+        </div>
+      </div>
+
+      <div class="dropzone is-small" id="sz" role="button" tabindex="0" aria-label="PDF 파일 선택 또는 여기로 끌어다 놓기">
+        <div class="dz-ico" aria-hidden="true">📄</div>
+        <b>PDF 파일을 여기로 끌어다 놓거나 <u>눌러서 선택</u></b>
+        <span>PDF 1개 · 페이지 추출 · 낱장 분리 · 삭제 · 회전</span>
+      </div>
+      <input type="file" id="s-file" accept="application/pdf,.pdf" hidden>
+      <p class="err" id="s-error" role="alert" hidden></p>
+
+      <div id="s-info" hidden>
+        <div class="meta-grid" aria-label="PDF 파일 정보">
+          <span><small>파일</small><b id="si-name">—</b></span>
+          <span><small>용량</small><b id="si-size">—</b></span>
+          <span><small>페이지 수</small><b id="si-pages">—</b></span>
+          <span><small>종이 크기</small><b id="si-paper">—</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card step" id="s-step2" aria-labelledby="s-h2" hidden>
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h2 id="s-h2">페이지를 고르고 회전해요</h2>
+          <p class="step-sub">번호를 <b>1-3, 5, 8-10</b> 처럼 적거나, 아래 <b>페이지 카드를 눌러</b> 선택하세요. ↺ ↻ 로 페이지마다 90°씩 돌릴 수 있어요.</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <label class="fb-title" for="s-range">페이지 번호 <span>예: 1-3, 5, 8-10 · 입력한 순서대로 결과에 담겨요</span></label>
+        <input type="text" id="s-range" class="text-input" inputmode="text" autocomplete="off" placeholder="예: 1-3, 5, 8-10" aria-describedby="s-range-info">
+        <div class="pg-toolbar">
+          <div class="chip-row" role="group" aria-label="빠른 선택">
+            <button type="button" class="chip" data-sq="all" data-gc="pdf_split_all">전체 선택</button>
+            <button type="button" class="chip" data-sq="odd">홀수 페이지만</button>
+            <button type="button" class="chip" data-sq="even">짝수 페이지만</button>
+            <button type="button" class="chip" data-sq="none">선택 해제</button>
+          </div>
+        </div>
+        <p class="hint-line" id="s-range-info" aria-live="polite"></p>
+      </div>
+
+      <div class="pg-toolbar">
+        <span class="pg-count" id="s-sel-count"></span>
+        <div class="chip-row">
+          <button type="button" class="chip" id="s-rot-reset" data-gc="pdf_split_rot_reset">↺ 회전 초기화</button>
+        </div>
+      </div>
+      <div class="pg-grid" id="s-grid" aria-live="polite"></div>
+      <div class="pg-more-row" id="s-more-row" hidden>
+        <button type="button" class="btn" id="s-more">더 보기 (다음 페이지)</button>
+      </div>
+    </section>
+
+    <section class="card step" id="s-step3" aria-labelledby="s-h3" hidden>
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">3</span>
+        <div>
+          <h2 id="s-h3">어떻게 만들까요?</h2>
+          <p class="step-sub">선택한 페이지로 추출·삭제하거나, 모든 페이지를 낱장으로 나누거나, 회전만 적용해 저장해요.</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <div class="seg seg-2" role="group" aria-label="만들기 방식">
+          <button type="button" class="seg-btn" data-sm="extract" aria-pressed="true" data-gc="pdf_split_mode_extract">
+            <b>✂️ 선택 페이지 추출</b>
+            <span>고른 페이지만 순서대로 하나의 PDF로</span>
+          </button>
+          <button type="button" class="seg-btn" data-sm="delete" aria-pressed="false" data-gc="pdf_split_mode_delete">
+            <b>🗑️ 선택 페이지 삭제</b>
+            <span>고른 페이지를 빼고 나머지만 하나의 PDF로</span>
+          </button>
+          <button type="button" class="seg-btn" data-sm="single" aria-pressed="false" data-gc="pdf_split_mode_single">
+            <b>📄 낱장으로 모두 분리 (ZIP)</b>
+            <span>모든 페이지를 1장짜리 PDF로 나눠 ZIP으로</span>
+          </button>
+          <button type="button" class="seg-btn" data-sm="rotate" aria-pressed="false" data-gc="pdf_split_mode_rotate">
+            <b>🔄 회전만 적용해 저장</b>
+            <span>페이지 회전만 반영해 하나의 PDF로</span>
+          </button>
+        </div>
+        <p class="field-note" id="s-mode-note"></p>
+      </div>
+
+      <div class="amount-field">
+        <label for="s-name">결과 파일 이름 <span id="s-ext-hint">.pdf 는 자동으로 붙어요</span></label>
+        <input type="text" id="s-name" class="text-input" maxlength="60" value="" autocomplete="off" placeholder="예: 추출본">
+      </div>
+
+      <button type="button" class="btn primary big" id="s-go" data-gc="pdf_split_go" data-gc-title="PDF 나누기·추출 실행">✂️ 만들기</button>
+      <p class="hint-line" id="s-hint"></p>
+      <div class="result" id="s-result" aria-live="polite" hidden></div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       탭 3 — 🖼️ PDF ↔ 이미지
+       ===================================================================== -->
+  <div id="panel-img" role="tabpanel" aria-labelledby="tab-img" hidden>
+
+    <section class="card">
+      <div class="seg seg-2" role="group" aria-label="변환 방향">
+        <button type="button" class="seg-btn" data-im="p2i" aria-pressed="true" data-gc="pdf_imgmode_p2i">
+          <b>🖼️ PDF → JPG·PNG</b>
+          <span>PDF 페이지를 고화질 이미지로 변환</span>
+        </button>
+        <button type="button" class="seg-btn" data-im="i2p" aria-pressed="false" data-gc="pdf_imgmode_i2p">
+          <b>📄 이미지 → PDF</b>
+          <span>사진(JPG·PNG·WebP)을 하나의 PDF로</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PDF → 이미지 -->
+    <div id="im-p2i">
+      <section class="card step" aria-labelledby="i-h1">
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <h2 id="i-h1">이미지로 바꿀 PDF를 올려 주세요</h2>
+            <p class="step-sub">PDF 페이지를 JPG 또는 PNG 이미지로 바꿔요. <b>파일은 서버로 전송되지 않아요.</b></p>
+          </div>
+        </div>
+        <div class="dropzone is-small" id="iz" role="button" tabindex="0" aria-label="PDF 파일 선택 또는 여기로 끌어다 놓기">
+          <div class="dz-ico" aria-hidden="true">🖼️</div>
+          <b>PDF 파일을 여기로 끌어다 놓거나 <u>눌러서 선택</u></b>
+          <span>PDF 1개 · 페이지를 JPG·PNG로</span>
+        </div>
+        <input type="file" id="i-file" accept="application/pdf,.pdf" hidden>
+        <p class="err" id="i-error" role="alert" hidden></p>
+        <div id="i-info" hidden>
+          <div class="meta-grid" aria-label="PDF 파일 정보">
+            <span><small>파일</small><b id="ii-name">—</b></span>
+            <span><small>용량</small><b id="ii-size">—</b></span>
+            <span><small>페이지 수</small><b id="ii-pages">—</b></span>
+            <span><small>종이 크기</small><b id="ii-paper">—</b></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card step" id="i-step2" aria-labelledby="i-h2" hidden>
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <h2 id="i-h2">페이지·형식·화질을 고르세요</h2>
+            <p class="step-sub">여러 페이지를 고르면 ZIP 하나로, 한 페이지만 고르면 이미지 파일 하나로 받아요.</p>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <label class="fb-title" for="i-range">이미지로 바꿀 페이지 <span>예: 1-3, 5, 8-10 · 전체는 1-N</span></label>
+          <input type="text" id="i-range" class="text-input" inputmode="text" autocomplete="off" placeholder="예: 1-3, 5, 8-10">
+          <div class="chip-row" role="group" aria-label="페이지 빠른 선택">
+            <button type="button" class="chip" data-iq="all">전체 페이지</button>
+            <button type="button" class="chip" data-iq="first">첫 페이지만</button>
+            <button type="button" class="chip" data-iq="odd">홀수 페이지</button>
+            <button type="button" class="chip" data-iq="even">짝수 페이지</button>
+          </div>
+          <p class="hint-line" id="i-range-info" aria-live="polite"></p>
+          <div class="prev-grid" id="i-preview" aria-hidden="true"></div>
+          <p class="prev-note" id="i-preview-note"></p>
+        </div>
+
+        <div class="field-block">
+          <p class="fb-title">이미지 형식</p>
+          <div class="seg seg-2" role="group" aria-label="이미지 형식">
+            <button type="button" class="seg-btn" data-fmt="jpeg" aria-pressed="true" data-gc="pdf_img_fmt_jpg">
+              <b>JPG</b>
+              <span>용량이 작아요 · 사진·문서 공통</span>
+            </button>
+            <button type="button" class="seg-btn" data-fmt="png" aria-pressed="false" data-gc="pdf_img_fmt_png">
+              <b>PNG</b>
+              <span>무손실 · 글자·도표에 선명</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="slider-box" id="i-quality-box">
+          <div class="slider-top">
+            <label for="i-quality">JPG 품질</label>
+            <output class="slider-out" id="i-quality-out" for="i-quality">90<small>%</small></output>
+          </div>
+          <input type="range" id="i-quality" min="60" max="98" step="2" value="90">
+          <div class="slider-scale"><span>용량 작게 (60)</span><span>균형 (80~90)</span><span>고화질 (98)</span></div>
+        </div>
+
+        <div class="field-block">
+          <p class="fb-title">해상도 <span>숫자가 클수록 선명하고 파일이 커져요</span></p>
+          <div class="chip-row" role="group" aria-label="해상도">
+            <button type="button" class="chip" data-scale="1" aria-pressed="false">1x · 72dpi</button>
+            <button type="button" class="chip" data-scale="2" aria-pressed="true">2x · 144dpi (추천)</button>
+            <button type="button" class="chip" data-scale="3" aria-pressed="false">3x · 216dpi (고화질)</button>
+          </div>
+          <p class="field-note">글자가 많은 PDF는 <b>2x 이상</b>이 읽기 좋아요. A4 2x 이미지는 약 1190×1684px이에요.</p>
+        </div>
+
+        <div class="amount-field">
+          <label for="i-name">결과 파일 이름 <span>여러 페이지면 이 이름으로 ZIP이 만들어져요</span></label>
+          <input type="text" id="i-name" class="text-input" maxlength="60" value="" autocomplete="off" placeholder="예: 문서_페이지">
+        </div>
+
+        <button type="button" class="btn primary big" id="i-go" data-gc="pdf_p2i_go" data-gc-title="PDF → 이미지 변환 실행">🖼️ 이미지로 변환하기</button>
+        <p class="hint-line" id="i-hint"></p>
+        <div class="result" id="i-result" aria-live="polite" hidden></div>
+      </section>
+    </div>
+
+    <!-- 이미지 → PDF -->
+    <div id="im-i2p" hidden>
+      <section class="card step" aria-labelledby="iw-h1">
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <h2 id="iw-h1">PDF로 묶을 이미지를 올려 주세요</h2>
+            <p class="step-sub">JPG·PNG·WebP 사진을 여러 장 고르면 한 개의 PDF로 묶어요. <b>파일은 서버로 전송되지 않아요.</b></p>
+          </div>
+        </div>
+        <div class="dropzone is-small" id="iwz" role="button" tabindex="0" aria-label="이미지 파일 선택 또는 여기로 끌어다 놓기">
+          <div class="dz-ico" aria-hidden="true">📷</div>
+          <b>이미지를 여기로 끌어다 놓거나 <u>눌러서 선택</u></b>
+          <span>여러 장 선택 가능 · JPG · PNG · WebP · GIF</span>
+        </div>
+        <input type="file" id="iw-file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif" multiple hidden>
+        <p class="err" id="iw-error" role="alert" hidden></p>
+        <p class="list-empty" id="iw-empty">아직 올린 이미지가 없어요. 사진을 올리면 크기와 순서가 여기에 표시돼요.</p>
+        <div class="file-list" id="iw-list" aria-live="polite"></div>
+      </section>
+
+      <section class="card step" id="iw-step2" aria-labelledby="iw-h2" hidden>
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <h2 id="iw-h2">페이지 모양을 고르고 PDF 만들기</h2>
+            <p class="step-sub">요약: <b id="iw-summary">—</b> · 컴퓨터는 <b>⋮⋮ 끌어서</b>, 휴대폰은 <b>↑ ↓ 버튼</b>으로 순서를 바꿔요.</p>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <p class="fb-title">페이지 크기</p>
+          <div class="seg seg-2" role="group" aria-label="페이지 크기">
+            <button type="button" class="seg-btn" data-iwsize="auto" aria-pressed="true" data-gc="pdf_i2p_a4">
+              <b>A4 · 자동 방향</b>
+              <span>사진이 가로면 A4 가로, 세로면 A4 세로</span>
+            </button>
+            <button type="button" class="seg-btn" data-iwsize="fit" aria-pressed="false" data-gc="pdf_i2p_fit">
+              <b>이미지 크기 그대로</b>
+              <span>사진 비율·크기 그대로 한 페이지</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="amount-field">
+          <label for="iw-name">결과 파일 이름 <span>.pdf 는 자동으로 붙어요</span></label>
+          <input type="text" id="iw-name" class="text-input" maxlength="60" value="사진PDF" autocomplete="off" placeholder="예: 사진PDF">
+        </div>
+
+        <button type="button" class="btn primary big" id="iw-go" data-gc="pdf_i2p_go" data-gc-title="이미지 → PDF 변환 실행">📄 PDF로 만들기</button>
+        <p class="hint-line" id="iw-hint"></p>
+        <div class="result" id="iw-result" aria-live="polite" hidden></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FAQ
+       ===================================================================== -->
+  <section class="faq-section" id="faq">
+    <h2>자주 묻는 질문</h2>
+
+    <details class="faq">
+      <summary>PDF 파일이 서버로 업로드되나요?</summary>
+      <p>아니요. 올린 PDF는 <b>서버로 전혀 전송되지 않고</b> 이 브라우저 안(메모리)에서만 열고 처리해요. 합치기·나누기·추출·이미지 변환 모두 내 기기에서 끝나고, 페이지를 새로고침하거나 닫으면 파일은 사라져요. 로그인·설치·회원가입도 없고 <b>100% 무료</b>예요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>PDF 합치기 순서는 어떻게 바꾸나요?</summary>
+      <p>PDF 여러 개를 올리면 목록이 나와요. 컴퓨터에서는 행 왼쪽의 <b>⋮⋮ 손잡이를 끌어다 놓아</b> 순서를 바꾸고, 휴대폰이나 컴퓨터 모두 각 행의 <b>↑ ↓ 버튼</b>으로 한 칸씩 움직일 수 있어요. <b>✕</b>를 누르면 목록에서 뺄 수 있어요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>PDF 나누기에서 페이지 번호는 어떻게 입력하나요?</summary>
+      <p>예를 들어 <code>1-3, 5, 8-10</code> 처럼 범위와 쉼표를 써요. 페이지 카드를 누르면 숫자 범위가 자동으로 채워지고, 직접 입력해도 돼요. <b>입력한 순서대로</b> 결과 PDF에 담기며, 같은 페이지를 두 번 써도 한 번만 들어가요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>PDF를 낱장 PDF로 모두 나눌 수 있나요?</summary>
+      <p>네. <b>나누기·추출</b> 탭에서 <b>‘낱장으로 모두 분리 (ZIP)’</b>를 고르면 모든 페이지가 1페이지짜리 PDF로 나뉘어 ZIP 파일 하나로 다운로드돼요. 페이지마다 회전을 바꿨다면 그 회전도 그대로 반영돼요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>PDF에서 필요 없는 페이지를 삭제하거나 회전할 수 있나요?</summary>
+      <p>네. 페이지를 선택한 뒤 <b>‘선택 페이지 삭제’</b>를 고르면 고른 페이지만 빠진 PDF가 만들어져요. 페이지마다 <b>↺ ↻ 버튼</b>으로 90도씩 회전하고, <b>‘회전만 적용해 저장’</b>으로 모든 페이지를 그대로 저장할 수 있어요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>PDF를 JPG나 PNG 이미지로 바꿀 수 있나요?</summary>
+      <p>네. <b>PDF ↔ 이미지</b> 탭의 <b>‘PDF → JPG·PNG’</b>에서 페이지를 고르고 JPG 또는 PNG를 선택하면 돼요. 해상도는 1x(72dpi)·2x(144dpi)·3x(216dpi) 중에 고르고, JPG는 품질도 조절할 수 있어요. 여러 페이지는 ZIP 하나로 받아요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>여러 장의 사진(JPG·PNG)을 하나의 PDF로 만들 수 있나요?</summary>
+      <p>네. <b>‘이미지 → PDF’</b>에서 사진을 여러 장 올리고 순서를 정한 뒤 <b>A4 자동 방향</b>이나 <b>이미지 크기 그대로</b> 중 하나를 고르면 한 개의 PDF로 묶여요. WebP 같은 형식도 자동으로 변환해서 넣어요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>비밀번호가 걸린 PDF도 처리되나요?</summary>
+      <p>비밀번호로 암호화된 PDF는 열 수 없어요. 비밀번호를 먼저 풀거나 인쇄·저장 권한이 있는 사본을 만든 뒤 다시 올려 주세요. 손상된 파일도 열리지 않을 수 있어요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>큰 파일이나 페이지가 많은 PDF도 되나요?</summary>
+      <p>고정된 용량 제한은 없지만, 파일을 <b>내 기기 메모리에서 처리</b>하므로 수십~수백 MB나 아주 많은 페이지는 기기에 따라 느려지거나 메모리 부족으로 실패할 수 있어요. 그럴 때는 범위를 나눠 처리해 주세요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>휴대폰(아이폰·안드로이드)에서도 쓸 수 있나요?</summary>
+      <p>네. 최신 사파리·크롬·엣지·삼성 인터넷에서 화면 폭 390px 휴대폰에 맞춰 동작해요. 파일 앱에서 PDF를 고르면 되고, 설치나 앱스토어 결제는 필요 없어요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>결과 파일은 어디에 저장되나요?</summary>
+      <p>완성된 파일은 <b>브라우저 다운로드 폴더</b>에 저장돼요. 도구는 결과를 서버나 클라우드에 보관하지 않으며, 원본 파일은 수정되지 않아요. 다운로드 후에는 원본 PDF를 그대로 보관하시길 권해요.</p>
+    </details>
+  </section>
+
+  <section class="about">
+    <h2>이 도구는 이렇게 동작해요</h2>
+    <p><b>① 100% 브라우저 로컬 처리</b> — PDF 합치기·나누기·추출은 <b>pdf-lib</b>, 페이지 미리보기와 이미지 변환은 <b>PDF.js</b>, 낱장 ZIP 묶음은 <b>fflate</b>를 이 사이트에 함께 실어 둔 로컬 번들로 실행해요. 파일은 어떤 서버로도 전송되지 않아요(서버 업로드 0).</p>
+    <p><b>② PDF 합치기</b> — 올린 순서(또는 바꾼 순서)대로 각 PDF의 모든 페이지를 새 PDF 문서에 차례대로 복사해 하나로 만들어요. 원본의 회전·용지 크기는 그대로 유지돼요.</p>
+    <p><b>③ 페이지 추출·삭제·회전</b> — <code>1-3, 5, 8-10</code> 형식으로 고른 페이지(또는 뺄 페이지)만 새 PDF에 담아요. 페이지 회전은 원래 회전에 90°씩 더해 저장돼요. ‘낱장으로 모두 분리’는 1페이지짜리 PDF 여러 개를 ZIP(무압축 보관)으로 묶어요.</p>
+    <p><b>④ PDF → 이미지</b> — PDF.js로 페이지를 캔버스에 그린 뒤 JPG·PNG로 저장해요. 해상도 1x=72dpi, 2x=144dpi, 3x=216dpi. <b>이미지 → PDF</b>는 JPG·PNG는 원본 그대로, WebP·GIF는 브라우저에서 변환해 페이지에 맞춰 정렬해요.</p>
+    <p class="source">사용 라이브러리(모두 로컬 번들): pdf-lib 1.17.1 (MIT) · PDF.js 3.11.174 (Apache-2.0) · fflate 0.8.2 (MIT). 기준 확인일 2026년 12월 19일.</p>
+  </section>
+
+  <section class="disclaimer">
+    <h2>참고 안내 · 책임 한계</h2>
+    <ul>
+      <li>이 도구는 <b>브라우저 안에서</b> 파일을 처리해요. 인터넷 연결 없이도 동작하지만, 페이지 미리보기 등 일부 기능은 첫 로드 후 캐시가 필요할 수 있어요.</li>
+      <li>비밀번호·권한 제한(암호화)이 걸린 PDF, 손상된 PDF, 아주 큰 파일은 열리지 않거나 실패할 수 있어요.</li>
+      <li>변환 결과의 <b>품질·레이아웃은 PDF를 만든 프로그램과 브라우저에 따라 달라질 수 있어요.</b> 중요한 문서는 원본을 백업하고 결과를 꼭 확인하세요.</li>
+      <li>저작권이 있는 문서를 권리자의 허락 없이 변형·배포하지 마세요. 이 도구는 개인 용도의 파일 정리를 돕는 도구예요.</li>
+      <li>문의: <a href="mailto:nixt04@naver.com?subject=%5BPDF%20%EB%8F%84%EA%B5%AC%5D%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">도구함</a>
+      <a href="../privacy.html">통합 개인정보처리방침</a>
+      <a href="privacy.html">이 도구 개인정보</a>
+      <a href="../sitemap.xml">사이트맵</a>
+    </div>
+    <p class="contact"><b>광고·제휴·오류 문의</b> — <a href="mailto:nixt04@naver.com?subject=%5B%EB%AC%B4%EB%A3%8C%20%EB%8F%84%EA%B5%AC%ED%95%A8%5D%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></p>
+    <p class="copy">© 2026 번제로 (번거로움 ZERO) — 일상의 번거로움은 0, 필요한 건 전부 여기. · 결과 파일은 참고용이며, 원본 PDF는 항상 보관하세요.<br>© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지 · All Rights Reserved</p>
+  </div>
+</footer>
+
+<!-- 페이지 크게 보기 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+  <div class="lb-box">
+    <div class="lb-head">
+      <span class="lb-title" id="lb-title">페이지 미리보기</span>
+      <button type="button" class="lb-close" id="lb-close" aria-label="닫기">✕</button>
+    </div>
+    <div class="lb-canvas-wrap" id="lb-canvas-wrap"><canvas id="lb-canvas"></canvas></div>
+    <div class="lb-nav">
+      <button type="button" class="btn" id="lb-prev">← 이전 페이지</button>
+      <button type="button" class="btn" id="lb-next">다음 페이지 →</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/vendor/pdf-lib.min.js"></script>
+<script src="js/vendor/fflate.min.js"></script>
+<script src="js/vendor/pdf.min.js"></script>
+<script src="../assets/pwa/register-sw.js"></script>
+<script src="js/app.js"></script>
+<script>window.goatcounter={path:function(p){return String(p).split('?')[0];}};</script>
+<script data-goatcounter="https://kme17951.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="/assets/analytics.js"></script>
+</body>
+</html>
