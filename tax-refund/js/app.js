@@ -359,8 +359,8 @@
 
     // 기납부세액
     var wh = { nat: 0, est: true, info: null };
-    if (e.withheldMode === 'manual' && e.withheld > 0) {
-      wh = { nat: e.withheld, est: false, info: null };
+    if (e.withheldMode === 'manual') {
+      wh = { nat: Math.max(0, e.withheld || 0), est: false, info: null };
     } else {
       var info = estimateWithheld(g, basicCount, e.kids9);
       wh = { nat: info.annual, est: true, info: info };

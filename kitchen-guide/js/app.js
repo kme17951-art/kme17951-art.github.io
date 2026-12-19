@@ -111,8 +111,10 @@
   function renderConverter() {
     var ing = ingById[state.ing] || KG_INGREDIENTS[0];
     var unit = unitById[state.unit] || KG_UNITS[0];
-    var amt = Number(state.amount);
-    if (!isFinite(amt) || amt < 0) amt = 0;
+    var rawAmount = state.amount;
+    var invalidAmount = rawAmount === null || rawAmount === undefined || rawAmount === '' ||
+      !isFinite(Number(rawAmount)) || Number(rawAmount) < 0;
+    var amt = invalidAmount ? 0 : Number(rawAmount);
 
     // ingredient select + hint
     var sel = $('#ing-select');
@@ -124,12 +126,23 @@
     }
     // amount
     var inp = $('#amt-input');
-    if (inp && document.activeElement !== inp) inp.value = String(amt);
+    if (inp && document.activeElement !== inp) inp.value = invalidAmount ? '' : String(amt);
     // unit buttons
     $$('.unit-btn').forEach(function (b) {
       var on = b.getAttribute('data-unit') === unit.id;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+
+    // 분량이 비었거나 음수면 이전 결과를 지우고 안내 문구만 보여 준다
+    if (invalidAmount) {
+      var emptyLine = $('#conv-line');
+      if (emptyLine) emptyLine.textContent = '분량을 0 이상의 숫자로 입력하면 변환 결과가 여기에 바로 나와요.';
+      var emptySub = $('#conv-sub');
+      if (emptySub) emptySub.textContent = '';
+      var emptyGrid = $('#conv-grid');
+      if (emptyGrid) emptyGrid.innerHTML = '';
+      return;
+    }
 
     var c = computeConv(ing, unit, amt);
 
@@ -770,12 +783,24 @@
     var amt = $('#amt-input');
     if (amt) {
       amt.addEventListener('input', function () {
-        var v = parseFloat(String(amt.value).replace(',', '.'));
-        if (isFinite(v) && v >= 0) { state.amount = v; renderConverter(); }
+        var raw = String(amt.value).trim();
+        var v = parseFloat(raw.replace(',', '.'));
+        if (raw === '' || !isFinite(v) || v < 0) {
+          state.amount = null;
+        } else {
+          state.amount = v;
+        }
+        renderConverter();
       });
       amt.addEventListener('blur', function () {
-        if (!isFinite(parseFloat(amt.value)) || parseFloat(amt.value) < 0) { state.amount = 1; }
-        amt.value = String(state.amount);
+        var raw = String(amt.value).trim();
+        var v = parseFloat(raw.replace(',', '.'));
+        if (raw === '' || !isFinite(v) || v < 0) {
+          state.amount = null;
+        } else {
+          state.amount = v;
+          amt.value = String(v);
+        }
         renderConverter();
       });
     }

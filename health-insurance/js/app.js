@@ -463,14 +463,26 @@
     var healthRaw = incomePrem + assetPrem;
     var capped = healthRaw > MAX_PREM;
     var health = capped ? MAX_PREM : Math.max(healthRaw, MIN_PREM);
+    /* 상한 적용 시 표시용 소득분·재산분을 조정해 '소득분 + 재산분 = 건강보험료'가 맞도록 한다 */
+    var rawIncomePrem = incomePrem;
+    var rawAssetPrem = assetPrem;
+    var displayIncomePrem = incomePrem;
+    var displayAssetPrem = assetPrem;
+    if (capped) {
+      var excess = healthRaw - MAX_PREM;
+      var cutIncome = Math.min(displayIncomePrem, excess);
+      displayIncomePrem -= cutIncome;
+      displayAssetPrem = Math.max(0, displayAssetPrem - (excess - cutIncome));
+    }
     var ltcPrem = floor10(health * ltcRate);
     var total = health + ltcPrem;
 
     return {
       year: c.year, ltcRate: ltcRate, reflected: reflected, monthly: monthly,
-      floorApplied: floorApplied, incomePrem: incomePrem,
+      floorApplied: floorApplied, incomePrem: displayIncomePrem, assetPrem: displayAssetPrem,
+      rawIncomePrem: rawIncomePrem, rawAssetPrem: rawAssetPrem,
       rate: rate, houseBase: houseBase, rentEval: rentEval, totalBase: totalBase,
-      debtDeduct: debtDeduct, after: after, grade: g.grade, score: g.score, assetPrem: assetPrem,
+      debtDeduct: debtDeduct, after: after, grade: g.grade, score: g.score,
       capped: capped, health: health, ltcPrem: ltcPrem, total: total
     };
   }
@@ -562,15 +574,22 @@
       ? '연 ' + won(c.income) + '의 50% = ' + won(R.reflected) + ' ÷ 12'
       : '반영 소득 ' + won(R.reflected) + ' ÷ 12';
     $('r-income-monthly').textContent = won(R.monthly);
-    $('r-income-prem-note').textContent = R.floorApplied
-      ? '소득월액 28만 원 이하 → 최저보험료 20,160원 적용'
-      : '소득월액 × 7.19%';
+    $('r-income-prem-note').textContent = R.capped
+      ? (R.rawIncomePrem > R.incomePrem
+          ? '건강보험료 상한 4,591,740원 적용 — 초과분 ' + won(R.rawIncomePrem - R.incomePrem) + ' 차감 (원래 ' + won(R.rawIncomePrem) + ')'
+          : '건강보험료 상한 4,591,740원 적용')
+      : (R.floorApplied
+          ? '소득월액 28만 원 이하 → 최저보험료 20,160원 적용'
+          : '소득월액 × 7.19%');
     $('r-income-prem').textContent = won(R.incomePrem);
 
     $('r-asset-note').textContent = '과세표준 ' + won(R.totalBase) + ' − 기본공제 1억 원'
       + (R.debtDeduct > 0 ? ' − 부채공제 ' + won(R.debtDeduct) : '');
     $('r-asset-after').textContent = won(R.after);
     $('r-asset-grade').textContent = R.grade ? (R.grade + '등급 · ' + R.score + '점') : '0점 (공제 후 재산 없음)';
+    $('r-asset-prem-note').textContent = (R.capped && R.rawAssetPrem > R.assetPrem)
+      ? '건강보험료 상한 4,591,740원 적용 — 초과분 ' + won(R.rawAssetPrem - R.assetPrem) + ' 차감'
+      : '점수 × 211.5원 (10원 미만 절사)';
     $('r-asset-prem').textContent = won(R.assetPrem);
     $('r-health').textContent = won(R.health) + (R.capped ? ' (상한 적용)' : '');
     $('r-ltc-note').textContent = '건강보험료 × ' + LTC_PCT[c.year] + ' (' + c.year + '년)';
@@ -690,7 +709,7 @@
       + (R.rentEval > 0 ? ' (전월세 평가 ' + won(R.rentEval) + ' 포함)' : ''));
     lines.push('· 재산 공제: 기본공제 1억 원' + (R.debtDeduct > 0 ? ' + 주택금융부채 ' + won(R.debtDeduct) : '') + ' → ' + won(R.after)
       + (R.grade ? ' (' + R.grade + '등급 ' + R.score + '점)' : ' (0점)'));
-    lines.push('· 소득보험료 ' + won(R.incomePrem) + (R.floorApplied ? ' (최저보험료 적용)' : '') + ' + 재산보험료 ' + won(R.assetPrem) + ' = 건강보험료 ' + won(R.health));
+    lines.push('· 소득보험료 ' + won(R.incomePrem) + (R.capped ? ' (상한 적용' + (R.rawIncomePrem > R.incomePrem ? ' — 초과분 차감' : '') + ')' : (R.floorApplied ? ' (최저보험료 적용)' : '')) + ' + 재산보험료 ' + won(R.assetPrem) + ' = 건강보험료 ' + won(R.health));
     lines.push('· 장기요양보험료 ' + won(R.ltcPrem) + ' (' + LTC_PCT[c.year] + ')');
     lines.push('· 월 합계: ' + won(R.total) + ' (연 ' + won(R.total * 12) + ')');
     if (pay > 0) {

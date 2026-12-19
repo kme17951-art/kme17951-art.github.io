@@ -233,12 +233,16 @@
     var avgDaily = avgPeriodDays > 0 ? wageTotal / avgPeriodDays : 0;
 
     var baseDaily = Math.min(avgDaily, rule.baseCap);
+    var baseCapped = avgDaily > rule.baseCap;
     var raw = baseDaily * 0.6;
-    var floorDaily = Math.floor(rule.minWage * dailyHours * 0.8);
+    /* 하한액이 상한액을 넘지 않도록 cap 처리 (2027년 최저임금 기준 하한 68,480원 > 상한 68,100원 모순 방지) */
+    var floorDaily = Math.min(Math.floor(rule.minWage * dailyHours * 0.8), rule.capDaily);
+    var floorCapped = floorDaily >= rule.capDaily;
     var dailyBenefit = Math.min(Math.max(raw, floorDaily), rule.capDaily);
     var appliedCap = 'none';
     if (raw >= rule.capDaily) appliedCap = 'cap';
-    else if (raw <= floorDaily) appliedCap = 'floor';
+    else if (raw <= floorDaily) appliedCap = floorCapped ? 'cap' : 'floor';
+    var capByFloor = appliedCap === 'cap' && floorCapped && raw < rule.capDaily;
 
     var bd = benefitDaysFor(age, insuredMonths, disabled);
     var entitledMinDays = 180; // 피보험단위기간 180일 이상
@@ -251,8 +255,11 @@
       wageTotal: roundWon(wageTotal),
       avgDailyWage: roundWon(avgDaily),
       baseDaily: roundWon(baseDaily),
+      baseCapped: baseCapped,
       capDaily: rule.capDaily,
       floorDaily: floorDaily,
+      floorCapped: floorCapped,
+      capByFloor: capByFloor,
       dailyBenefit: roundWon(dailyBenefit),
       applied: appliedCap,
       benefitDays: bd.days,

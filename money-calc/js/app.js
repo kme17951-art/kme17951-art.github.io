@@ -197,7 +197,7 @@
     html += '<div class="rows">' +
       row('이직 전 3개월 총일수', r.avgPeriodDays + '일') +
       row('1일 평균임금(기초일액 산정)', won(r.avgDailyWage)) +
-      row('기초일액(상한 ' + won(r.capDaily) + ' 적용)', won(r.baseDaily)) +
+      row(r.baseCapped ? '기초일액(상한 ' + won(r.capDaily) + ' 적용)' : '기초일액', won(r.baseDaily)) +
       row('× 60%', won(r.baseDaily * 0.6)) +
       row('하한액(최저임금×시간×80%)', won(r.floorDaily)) +
       row('적용 1일 구직급여', won(r.dailyBenefit), 'hl') +
@@ -206,9 +206,11 @@
       '</div>';
 
     if (r.applied === 'floor') {
-      html += banner('평균임금의 60%가 하한액보다 낮아 <b>하한액</b>이 적용되었습니다.', 'info');
+      html += banner('평균임금의 60%가 하한액보다 낮아 <b>하한액 ' + won(r.floorDaily) + '</b>이 적용되었습니다.', 'info');
     } else if (r.applied === 'cap') {
-      html += banner('평균임금이 높아 <b>상한액 ' + won(r.capDaily) + '</b>이 적용되었습니다.', 'info');
+      html += banner(r.capByFloor
+        ? '하한액이 상한액보다 높아 <b>상한액 ' + won(r.capDaily) + '</b>이 적용되었습니다.'
+        : '평균임금이 높아 <b>상한액 ' + won(r.capDaily) + '</b>이 적용되었습니다.', 'info');
     }
     if (!r.meetsInsuredDays) {
       html += banner('입력한 고용보험 가입기간은 약 ' + fmt(r.insuredDays) + '일입니다. 이직 전 18개월 중 <b>피보험단위기간 180일</b>을 채워야 수급자격이 인정됩니다.', 'warn');

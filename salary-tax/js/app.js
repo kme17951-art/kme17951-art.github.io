@@ -14,6 +14,10 @@
     return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
   function won(n) { return fmt(n) + '원'; }
+  function minusWon(n) {
+    n = Math.round(Number(n) || 0);
+    return (Math.abs(n) === 0 ? '' : '−') + won(n);
+  }
   function parseNum(v) { return Number(String(v == null ? '' : v).replace(/[^\d]/g, '')) || 0; }
   function clamp(n, lo, hi) { n = Number(n) || 0; return Math.max(lo, Math.min(hi, n)); }
   function floor10(n) { return Math.floor((Number(n) || 0) / 10 + 1e-7) * 10; }
@@ -150,7 +154,7 @@
     var res = {
       year: year, monthlyGross: monthlyGross, nonTaxable: nonTaxable, mealExcess: mealExcess, taxable: taxable,
       npsBase: 0, nps: 0, health: 0, ltc: 0, employ: 0, taxBase: 0, child: 0, tax: 0, local: 0,
-      totalDed: 0, net: 0, netYear: 0, highTax: false, npsCapped: 'none', R: R
+      totalDed: 0, net: 0, netYear: 0, netClamped: false, rawNet: 0, highTax: false, npsCapped: 'none', R: R
     };
     if (taxable <= 0) { res.net = monthlyGross; res.netYear = monthlyGross * 12; return res; }
 
@@ -166,7 +170,10 @@
     res.local = floor10(res.tax * 0.10);
 
     res.totalDed = res.nps + res.health + res.ltc + res.employ + res.tax + res.local;
-    res.net = monthlyGross - res.totalDed;
+    var rawNet = monthlyGross - res.totalDed;
+    res.netClamped = rawNet < 0;
+    res.rawNet = rawNet;
+    res.net = Math.max(0, rawNet);   // 초저임금에서 4대보험 하한 때문에 음수로 나오지 않게 0원 하한
     res.netYear = res.net * 12;
     return res;
   }
@@ -179,8 +186,15 @@
     return { gross: gross, incomeTax: incomeTax, localTax: localTax, withheld: withheld, net: gross - withheld };
   }
   function calcFreeToGross(target) {
-    if (target <= 0) return { target: 0, gross: 0, incomeTax: 0, localTax: 0, withheld: 0, net: 0 };
+    if (!(target > 0)) return { target: 0, gross: 0, incomeTax: 0, localTax: 0, withheld: 0, net: 0 };
+    /* 10원 미만(1원, 330원 같은 소액)은 세금을 떼도 10원 미만 절사로 0원이므로 입력값 그대로 청구 */
+    if (target < 10) {
+      var r0 = calcFreeToNet(target);
+      r0.target = target;
+      return r0;
+    }
     var g = Math.floor(target / 0.967 / 10) * 10;
+    if (g < 10) g = 10;
     var r = calcFreeToNet(g);
     var guard = 0;
     while (r.net < target && guard < 50) { g += 10; r = calcFreeToNet(g); guard++; }
@@ -305,6 +319,16 @@
     var insSum = r.nps + r.health + r.ltc + r.employ;
     var taxSum = r.tax + r.local;
     $('#s-oneline').innerHTML = '세전 월 ' + won(r.monthlyGross) + '에서 4대보험 <b>' + won(insSum) + '</b>, 소득세·지방소득세 <b>' + won(taxSum) + '</b>를 빼면 통장에 <b>' + won(r.net) + '</b>이 들어와요.';
+    var clampNote = $('#s-clamp-note');
+    if (clampNote) {
+      if (r.netClamped) {
+        clampNote.hidden = false;
+        clampNote.innerHTML = '⚠️ 세전 월급여 ' + won(r.monthlyGross) + '이 4대보험 하한(국민연금 기준소득월액 하한 41만 원 등) 때문에 생기는 공제액 <b>' + won(r.totalDed) + '</b>보다 적어요. 이 경우 월 실수령액은 <b>0원</b>으로 처리했으며, 실제 급여명세서에서는 회사·공단 기준에 따라 달라질 수 있어요.';
+      } else {
+        clampNote.hidden = true;
+        clampNote.innerHTML = '';
+      }
+    }
 
     $('#s-net-year').textContent = won(r.netYear);
     $('#s-ded-total').textContent = won(r.totalDed);
@@ -317,7 +341,7 @@
     var mealRow = $('#bd-meal-row');
     if (r.nonTaxable > 0) {
       mealRow.hidden = false;
-      $('#bd-meal').textContent = '−' + won(r.nonTaxable);
+      $('#bd-meal').textContent = minusWon(r.nonTaxable);
       $('#bd-meal-note').textContent = r.mealExcess > 0
         ? '비과세 한도 20만 원 초과분 ' + won(r.mealExcess) + '은 과세에 포함돼요'
         : '월 20만 원까지 비과세 (세금·4대보험 제외)';
@@ -325,23 +349,23 @@
     $('#bd-taxable').textContent = won(r.taxable);
     $('#bd-taxable-note').textContent = r.nonTaxable > 0 ? '세전 월급여 − 비과세 식대 · 4대보험·소득세 기준' : '4대보험·소득세를 매기는 기준 금액';
 
-    $('#bd-nps').textContent = '−' + won(r.nps);
+    $('#bd-nps').textContent = minusWon(r.nps);
     $('#bd-nps-note').textContent = '기준소득월액 ' + won(r.npsBase) + ' × ' + fmtPct(R.nps)
       + (r.npsCapped === 'max' ? ' (상한 659만 원 적용)' : (r.npsCapped === 'min' ? ' (하한 41만 원 적용)' : ''));
-    $('#bd-health').textContent = '−' + won(r.health);
+    $('#bd-health').textContent = minusWon(r.health);
     $('#bd-health-note').textContent = '과세 월급여 × 3.595% (총 7.19%의 절반)';
-    $('#bd-ltc').textContent = '−' + won(r.ltc);
+    $('#bd-ltc').textContent = minusWon(r.ltc);
     $('#bd-ltc-note').textContent = '건강보험료 × ' + fmtPct(R.ltcOfHealth)
       + (s.year === 2027 ? ' (2026년 13.14%)' : ' (2026년 기준)');
-    $('#bd-employ').textContent = '−' + won(r.employ);
+    $('#bd-employ').textContent = minusWon(r.employ);
     $('#bd-employ-note').textContent = '과세 월급여 × 0.9% (실업급여 1.8%의 절반)';
-    $('#bd-tax').textContent = '−' + won(r.tax);
+    $('#bd-tax').textContent = minusWon(r.tax);
     $('#bd-tax-note').textContent = '근로소득 간이세액표 · 공제대상가족 ' + s.family + '명'
       + (s.children > 0 ? ' · 8~20세 자녀 ' + s.children + '명 차감 −' + won(r.child) : '')
       + (r.highTax ? ' · 월 1,000만 원 초과 계산식' : '');
-    $('#bd-local').textContent = '−' + won(r.local);
+    $('#bd-local').textContent = minusWon(r.local);
     $('#bd-local-note').textContent = '소득세 × 10%' + (r.tax === 0 ? ' (소득세 0원)' : '');
-    $('#bd-total').textContent = '−' + won(r.totalDed);
+    $('#bd-total').textContent = minusWon(r.totalDed);
     $('#bd-net').textContent = won(r.net);
 
     /* 2026 vs 2027 비교 */
@@ -474,9 +498,9 @@
       $('#f-net-word').textContent = toKoreanAmount(r.net);
       $('#f-tonet-oneline').innerHTML = '계약금액 <b>' + won(r.gross) + '</b>에서 소득세 3% <b>' + won(r.incomeTax) + '</b>, 지방소득세 0.3% <b>' + won(r.localTax) + '</b>를 떼고 <b>' + won(r.net) + '</b>이 들어와요.';
       $('#f-gross').textContent = won(r.gross);
-      $('#f-tax').textContent = '−' + won(r.incomeTax);
-      $('#f-local').textContent = '−' + won(r.localTax);
-      $('#f-withheld').textContent = '−' + won(r.withheld);
+      $('#f-tax').textContent = minusWon(r.incomeTax);
+      $('#f-local').textContent = minusWon(r.localTax);
+      $('#f-withheld').textContent = minusWon(r.withheld);
       $('#f-tonet-final').textContent = won(r.net);
     } else {
       var g = calcFreeToGross(f.amount);
@@ -485,9 +509,9 @@
       $('#f-gross2-word').textContent = toKoreanAmount(g.gross);
       $('#f-togross-oneline').innerHTML = '통장에 <b>' + won(f.amount) + '</b>을 받으려면 <b>' + won(g.gross) + '</b>을 청구하세요. 소득세·지방소득세 <b>' + won(g.withheld) + '</b>이 빠지고 <b>' + won(g.net) + '</b>이 들어와요.';
       $('#f-target').textContent = won(f.amount);
-      $('#f-tax2').textContent = '−' + won(g.incomeTax);
-      $('#f-local2').textContent = '−' + won(g.localTax);
-      $('#f-withheld2').textContent = '−' + won(g.withheld);
+      $('#f-tax2').textContent = minusWon(g.incomeTax);
+      $('#f-local2').textContent = minusWon(g.localTax);
+      $('#f-withheld2').textContent = minusWon(g.withheld);
       $('#f-net2').textContent = won(g.net);
     }
   }

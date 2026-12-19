@@ -9,6 +9,18 @@
   var D = window.YE26;
   var SITE = D.SITE, TYPES = D.TYPES, QUESTIONS = D.QUESTIONS, PAIR = D.PAIR, GROUPS = D.GROUPS;
 
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function todayInfo() {
+    var d = new Date();
+    var y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate();
+    return {
+      dot: y + '. ' + m + '. ' + day,
+      ymdHyphen: y + '-' + pad2(m) + pad2(day),
+      ymdSpace: y + ' ' + pad2(m) + pad2(day),
+      year: y
+    };
+  }
+
   var GROUPS_BY_TYPE = {
     taste: 'flavor', wander: 'flavor',
     night: 'impulse',
@@ -149,7 +161,7 @@
       grand: grand,
       refund: refund,
       code: answers.join(''),
-      serial: '2026-1217-' + String(answers.join('')).slice(0, 4) + '9'
+      serial: todayInfo().ymdHyphen + '-' + String(answers.join('')).slice(0, 4) + '9'
     };
   }
 
@@ -187,7 +199,7 @@
       '<header class="r-head">' +
         '<p class="r-kicker">LIFE TAX SETTLEMENT</p>' +
         '<h3 class="r-title">인생 연말정산 영수증</h3>' +
-        '<p class="r-date">2026. 12. 17 · 승인번호(전표 번호) ' + esc(r.serial) + '</p>' +
+        '<p class="r-date">' + todayInfo().dot + ' · 승인번호(전표 번호) ' + esc(r.serial) + '</p>' +
       '</header>' +
       '<div class="r-dash"></div>' +
       '<div class="r-meta">' +
@@ -336,6 +348,8 @@
   }
 
   function renderResult(r) {
+    var eyebrow = $('result-date-eyebrow');
+    if (eyebrow) eyebrow.textContent = todayInfo().dot + ' · 발급 완료';
     $('result-body').innerHTML = receiptHTML(r) + glossaryHTML('gloss-result') + keywordHTML(r) + actionsHTML() + typeHTML(r) + sajuHTML(r) + rxHTML(r) + productsHTML(r) + adHTML() + disclaimerHTML();
 
     var restart = $('restart-btn');
@@ -770,7 +784,7 @@
 
       ctx.font = font(16, 500, true);
       ctx.fillStyle = '#8B8270';
-      ctx.fillText('2026. 12. 17  ·  LIFE TAX SETTLEMENT', cx, y + 10);
+      ctx.fillText(todayInfo().dot + '  ·  LIFE TAX SETTLEMENT', cx, y + 10);
       y += S.sub;
       ctx.fillText('승인번호 ' + r.serial, cx, y + 9);
       y += S.serial;
@@ -930,7 +944,7 @@
       ctx.textAlign = 'center';
       ctx.fillStyle = '#8B8270';
       ctx.font = font(13, 500, true);
-      ctx.fillText('2026 1217 ' + r.code + ' 2026', cx, y + 10);
+      ctx.fillText(todayInfo().ymdSpace + ' ' + r.code + ' ' + todayInfo().year, cx, y + 10);
 
       var receiptBottom = RY + RH;
 
