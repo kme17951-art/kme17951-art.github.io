@@ -353,17 +353,28 @@
       h.state = 'caution'; h.detail = '생년월일을 입력하시기 바랍니다'; h.note = '생년월일을 입력하면 만 30세가 되는 날을 자동으로 계산합니다.';
     } else {
       var b30 = addYears(birth, 30);
+      var b18 = addYears(birth, 18);
+      var marriageBad = !!(married && marriage && marriage < b18);
+      var marriageOk = !!(married && marriage && !marriageBad);
+      if (marriageBad) {
+        r.warn.push('혼인신고일(' + dotDate(marriage) + ')이 생년월일(' + dotDate(birth) + ') 기준 만 18세가 되는 날보다 빠릅니다. 혼인신고일을 다시 확인하시기 바랍니다.');
+      }
       if (S.ownState === 'owned') {
         h.state = 'fail'; h.score = 0; h.months = 0; h.start = null;
         h.detail = '현재 주택 보유 · 가점제 제외';
         h.note = '입주자모집공고일 현재 세대에 주택(분양권 포함)이 있으면 1순위 가점제 대상에서 빠지고 추첨제 대상이 됩니다.';
-      } else if (notice < b30 && !(married && marriage)) {
+      } else if (notice < b30 && !marriageOk) {
         h.state = 'under30'; h.score = 0; h.months = 0; h.start = b30;
-        h.detail = '만 30세 미만 미혼 · 0점 (' + dotDate(b30) + '부터 기산)';
-        h.note = '만 30세 미만 미혼 무주택자는 아직 무주택기간이 시작되지 않아 0점입니다. 만 30세가 되는 ' + dotDate(b30) + '부터 기간을 셉니다.';
+        if (marriageBad) {
+          h.detail = '만 30세 미만 · 0점 (혼인신고일 확인 필요)';
+          h.note = '혼인신고일이 생년월일 기준 만 18세가 되는 날보다 빠르게 입력되어 만 30세가 되는 ' + dotDate(b30) + '부터 기산했습니다. 혼인신고일을 다시 확인하시기 바랍니다.';
+        } else {
+          h.detail = '만 30세 미만 미혼 · 0점 (' + dotDate(b30) + '부터 기산)';
+          h.note = '만 30세 미만 미혼 무주택자는 아직 무주택기간이 시작되지 않아 0점입니다. 만 30세가 되는 ' + dotDate(b30) + '부터 기간을 셉니다.';
+        }
       } else {
         var base = b30;
-        if (married && marriage && marriage < b30) base = marriage;
+        if (marriageOk && marriage < b30) base = marriage;
         if (S.ownState === 'disposed' && dispose && dispose > base) base = dispose;
         h.start = base;
         if (S.ownState === 'disposed' && !dispose) {
