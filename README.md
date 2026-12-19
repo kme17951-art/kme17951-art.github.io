@@ -2,7 +2,7 @@
 
 > **저작권 보호 고지** — © 2026 번제로 (번거로움 ZERO) · 미니멀페이퍼. All Rights Reserved. 본 사이트의 디자인·소스코드·콘텐츠·문구의 무단 복제, 재배포, 미러링 및 상업적 도용을 금지합니다. ([COPYRIGHT.txt](COPYRIGHT.txt)) 
 
-로그인·설치 없이 브라우저에서 바로 쓰는 한국형 생활 도구 37종. 모든 계산·생성은 이용자 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.
+로그인·설치 없이 브라우저에서 바로 쓰는 한국형 생활 도구 38종. 모든 계산·생성은 이용자 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.
 
 **사이트:** https://kme17951-art.github.io/  
 **브랜드:** 번제로 (번거로움 ZERO) — 일상의 번거로움은 0, 필요한 건 전부 여기. (짧은 표기: 번제로)
@@ -51,6 +51,7 @@
 | 🧳 여행지 추천·기내반입 체크 | https://kme17951-art.github.io/travel-pick/ | 국내 18곳 + 해외 14곳 32곳 중 지역(전체·국내·해외)·일정(당일치기·1박2일·2박3일·4일 이상)·동행(혼자·커플·친구·부모님 효도·아이 동반 가족)·분위기(바다·휴양·맛집·먹방·도시·야경·쇼핑·자연·힐링·가성비) 4가지 조건으로 TOP 5를 3초에 추천. 한 줄 매력·베스트 시즌·1인 예상 경비(교통·숙소)·핵심 코스 3곳·주의 팁·해외 입국/전자여행허가 안내. 국내/해외 자동 여행 준비물 체크리스트(localStorage 저장·진행률)와 보조배터리(기내 1인 2개·160Wh 이하·위탁 불가·100Wh 초과 승인·기내 사용 금지)·전자담배·면도기·고데기·김치·고추장·화장품·삼각대 등 32종 ‘기내 반입 되나?’ 1초 검색, 보조배터리 Wh 계산기 |
 | 🔐 뚫리지 않는 비밀번호 생성기·안전도 체크 | https://kme17951-art.github.io/pw-gen/ | ① 1초 생성기: crypto.getRandomValues 암호학적 난수로 8~32자 랜덤 비밀번호(길이 슬라이더, 대문자·소문자·숫자·특수문자 조합, 헷갈리는 글자 제외 0·O·1·l·I) + 기억하기 쉬운 한국어(456개)·영문(448개) 문장형 패스프레이즈(예: 파란-사과-기차-482!, 단어 3~7개·구분 기호·숫자·기호·영문 대문자 옵션), 원클릭 재생성·복사. ② 안전도 3초 체크: 입력한 비밀번호를 서버 전송·저장 없이 브라우저 메모리에서만 분석해 예상 해킹(무차별 대입, 초당 100억 회) 시간, 흔한 비밀번호·연속 숫자/문자·키보드 배열·반복/되풀이 패턴·생일/연도/휴대폰 번호 경고, 5단계 안전도 점수 게이지(0~100점)를 즉시 표시. 100% 브라우저 로컬 처리 |
 | ✍️ 배달·영수증·쇼핑 리뷰 3초 대신 써주기 | https://kme17951-art.github.io/review-writer/ | 배달앱(배민·쿠팡이츠·요기요)·네이버 영수증·지도(식당·카페·미용실·병원)·쇼핑몰·쿠팡·스마트스토어·숙소·펜션 리뷰 이벤트용 후기를 리뷰 종류·메뉴·별점(5/4/3점)·장점 칩 10종·말투 3종(담백·솔직 / 다정·이모지 / 짧고 굵게 2줄) 선택으로 자연스러운 후기 3종 즉시 생성·원클릭 복사. 글자 수 표시와 네이버 영수증 10자 이상·쇼핑몰 포토리뷰 50자 이상 기준 배지, 부족하면 문장 보태기, 다른 3개 다시 뽑기, 100% 브라우저 로컬 처리 |
+| 📅 만 나이·띠·별자리·디데이·평일 계산기 | https://kme17951-art.github.io/age-dday/ | 생년월일만 넣으면 만 나이·연 나이·한국 나이(참고)·띠·별자리·다음 생일 D-day를 1초에 계산. 초등학교 입학 연도(출생연도+7)·조기입학(빠른 입학)·입학 연기, 성년·선거권·운전면허·음주 가능일·병역판정검사·국민연금 수령 연도·경로우대 시기까지 한눈에. 기념일·D-day 계산기(100일·200일·300일·1주년·500일·1,000일 날짜, 캘린더 .ics 저장, 결과 카드 복사), 두 날짜 사이 일수·주수·평일·영업일 계산. 100% 브라우저 로컬 처리, 입력값 localStorage(키 bunzero.ageDday.v1) 저장. |
 
 ## 특징
 
@@ -66,7 +67,7 @@
 
 ## PWA (홈 화면 앱 설치)
 
-포털(`/`)과 각 도구(`/saju-2027/`, `/money-calc/`, `/year-end-2026/`, `/biz-tools/`, `/talk-helper/`, `/holiday-2027/`, `/excel-helper/`, `/silson/`, `/tax-refund/`, `/gyeongjosa/`, `/jeonse-check/`, `/salary-tax/`, `/rental-telecom/`, `/car-tax/`, `/transit-pass/`, `/moving-day/`, `/health-insurance/`, `/sign-maker/`, `/photo-blur/`, `/emergency-numbers/`, `/image-resize/`, `/annual-leave/`, `/qr-maker/`, `/baby-checkup/`, `/baby-fever/`, `/kitchen-guide/`, `/stain-recycle/`, `/baby-food/`, `/gpa-calc/`, `/diet-combo/`, `/travel-pick/`, `/dutch-pay/`, `/pw-gen/`, `/review-writer/`)는 PWA로 설치할 수 있습니다. 앱스토어 결제나 별도 빌드는 필요 없습니다.
+포털(`/`)과 각 도구(`/saju-2027/`, `/money-calc/`, `/year-end-2026/`, `/biz-tools/`, `/talk-helper/`, `/holiday-2027/`, `/excel-helper/`, `/silson/`, `/tax-refund/`, `/gyeongjosa/`, `/jeonse-check/`, `/salary-tax/`, `/rental-telecom/`, `/car-tax/`, `/transit-pass/`, `/moving-day/`, `/health-insurance/`, `/sign-maker/`, `/photo-blur/`, `/emergency-numbers/`, `/image-resize/`, `/annual-leave/`, `/qr-maker/`, `/baby-checkup/`, `/baby-fever/`, `/kitchen-guide/`, `/stain-recycle/`, `/baby-food/`, `/gpa-calc/`, `/diet-combo/`, `/travel-pick/`, `/dutch-pay/`, `/pw-gen/`, `/review-writer/`, `/age-dday/`)는 PWA로 설치할 수 있습니다. 앱스토어 결제나 별도 빌드는 필요 없습니다.
 
 - 매니페스트: 루트 `/manifest.webmanifest`, 각 도구 폴더의 `manifest.webmanifest`(앱별 이름·아이콘·`start_url`)
 - 서비스 워커: 루트 `/sw.js` (네트워크 우선 + 오프라인 캐시 폴백, 버전 변경 시 이전 캐시 자동 삭제)
