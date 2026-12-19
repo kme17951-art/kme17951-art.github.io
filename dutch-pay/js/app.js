@@ -194,6 +194,43 @@
     return Math.round(r / unit) * unit;
   }
 
+  // '1원 그대로' 모드: 나누어떨어지지 않는 나머지 1원을 앞사람부터 1원씩 배분해 합계가 딱 맞도록
+  function splitExact(amount, count) {
+    var low = Math.floor(amount / count);
+    var rem = amount - low * count;
+    var arr = [];
+    for (var i = 0; i < count; i++) arr.push(low + (i < rem ? 1 : 0));
+    return arr;
+  }
+  function tiersOf(arr) {
+    var map = {}, keys = [];
+    arr.forEach(function (v) {
+      if (!Object.prototype.hasOwnProperty.call(map, v)) { map[v] = 0; keys.push(v); }
+      map[v] += 1;
+    });
+    keys.sort(function (a, b) { return b - a; });
+    return keys.map(function (v) { return { amt: v, count: map[v] }; });
+  }
+  function tierLine(tiers) {
+    return tiers.map(function (t) { return fmt(t.amt) + '원 ' + t.count + '명'; }).join(' · ');
+  }
+  function perPersonText(tiers) {
+    if (!tiers.length) return '0원';
+    if (tiers.length === 1) return '1인당 ' + fmt(tiers[0].amt) + '원';
+    return tierLine(tiers);
+  }
+  function shareText(arr) {
+    if (!arr.length) return '0원';
+    var t = tiersOf(arr);
+    if (t.length === 1) return fmt(t[0].amt) + '원';
+    return fmt(t[t.length - 1].amt) + '~' + fmt(t[0].amt) + '원';
+  }
+  function bigValHtml(tiers) {
+    if (!tiers.length) return '<div class="v">0<small>원</small></div>';
+    if (tiers.length === 1) return '<div class="v">' + fmt(tiers[0].amt) + '<small>원</small></div>';
+    return '<div class="v">' + fmt(tiers[tiers.length - 1].amt) + '~' + fmt(tiers[0].amt) + '<small>원</small></div>';
+  }
+
   function computeQuick() {
     var total = Math.max(0, Math.round(num(state.total) || 0));
     var n = clamp(Math.round(num(state.count) || 1), 1, 99);
@@ -207,19 +244,36 @@
     var rawBase = baseTotal / n;
     var rawExtra = extraOn ? extraAmt / m : 0;
     var unit = state.roundUnit, mode = state.roundMode;
-    var baseRounded = roundWon(rawBase, unit, mode);
-    var extraRounded = extraOn ? roundWon(rawExtra, unit, mode) : 0;
-    var aAmt = baseRounded;
-    var bAmt = baseRounded + extraRounded;
+    var exact = unit <= 1;
     var aCount = extraOn ? n - m : n;
     var bCount = extraOn ? m : 0;
-    var collected = extraOn ? (aCount * aAmt + bCount * bAmt) : n * aAmt;
+
+    var baseShares = exact ? splitExact(baseTotal, n) : null;
+    var extraShares = exact && extraOn ? splitExact(extraAmt, m) : null;
+    var baseRounded = exact ? Math.floor(rawBase) : roundWon(rawBase, unit, mode);
+    var extraRounded = exact ? Math.floor(rawExtra) : (extraOn ? roundWon(rawExtra, unit, mode) : 0);
+    var baseRem = exact ? (baseTotal - baseRounded * n) : 0;
+    var extraRem = exact && extraOn ? (extraAmt - extraRounded * m) : 0;
+
+    // 1번부터 m번까지가 추가 항목을 나눠 내는 사람
+    var amounts = [];
+    for (var i = 0; i < n; i++) {
+      var amt = exact ? baseShares[i] : baseRounded;
+      if (extraOn && i < m) amt += exact ? extraShares[i] : extraRounded;
+      amounts.push(amt);
+    }
+    var bArr = extraOn ? amounts.slice(0, m) : [];
+    var aArr = extraOn ? amounts.slice(m) : amounts.slice();
+    var aTiers = tiersOf(aArr);
+    var bTiers = tiersOf(bArr);
+    var collected = amounts.reduce(function (s, x) { return s + x; }, 0);
     var diff = collected - total;
     return {
       total: total, n: n, extraOn: extraOn, exName: exName, extraAmt: extraAmt, clamped: clamped,
       m: m, baseTotal: baseTotal, rawBase: rawBase, rawExtra: rawExtra,
-      baseRounded: baseRounded, extraRounded: extraRounded,
-      aAmt: aAmt, bAmt: bAmt, aCount: aCount, bCount: bCount,
+      exact: exact, baseRounded: baseRounded, extraRounded: extraRounded, baseRem: baseRem, extraRem: extraRem,
+      baseShares: baseShares, extraShares: extraShares, amounts: amounts,
+      aTiers: aTiers, bTiers: bTiers, aCount: aCount, bCount: bCount,
       collected: collected, diff: diff, unit: unit, mode: mode
     };
   }
@@ -242,21 +296,29 @@
     L.push('');
     var em = extraEmoji(q.exName);
     if (!q.extraOn) {
-      L.push('💰 1인당 ' + fmt(q.aAmt) + '원');
+      L.push('💰 ' + perPersonText(q.aTiers));
     } else if (q.aCount === 0) {
-      L.push(em + ' ' + q.exName + ' 포함 · ' + q.n + '명 전원 1인당 ' + fmt(q.bAmt) + '원');
+      L.push(em + ' ' + q.exName + ' 포함 · ' + q.n + '명 전원 · ' + perPersonText(q.bTiers));
     } else {
-      L.push(em + ' ' + q.exName + ' 내는 분 ' + q.bCount + '명 → 1인당 ' + fmt(q.bAmt) + '원');
-      L.push('🙂 기본만 내는 분 ' + q.aCount + '명 → 1인당 ' + fmt(q.aAmt) + '원');
+      L.push(em + ' ' + q.exName + ' 내는 분 ' + q.bCount + '명 → ' + perPersonText(q.bTiers));
+      L.push('🙂 기본만 내는 분 ' + q.aCount + '명 → ' + perPersonText(q.aTiers));
     }
     L.push('');
     L.push('[계산]');
     var l1 = '· 기본 ' + fmt(q.baseTotal) + '원 ÷ ' + q.n + '명 = ' + fmtExact(q.rawBase) + '원';
-    if (q.baseRounded !== q.rawBase) l1 += ' → ' + fmt(q.baseRounded) + '원 (' + unitLabel(q.unit) + ' ' + modeLabel(q.mode) + ')';
+    if (q.exact) {
+      if (q.baseRem > 0) l1 += ' → ' + fmt(q.baseRounded + 1) + '원 ' + q.baseRem + '명 · ' + fmt(q.baseRounded) + '원 ' + (q.n - q.baseRem) + '명 (나머지 ' + fmt(q.baseRem) + '원 배분)';
+    } else if (q.baseRounded !== q.rawBase) {
+      l1 += ' → ' + fmt(q.baseRounded) + '원 (' + unitLabel(q.unit) + ' ' + modeLabel(q.mode) + ')';
+    }
     L.push(l1);
     if (q.extraOn) {
       var l2 = '· ' + q.exName + ' ' + fmt(q.extraAmt) + '원 ÷ ' + q.m + '명 = ' + fmtExact(q.rawExtra) + '원';
-      if (q.extraRounded !== q.rawExtra) l2 += ' → ' + fmt(q.extraRounded) + '원 (' + unitLabel(q.unit) + ' ' + modeLabel(q.mode) + ')';
+      if (q.exact) {
+        if (q.extraRem > 0) l2 += ' → ' + fmt(q.extraRounded + 1) + '원 ' + q.extraRem + '명 · ' + fmt(q.extraRounded) + '원 ' + (q.m - q.extraRem) + '명 (나머지 ' + fmt(q.extraRem) + '원 배분)';
+      } else if (q.extraRounded !== q.rawExtra) {
+        l2 += ' → ' + fmt(q.extraRounded) + '원 (' + unitLabel(q.unit) + ' ' + modeLabel(q.mode) + ')';
+      }
       L.push(l2);
     }
     var l3 = '· 걷는 총액 ' + fmt(q.collected) + '원';
@@ -282,28 +344,48 @@
       c.setAttribute('aria-pressed', c.getAttribute('data-mode') === q.mode ? 'true' : 'false');
     });
     if ($('q-mode-box')) $('q-mode-box').hidden = q.unit === 1;
-    if ($('q-round-chip')) $('q-round-chip').textContent = q.unit === 1 ? '1원 단위 그대로' : unitLabel(q.unit) + ' ' + modeLabel(q.mode);
+    if ($('q-round-chip')) $('q-round-chip').textContent = q.exact ? '1원 단위 그대로' : unitLabel(q.unit) + ' ' + modeLabel(q.mode);
 
     // 큰 결과 카드
     var groups = '';
     if (q.total <= 0) {
       groups = '<div class="big-item b-main"><span class="k">1인당 내야 할 금액</span><div class="v">0<small>원</small></div><p>총 결제 금액을 입력하면 1인당 금액이 바로 나와요.</p></div>';
     } else if (!q.extraOn) {
+      var aSubNoEx;
+      if (q.exact) {
+        aSubNoEx = q.aTiers.length > 1
+          ? '정리 전 ' + fmtExact(q.rawBase) + '원 → <b>' + tierLine(q.aTiers) + '</b> (나머지 ' + fmt(q.baseRem) + '원 배분)'
+          : '정리 전 ' + fmtExact(q.rawBase) + '원 · 딱 맞아요';
+      } else {
+        aSubNoEx = '정리 전 ' + fmtExact(q.rawBase) + '원' + (q.baseRounded !== q.rawBase ? ' → <b>' + unitLabel(q.unit) + ' ' + modeLabel(q.mode) + '</b>' : ' · 딱 맞아요');
+      }
       groups = '<div class="big-item b-main"><span class="k">💰 1인당 (총 ' + fmt(q.total) + '원 ÷ ' + q.n + '명)</span>' +
-        '<div class="v">' + fmt(q.aAmt) + '<small>원</small></div>' +
-        '<p>정리 전 ' + fmtExact(q.rawBase) + '원' + (q.baseRounded !== q.rawBase ? ' → <b>' + unitLabel(q.unit) + ' ' + modeLabel(q.mode) + '</b>' : ' · 딱 맞아요') + '</p></div>';
+        bigValHtml(q.aTiers) + '<p>' + aSubNoEx + '</p></div>';
     } else if (q.aCount === 0) {
+      var allSub;
+      if (q.exact) {
+        allSub = '기본 <b>' + shareText(q.baseShares) + '</b> + ' + esc(q.exName) + ' <b>' + shareText(q.extraShares) + '</b>' +
+          (q.bTiers.length > 1 ? ' · ' + tierLine(q.bTiers) : ' · 모두 같은 금액이에요');
+      } else {
+        allSub = '기본 <b>' + fmt(q.baseRounded) + '원</b> + ' + esc(q.exName) + ' <b>' + fmt(q.extraRounded) + '원</b> · 모두 같은 금액이에요';
+      }
       groups = '<div class="big-item b-gold"><span class="k">' + extraEmoji(q.exName) + ' ' + q.n + '명 전원 · ' + esc(q.exName) + ' 포함</span>' +
-        '<div class="v">' + fmt(q.bAmt) + '<small>원</small></div>' +
-        '<p>기본 <b>' + fmt(q.baseRounded) + '원</b> + ' + esc(q.exName) + ' <b>' + fmt(q.extraRounded) + '원</b> · 모두 같은 금액이에요</p></div>';
+        bigValHtml(q.bTiers) + '<p>' + allSub + '</p></div>';
     } else {
+      var bSub, aSub;
+      if (q.exact) {
+        bSub = '기본 <b>' + shareText(q.baseShares.slice(0, q.m)) + '</b> + ' + esc(q.exName) + ' <b>' + shareText(q.extraShares) + '</b>' +
+          (q.bTiers.length > 1 ? ' · ' + tierLine(q.bTiers) : '');
+        aSub = '총액에서 ' + esc(q.exName) + ' 빼고 ' + q.n + '명이 나눠요' + (q.aTiers.length > 1 ? ' · ' + tierLine(q.aTiers) : '');
+      } else {
+        bSub = '기본 <b>' + fmt(q.baseRounded) + '원</b> + ' + esc(q.exName) + ' <b>' + fmt(q.extraRounded) + '원</b>';
+        aSub = '총액에서 ' + esc(q.exName) + ' 빼고 ' + q.n + '명이 나눠요';
+      }
       groups =
         '<div class="big-item b-gold"><span class="k">' + extraEmoji(q.exName) + ' ' + esc(q.exName) + ' 내는 분 · ' + q.bCount + '명</span>' +
-        '<div class="v">' + fmt(q.bAmt) + '<small>원</small></div>' +
-        '<p>기본 <b>' + fmt(q.baseRounded) + '원</b> + ' + esc(q.exName) + ' <b>' + fmt(q.extraRounded) + '원</b></p></div>' +
+        bigValHtml(q.bTiers) + '<p>' + bSub + '</p></div>' +
         '<div class="big-item b-main"><span class="k">🙂 기본만 내는 분 · ' + q.aCount + '명</span>' +
-        '<div class="v">' + fmt(q.aAmt) + '<small>원</small></div>' +
-        '<p>총액에서 ' + esc(q.exName) + ' 빼고 ' + q.n + '명이 나눠요</p></div>';
+        bigValHtml(q.aTiers) + '<p>' + aSub + '</p></div>';
     }
     $('q-groups').innerHTML = groups;
 
@@ -312,15 +394,30 @@
     if (q.total > 0) {
       bd += '<span class="bd-title">계산 과정</span>';
       var l1 = '기본 <b>' + fmt(q.baseTotal) + '원</b> ÷ ' + q.n + '명 = <b>' + fmtExact(q.rawBase) + '원</b>';
-      if (q.baseRounded !== q.rawBase) l1 += ' → <span class="bd-em">' + fmt(q.baseRounded) + '원</span> (' + unitLabel(q.unit) + ' ' + modeLabel(q.mode) + ')';
+      if (q.exact) {
+        if (q.baseRem > 0) l1 += ' → <span class="bd-em">' + fmt(q.baseRounded + 1) + '원 ' + q.baseRem + '명 · ' + fmt(q.baseRounded) + '원 ' + (q.n - q.baseRem) + '명</span> (나머지 ' + fmt(q.baseRem) + '원 배분)';
+      } else if (q.baseRounded !== q.rawBase) {
+        l1 += ' → <span class="bd-em">' + fmt(q.baseRounded) + '원</span> (' + unitLabel(q.unit) + ' ' + modeLabel(q.mode) + ')';
+      }
       bd += '<div class="bd-line"><span>' + l1 + '</span></div>';
       if (q.extraOn) {
         var l2 = esc(q.exName) + ' <b>' + fmt(q.extraAmt) + '원</b> ÷ ' + q.m + '명 = <b>' + fmtExact(q.rawExtra) + '원</b>';
-        if (q.extraRounded !== q.rawExtra) l2 += ' → <span class="bd-em">' + fmt(q.extraRounded) + '원</span> (' + unitLabel(q.unit) + ' ' + modeLabel(q.mode) + ')';
+        if (q.exact) {
+          if (q.extraRem > 0) l2 += ' → <span class="bd-em">' + fmt(q.extraRounded + 1) + '원 ' + q.extraRem + '명 · ' + fmt(q.extraRounded) + '원 ' + (q.m - q.extraRem) + '명</span> (나머지 ' + fmt(q.extraRem) + '원 배분)';
+        } else if (q.extraRounded !== q.rawExtra) {
+          l2 += ' → <span class="bd-em">' + fmt(q.extraRounded) + '원</span> (' + unitLabel(q.unit) + ' ' + modeLabel(q.mode) + ')';
+        }
         bd += '<div class="bd-line"><span>' + l2 + '</span></div>';
       }
       if (q.extraOn && q.aCount > 0) {
-        bd += '<div class="bd-line"><span>' + extraEmoji(q.exName) + ' ' + esc(q.exName) + ' 내는 분 1인 = 기본 ' + fmt(q.baseRounded) + '원 + ' + esc(q.exName) + ' ' + fmt(q.extraRounded) + '원 = <b>' + fmt(q.bAmt) + '원</b></span></div>';
+        var bdOne;
+        if (q.exact) {
+          bdOne = extraEmoji(q.exName) + ' ' + esc(q.exName) + ' 내는 분 1인 = 기본 ' + shareText(q.baseShares.slice(0, q.m)) + ' + ' + esc(q.exName) + ' ' + shareText(q.extraShares) +
+            ' = <b>' + (q.bTiers.length === 1 ? fmt(q.bTiers[0].amt) + '원' : tierLine(q.bTiers)) + '</b>';
+        } else {
+          bdOne = extraEmoji(q.exName) + ' ' + esc(q.exName) + ' 내는 분 1인 = 기본 ' + fmt(q.baseRounded) + '원 + ' + esc(q.exName) + ' ' + fmt(q.extraRounded) + '원 = <b>' + fmt(q.baseRounded + q.extraRounded) + '원</b>';
+        }
+        bd += '<div class="bd-line"><span>' + bdOne + '</span></div>';
       }
     }
     $('q-breakdown').innerHTML = bd;
