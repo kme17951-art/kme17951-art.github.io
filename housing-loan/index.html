@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>청약 가점 계산기 84점 + DSR·대출한도 계산기 — 2026~2027 기준 | 번제로</title>
+<meta name="description" content="무주택기간·부양가족·청약통장 가입기간만 넣으면 84점 만점 청약 가점을 3초에 계산하고, 연소득·금리·만기·상환방식으로 스트레스 DSR 3단계(수도권·규제지역 3.0%, 지방 0.75%p)를 반영한 예상 최대 주담대 한도·월 상환액·총이자를 계산합니다. 미성년 통장 인정 5년, 배우자 통장 최대 3점, 생애최초·신혼부부·신생아 특별공급 자격 체크, 도시근로자 월평균소득 기준표까지. 회원가입 없이 무료, 100% 브라우저 로컬 계산.">
+<meta name="keywords" content="청약 가점 계산기, 청약 가점, 청약가점계산, 84점, 무주택기간, 부양가족, 청약통장 가입기간, 청약통장, 미성년 청약통장 5년, 배우자 청약통장, 생애최초 특별공급, 신혼부부 특별공급, 신생아 특별공급, 특별공급 자격, 도시근로자 월평균소득, DSR, DSR 계산기, DSR 대출한도, 스트레스 DSR, 스트레스 DSR 3단계, 스트레스 금리, 총부채원리금상환비율, 주담대 한도, 주택담보대출 한도, 대출한도 계산기, 원리금균등, 원금균등, 체증식, 은행권 40%, 비은행 50%, LTV, 주택가격별 대출한도, 6억 한도, 4억 한도, 2억 한도, 청약홈, 주택공급에 관한 규칙">
+<meta name="author" content="번제로 (번거로움 ZERO)">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="copyright" content="© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="청약 가점·DSR">
+<link rel="canonical" href="https://kme17951-art.github.io/housing-loan/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="번제로 (번거로움 ZERO)">
+<meta property="og:title" content="청약 가점 계산기 84점 + DSR·대출한도 계산기 — 2026~2027 기준 | 번제로">
+<meta property="og:description" content="무주택기간·부양가족·청약통장으로 84점 만점 청약 가점을 3초에. 연소득·금리·만기·상환방식으로 스트레스 DSR 3단계 반영 예상 최대 주담대 한도와 월 상환액·총이자까지. 특공 자격 체크 포함.">
+<meta property="og:url" content="https://kme17951-art.github.io/housing-loan/">
+<meta property="og:image" content="https://kme17951-art.github.io/housing-loan/assets/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="청약 가점 84점 + DSR·대출한도 계산기 — 번제로">
+<meta name="twitter:description" content="청약 가점 84점(무주택기간·부양가족·청약통장) + 스트레스 DSR 3단계 반영 최대 주담대 한도·월 상환액·총이자. 특공 자격 체크까지 100% 브라우저 처리.">
+<meta name="twitter:image" content="https://kme17951-art.github.io/housing-loan/assets/og.png">
+
+<link rel="icon" type="image/png" sizes="64x64" href="assets/pwa/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/icon-192.png">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "🏠 청약 가점 + DSR·대출한도 계산기 — 번제로",
+  "url": "https://kme17951-art.github.io/housing-loan/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "description": "무주택기간(최대 32점)·부양가족 수(최대 35점)·청약통장 가입기간(최대 17점, 미성년 인정 5년)으로 84점 만점 청약 가점을 계산하고, 연소득·기존 대출 원리금·희망 금리·만기·상환방식(원리금균등·원금균등·체증식)·금리유형으로 스트레스 DSR 3단계(수도권·규제지역 3.0%, 지방 0.75%p)를 반영한 예상 최대 주택담보대출 한도·월 상환액·총이자를 계산한다. 생애최초·신혼부부·신생아 특별공급 자격 간단 체크와 도시근로자 월평균소득 기준표를 함께 제공한다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "번제로 (번거로움 ZERO)" },
+  "featureList": [
+    "청약 가점 84점 계산 — 무주택기간(최대 32점, 만 30세 또는 혼인신고일 기준), 부양가족 수(최대 35점), 청약통장 가입기간(최대 17점 + 배우자 50% 최대 3점)",
+    "미성년자 청약통장 가입기간 인정 5년(2023.12.31 이전 최대 2년 + 2024.1.1 이후 합산 최대 5년) 반영",
+    "생애최초·신혼부부·신생아 특별공급 자격 간단 체크 — 무주택, 혼인기간 7년, 2세 미만 자녀, 5년 소득세, 청약통장 1순위, 소득 기준",
+    "DSR·대출한도 계산 — 은행권 40%/비은행권 50%, 스트레스 DSR 3단계(수도권·규제지역 스트레스 금리 3.0%, 지방 0.75%p)",
+    "금리유형별 스트레스 가산 — 변동형 100%, 혼합형 5년 고정 80%/60%, 10년 고정 60%/40%, 주기형, 순수 고정형 0%",
+    "상환방식 3종 비교 — 원리금균등·원금균등·체증식 한도·월 상환액·총이자",
+    "LTV(규제지역 40%·비규제 70%)와 수도권·규제지역 주택가격별 주담대 한도(6억·4억·2억) 선택 반영",
+    "도시근로자 가구원수별 월평균소득 2026 적용표(100~200%) 수록",
+    "모든 계산은 브라우저 안에서만 처리(서버 전송 0)"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "청약 가점 84점은 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "민영주택 일반공급 가점제 점수는 무주택기간 최대 32점, 부양가족 수 최대 35점(본인 제외, 0명 5점·1명마다 5점·6명 이상 35점), 청약통장 가입기간 최대 17점(본인 가입기간 + 배우자 통장 가입기간의 50% 최대 3점)을 더해 84점 만점이에요. 이 계산기는 세 항목을 입력값으로 자동 계산합니다." } },
+    { "@type": "Question", "name": "무주택기간은 언제부터 세나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "청약신청자(및 배우자)가 만 30세가 되는 날부터 주택을 소유하지 않은 기간을 세요. 만 30세 전에 혼인했다면 혼인관계증명서의 혼인신고일부터, 주택을 소유한 적이 있다면 처분한 뒤 무주택자가 된 날부터 다시 셉니다. 만 30세 미만 미혼 무주택자는 아직 기간이 시작되지 않아 0점이에요." } },
+    { "@type": "Question", "name": "부양가족은 누구까지 세나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "입주자모집공고일 현재 신청자 또는 배우자와 같은 세대별 주민등록표에 등재되어 같이 거주하는 세대원 중 본인을 뺀 사람이에요. 배우자(분리세대 포함), 직계존속(신청자가 세대주이고 최근 3년 이상 같은 등본에 등재·같이 거주, 주택 미소유), 미혼 직계비속이 포함돼요. 직계존속과 그 배우자 중 한 명이라도 주택을 소유하면 둘 다 빠지고, 혼인 중이거나 혼인한 적이 있는 자녀는 부양가족이 아니에요." } },
+    { "@type": "Question", "name": "미성년자 때 가입한 청약통장 기간은 얼마나 인정되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2024년 7월 1일부터 미성년자 가입기간을 최대 5년까지 인정해요. 2023년 12월 31일 이전에 미성년자로 납입한 기간은 최대 2년, 2024년 1월 1일 이후 기간은 합산해 최대 5년까지 인정돼요(주택공급에 관한 규칙 제10조 제6항). 예를 들어 만 14세에 가입해 만 19세 성년이 되면 5년을 인정받아 29세에 통장 가입기간 15년 만점(17점)을 받을 수 있어요." } },
+    { "@type": "Question", "name": "배우자 청약통장 점수도 더할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 민영주택 일반공급 가점제에서 배우자 통장 가입기간의 50%에 해당하는 기간으로 산정한 점수(최대 3점)를 합산해요. 배우자 가입기간이 1년 미만이면 1점, 1년 이상 2년 미만이면 2점, 2년 이상이면 3점이에요. 본인 점수와 합쳐 17점을 넘으면 17점까지만 인정돼요. 노부모부양 특별공급에는 배우자 통장 점수를 더하지 않습니다." } },
+    { "@type": "Question", "name": "가점이 동점이면 누가 당첨되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2024년 3월 25일부터 민영주택 일반공급과 노부모부양 특별공급 가점제에서 동점이 나오면 청약통장 가입기간이 긴 사람을 우선해 당첨자로 선정해요. 가입기간까지 같으면 추첨합니다." } },
+    { "@type": "Question", "name": "청약 가점제에서 빠지는 경우가 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "입주자모집공고일 현재 세대에 1호 또는 1세대의 주택(분양권 포함)을 소유한 세대에 속한 사람과 과거 2년 이내에 가점제로 당첨된 세대에 속한 사람은 1순위 가점제 대상에서 빠지고 추첨제 대상이 되어요. 단, 전용면적 60㎡ 이하·공시가격 1.3억 원(비수도권 8천만 원) 이하 소형·저가주택 1호를 보유한 경우는 무주택으로 인정돼요." } },
+    { "@type": "Question", "name": "생애최초 특별공급 자격은 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "세대원 전원이 과거 주택을 소유한 적이 없는 무주택세대구성원이면서 청약통장 1순위(국민주택은 저축총액 600만 원 이상), 혼인 중이거나 자녀(태아·입양 포함)가 있는 사람(또는 1인 가구 — 추첨제만·전용 60㎡ 이하), 근로자·자영업자로서 5년 이상 소득세를 납부한 사람이 대상이에요. 소득 기준은 전년도 도시근로자 가구당 월평균소득의 국민주택 130%, 민영주택 160% 이하이며 추첨으로 선정해요." } },
+    { "@type": "Question", "name": "신혼부부·신생아 특별공급 요건은 무엇인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "신혼부부 특별공급은 혼인신고일 기준 혼인기간 7년 이내인 무주택세대구성원이 대상이고, 청약통장 6개월 경과(국민주택 6회 납입·민영주택 예치기준금액), 소득기준 140%(맞벌이 160%) 이하가 기준이에요. 신생아 특별공급은 입주자모집공고일 현재 2세 미만(2세가 되는 날 포함) 자녀(태아·입양 포함)가 있는 청약통장 1순위 무주택세대구성원이 대상이며, 소득기준은 국민주택 130%·민영주택 160% 이하이고 1회에 한해 추첨으로 선정해요." } },
+    { "@type": "Question", "name": "DSR과 스트레스 DSR은 뭐가 다른가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "DSR(총부채원리금상환비율)은 모든 가계대출의 연간 원리금 상환액을 연소득으로 나눈 비율로, 은행권 40%·비은행권 50% 이내로 제한해요(총대출액 1억 원 초과 차주). 스트레스 DSR은 대출 한도를 계산할 때만 일정 가산금리(스트레스 금리)를 더한 금리로 원리금을 계산하는 제도예요. 실제 대출금리가 오르는 것은 아니고 빌릴 수 있는 한도만 줄어요." } },
+    { "@type": "Question", "name": "2026~2027년 스트레스 DSR 3단계 가산금리는 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 하반기(7~12월) 기준 스트레스 금리는 수도권·규제지역 주택담보대출 3.0%, 지방(서울·경기·인천 외 비규제) 주택담보대출 0.75%(1.5% × 2단계 50%), 그 밖의 대출 1.50%예요. 여기에 금리유형별 적용비율이 곱해져 변동형은 3.0%p(지방 0.75%p), 혼합형 5년 고정은 2.40%p(지방 0.45%p)가 한도 계산에 더해져요. 2026년 12월 10일 가계부채 점검회의에서 2027년 상반기까지 지방 주담대 2단계(0.75%p)를 유지하기로 했어요." } },
+    { "@type": "Question", "name": "DSR 계산 시 상환방식에 따라 한도가 달라지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 원리금균등은 한 달 상환액 × 12개월로, 원금균등은 대출 첫 1년간 실제로 갚는 원리금으로 DSR에 반영돼요. 원금균등은 첫해 원리금이 커서 같은 조건에서 원리금균등보다 한도가 작아요. 체증식은 상환액이 매년 달라 은행마다 반영 방식이 다를 수 있어 이 계산기는 대출기간 평균 연간 원리금으로 계산합니다." } },
+    { "@type": "Question", "name": "LTV와 주택가격별 주담대 한도도 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. LTV(담보인정비율)는 규제지역 40%, 비규제지역 70%예요. 또 수도권·규제지역 주택구입 목적 주담대는 주택가격(시가) 15억 원 이하 6억 원, 15억 초과~25억 이하 4억 원, 25억 초과 2억 원 한도가 적용돼요. 이 계산기는 주택가격을 입력하면 DSR 한도·LTV 한도·가격별 한도 중 가장 작은 금액을 최종 한도로 보여줘요." } },
+    { "@type": "Question", "name": "입력한 소득·청약 정보는 서버에 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 입력값은 서버로 전송되지 않고 이 기기 브라우저 저장소(localStorage, 키 bunzero.housingLoan.v1)에만 저장돼요. 개인정보처리방침의 ‘저장값 지우기’나 ‘예시 값으로 되돌리기’로 언제든 지울 수 있어요." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../" aria-label="번제로 홈">
+      <img class="brand-mark" src="../assets/logo.svg" alt="" width="30" height="30">
+      <span class="brand-text">번제로<small>번거로움 ZERO</small></span>
+    </a>
+    <nav class="topbar-nav" aria-label="이동">
+      <a href="../">도구함</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">🏠 청약 가점 84점 · DSR·대출한도 · 2026~2027 기준</span>
+    <h1>내 청약 가점은 몇 점?<br><em>대출은 얼마까지 나올까?</em></h1>
+    <p class="lead">무주택기간·부양가족·청약통장 가입기간만 넣으면 <b>84점 만점 청약 가점</b>을 3초에 계산하고,
+      연소득·금리·만기·상환방식으로 <b>스트레스 DSR 3단계</b>를 반영한 <b>예상 최대 주담대 한도·월 상환액·총이자</b>를 계산해요.
+      <b>생애최초·신혼부부·신생아 특별공급 자격</b>도 간단히 체크해요. 어려운 말은 전부 괄호로 풀었어요.</p>
+    <div class="facts" aria-label="도구 요약">
+      <span class="fact">청약 가점 <b>84점 만점</b></span>
+      <span class="fact">스트레스 DSR <b>3단계</b> · 수도권 <b>3.0%</b> · 지방 <b>0.75%p</b></span>
+      <span class="fact">은행 <b>40%</b> · 비은행 <b>50%</b></span>
+      <span class="fact">미성년 통장 <b>5년 인정</b></span>
+      <span class="fact">로그인 <b>없음</b> · 무료</span>
+    </div>
+  </section>
+
+  <nav class="mode-tabs" role="tablist" aria-label="메뉴">
+    <button type="button" class="mode-tab" role="tab" id="tab-calc" aria-selected="true" aria-controls="panel-calc" data-tab="calc" data-gc="housing_tab_calc" data-gc-title="탭 → 청약 가점 84점">
+      🏠 청약 가점
+      <small>84점 만점 · 3초 계산</small>
+    </button>
+    <button type="button" class="mode-tab" role="tab" id="tab-dsr" aria-selected="false" aria-controls="panel-dsr" tabindex="-1" data-tab="dsr" data-gc="housing_tab_dsr" data-gc-title="탭 → DSR·대출한도">
+      💳 DSR·대출한도
+      <small>스트레스 DSR 3단계</small>
+    </button>
+    <button type="button" class="mode-tab" role="tab" id="tab-special" aria-selected="false" aria-controls="panel-special" tabindex="-1" data-tab="special" data-gc="housing_tab_special" data-gc-title="탭 → 특공 자격 체크">
+      🎯 특공 자격 체크
+      <small>생애최초·신혼·신생아</small>
+    </button>
+    <button type="button" class="mode-tab" role="tab" id="tab-guide" aria-selected="false" aria-controls="panel-guide" tabindex="-1" data-tab="guide" data-gc="housing_tab_guide" data-gc-title="탭 → 기준·용어">
+      📖 기준·용어
+      <small>점수표 · 소득표 · DSR표</small>
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       탭 1 — 🏠 청약 가점 (84점 만점)
+       ===================================================================== -->
+  <div id="panel-calc" role="tabpanel" aria-labelledby="tab-calc">
+
+    <section class="card step" aria-labelledby="c1-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="c1-title">기준일과 무주택기간은요?</h2>
+          <p class="step-sub">무주택기간은 <b>입주자모집공고일</b> 기준으로 <b>만 30세가 되는 날</b>(그 전에 혼인하면 <b>혼인신고일</b>)부터 세요. 주택을 소유한 적이 있으면 <b>처분 후 무주택자가 된 날</b>부터 다시 세요.</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <div class="amt-grid">
+          <div class="amount-field">
+            <label for="in-notice">입주자모집공고일 <span>기준일 — 모르면 오늘 날짜로 계산해요</span></label>
+            <input type="date" class="date-input" id="in-notice">
+          </div>
+          <div class="amount-field">
+            <label for="in-birth">생년월일 <span>만 30세가 되는 날을 자동 계산</span></label>
+            <input type="date" class="date-input" id="in-birth">
+          </div>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">혼인 여부 <span>만 30세 전에 혼인했다면 혼인신고일부터 무주택기간을 세요</span></p>
+        <div class="seg seg-2" role="group" aria-label="혼인 여부">
+          <button type="button" class="seg-btn" data-married="no" aria-pressed="false" data-gc="housing_married_no" data-gc-title="혼인여부 → 미혼">
+            <b>미혼</b>
+            <span>30세 미만이면 아직 0점</span>
+          </button>
+          <button type="button" class="seg-btn" data-married="yes" aria-pressed="true" data-gc="housing_married_yes" data-gc-title="혼인여부 → 기혼">
+            <b>기혼 (혼인 중)</b>
+            <span>배우자 1명이 부양가족에 포함</span>
+          </button>
+        </div>
+        <div class="amount-field cond-field" id="blk-marriage">
+          <label for="in-marriage">혼인신고일 <span>혼인관계증명서의 신고일 · 30세 전 혼인이면 이 날부터 무주택기간 기산</span></label>
+          <input type="date" class="date-input" id="in-marriage">
+        </div>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">주택 소유 상태 <span>세대에 주택(분양권 포함)이 있으면 가점제 대상이 아니에요 (추첨제)</span></p>
+        <div class="seg seg-3" role="group" aria-label="주택 소유 상태">
+          <button type="button" class="seg-btn" data-own="none" aria-pressed="true" data-gc="housing_own_none" data-gc-title="주택소유 → 무주택(이력 없음)">
+            <b>무주택</b>
+            <span>소유 이력 없음</span>
+          </button>
+          <button type="button" class="seg-btn" data-own="disposed" aria-pressed="false" data-gc="housing_own_disposed" data-gc-title="주택소유 → 처분 후 무주택">
+            <b>처분 후 무주택</b>
+            <span>주택을 판 뒤 다시 기산</span>
+          </button>
+          <button type="button" class="seg-btn" data-own="owned" aria-pressed="false" data-gc="housing_own_owned" data-gc-title="주택소유 → 현재 주택 보유">
+            <b>현재 보유</b>
+            <span>가점제 제외 · 추첨제</span>
+          </button>
+        </div>
+        <div class="amount-field cond-field" id="blk-dispose" hidden>
+          <label for="in-dispose">주택 처분일 (무주택자가 된 날) <span>2회 이상 소유했다면 가장 최근에 무주택자가 된 날</span></label>
+          <input type="date" class="date-input" id="in-dispose">
+        </div>
+        <p class="field-note">전용면적 <b>60㎡ 이하</b>·공시가격 <b>1.3억 원(비수도권 8천만 원) 이하</b> 소형·저가주택 1호를 보유한 경우는 무주택으로 인정돼요. 배우자가 결혼 전에 매도한 주택은 산정에서 빠져요.</p>
+      </div>
+    </section>
+
+    <section class="card step" aria-labelledby="c2-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h2 id="c2-title">부양가족은 몇 명인가요?</h2>
+          <p class="step-sub">본인을 뺀 <b>같은 세대별 주민등록표에 등재되어 같이 거주하는 세대원</b>이에요. 0명 5점, 1명마다 5점씩 올라 <b>6명 이상 35점</b>이에요.</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">배우자 <span>주민등록이 분리돼 있어도 포함 · 위에서 ‘기혼’을 고르면 자동으로 1명</span></p>
+        <p class="hint-line" id="spouse-line"></p>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">직계존속 (부모·조부모) <span>내가 세대주 + 최근 3년 이상 같은 등본 + 같이 거주 + 주택 미소유 (2026.11.24~)</span></p>
+        <div class="num-row">
+          <button type="button" class="step-btn" id="par-dec" aria-label="직계존속 수 줄이기">−</button>
+          <div class="amt-input-wrap">
+            <input type="text" id="in-parents" inputmode="numeric" autocomplete="off" value="0" maxlength="1" aria-label="부양 직계존속 수">
+            <span class="won" aria-hidden="true">명</span>
+          </div>
+          <button type="button" class="step-btn" id="par-inc" aria-label="직계존속 수 늘리기">+</button>
+          <div class="chip-row" role="group" aria-label="직계존속 수 빠른 선택">
+            <button type="button" class="chip" data-set="parents" data-val="0">0명</button>
+            <button type="button" class="chip" data-set="parents" data-val="1">1명</button>
+            <button type="button" class="chip" data-set="parents" data-val="2">2명</button>
+            <button type="button" class="chip" data-set="parents" data-val="3">3명</button>
+          </div>
+        </div>
+        <p class="field-note">직계존속과 그 배우자 중 한 명이라도 주택을 소유하면 <b>둘 다</b> 부양가족에서 빠져요(60세 이상 예외는 2019.11.1 폐지). 배우자의 직계존속도 같은 기준으로 세요.</p>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">미혼 직계비속 (자녀·손자녀) <span>같은 등본에 등재 · 혼인한 적 있는 자녀는 제외</span></p>
+        <div class="num-row">
+          <button type="button" class="step-btn" id="ch-dec" aria-label="미혼 자녀 수 줄이기">−</button>
+          <div class="amt-input-wrap">
+            <input type="text" id="in-children" inputmode="numeric" autocomplete="off" value="1" maxlength="1" aria-label="미혼 직계비속 수">
+            <span class="won" aria-hidden="true">명</span>
+          </div>
+          <button type="button" class="step-btn" id="ch-inc" aria-label="미혼 자녀 수 늘리기">+</button>
+          <div class="chip-row" role="group" aria-label="미혼 자녀 수 빠른 선택">
+            <button type="button" class="chip" data-set="children" data-val="0">0명</button>
+            <button type="button" class="chip" data-set="children" data-val="1">1명</button>
+            <button type="button" class="chip" data-set="children" data-val="2">2명</button>
+            <button type="button" class="chip" data-set="children" data-val="3">3명</button>
+          </div>
+        </div>
+        <p class="field-note">만 <b>30세 이상</b> 미혼 자녀는 최근 <b>1년 이상</b> 계속 같은 등본에 등재·같이 거주해야 인정돼요(2027.11.25 이후 공고분부터 <b>3년 이상</b>으로 강화). 부모가 모두 사망한 손자녀는 같은 등본에 있으면 포함돼요.</p>
+      </div>
+    </section>
+
+    <section class="card step" aria-labelledby="c3-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">3</span>
+        <div>
+          <h2 id="c3-title">청약통장 가입기간은요?</h2>
+          <p class="step-sub"><b>주택청약종합저축 가입일</b>부터 공고일까지 세요. 미성년자 때 가입한 기간은 <b>최대 5년</b>까지 인정돼요(2023년까지 최대 2년 + 2024년 이후 합산 5년).</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <div class="amt-grid">
+          <div class="amount-field">
+            <label for="in-acct">본인 청약통장 최초 가입일 <span>통장 종류·금액을 바꿔도 최초 가입일 기준</span></label>
+            <input type="date" class="date-input" id="in-acct">
+          </div>
+          <div class="amount-field">
+            <label for="in-spouse-acct">배우자 청약통장 가입일 <span>없거나 미가입이면 비워 두세요 · 50% 최대 3점</span></label>
+            <input type="date" class="date-input" id="in-spouse-acct">
+          </div>
+        </div>
+        <p class="field-note">미성년자 인정: <b>2023.12.31 이전</b> 미성년 납입기간(최대 2년)과 <b>2024.1.1 이후</b> 기간을 합쳐 <b>5년</b>까지만 인정해요(주택공급에 관한 규칙 제10조 제6항, 2024.7.1 시행). 2023년 이전 가입자도 성년 이후 기간은 그대로 다 인정돼요.</p>
+      </div>
+    </section>
+
+    <section class="card result-card" aria-labelledby="c-res-title">
+      <div class="res-head">
+        <h2 id="c-res-title">🏠 내 청약 가점 (84점 만점)</h2>
+      </div>
+      <div id="calc-result"></div>
+    </section>
+
+  </div>
+
+  <!-- =====================================================================
+       탭 2 — 💳 DSR·대출한도
+       ===================================================================== -->
+  <div id="panel-dsr" role="tabpanel" aria-labelledby="tab-dsr" hidden>
+
+    <section class="card step" aria-labelledby="d1-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="d1-title">연소득과 기존 대출은요?</h2>
+          <p class="step-sub"><b>DSR(총부채원리금상환비율)</b>은 모든 가계대출의 <b>연간 원리금 상환액 ÷ 연소득</b>이에요. 은행권 <b>40%</b>, 비은행권 <b>50%</b> 이내여야 해요(총대출액 1억 원 초과 차주).</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <div class="amount-field">
+          <label for="in-d-income">연소득 (세전) <span>근로소득은 원천징수영수증 총급여 · 사업소득은 소득금액증명 · 2027년부터는 소득 급증 시 2~3년 평균 적용</span></label>
+          <div class="amt-input-wrap">
+            <input type="text" id="in-d-income" inputmode="numeric" autocomplete="off" placeholder="예: 50000000" maxlength="13" value="50,000,000" aria-describedby="in-d-income-kr">
+            <span class="won" aria-hidden="true">원</span>
+          </div>
+          <p class="kor-amt" id="in-d-income-kr"></p>
+          <div class="chip-row" role="group" aria-label="연소득 빠른 선택">
+            <button type="button" class="chip" data-set="dIncome" data-val="30000000">3,000만</button>
+            <button type="button" class="chip" data-set="dIncome" data-val="40000000">4,000만</button>
+            <button type="button" class="chip" data-set="dIncome" data-val="50000000">5,000만</button>
+            <button type="button" class="chip" data-set="dIncome" data-val="60000000">6,000만</button>
+            <button type="button" class="chip" data-set="dIncome" data-val="80000000">8,000만</button>
+            <button type="button" class="chip" data-set="dIncome" data-val="100000000">1억</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <div class="amount-field">
+          <label for="in-d-existing">기존 대출 연간 원리금 상환액 <span>신용대출·자동차할부·기존 주담대 등 모든 대출의 연간 원리금(원/년) · 없으면 0</span></label>
+          <div class="amt-input-wrap">
+            <input type="text" id="in-d-existing" inputmode="numeric" autocomplete="off" placeholder="0" maxlength="13" value="0" aria-describedby="in-d-existing-kr">
+            <span class="won" aria-hidden="true">원</span>
+          </div>
+          <p class="kor-amt" id="in-d-existing-kr"></p>
+        </div>
+        <p class="field-note">은행 앱의 ‘DSR 산정 원리금’이 가장 정확해요. 만기일시상환 신용대출은 <b>원금 ÷ 10년 + 이자</b>처럼 표준화된 방식으로 환산돼요. 전세대출은 이자만, 예·적금 담보대출 등은 제외돼요.</p>
+      </div>
+    </section>
+
+    <section class="card step" aria-labelledby="d2-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h2 id="d2-title">희망 주담대 조건은요?</h2>
+          <p class="step-sub">한도 계산에는 <b>약정금리 + 스트레스 가산금리</b>로 만든 <b>심사금리</b>를 써요. 실제 내는 이자는 약정금리 그대로예요.</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <div class="amt-grid">
+          <div class="amount-field">
+            <label for="in-d-rate">희망 주담대 금리 (연, 약정금리) <span>예: 4.0 → 연 4.00%</span></label>
+            <div class="unit-input">
+              <input type="number" id="in-d-rate" inputmode="decimal" step="0.01" min="0" max="30" value="4.0" aria-label="희망 주담대 금리 연이율">
+              <span class="unit">%</span>
+            </div>
+            <div class="chip-row" role="group" aria-label="금리 빠른 선택">
+              <button type="button" class="chip" data-rate="3.5">3.5%</button>
+              <button type="button" class="chip" data-rate="4.0">4.0%</button>
+              <button type="button" class="chip" data-rate="4.5">4.5%</button>
+              <button type="button" class="chip" data-rate="5.0">5.0%</button>
+              <button type="button" class="chip" data-rate="6.0">6.0%</button>
+            </div>
+          </div>
+          <div class="amount-field">
+            <label>희망 만기 <span>기간이 길수록 월 상환액은 줄고 총이자는 늘어요</span></label>
+            <div class="chip-row" role="group" aria-label="희망 만기 선택">
+              <button type="button" class="chip" data-term="10">10년</button>
+              <button type="button" class="chip" data-term="15">15년</button>
+              <button type="button" class="chip" data-term="20">20년</button>
+              <button type="button" class="chip" data-term="30">30년</button>
+              <button type="button" class="chip" data-term="40">40년</button>
+              <button type="button" class="chip" data-term="50">50년</button>
+            </div>
+            <p class="hint-line" id="term-line"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">상환방식 <span>DSR에 반영되는 연간 원리금이 방식마다 달라요</span></p>
+        <div class="seg seg-3" role="group" aria-label="상환방식">
+          <button type="button" class="seg-btn" data-method="equalP" aria-pressed="true" data-gc="housing_method_equalp" data-gc-title="상환방식 → 원리금균등">
+            <b>원리금균등</b>
+            <span>매달 같은 금액 · 가장 일반적</span>
+          </button>
+          <button type="button" class="seg-btn" data-method="equalR" aria-pressed="false" data-gc="housing_method_equalr" data-gc-title="상환방식 → 원금균등">
+            <b>원금균등</b>
+            <span>원금 균등 · 첫 달이 가장 큼</span>
+          </button>
+          <button type="button" class="seg-btn" data-method="increasing" aria-pressed="false" data-gc="housing_method_inc" data-gc-title="상환방식 → 체증식">
+            <b>체증식</b>
+            <span>처음 적게 · 매달 늘어남</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">금리유형 <span>고정기간이 길수록 스트레스 가산이 줄어요 (만기 30년 기준 비율)</span></p>
+        <select id="in-d-ratetype" class="sel" aria-label="금리유형">
+          <option value="var" selected>변동형 (금리변동주기 5년 미만) — 적용비율 100%</option>
+          <option value="mix5">혼합형 · 5년 고정 (5~9년) — 수도권 80% / 지방 60%</option>
+          <option value="mix10">혼합형 · 10년 고정 (9~15년) — 수도권 60% / 지방 40%</option>
+          <option value="mix15">혼합형 · 15년 고정 (15~21년) — 수도권 40% / 지방 20%</option>
+          <option value="cycle5">주기형 · 5년 주기 — 수도권 40% / 지방 30%</option>
+          <option value="cycle10">주기형 · 10년 주기 — 수도권 30% / 지방 20%</option>
+          <option value="fixed">순수 고정형 (만기까지 고정) — 적용비율 0%</option>
+        </select>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">담보 주택 지역 <span>2026.7~12월 은행연합회 공시 · 2027년 상반기 지방 2단계 유지</span></p>
+        <div class="seg seg-2" role="group" aria-label="담보 주택 지역">
+          <button type="button" class="seg-btn" data-region="metro" aria-pressed="true" data-gc="housing_region_metro" data-gc-title="지역 → 수도권·규제지역">
+            <b>수도권 · 규제지역</b>
+            <span>서울·경기·인천 전체 + 규제지역 · 스트레스 3.0%</span>
+          </button>
+          <button type="button" class="seg-btn" data-region="local" aria-pressed="false" data-gc="housing_region_local" data-gc-title="지역 → 지방(비수도권)">
+            <b>지방 (비수도권 비규제)</b>
+            <span>서울·경기·인천 외 · 스트레스 0.75%p</span>
+          </button>
+        </div>
+        <p class="hint-line" id="dsr-stress-hint"></p>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">금융권 <span>차주단위 DSR 규제비율</span></p>
+        <div class="seg seg-2" role="group" aria-label="금융권">
+          <button type="button" class="seg-btn" data-lender="bank" aria-pressed="true" data-gc="housing_lender_bank" data-gc-title="금융권 → 은행 40%">
+            <b>은행권</b>
+            <span>DSR 40% 이내</span>
+          </button>
+          <button type="button" class="seg-btn" data-lender="nonbank" aria-pressed="false" data-gc="housing_lender_nonbank" data-gc-title="금융권 → 비은행 50%">
+            <b>비은행권</b>
+            <span>저축은행·카드·보험·상호금융 등 · 50% 이내</span>
+          </button>
+        </div>
+      </div>
+
+      <details class="more-box" id="ltv-box">
+        <summary>🏘️ 주택가격·LTV·가격별 한도까지 함께 반영하기 (선택)</summary>
+        <div class="more-body">
+          <div class="amt-grid">
+            <div class="amount-field">
+              <label for="in-d-houseprice">주택가격 (시가) <span>KB 시세·한국부동산원 가격 등 · 모르면 비워 두세요(DSR 한도만 계산)</span></label>
+              <div class="amt-input-wrap">
+                <input type="text" id="in-d-houseprice" inputmode="numeric" autocomplete="off" placeholder="예: 600000000" maxlength="13" value="">
+                <span class="won" aria-hidden="true">원</span>
+              </div>
+              <p class="kor-amt" id="in-d-houseprice-kr"></p>
+            </div>
+            <div class="amount-field">
+              <p class="fb-title">규제지역 여부</p>
+              <div class="switch-row">
+                <input type="checkbox" id="chk-d-reg">
+                <label for="chk-d-reg">규제지역 (투기과열지구·조정대상지역)
+                  <span>LTV 40% (비규제 70%) · 서울 전역·경기 일부·동탄구·기흥구·구리시 등</span></label>
+              </div>
+            </div>
+          </div>
+          <p class="field-note">수도권·규제지역 주택구입 목적 주담대는 주택가격(시가)에 따라 <b>15억 원 이하 6억 원, 15억 초과~25억 이하 4억 원, 25억 초과 2억 원</b> 한도가 적용돼요(2025.10.16~). DSR 한도·LTV 한도·가격별 한도 중 <b>가장 작은 금액</b>을 최종 예상 한도로 보여줘요.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="card result-card" aria-labelledby="d-res-title">
+      <div class="res-head">
+        <h2 id="d-res-title">💳 예상 최대 대출 한도 (DSR 기준)</h2>
+      </div>
+      <div id="dsr-result"></div>
+    </section>
+
+  </div>
+
+  <!-- =====================================================================
+       탭 3 — 🎯 특별공급 자격 간단 체크
+       ===================================================================== -->
+  <div id="panel-special" role="tabpanel" aria-labelledby="tab-special" hidden>
+
+    <section class="card step" aria-labelledby="s1-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="s1-title">어떤 특별공급을 볼까요?</h2>
+          <p class="step-sub">특별공급은 추첨·우선공급으로 뽑아 경쟁이 덜해요. 유형마다 자격·소득 기준이 달라요.</p>
+        </div>
+      </div>
+      <div class="field-block">
+        <div class="seg seg-3" role="group" aria-label="특별공급 유형">
+          <button type="button" class="seg-btn" data-sptype="first" aria-pressed="true" data-gc="housing_sp_first" data-gc-title="특공 유형 → 생애최초">
+            <b>생애최초</b>
+            <span>세대 전원 평생 첫 집 · 5년 소득세</span>
+          </button>
+          <button type="button" class="seg-btn" data-sptype="newlywed" aria-pressed="false" data-gc="housing_sp_newlywed" data-gc-title="특공 유형 → 신혼부부">
+            <b>신혼부부</b>
+            <span>혼인 7년 이내 · 소득 140%</span>
+          </button>
+          <button type="button" class="seg-btn" data-sptype="newborn" aria-pressed="false" data-gc="housing_sp_newborn" data-gc-title="특공 유형 → 신생아">
+            <b>신생아</b>
+            <span>2세 미만 자녀 · 소득 130~160%</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card step" aria-labelledby="s2-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h2 id="s2-title">공통 자격을 체크해요</h2>
+          <p class="step-sub">맞으면 눌러 주세요(진한 색이 ‘예’). 하나씩 누르면 결과가 바로 바뀌어요.</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <div class="chip-row" role="group" aria-label="공통 자격 체크">
+          <button type="button" class="chip" data-spflag="spNoHouse" aria-pressed="true">무주택세대구성원</button>
+          <button type="button" class="chip" data-spflag="spEverOwned" aria-pressed="false">과거 주택 소유 이력 있음</button>
+          <button type="button" class="chip" data-spflag="spAcctOk" aria-pressed="true">청약통장 1순위 요건 충족</button>
+          <button type="button" class="chip cond-field" data-spflag="spTax5" aria-pressed="true" id="chip-tax5">5년 이상 소득세 납부</button>
+          <button type="button" class="chip cond-field" data-spflag="spBorn2024" aria-pressed="false" id="chip-born2024">2024.6.19 이후 출생 자녀 있음</button>
+          <button type="button" class="chip" data-spflag="spProp3_3" aria-pressed="false">부동산가액 3억 3,100만 원 이하</button>
+        </div>
+        <p class="field-note"><b>청약통장 1순위</b>는 민영주택은 가입 후 1년(수도권)·예치금, 국민주택은 가입 후 1년(수도권)·12회 납입이 기본이에요. 특별공급은 별도로 <b>가입 6개월 경과</b>(국민 6회 납입 / 민영 예치금)가 기준이에요. <b>부동산가액 3억 3,100만 원 이하</b>는 소득 기준을 넘어도 추첨으로 신청할 수 있는 자산 기준이에요.</p>
+      </div>
+    </section>
+
+    <section class="card step" aria-labelledby="s3-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">3</span>
+        <div>
+          <h2 id="s3-title">혼인·자녀는요?</h2>
+          <p class="step-sub">신혼부부는 <b>혼인기간 7년 이내</b>, 신생아는 <b>2세 미만 자녀</b>, 생애최초는 <b>혼인 중이거나 자녀가 있음</b>이 기준이에요.</p>
+        </div>
+      </div>
+
+      <div class="field-block cond-field" id="blk-sp-marriage">
+        <p class="fb-title">혼인 여부 <span>혼인신고일 기준 · 재혼 포함</span></p>
+        <div class="seg seg-2" role="group" aria-label="혼인 여부 (특공)">
+          <button type="button" class="seg-btn" data-spmarried="yes" aria-pressed="true">
+            <b>기혼 (혼인 중)</b>
+            <span>혼인신고일을 넣어 주세요</span>
+          </button>
+          <button type="button" class="seg-btn" data-spmarried="no" aria-pressed="false">
+            <b>미혼</b>
+            <span>1인 가구는 생애최초만 가능</span>
+          </button>
+        </div>
+        <div class="amount-field" id="blk-sp-marriage-date">
+          <label for="in-sp-marriage">혼인신고일 <span>혼인기간 7년은 입주자모집공고일 기준</span></label>
+          <input type="date" class="date-input" id="in-sp-marriage">
+        </div>
+        <p class="field-note">기준일(입주자모집공고일)은 <b>1번 ‘청약 가점’ 탭의 공고일</b>을 함께 써요. 바꾸면 혼인기간·2세 미만 여부도 같이 바뀌어요.</p>
+      </div>
+
+      <div class="field-block">
+        <div class="chip-row" role="group" aria-label="자녀·가구 체크">
+          <button type="button" class="chip" data-spflag="spChild" aria-pressed="true">미혼 자녀 있음 (태아·입양 포함)</button>
+          <button type="button" class="chip" data-spflag="spUnder2" aria-pressed="true">2세 미만 자녀 있음</button>
+          <button type="button" class="chip" data-spflag="spSingle" aria-pressed="false">1인 가구 (혼인·자녀 없음)</button>
+        </div>
+        <p class="field-note">‘<b>2세 미만</b>’은 입주자모집공고일 현재 2세가 되는 날을 포함해 그 미만인 자녀(태아·입양 포함)예요. 신혼부부 1순위는 <b>혼인기간 중 출산</b>(임신·입양 포함)으로 미성년 자녀가 있는 경우예요.</p>
+      </div>
+    </section>
+
+    <section class="card step" aria-labelledby="s4-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">4</span>
+        <div>
+          <h2 id="s4-title">소득과 가구원 수는요?</h2>
+          <p class="step-sub">소득 기준은 <b>전년도 도시근로자 가구원수별 가구당 월평균소득</b>의 %예요. 세대원 전원의 <b>세전 월평균소득</b>을 더해서 비교해요. (2026년 적용: 2025년도 통계)</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <div class="amt-grid">
+          <div class="amount-field">
+            <label for="in-sp-income">세대 월평균소득 (세전) <span>근로자 총급여 ÷ 재직월수 + 사업소득금액 ÷ 사업기간 등 · 성년 가구원 합산</span></label>
+            <div class="amt-input-wrap">
+              <input type="text" id="in-sp-income" inputmode="numeric" autocomplete="off" placeholder="예: 6000000" maxlength="13" value="6,000,000">
+              <span class="won" aria-hidden="true">원</span>
+            </div>
+            <p class="kor-amt" id="in-sp-income-kr"></p>
+          </div>
+          <div class="amount-field">
+            <label for="in-sp-hh">가구원 수 <span>태아 포함 · 3인 이하는 같은 금액 · 직계존속은 최근 1년 이상 같은 등본일 때 포함</span></label>
+            <div class="num-row">
+              <button type="button" class="step-btn" id="sp-hh-dec" aria-label="가구원 수 줄이기">−</button>
+              <div class="amt-input-wrap">
+                <input type="text" id="in-sp-hh" inputmode="numeric" autocomplete="off" value="3" maxlength="2" aria-label="가구원 수">
+                <span class="won" aria-hidden="true">명</span>
+              </div>
+              <button type="button" class="step-btn" id="sp-hh-inc" aria-label="가구원 수 늘리기">+</button>
+              <div class="chip-row" role="group" aria-label="가구원 수 빠른 선택">
+                <button type="button" class="chip" data-set="spHousehold" data-val="2">2명</button>
+                <button type="button" class="chip" data-set="spHousehold" data-val="3">3명</button>
+                <button type="button" class="chip" data-set="spHousehold" data-val="4">4명</button>
+                <button type="button" class="chip" data-set="spHousehold" data-val="5">5명</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">맞벌이 여부 <span>부부 모두 근로·사업소득이 있을 때 (신혼부부 소득 기준 140% → 160%)</span></p>
+        <div class="seg seg-2" role="group" aria-label="맞벌이 여부">
+          <button type="button" class="seg-btn" data-spflag="spDual" aria-pressed="false" data-spflag-mode="single">
+            <b>외벌이</b>
+            <span>부부 중 1인만 소득</span>
+          </button>
+          <button type="button" class="seg-btn" data-spflag="spDual" aria-pressed="true" data-spflag-mode="single">
+            <b>맞벌이</b>
+            <span>부부 모두 소득 있음</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">지원 단지 유형 <span>국민주택(공공분양)과 민영주택의 소득 기준이 달라요</span></p>
+        <div class="seg seg-2" role="group" aria-label="단지 유형">
+          <button type="button" class="seg-btn" data-sphousetype="public" aria-pressed="false" data-gc="housing_sp_public" data-gc-title="단지유형 → 국민주택(공공분양)">
+            <b>국민주택 (공공분양)</b>
+            <span>LH·SH 등 · 생애최초 130% · 신생아 130%</span>
+          </button>
+          <button type="button" class="seg-btn" data-sphousetype="private" aria-pressed="true" data-gc="housing_sp_private" data-gc-title="단지유형 → 민영주택">
+            <b>민영주택</b>
+            <span>85㎡ 이하 · 생애최초·신생아 160%</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card result-card" aria-labelledby="sp-res-title">
+      <div class="res-head">
+        <h2 id="sp-res-title">🎯 특별공급 자격 체크 결과</h2>
+      </div>
+      <div id="sp-result"></div>
+    </section>
+
+  </div>
+
+  <!-- =====================================================================
+       탭 4 — 📖 기준·용어
+       ===================================================================== -->
+  <div id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+
+    <section class="card step" aria-labelledby="g1-title">
+      <h2 class="sec-h2" id="g1-title">🏠 청약 가점 점수표 (84점 만점)</h2>
+      <p class="step-sub">「주택공급에 관한 규칙」 별표 1 가점제 적용기준(2026.11.24 개정 시행). 공고일이 늦으면 기간 점수가 오를 수 있어요.</p>
+
+      <div class="law-table-wrap">
+        <table class="law-table">
+          <caption class="sr-only">무주택기간 점수표</caption>
+          <thead><tr><th>① 무주택기간</th><th>점수</th><th>기간</th><th>점수</th></tr></thead>
+          <tbody>
+            <tr class="is-on"><td>30세 미만 미혼 무주택</td><td>0</td><td>7년 이상 ~ 8년 미만</td><td>16</td></tr>
+            <tr><td>1년 미만 (무주택자)</td><td>2</td><td>8년 이상 ~ 9년 미만</td><td>18</td></tr>
+            <tr><td>1년 이상 ~ 2년 미만</td><td>4</td><td>9년 이상 ~ 10년 미만</td><td>20</td></tr>
+            <tr><td>2년 이상 ~ 3년 미만</td><td>6</td><td>10년 이상 ~ 11년 미만</td><td>22</td></tr>
+            <tr><td>3년 이상 ~ 4년 미만</td><td>8</td><td>11년 이상 ~ 12년 미만</td><td>24</td></tr>
+            <tr><td>4년 이상 ~ 5년 미만</td><td>10</td><td>12년 이상 ~ 13년 미만</td><td>26</td></tr>
+            <tr><td>5년 이상 ~ 6년 미만</td><td>12</td><td>13년 이상 ~ 14년 미만</td><td>28</td></tr>
+            <tr><td>6년 이상 ~ 7년 미만</td><td>14</td><td>14년 이상 ~ 15년 미만</td><td>30</td></tr>
+            <tr><td>—</td><td>—</td><td><b>15년 이상</b></td><td><b>32</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mini-note">기산일: 만 30세가 되는 날. 단, 30세 전에 혼인하면 <b>혼인신고일</b>, 주택을 소유한 적이 있으면 <b>처분 후 무주택자가 된 날</b>(2회 이상이면 가장 최근). 유주택 세대·만 30세 미만 미혼은 0점.</p>
+
+      <div class="law-table-wrap">
+        <table class="law-table">
+          <caption class="sr-only">부양가족 수 점수표</caption>
+          <thead><tr><th>② 부양가족 수 (본인 제외)</th><th>0명</th><th>1명</th><th>2명</th><th>3명</th><th>4명</th><th>5명</th><th>6명 이상</th></tr></thead>
+          <tbody>
+            <tr><td>점수</td><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td><b>35</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mini-note">입주자모집공고일 현재 신청자·배우자와 <b>같은 세대별 주민등록표에 등재되어 같이 거주</b>하는 세대원(본인 제외). 배우자는 분리세대도 포함. 직계존속은 신청자가 세대주 + 최근 3년 이상 계속 등재 + 같이 거주(2026.11.24~) + 주택 미소유. 직계비속은 미혼만(혼인한 적 있는 자녀 제외), 30세 이상은 최근 1년 이상 등재·거주(2027.11.25 이후 공고분부터 3년 이상).</p>
+
+      <div class="law-table-wrap">
+        <table class="law-table">
+          <caption class="sr-only">청약통장 가입기간 점수표</caption>
+          <thead><tr><th>③ 청약통장 가입기간</th><th>점수</th><th>기간</th><th>점수</th></tr></thead>
+          <tbody>
+            <tr><td>6개월 미만</td><td>1</td><td>7년 이상 ~ 8년 미만</td><td>9</td></tr>
+            <tr><td>6개월 이상 ~ 1년 미만</td><td>2</td><td>8년 이상 ~ 9년 미만</td><td>10</td></tr>
+            <tr><td>1년 이상 ~ 2년 미만</td><td>3</td><td>9년 이상 ~ 10년 미만</td><td>11</td></tr>
+            <tr><td>2년 이상 ~ 3년 미만</td><td>4</td><td>10년 이상 ~ 11년 미만</td><td>12</td></tr>
+            <tr><td>3년 이상 ~ 4년 미만</td><td>5</td><td>11년 이상 ~ 12년 미만</td><td>13</td></tr>
+            <tr><td>4년 이상 ~ 5년 미만</td><td>6</td><td>12년 이상 ~ 13년 미만</td><td>14</td></tr>
+            <tr><td>5년 이상 ~ 6년 미만</td><td>7</td><td>13년 이상 ~ 14년 미만</td><td>15</td></tr>
+            <tr><td>6년 이상 ~ 7년 미만</td><td>8</td><td>14년 이상 ~ 15년 미만</td><td>16</td></tr>
+            <tr><td>—</td><td>—</td><td><b>15년 이상</b></td><td><b>17</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mini-note"><b>배우자 통장</b>: 배우자 가입기간의 50%에 해당하는 기간으로 점수를 매겨 최대 3점(50% 적용 기간 6개월 미만 1점 · 6개월~1년 2점 · 1년 이상 3점) 합산, 본인과 합쳐 17점까지. <b>미성년 가입기간</b>: 2023.12.31 이전 최대 2년 + 2024.1.1 이후 합산 최대 5년(2024.7.1 시행). 가점 동점 시 통장 가입기간이 긴 사람 우선(2024.3.25~). 부양가족 ‘같이 거주’ 요건·30세 이상 자녀 3년 요건은 2026.11.24 개정(3년 요건은 2027.11.25 시행).</p>
+    </section>
+
+    <section class="card step" aria-labelledby="g2-title">
+      <h2 class="sec-h2" id="g2-title">🎯 특별공급 요약 (2026.6.15 개정 반영)</h2>
+      <div class="law-table-wrap">
+        <table class="law-table">
+          <thead><tr><th>유형</th><th>대상·자격</th><th>청약통장</th><th>소득 상한</th><th>물량·방식</th></tr></thead>
+          <tbody>
+            <tr><td>생애최초</td><td>세대원 전원 과거 주택 소유 이력 없는 무주택세대구성원 · 혼인 중이거나 자녀 있음(1인 가구는 추첨만·60㎡ 이하) · 근로자·자영업자로 5년 이상 소득세 납부</td><td>1순위 (국민주택은 저축총액 600만 원 이상)</td><td>국민 130% · 민영 160% 이하</td><td>국민 20% · 민영 17%(공공택지 밖 7%) · 추첨</td></tr>
+            <tr><td>신혼부부</td><td>혼인신고일 기준 혼인기간 7년 이내 무주택세대구성원 · 1순위는 혼인 중 출산(임신·입양) 미성년 자녀 있음</td><td>가입 6개월 경과 (국민 6회 납입 · 민영 예치금)</td><td>140% (맞벌이 160%) 이하 · 1인 소득 140% 이하</td><td>국민 20% · 민영 15% · 우선 100%(맞벌이 120%) → 일반 140%(160%) → 추첨</td></tr>
+            <tr class="is-on"><td>신생아</td><td>공고일 현재 2세 미만(2세 되는 날 포함) 자녀(태아·입양 포함)가 있는 1순위 무주택세대구성원 · 1회 한정</td><td>1순위 (국민 6회 · 민영 예치금)</td><td>국민 130% · 민영 160% 이하</td><td>국민 15% · 민영 10%(2026.6.15 신설) · 추첨 · 50%는 100%/130% 우선</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mini-note">소득·자산 기준을 넘어도 <b>부동산가액 3억 3,100만 원 이하</b>면 추첨으로 신청할 수 있어요. <b>2024.6.19 이후 출생 자녀</b>가 있으면 특별공급 1회를 더 신청할 수 있어요(제55조의3 ③, 2025.3.31~). 배우자의 혼인 전 당첨·주택소유 이력은 일부 배제돼요.</p>
+    </section>
+
+    <section class="card step" aria-labelledby="g3-title">
+      <h2 class="sec-h2" id="g3-title">💰 도시근로자 가구원수별 월평균소득 (2026년 적용 · 2025년도 통계)</h2>
+      <div class="law-table-wrap">
+        <table class="law-table">
+          <thead><tr><th>비율</th><th>3인 이하</th><th>4인</th><th>5인</th><th>6인</th><th>7인</th><th>8인</th></tr></thead>
+          <tbody>
+            <tr><td>100%</td><td>7,533,763</td><td>8,802,202</td><td>9,326,985</td><td>9,906,263</td><td>10,485,541</td><td>11,064,819</td></tr>
+            <tr><td>120%</td><td>9,040,516</td><td>10,562,642</td><td>11,192,382</td><td>11,887,516</td><td>12,582,649</td><td>13,277,783</td></tr>
+            <tr><td>130%</td><td>9,793,892</td><td>11,442,863</td><td>12,125,081</td><td>12,878,142</td><td>13,631,203</td><td>14,384,265</td></tr>
+            <tr><td>140%</td><td>10,547,268</td><td>12,323,083</td><td>13,057,779</td><td>13,868,768</td><td>14,679,757</td><td>15,490,747</td></tr>
+            <tr><td>160%</td><td>12,054,021</td><td>14,083,523</td><td>14,923,176</td><td>15,850,021</td><td>16,776,866</td><td>17,703,710</td></tr>
+            <tr><td>200%</td><td>15,067,526</td><td>17,604,404</td><td>18,653,970</td><td>19,812,526</td><td>20,971,082</td><td>22,129,638</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mini-note">9인 이상 = 8인 금액 + 1인당 579,278원(100% 기준) × (N−8). 1·2인 가구는 분양 특별공급에서 <b>3인 이하</b> 금액을 써요. 매년 4월경 전년도 통계로 표가 바뀌니 신청 단지 공고문의 표를 최종 확인하세요.</p>
+    </section>
+
+    <section class="card step" aria-labelledby="g4-title">
+      <h2 class="sec-h2" id="g4-title">💳 DSR·스트레스 DSR 3단계 (2026.7~12월 공시 기준)</h2>
+      <div class="law-table-wrap">
+        <table class="law-table">
+          <thead><tr><th>구분</th><th>스트레스 금리</th><th>적용 단계</th><th>변동형 실효 가산</th><th>적용 기간</th></tr></thead>
+          <tbody>
+            <tr class="is-on"><td>수도권·규제지역 주택담보대출</td><td>3.0%</td><td>3단계 100%</td><td>+3.00%p</td><td>2025.10.16~</td></tr>
+            <tr><td>지방(비수도권 비규제) 주택담보대출</td><td>1.5%</td><td>2단계 50%</td><td>+0.75%p</td><td>2026.12.31까지 · 2027 상반기 유지</td></tr>
+            <tr><td>신용대출·기타 가계대출</td><td>1.5%</td><td>3단계 100%</td><td>+1.50%p</td><td>신용대출은 잔액 1억 원 초과 시</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="law-table-wrap">
+        <table class="law-table">
+          <thead><tr><th>금리유형 (만기 30년 기준)</th><th>수도권·규제지역 적용비율</th><th>지방 적용비율</th><th>수도권 실효 가산</th><th>지방 실효 가산</th></tr></thead>
+          <tbody>
+            <tr><td>변동형 (금리변동주기 5년 미만)</td><td>100%</td><td>100%</td><td>+3.00%p</td><td>+0.75%p</td></tr>
+            <tr><td>혼합형 5~9년 고정</td><td>80%</td><td>60%</td><td>+2.40%p</td><td>+0.45%p</td></tr>
+            <tr><td>혼합형 9~15년 고정</td><td>60%</td><td>40%</td><td>+1.80%p</td><td>+0.30%p</td></tr>
+            <tr><td>혼합형 15~21년 고정</td><td>40%</td><td>20%</td><td>+1.20%p</td><td>+0.15%p</td></tr>
+            <tr><td>주기형 5~9년 주기</td><td>40%</td><td>30%</td><td>+1.20%p</td><td>+0.225%p</td></tr>
+            <tr><td>주기형 9~15년 주기</td><td>30%</td><td>20%</td><td>+0.90%p</td><td>+0.15%p</td></tr>
+            <tr><td>순수 고정형 (만기까지 고정)</td><td>0%</td><td>0%</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mini-note">스테레스 금리 산출: 과거 5년 최고 가계대출 금리(5.64%, 2022.12) − 현재(4.46%, 2026.5) = 1.18%로 하한 미달 → <b>하한 1.50%</b> 적용. 수도권·규제지역 주담대는 <b>하한 3.0%</b>. 스트레스 금리는 6월·12월 공시로 반기마다 바뀌어요. 혼합형·주기형 비율은 30년 만기 기준이며, 고정기간이 만기보다 길면 가산하지 않아요.</p>
+
+      <div class="law-table-wrap">
+        <table class="law-table">
+          <thead><tr><th>LTV(담보인정비율)</th><th>비율</th><th>수도권·규제지역 주택가격별 주담대 한도</th><th>한도</th></tr></thead>
+          <tbody>
+            <tr><td>규제지역</td><td>40%</td><td>시가 15억 원 이하</td><td>6억 원</td></tr>
+            <tr><td>비규제지역</td><td>70%</td><td>시가 15억 초과 ~ 25억 이하</td><td>4억 원</td></tr>
+            <tr><td>DSR 규제비율</td><td>은행 40% · 비은행 50%</td><td>시가 25억 원 초과</td><td>2억 원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mini-note">DSR은 총대출액 1억 원을 초과하는 차주에 적용돼요. <b>2027.1.1</b>부터 DSR 소득 산정이 최근 1년 소득 원칙, 소득상승률 20% 초과 시 2년 평균, 30% 초과 시 3년 평균으로 바뀌어요(2026.8.13 금융 종합대책). 전세대출은 원칙적으로 이자만 반영되고, 중도금·이주비대출은 DSR 적용 대상이 아니에요.</p>
+    </section>
+
+    <section class="card step" aria-labelledby="g5-title">
+      <h2 class="sec-h2" id="g5-title">📚 괄호로 푼 말뜻 풀이</h2>
+      <dl class="glossary-grid">
+        <div class="gl"><dt>청약 가점 (84점 만점)</dt><dd>민영주택 일반공급 1순위 가점제에서 쓰는 점수예요. <b>무주택기간 32점 + 부양가족 수 35점 + 청약통장 가입기간 17점</b>의 합이에요.</dd></div>
+        <div class="gl"><dt>무주택기간 (최대 32점)</dt><dd>청약자(와 배우자)가 집을 소유하지 않은 기간. <b>만 30세가 되는 날</b>(30세 전 혼인이면 <b>혼인신고일</b>)부터 세고, 집을 판 적이 있으면 처분 후 무주택자가 된 날부터 다시 세요. 30세 미만 미혼은 아직 시작 전이라 0점.</dd></div>
+        <div class="gl"><dt>부양가족 (최대 35점)</dt><dd>본인을 뺀 같은 세대별 주민등록표 세대원. 0명 5점, 1명마다 5점, 6명 이상 35점. 배우자는 분리세대도 포함, 직계존속은 세대주·3년 이상 등본·같이 거주·주택 미소유, 자녀는 미혼만.</dd></div>
+        <div class="gl"><dt>청약통장 가입기간 (최대 17점)</dt><dd>주택청약종합저축 최초 가입일부터 공고일까지. 통장 종류·금액·명의를 바꿔도 최초 가입일 기준. 배우자 통장은 50% 최대 3점을 더해 17점까지.</dd></div>
+        <div class="gl"><dt>미성년 인정기간 5년</dt><dd>미성년자 때 가입한 기간은 <b>2023년까지 최대 2년 + 2024년 이후 합산 최대 5년</b>까지 인정해요(2024.7.1 시행). 만 14세에 가입해 성년까지 5년을 채우면 29세에 통장 15년 만점을 받아요.</dd></div>
+        <div class="gl"><dt>특별공급 (생애최초·신혼부부·신생아)</dt><dd>일반공급과 별도로 추첨·우선공급으로 공급하는 물량. 생애최초는 평생 첫 집(5년 소득세), 신혼부부는 혼인 7년 이내, 신생아는 2세 미만 자녀(태아·입양 포함)가 대상이에요.</dd></div>
+        <div class="gl"><dt>도시근로자 월평균소득</dt><dd>특별공급 소득 기준이 되는 통계청·LH 공표 ‘전년도 도시근로자 가구원수별 가구당 월평균소득’. 3인 이하는 같은 금액(100% 7,533,763원), 4인 이상은 가구원 수별 금액을 써요.</dd></div>
+        <div class="gl"><dt>DSR (총부채원리금상환비율)</dt><dd>모든 가계대출의 연간 원리금 상환액 ÷ 연소득. 은행권 40%, 비은행권 50% 이내로 제한해요. 총대출액 1억 원 초과 차주에 적용.</dd></div>
+        <div class="gl"><dt>스트레스 DSR (3단계)</dt><dd>대출 한도를 계산할 때만 <b>일정 가산금리(스트레스 금리)</b>를 더한 심사금리로 원리금을 계산하는 제도. 2025.7.1부터 3단계(적용비율 100%)가 시행됐고, 수도권·규제지역 주담대 스트레스 금리는 3.0%예요.</dd></div>
+        <div class="gl"><dt>스트레스 금리</dt><dd>과거 5년 최고 가계대출 금리와 현재 금리의 차이. 하한 1.5%(수도권·규제지역 주담대 3.0%). <b>실제 대출금리에는 더하지 않고</b> 한도 계산에만 써요.</dd></div>
+        <div class="gl"><dt>적용비율 (금리유형별)</dt><dd>변동형 100%, 혼합형 5년 고정 80%(지방 60%), 10년 고정 60%(지방 40%), 주기형 30~40%, 순수 고정형 0%. 고정기간이 길수록 스트레스 가산이 줄어요.</dd></div>
+        <div class="gl"><dt>LTV (담보인정비율)</dt><dd>주택을 담보로 빌릴 수 있는 금액의 비율. 규제지역 40%, 비규제지역 70%. 수도권·규제지역은 주택가격별로 6억·4억·2억 원 한도도 적용돼요.</dd></div>
+        <div class="gl"><dt>원리금균등상환</dt><dd>대출 기간 내내 매달 원금과 이자의 합계가 같은 방식. 가장 일반적이고 DSR에는 ‘월 상환액 × 12개월’이 반영돼요.</dd></div>
+        <div class="gl"><dt>원금균등상환 (체감식)</dt><dd>매달 같은 원금을 갚고 이자는 남은 원금에 따라 줄어드는 방식. 첫 달 상환액이 가장 크고, DSR에는 <b>첫 1년 동안 실제 갚는 원리금</b>이 반영돼요.</dd></div>
+        <div class="gl"><dt>체증식 상환</dt><dd>처음에는 이자 위주로 적게 갚고 상환액이 매달 늘어나는 방식. 보금자리론·디딤돌대출에서 만 40세 미만 등에게 허용돼요. DSR은 은행마다 반영 방식이 달라 이 계산기는 대출기간 <b>평균 연간 원리금</b>으로 계산해요.</dd></div>
+        <div class="gl"><dt>규제지역 · 비수도권(지방)</dt><dd>규제지역은 투기과열지구·조정대상지역(서울 전역, 경기 일부, 동탄구·기흥구·구리시 등). 스트레스 DSR의 ‘지방’은 서울·경기·인천을 뺀 비규제 지역이에요.</dd></div>
+        <div class="gl"><dt>은행권 · 비은행권 (제2금융권)</dt><dd>은행권은 시중은행·지방은행 등(DSR 40%), 비은행권은 저축은행·카드·보험·상호금융 등(DSR 50%)이에요.</dd></div>
+        <div class="gl"><dt>부동산가액 3억 3,100만 원</dt><dd>특별공급에서 소득 기준을 넘어도 추첨으로 신청할 수 있는 자산 기준 금액(공공·민영 공통).</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <!-- FAQ -->
+  <section class="faq-section" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+
+    <details class="faq">
+      <summary>청약 가점 84점은 어떻게 계산하나요?</summary>
+      <p>민영주택 일반공급 가점제 점수는 <b>무주택기간 최대 32점 + 부양가족 수 최대 35점(본인 제외, 0명 5점·1명마다 5점·6명 이상 35점) + 청약통장 가입기간 최대 17점</b>(본인 가입기간 + 배우자 통장 가입기간의 50% 최대 3점)의 합이에요. 이 계산기는 세 항목을 입력값으로 자동 계산합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>무주택기간은 언제부터 세나요?</summary>
+      <p>청약신청자(및 배우자)가 <b>만 30세가 되는 날</b>부터 주택을 소유하지 않은 기간을 세요. 만 30세 전에 혼인했다면 <b>혼인관계증명서의 혼인신고일</b>부터, 주택을 소유한 적이 있다면 <b>처분한 뒤 무주택자가 된 날</b>부터 다시 셉니다. 만 30세 미만 미혼 무주택자는 아직 기간이 시작되지 않아 0점이에요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>부양가족은 누구까지 세나요?</summary>
+      <p>입주자모집공고일 현재 신청자 또는 배우자와 <b>같은 세대별 주민등록표에 등재되어 같이 거주</b>하는 세대원 중 본인을 뺀 사람이에요. 배우자(분리세대 포함), 직계존속(신청자가 세대주이고 최근 3년 이상 같은 등본에 등재·같이 거주, 주택 미소유), 미혼 직계비속이 포함돼요. 직계존속과 그 배우자 중 한 명이라도 주택을 소유하면 둘 다 빠지고, 혼인 중이거나 혼인한 적이 있는 자녀는 부양가족이 아니에요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>미성년자 때 가입한 청약통장 기간은 얼마나 인정되나요?</summary>
+      <p>2024년 7월 1일부터 미성년자 가입기간을 <b>최대 5년</b>까지 인정해요. 2023년 12월 31일 이전에 미성년자로 납입한 기간은 최대 2년, 2024년 1월 1일 이후 기간은 합산해 최대 5년까지 인정돼요(주택공급에 관한 규칙 제10조 제6항). 예를 들어 만 14세에 가입해 만 19세 성년이 되면 5년을 인정받아 29세에 통장 가입기간 15년 만점(17점)을 받을 수 있어요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>배우자 청약통장 점수도 더할 수 있나요?</summary>
+      <p>네. 민영주택 일반공급 가점제에서 배우자 통장 가입기간의 <b>50%</b>에 해당하는 기간으로 산정한 점수(<b>최대 3점</b>)를 합산해요. 배우자 가입기간이 1년 미만이면 1점, 1년 이상 2년 미만이면 2점, 2년 이상이면 3점이에요. 본인 점수와 합쳐 17점을 넘으면 17점까지만 인정돼요. 노부모부양 특별공급에는 배우자 통장 점수를 더하지 않습니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>가점이 동점이면 누가 당첨되나요?</summary>
+      <p>2024년 3월 25일부터 민영주택 일반공급과 노부모부양 특별공급 가점제에서 동점이 나오면 <b>청약통장 가입기간이 긴 사람</b>을 우선해 당첨자로 선정해요. 가입기간까지 같으면 추첨합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>청약 가점제에서 빠지는 경우가 있나요?</summary>
+      <p>입주자모집공고일 현재 세대에 1호 또는 1세대의 주택(분양권 포함)을 소유한 세대에 속한 사람과 과거 2년 이내에 가점제로 당첨된 세대에 속한 사람은 1순위 가점제 대상에서 빠지고 추첨제 대상이 되어요. 단, 전용면적 60㎡ 이하·공시가격 1.3억 원(비수도권 8천만 원) 이하 소형·저가주택 1호를 보유한 경우는 무주택으로 인정돼요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>생애최초 특별공급 자격은 어떻게 되나요?</summary>
+      <p>세대원 전원이 과거 주택을 소유한 적이 없는 무주택세대구성원이면서 청약통장 1순위(국민주택은 저축총액 600만 원 이상), 혼인 중이거나 자녀(태아·입양 포함)가 있는 사람(또는 1인 가구 — 추첨제만·전용 60㎡ 이하), 근로자·자영업자로서 <b>5년 이상 소득세를 납부</b>한 사람이 대상이에요. 소득 기준은 전년도 도시근로자 가구당 월평균소득의 <b>국민주택 130%, 민영주택 160% 이하</b>이며 추첨으로 선정해요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>신혼부부·신생아 특별공급 요건은 무엇인가요?</summary>
+      <p><b>신혼부부</b> 특별공급은 혼인신고일 기준 혼인기간 <b>7년 이내</b>인 무주택세대구성원이 대상이고, 청약통장 6개월 경과(국민주택 6회 납입·민영주택 예치기준금액), 소득기준 <b>140%(맞벌이 160%) 이하</b>가 기준이에요. <b>신생아</b> 특별공급은 입주자모집공고일 현재 <b>2세 미만</b>(2세가 되는 날 포함) 자녀(태아·입양 포함)가 있는 청약통장 1순위 무주택세대구성원이 대상이며, 소득기준은 국민주택 130%·민영주택 160% 이하이고 1회에 한해 추첨으로 선정해요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>DSR과 스트레스 DSR은 뭐가 다른가요?</summary>
+      <p><b>DSR(총부채원리금상환비율)</b>은 모든 가계대출의 연간 원리금 상환액을 연소득으로 나눈 비율로, 은행권 40%·비은행권 50% 이내로 제한해요(총대출액 1억 원 초과 차주). <b>스트레스 DSR</b>은 대출 한도를 계산할 때만 일정 가산금리(스트레스 금리)를 더한 금리로 원리금을 계산하는 제도예요. 실제 대출금리가 오르는 것은 아니고 빌릴 수 있는 한도만 줄어요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>2026~2027년 스트레스 DSR 3단계 가산금리는 얼마인가요?</summary>
+      <p>2026년 하반기(7~12월) 기준 스트레스 금리는 <b>수도권·규제지역 주택담보대출 3.0%</b>, <b>지방(서울·경기·인천 외 비규제) 주택담보대출 0.75%</b>(1.5% × 2단계 50%), 그 밖의 대출 1.50%예요. 여기에 금리유형별 적용비율이 곱해져 변동형은 3.0%p(지방 0.75%p), 혼합형 5년 고정은 2.40%p(지방 0.45%p)가 한도 계산에 더해져요. 2026년 12월 10일 가계부채 점검회의에서 <b>2027년 상반기까지 지방 주담대 2단계(0.75%p)를 유지</b>하기로 했어요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>DSR 계산 시 상환방식에 따라 한도가 달라지나요?</summary>
+      <p>네. 원리금균등은 한 달 상환액 × 12개월로, 원금균등은 대출 첫 1년간 실제로 갚는 원리금으로 DSR에 반영돼요. 원금균등은 첫해 원리금이 커서 같은 조건에서 원리금균등보다 한도가 작아요. 체증식은 상환액이 매년 달라 은행마다 반영 방식이 다를 수 있어 이 계산기는 대출기간 평균 연간 원리금으로 계산합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>LTV와 주택가격별 주담대 한도도 있나요?</summary>
+      <p>네. LTV(담보인정비율)는 규제지역 40%, 비규제지역 70%예요. 또 수도권·규제지역 주택구입 목적 주담대는 주택가격(시가) <b>15억 원 이하 6억 원, 15억 초과~25억 이하 4억 원, 25억 초과 2억 원</b> 한도가 적용돼요. 이 계산기는 주택가격을 입력하면 DSR 한도·LTV 한도·가격별 한도 중 가장 작은 금액을 최종 한도로 보여줘요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>입력한 소득·청약 정보는 서버에 저장되나요?</summary>
+      <p>아니요. 입력값은 서버로 전송되지 않고 이 기기 브라우저 저장소(localStorage, 키 <code>bunzero.housingLoan.v1</code>)에만 저장돼요. <a href="privacy.html">개인정보처리방침</a>의 ‘저장값 지우기’나 ‘예시 값으로 되돌리기’로 언제든 지울 수 있어요.</p>
+    </details>
+  </section>
+
+  <section class="about">
+    <h2>이 도구는 이렇게 계산해요</h2>
+    <p><b>① 청약 가점 (84점 만점)</b> — 「주택공급에 관한 규칙」 별표 1. <b>무주택기간</b>: 기산일(만 30세가 되는 날, 30세 전 혼인이면 혼인신고일, 처분 이력이 있으면 처분 후 무주택자가 된 날 중 늦은 날)부터 공고일까지의 기간으로 점수표 적용(1년 미만 2점, 1년마다 +2점, 15년 이상 32점; 30세 미만 미혼은 0점). <b>부양가족</b>: 5 + 5 × (본인 제외 인원), 35점 상한. <b>청약통장</b>: 본인 인정 가입기간(성년 이후 기간 + 미성년 기간 중 2023년까지 최대 2년·2024년 이후 합산 최대 5년)으로 점수표 적용 + 배우자 가입기간 50% 기준 점수(최대 3점), 합산 17점 상한.</p>
+    <p><b>② 스트레스 DSR·대출한도</b> — 차주단위 DSR 규제비율(은행 40%·비은행 50%). 연간 원리금 여력 = 연소득 × 규제비율 − 기존 대출 연간 원리금. 심사금리 = 약정금리 + 스트레스 금리(수도권·규제지역 3.0% / 지방 1.5%) × 단계 적용비율(3단계 100% / 지방 2단계 50%) × 금리유형별 적용비율. 이 심사금리로 상환방식별 한도 역산: 원리금균등은 월 상환액 × 12개월, 원금균등은 첫 1년 실제 원리금, 체증식은 대출기간 평균 연간 원리금(첫 달 이자만 → 매달 일정액 증가, 원리금 현재가치 합 = 원금). 주택가격을 넣으면 LTV(규제 40%·비규제 70%)와 수도권·규제지역 가격별 한도(6억·4억·2억 원) 중 가장 작은 금액을 최종 한도로 적용.</p>
+    <p><b>③ 특별공급 자격</b> — 「주택공급에 관한 규칙」 제35조의3(신생아)·제41조(신혼부부)·제43조(생애최초), 국토교통부 운용지침(2026.6.15 개정). 소득 기준은 2026년 적용 도시근로자 가구원수별 월평균소득 표의 유형별 비율(국민·민영, 맞벌이 여부)과 비교.</p>
+    <p class="source">출처 — 「주택공급에 관한 규칙」(국토교통부령 제1635호, 2026.11.24. 시행) 별표 1 가점제 적용기준·제10조·제28조·제35조의3·제41조·제43조·제55조의3 · 국토교통부고시 제2026-360호 생애최초 주택 특별공급 운용지침 · 국토교통부고시 제2026-253호 신생아 및 신혼부부 주택 특별공급 운용지침 · 청약홈(applyhome.co.kr) 청약가점계산·특별공급 안내 · LH청약플러스 2026년 적용 도시근로자 월평균소득 기준표 · 금융위원회 「3단계 스트레스 DSR 시행방안」(2025.5.20) · 금융위원회 공고 제2026-362호(2026.6.18) · 전국은행연합회 2026년 하반기 스트레스 DSR 운영방안·스트레스금리 공시(2026.6.30) · 금융위원회「주택시장 안정화 대책 관련 긴급 가계부채 점검회의」(2025.10.15) · 금융위원회「부동산 시장 안정을 위한 금융 종합대책」(2026.8.13) · 금융위원회 2026년 12월 가계부채 점검회의(2026.12.10). 기준 확인일 2026년 12월 19일.</p>
+  </section>
+
+  <section class="disclaimer">
+    <h2>참고용 안내 · 책임 한계</h2>
+    <ul>
+      <li>이 계산기는 <b>참고용 예상치</b>예요. 청약 가점·자격과 대출 한도·금리는 청약홈, 입주자모집공고문, 한국부동산원, 금융회사의 최종 심사 결과에 따라 달라질 수 있어요.</li>
+      <li>스트레스 금리와 지방 주담대 적용 단계는 반기마다, 규제지역 지정은 수시로 바뀌어요. 2027년 적용분은 12월 은행연합회 공시와 금융위원회 발표로 확인하세요.</li>
+      <li>DSR 산정 시 기존 대출의 표준화 환산, 은행별 내규(체증식·원금균등 반영 방식 등), 신용대출·전세대출·정책대출의 별도 규정은 반영하지 않았어요.</li>
+      <li>청약 가점의 부양가족 인정(같이 거주, 등재 기간, 해외체류, 주택소유), 30세 이상 자녀 등재기간 등은 공고문과 청약홈 ‘청약자격확인’에서 확인하세요.</li>
+      <li>문의: <a href="mailto:nixt04@naver.com?subject=%5B%EC%B2%AD%EC%95%BD%20%EA%B0%80%EC%A0%90%C2%B7DSR%20%EA%B3%84%EC%82%B0%EA%B8%B0%5D%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">도구함</a>
+      <a href="../privacy.html">통합 개인정보처리방침</a>
+      <a href="privacy.html">이 도구 개인정보</a>
+      <a href="../sitemap.xml">사이트맵</a>
+    </div>
+    <p class="contact"><b>광고·제휴·오류 문의</b> — <a href="mailto:nixt04@naver.com?subject=%5B%EB%AC%B4%EB%A3%8C%20%EB%8F%84%EA%B5%AC%ED%95%A8%5D%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></p>
+    <p class="copy">© 2026 번제로 (번거로움 ZERO) — 일상의 번거로움은 0, 필요한 건 전부 여기. · 계산 결과는 참고용이며, 청약 자격·대출 한도의 최종 기준은 청약홈·금융회사입니다.<br>© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지 · All Rights Reserved</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/pwa/register-sw.js"></script>
+<script src="js/app.js"></script>
+<script>window.goatcounter={path:function(p){return String(p).split('?')[0];}};</script>
+<script data-goatcounter="https://kme17951.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="/assets/analytics.js"></script>
+</body>
+</html>

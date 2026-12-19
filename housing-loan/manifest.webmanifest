@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "청약 가점 + DSR·대출한도 계산기 — 번제로",
+  "short_name": "청약 가점·DSR",
+  "description": "무주택기간·부양가족·청약통장 가입기간으로 84점 만점 청약 가점을 계산하고, 스트레스 DSR 3단계 반영 예상 최대 주담대 한도·월 상환액·총이자를 계산합니다. 생애최초·신혼부부·신생아 특별공급 자격 체크 포함.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["finance", "utilities", "productivity"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
