@@ -45,10 +45,10 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      toast(ok ? '계산 결과를 복사했어요!' : '복사가 안 됐어요. 길게 눌러 복사해 주세요.');
+      toast(ok ? '계산 결과를 복사했습니다!' : '복사가 안 됐습니다. 길게 눌러 복사해 주세요.');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast('계산 결과를 복사했어요!'); }, fallback);
+      navigator.clipboard.writeText(text).then(function () { toast('계산 결과를 복사했습니다!'); }, fallback);
     } else fallback();
   }
 
@@ -96,11 +96,11 @@
     $('quit-wrap').hidden = mode !== 'quit';
     var note = $('basis-note');
     if (mode === 'today') {
-      note.innerHTML = '<b>오늘(' + TODAY_ISO + ')</b> 기준으로 계산해요. 연말 정산은 <b>연말 12/31</b>, 퇴사 정산은 <b>퇴사 예정일</b>을 골라 보세요.';
+      note.innerHTML = '<b>오늘(' + TODAY_ISO + ')</b> 기준으로 계산합니다. 연말 정산은 <b>연말 12/31</b>, 퇴사 정산은 <b>퇴사 예정일</b>을 골라 보세요.';
     } else if (mode === 'yearend') {
-      note.innerHTML = '<b>올해 12월 31일(' + T.getFullYear() + '-12-31)</b> 기준으로 연말 정산을 미리 계산해요. 회계연도 기준이면 12/31이 연차 사용기한의 마지막 날이에요.';
+      note.innerHTML = '<b>올해 12월 31일(' + T.getFullYear() + '-12-31)</b> 기준으로 연말 정산을 미리 계산합니다. 회계연도 기준이면 12/31이 연차 사용기한의 마지막 날입니다.';
     } else {
-      note.innerHTML = '<b>퇴사 예정일</b> 기준으로 남은 연차와 연차수당을 계산해요. 퇴사하면서 못 쓴 연차는 수당으로 정산돼요(퇴사일부터 14일 이내 지급).';
+      note.innerHTML = '<b>퇴사 예정일</b> 기준으로 남은 연차와 연차수당을 계산합니다. 퇴사하면서 못 쓴 연차는 수당으로 정산됩니다(퇴사일부터 14일 이내 지급).';
     }
     render();
   }
@@ -136,7 +136,7 @@
     box.hidden = false;
     if (kind === 'basis_before_hire') {
       var h = $('hire-date').value, b = getBasisDate() ? C.iso(getBasisDate()) : '';
-      box.innerHTML = '입사일(' + esc(h) + ')이 기준일(' + esc(b) + ')보다 늦어요. <b>기준일을 입사일 이후</b>로 바꿔 주세요.';
+      box.innerHTML = '입사일(' + esc(h) + ')이 기준일(' + esc(b) + ')보다 늦습니다. <b>기준일을 입사일 이후</b>로 바꿔 주세요.';
     } else if (kind === 'invalid_hire') {
       box.innerHTML = '<b>입사일</b>을 먼저 선택해 주세요.';
     } else if (kind === 'invalid_basis') {
@@ -147,7 +147,7 @@
     $('res-body').hidden = true;
     $('pay-body').hidden = true;
     $('pay-empty').hidden = false;
-    $('pay-empty').innerHTML = '기준일을 올바르게 입력하면 <b>1일 통상임금</b>과 <b>미사용 연차수당</b>을 계산해 드려요.';
+    $('pay-empty').innerHTML = '기준일을 올바르게 입력하면 <b>1일 통상임금</b>과 <b>미사용 연차수당</b>을 계산해 드립니다.';
     $('cmp-date-label').textContent = '—';
     ['cmp-hire-days', 'cmp-fiscal-days'].forEach(function (id) { $(id).textContent = '—'; });
     $('cmp-hire-desc').textContent = '입사일과 기준일을 올바르게 입력해 주세요.';
@@ -212,7 +212,7 @@
     var over = $('res-overwarn');
     if (c.overUsed) {
       over.hidden = false;
-      over.innerHTML = '이미 쓴 연차(' + C.fmtDays(c.used) + '일)가 발생 연차(' + C.fmtDays(c.granted) + '일)보다 <b>' + C.fmtDays(c.overBy) + '일</b> 많아요. 남은 연차는 0일로 계산했어요. 초과 사용분은 회사 인사팀에 확인해 보세요.';
+      over.innerHTML = '이미 쓴 연차(' + C.fmtDays(c.used) + '일)가 발생 연차(' + C.fmtDays(c.granted) + '일)보다 <b>' + C.fmtDays(c.overBy) + '일</b> 많습니다. 남은 연차는 0일로 계산했습니다. 초과 사용분은 회사 인사팀에 확인해 보세요.';
     } else {
       over.hidden = true;
     }
@@ -250,7 +250,7 @@
     if (!c.pay) {
       body.hidden = true;
       empty.hidden = false;
-      empty.innerHTML = '월 통상임금을 넣으면 <b>1일 통상임금(월급 ÷ 209시간 × 8시간)</b>과 <b>미사용 연차수당</b>을 계산해 드려요.';
+      empty.innerHTML = '월 통상임금을 넣으면 <b>1일 통상임금(월급 ÷ 209시간 × 8시간)</b>과 <b>미사용 연차수당</b>을 계산해 드립니다.';
       return;
     }
     var p = c.pay;
@@ -275,16 +275,16 @@
     var mw = $('pay-minwarn');
     if (c.belowMinWage) {
       mw.hidden = false;
-      mw.innerHTML = '내 월 통상임금(' + C.won(p.wage) + ')이 <b>' + c.minWageYear + '년 최저임금 월 환산액(' + C.won(c.minWage.monthly) + ')</b>보다 낮아요. 주 40시간 근무라면 최저임금법 위반일 수 있으니 인사팀에 확인해 보세요.';
+      mw.innerHTML = '내 월 통상임금(' + C.won(p.wage) + ')이 <b>' + c.minWageYear + '년 최저임금 월 환산액(' + C.won(c.minWage.monthly) + ')</b>보다 낮습니다. 주 40시간 근무라면 최저임금법 위반일 수 있으니 인사팀에 확인해 보세요.';
     } else {
       mw.hidden = true;
     }
 
     var note;
     if (c.remain <= 0) {
-      note = '<b>남은 연차가 0일</b>이라 미사용 연차수당이 0원이에요. 이미 쓴 연차를 줄이면 남은 연차와 수당이 다시 계산돼요.';
+      note = '<b>남은 연차가 0일</b>이라 미사용 연차수당이 0원입니다. 이미 쓴 연차를 줄이면 남은 연차와 수당이 다시 계산됩니다.';
     } else {
-      note = '세전 예상액이에요. 실제 지급액은 회사 취업규칙(통상임금 또는 평균임금), 통상임금 범위(상여·식대·수당 포함 여부), 세금에 따라 달라질 수 있어요. 퇴사하면 미사용 연차수당은 퇴사일부터 14일 이내에 지급돼요(근로기준법 제36조).';
+      note = '세전 예상액입니다. 실제 지급액은 회사 취업규칙(통상임금 또는 평균임금), 통상임금 범위(상여·식대·수당 포함 여부), 세금에 따라 달라질 수 있습니다. 퇴사하면 미사용 연차수당은 퇴사일부터 14일 이내에 지급됩니다(근로기준법 제36조).';
     }
     $('pay-note').innerHTML = note;
   }
@@ -303,11 +303,11 @@
     var delta = C.round1(ch.granted - cf.granted);
     var diff = $('cmp-diff');
     if (Math.abs(delta) < 0.05) {
-      diff.textContent = '두 방식 모두 ' + C.fmtDays(ch.granted) + '일로 같아요.';
+      diff.textContent = '두 방식 모두 ' + C.fmtDays(ch.granted) + '일로 같습니다.';
     } else if (delta > 0) {
-      diff.innerHTML = '<span class="is-hire">입사일 기준</span>이 회계연도 기준보다 <b>' + C.fmtDays(delta) + '일</b> 더 많아요.';
+      diff.innerHTML = '<span class="is-hire">입사일 기준</span>이 회계연도 기준보다 <b>' + C.fmtDays(delta) + '일</b> 더 많습니다.';
     } else {
-      diff.innerHTML = '<span class="is-fiscal">회계연도 기준</span>이 입사일 기준보다 <b>' + C.fmtDays(-delta) + '일</b> 더 많아요.';
+      diff.innerHTML = '<span class="is-fiscal">회계연도 기준</span>이 입사일 기준보다 <b>' + C.fmtDays(-delta) + '일</b> 더 많습니다.';
     }
   }
 

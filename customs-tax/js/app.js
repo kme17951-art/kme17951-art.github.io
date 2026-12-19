@@ -15,35 +15,35 @@
   /* ---------- 품목별 대표 관세율 (2026-12-19 확인) ---------- */
   var ITEMS = {
     clothes:    { name: '의류·속옷·양말', rate: 13, list: true,
-                  hint: '관세 13% · 목록통관 대상 — 미국발 $200 / 그 외 $150 이하까지 면세. 같은 의류도 소재·편직 여부에 따라 8~13%로 달라질 수 있어요.' },
+                  hint: '관세 13% · 목록통관 대상 — 미국발 $200 / 그 외 $150 이하까지 면세. 같은 의류도 소재·편직 여부에 따라 8~13%로 달라질 수 있습니다.' },
     shoes:      { name: '신발·운동화', rate: 13, list: true,
-                  hint: '관세 13% · 목록통관 대상 — 고무·플라스틱 방수화 등 일부는 8%예요.' },
+                  hint: '관세 13% · 목록통관 대상 — 고무·플라스틱 방수화 등 일부는 8%입니다.' },
     bag:        { name: '가방·지갑', rate: 8, list: true, excise: 2000000,
-                  hint: '관세 8% · 목록통관 대상 — 고급 가방은 (과세가격 + 관세)가 1개당 200만원을 넘는 부분에 개별소비세 20% + 교육세 30%가 따로 붙어요.' },
+                  hint: '관세 8% · 목록통관 대상 — 고급 가방은 (과세가격 + 관세)가 1개당 200만원을 넘는 부분에 개별소비세 20% + 교육세 30%가 따로 붙습니다.' },
     watch:      { name: '시계', rate: 8, list: true, excise: 2000000,
-                  hint: '관세 8% · 목록통관 대상 — 고급 시계는 (과세가격 + 관세)가 1개당 200만원을 넘는 부분에 개별소비세 20% + 교육세 30%가 붙어요.' },
+                  hint: '관세 8% · 목록통관 대상 — 고급 시계는 (과세가격 + 관세)가 1개당 200만원을 넘는 부분에 개별소비세 20% + 교육세 30%가 붙습니다.' },
     jewelry:    { name: '보석·귀금속·액세서리', rate: 8, list: true, excise: 5000000,
-                  hint: '관세 8% · 목록통관 대상 — 보석·진주·귀금속 제품은 (과세가격 + 관세)가 1개당 500만원을 넘는 부분에 개별소비세 20% + 교육세 30%가 붙어요.' },
+                  hint: '관세 8% · 목록통관 대상 — 보석·진주·귀금속 제품은 (과세가격 + 관세)가 1개당 500만원을 넘는 부분에 개별소비세 20% + 교육세 30%가 붙습니다.' },
     cosmetics:  { name: '화장품 (기초·색조)', rate: 6.5, list: true,
-                  hint: '관세 6.5%(WTO 협정세율, 기본세율 8%) · 목록통관 대상 — 기능성(SPF·미백·주름개선 등)이면 일반통관으로 바뀌어 미국발이어도 $150 기준이에요.' },
+                  hint: '관세 6.5%(WTO 협정세율, 기본세율 8%) · 목록통관 대상 — 기능성(SPF·미백·주름개선 등)이면 일반통관으로 바뀌어 미국발이어도 $150 기준입니다.' },
     perfume:    { name: '향수', rate: 8, list: true,
-                  hint: '관세 8% · 목록통관 대상 — 자가사용 인정 기준은 60mL예요. 개별소비세는 2016년부터 없어졌어요.' },
+                  hint: '관세 8% · 목록통관 대상 — 자가사용 인정 기준은 60mL입니다. 개별소비세는 2016년부터 없어졌습니다.' },
     supplement: { name: '영양제·건강기능식품', rate: 8, list: false,
-                  hint: '관세 8% · 목록통관 배제 → 일반통관(수입신고) · 미국발이어도 $150 기준. 자가사용 인정 기준은 6병(6개월분) 이내예요.' },
+                  hint: '관세 8% · 목록통관 배제 → 일반통관(수입신고) · 미국발이어도 $150 기준. 자가사용 인정 기준은 6병(6개월분) 이내입니다.' },
     food:       { name: '식품·커피·차·초콜릿', rate: 8, list: false,
-                  hint: '관세 8% 안팎(품목별 5~20% 이상 차이) · 목록통관 배제 → 일반통관(수입신고) · 미국발이어도 $150 기준이에요.' },
+                  hint: '관세 8% 안팎(품목별 5~20% 이상 차이) · 목록통관 배제 → 일반통관(수입신고) · 미국발이어도 $150 기준입니다.' },
     digital:    { name: '스마트폰·노트북·태블릿·디지털카메라', rate: 0, list: true,
-                  hint: '관세 0%(정보기술협정 ITA) · 목록통관 대상 — 세금은 부가가치세 10%만 붙어요.' },
+                  hint: '관세 0%(정보기술협정 ITA) · 목록통관 대상 — 세금은 부가가치세 10%만 붙습니다.' },
     gadget:     { name: '이어폰·스피커·TV·소형가전', rate: 8, list: true,
-                  hint: '관세 8% · 목록통관 대상 — 이어폰·헤드폰·스피커·TV·소형가전이 해당해요.' },
+                  hint: '관세 8% · 목록통관 대상 — 이어폰·헤드폰·스피커·TV·소형가전이 해당합니다.' },
     toy:        { name: '완구·취미·피규어', rate: 8, list: true,
-                  hint: '관세 8% · 목록통관 대상 — 피규어·블록·인형 등이 해당해요.' },
+                  hint: '관세 8% · 목록통관 대상 — 피규어·블록·인형 등이 해당합니다.' },
     sports:     { name: '스포츠·캠핑·아웃도어', rate: 8, list: true,
-                  hint: '관세 8% · 목록통관 대상 — 자전거·등산·캠핑용품 등 아웃도어 용품이 해당해요.' },
+                  hint: '관세 8% · 목록통관 대상 — 자전거·등산·캠핑용품 등 아웃도어 용품이 해당합니다.' },
     book:       { name: '도서·잡지', rate: 0, list: true, vatExempt: true,
-                  hint: '관세 0% · 부가가치세도 면제 — 한도와 관계없이 세금이 0원이에요.' },
+                  hint: '관세 0% · 부가가치세도 면제 — 한도와 관계없이 세금이 0원입니다.' },
     other:      { name: '기타 일반 물품', rate: 8, list: true,
-                  hint: '관세 8%(대표값) · 목록통관 대상 — 실제 세율은 HS 코드(품목 분류)에 따라 달라져요.' }
+                  hint: '관세 8%(대표값) · 목록통관 대상 — 실제 세율은 HS 코드(품목 분류)에 따라 달라집니다.' }
   };
 
   /* ---------- 통화 · 기본 환율 (2026.12.18 한국수출입은행 매매기준율, 참고용) ---------- */
@@ -137,10 +137,10 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      toast(ok ? (okMsg || '복사했어요!') : '복사가 안 됐어요. 길게 눌러 복사해 주세요.');
+      toast(ok ? (okMsg || '복사했습니다!') : '복사가 안 됐습니다. 길게 눌러 복사해 주세요.');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast(okMsg || '복사했어요!'); }, fallback);
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg || '복사했습니다!'); }, fallback);
     } else fallback();
   }
 
@@ -282,7 +282,7 @@
       html += '<div class="res-badge-row"><span class="rh-label">✅ 면세</span><span class="rh-label rh-sub">' + esc(r.isList ? '목록통관' : '일반통관(수입신고)') + ' · ' + esc(r.limitReason) + '</span></div>';
       html += '<span class="rh-title">예상 관부가세</span>';
       html += '<b class="rh-amount">0<small>원</small></b>';
-      html += '<p class="rh-korean">세금 없이 받아요</p>';
+      html += '<p class="rh-korean">세금 없이 받습니다</p>';
       html += '<p class="rh-oneline">물품가격 <b>' + esc(goodsTxt) + '</b>(' + fmt(Math.round(r.goodsUSD * 100) / 100) + '달러) ≤ 한도 <b>$' + r.limit + '</b> → 세금 0원 · 총 결제 예상액 <b>' + fmt(r.totalCost) + '원</b></p>';
       html += '</div>';
     } else if (r.minRule) {
@@ -290,8 +290,8 @@
       html += '<div class="res-badge-row"><span class="rh-label">⚠️ 세액 1만원 미만</span><span class="rh-label rh-sub">' + esc(r.isList ? '목록통관' : '일반통관(수입신고)') + ' · ' + esc(r.limitReason) + '</span></div>';
       html += '<span class="rh-title">예상 관부가세 (징수 최저한 미만)</span>';
       html += '<b class="rh-amount">0<small>원</small></b>';
-      html += '<p class="rh-korean">계산 세액 ' + fmt(r.total) + '원 · 1만원 미만은 징수하지 않아요</p>';
-      html += '<p class="rh-oneline">관세법 제40조·시행령 제37조에 따라 낼 세액이 <b>1만원 미만</b>이면 세관이 징수하지 않아요. · 총 결제 예상액 <b>' + fmt(r.totalCost) + '원</b></p>';
+      html += '<p class="rh-korean">계산 세액 ' + fmt(r.total) + '원 · 1만원 미만은 징수하지 않습니다</p>';
+      html += '<p class="rh-oneline">관세법 제40조·시행령 제37조에 따라 낼 세액이 <b>1만원 미만</b>이면 세관이 징수하지 않습니다. · 총 결제 예상액 <b>' + fmt(r.totalCost) + '원</b></p>';
       html += '</div>';
     } else {
       html += '<div class="result-hero">';
@@ -347,40 +347,40 @@
     if (r.exempt) {
       var remaining = r.limit - r.goodsUSD;
       if (remaining <= r.limit * 0.12) {
-        insights.push('<b>한도까지 $' + fmtForeign(remaining) + ' 남았어요.</b> 현지 세금·현지 배송비가 더 붙거나 플랫폼이 합포장하면 한도를 넘길 수 있으니 주의하세요.');
+        insights.push('<b>한도까지 $' + fmtForeign(remaining) + ' 남았습니다.</b> 현지 세금·현지 배송비가 더 붙거나 플랫폼이 합포장하면 한도를 넘길 수 있으니 주의하세요.');
       } else {
-        insights.push('<b>면세 한도 안이에요.</b> 다만 한도를 넘는 순간 초과분이 아니라 <b>물품가격 전체 + 국제 배송비</b>에 세금이 붙으니, 추가 주문은 같은 판매자·같은 날짜를 피하세요.');
+        insights.push('<b>면세 한도 안입니다.</b> 다만 한도를 넘는 순간 초과분이 아니라 <b>물품가격 전체 + 국제 배송비</b>에 세금이 붙으니, 추가 주문은 같은 판매자·같은 날짜를 피하세요.');
       }
     } else {
-      insights.push('<b>한도를 넘으면 전체 금액에 세금이 붙어요.</b> 151달러짜리 물건도 151달러 전부(+국제 배송비)가 과세 대상이에요. 물품가격의 약 <b>' + (r.taxableValue > 0 ? (Math.round(r.payable / Math.round(r.goodsKRW) * 1000) / 10) : 0) + '%</b>가 세금이에요.');
+      insights.push('<b>한도를 넘으면 전체 금액에 세금이 붙습니다.</b> 151달러짜리 물건도 151달러 전부(+국제 배송비)가 과세 대상입니다. 물품가격의 약 <b>' + (r.taxableValue > 0 ? (Math.round(r.payable / Math.round(r.goodsKRW) * 1000) / 10) : 0) + '%</b>가 세금입니다.');
     }
     if (r.listExcluded) {
-      insights.push('<b>목록통관 배제 품목이에요.</b> ' + (r.functional ? '기능성 화장품은' : '건강기능식품·식품 등은') + ' 일반통관(수입신고)을 거쳐 미국발이어도 <b>$150</b> 기준이에요. 자가사용 인정 수량(영양제 6병, 향수 60mL 등)을 넘으면 금액이 이하여도 통관이 보류될 수 있어요.');
+      insights.push('<b>목록통관 배제 품목입니다.</b> ' + (r.functional ? '기능성 화장품은' : '건강기능식품·식품 등은') + ' 일반통관(수입신고)을 거쳐 미국발이어도 <b>$150</b> 기준입니다. 자가사용 인정 수량(영양제 6병, 향수 60mL 등)을 넘으면 금액이 이하여도 통관이 보류될 수 있습니다.');
     }
     if (r.item.excise && !r.exempt) {
       if (r.exciseHit) {
-        insights.push('<b>고급품 개별소비세가 붙었어요.</b> (과세가격 + 관세)가 1개당 기준 ' + fmt(r.exciseThreshold) + '원을 넘는 부분에만 20%가 붙고, 그 30%가 교육세예요. 기준은 <b>1개당 가격</b>이라 여러 개를 샀다면 1개 가격으로 다시 계산해 보세요.');
+        insights.push('<b>고급품 개별소비세가 붙었습니다.</b> (과세가격 + 관세)가 1개당 기준 ' + fmt(r.exciseThreshold) + '원을 넘는 부분에만 20%가 붙고, 그 30%가 교육세입니다. 기준은 <b>1개당 가격</b>이라 여러 개를 샀다면 1개 가격으로 다시 계산해 보세요.');
       } else if (r.exciseThreshold) {
-        insights.push('<b>개별소비세는 0원이에요.</b> 과세가격 + 관세(' + fmt(r.taxableValue + r.duty) + '원)가 1개당 기준 ' + fmt(r.exciseThreshold) + '원을 넘지 않아요.');
+        insights.push('<b>개별소비세는 0원입니다.</b> 과세가격 + 관세(' + fmt(r.taxableValue + r.duty) + '원)가 1개당 기준 ' + fmt(r.exciseThreshold) + '원을 넘지 않습니다.');
       }
     }
     if (r.item === ITEMS.perfume) {
-      insights.push('<b>향수 주의:</b> 자가사용 인정 기준은 <b>60mL</b>(100mL 한 병도 기준 초과)예요. 개별소비세는 2016년부터 폐지되어 관세 8%와 부가세 10%만 붙어요.');
+      insights.push('<b>향수 주의:</b> 자가사용 인정 기준은 <b>60mL</b>(100mL 한 병도 기준 초과)입니다. 개별소비세는 2016년부터 폐지되어 관세 8%와 부가세 10%만 붙습니다.');
     }
     if (r.item === ITEMS.supplement) {
-      insights.push('<b>건강기능식품 주의:</b> 자가사용 인정 기준은 <b>6병(또는 6개월분) 이내</b>예요.');
+      insights.push('<b>건강기능식품 주의:</b> 자가사용 인정 기준은 <b>6병(또는 6개월분) 이내</b>입니다.');
     }
     if (S.combine && r.extra > 0) {
-      insights.push('<b>합산과세 적용 중:</b> 같은 판매자·같은 날 구매한 다른 주문 ' + esc(curText(cur, r.extra)) + '을(를) 합쳐 판정했어요. 합산 물품가격은 ' + esc(curText(cur, r.goodsAmt)) + '예요.');
+      insights.push('<b>합산과세 적용 중:</b> 같은 판매자·같은 날 구매한 다른 주문 ' + esc(curText(cur, r.extra)) + '을(를) 합쳐 판정했습니다. 합산 물품가격은 ' + esc(curText(cur, r.goodsAmt)) + '입니다.');
     }
     if (S.fta) {
-      insights.push('<b>FTA 협정세율 0%를 적용했어요.</b> 원산지 증명이 없으면 관세 ' + r.item.rate + '%가 붙어요. 부가세 10%는 FTA와 관계없이 그대로예요.');
+      insights.push('<b>FTA 협정세율 0%를 적용했습니다.</b> 원산지 증명이 없으면 관세 ' + r.item.rate + '%가 붙습니다. 부가세 10%는 FTA와 관계없이 그대로입니다.');
     }
     if (r.item === ITEMS.book) {
-      insights.push('<b>도서는 관세 0%·부가세 면제</b>라 한도와 관계없이 세금이 0원이에요.');
+      insights.push('<b>도서는 관세 0%·부가세 면제</b>라 한도와 관계없이 세금이 0원입니다.');
     }
     if (r.minRule) {
-      insights.push('<b>세액 합계 ' + fmt(r.total) + '원은 1만원 미만</b>이라 세관이 징수하지 않아요(관세법 제40조, 시행령 제37조).');
+      insights.push('<b>세액 합계 ' + fmt(r.total) + '원은 1만원 미만</b>이라 세관이 징수하지 않습니다(관세법 제40조, 시행령 제37조).');
     }
 
     html += '<div class="insight"><h3>💡 확인할 점</h3>';
@@ -389,10 +389,10 @@
 
     /* ---------- 주의 팁 ---------- */
     html += '<div class="tip-box"><h3>⚠️ 놓치기 쉬운 주의</h3><ul>';
-    html += '<li><b>합산과세</b>: 같은 날 입항만으로 합산하던 규정은 2022.11.17 폐지됐지만, <b>같은 판매자·같은 날 구매</b> 후 나눠 받거나 <b>하나의 운송장(B/L·AWB)</b> 분할, 플랫폼·배대지 <b>합포장</b>은 합산돼요.</li>';
-    html += '<li><b>과세환율</b>: 관세청 주간 고시(수입신고일이 속한 주 전주 평균)를 써요. 위 기본 환율은 2026.12.18 한국수출입은행 매매기준율(참고용)이에요.</li>';
-    html += '<li><b>개인통관고유부호</b>: 받는 사람의 성명·전화번호가 등록 정보와 맞아야 해요. 2026년부터 유효기간 1년·배송지 우편번호 대조가 적용돼요.</li>';
-    html += '<li>실제 세액은 세관의 품목 분류(HS 코드)·과세가격 심사에 따라 달라질 수 있어요. 관세청 예상세액 조회나 고객지원센터 <b>125</b>로 확인하세요.</li>';
+    html += '<li><b>합산과세</b>: 같은 날 입항만으로 합산하던 규정은 2022.11.17 폐지됐지만, <b>같은 판매자·같은 날 구매</b> 후 나눠 받거나 <b>하나의 운송장(B/L·AWB)</b> 분할, 플랫폼·배대지 <b>합포장</b>은 합산됩니다.</li>';
+    html += '<li><b>과세환율</b>: 관세청 주간 고시(수입신고일이 속한 주 전주 평균)를 씁니다. 위 기본 환율은 2026.12.18 한국수출입은행 매매기준율(참고용)입니다.</li>';
+    html += '<li><b>개인통관고유부호</b>: 받는 사람의 성명·전화번호가 등록 정보와 맞아야 합니다. 2026년부터 유효기간 1년·배송지 우편번호 대조가 적용됩니다.</li>';
+    html += '<li>실제 세액은 세관의 품목 분류(HS 코드)·과세가격 심사에 따라 달라질 수 있습니다. 관세청 예상세액 조회나 고객지원센터 <b>125</b>로 확인하세요.</li>';
     html += '</ul></div>';
 
     /* ---------- 버튼 ---------- */
@@ -400,7 +400,7 @@
     html += '<button type="button" class="btn primary" id="calc-copy" data-gc="ctax_copy" data-gc-title="결과 복사">📋 결과 복사</button>';
     html += '<button type="button" class="btn" id="calc-reset" data-gc="ctax_reset" data-gc-title="예시 값으로 되돌리기">↺ 예시 값으로 되돌리기</button>';
     html += '</div>';
-    html += '<p class="res-note">이 계산기는 참고용 예상치예요. 최종 세액은 세관의 품목 분류·과세가격 심사·과세환율에 따라 달라집니다.</p>';
+    html += '<p class="res-note">이 계산기는 참고용 예상치입니다. 최종 세액은 세관의 품목 분류·과세가격 심사·과세환율에 따라 달라집니다.</p>';
 
     res.innerHTML = html;
 
@@ -462,7 +462,7 @@
 
     var rateLabel = $('rate-label');
     if (rateLabel) {
-      rateLabel.innerHTML = (cur.per > 1 ? ('환율 (100 ' + cur.code + ' = ? 원)') : ('환율 (1 ' + cur.code + ' = ? 원)')) + ' <span>과세환율로 바꿔 넣으면 더 정확해요</span>';
+      rateLabel.innerHTML = (cur.per > 1 ? ('환율 (100 ' + cur.code + ' = ? 원)') : ('환율 (1 ' + cur.code + ' = ? 원)')) + ' <span>과세환율로 바꿔 넣으면 더 정확합니다</span>';
     }
     var rateEl = $('in-rate');
     if (rateEl) rateEl.value = fmtRateValue(S.rates[S.currency] != null ? S.rates[S.currency] : cur.rate);
@@ -612,11 +612,11 @@
       var t = e.target && e.target.closest ? e.target.closest('button') : null;
       if (!t) return;
       if (t.id === 'calc-copy') {
-        copyText(lastCopy, '계산 결과를 복사했어요!');
+        copyText(lastCopy, '계산 결과를 복사했습니다!');
       } else if (t.id === 'calc-reset') {
         S = copyDefaults();
         save(); syncInputs(); renderCalc();
-        toast('예시 값으로 되돌렸어요.');
+        toast('예시 값으로 되돌렸습니다.');
       }
     });
   }

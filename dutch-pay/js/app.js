@@ -131,7 +131,7 @@
   }
 
   function copyText(txt, okMsg) {
-    var done = function () { toast(okMsg || '복사했어요 📋'); };
+    var done = function () { toast(okMsg || '복사했습니다 📋'); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt, done); });
     } else fallbackCopy(txt, done);
@@ -290,7 +290,7 @@
   }
 
   function buildQuickText(q) {
-    if (q.total <= 0) return '총 결제 금액을 입력하면 여기에 카톡에 붙여넣을 정산 문구가 만들어져요.';
+    if (q.total <= 0) return '총 결제 금액을 입력하면 여기에 카톡에 붙여넣을 정산 문구가 만들어집니다.';
     var L = [];
     L.push('🧾 더치페이 정산 · 총 ' + fmt(q.total) + '원 / ' + q.n + '명');
     L.push('');
@@ -324,7 +324,7 @@
     var l3 = '· 걷는 총액 ' + fmt(q.collected) + '원';
     if (q.diff > 0) l3 += ' (실제 결제보다 +' + fmt(q.diff) + '원)';
     else if (q.diff < 0) l3 += ' (실제 결제보다 −' + fmt(-q.diff) + '원)';
-    else l3 += ' (딱 맞아요)';
+    else l3 += ' (딱 맞습니다)';
     L.push(l3);
     var acc = accountLine();
     if (acc) { L.push(''); L.push('💳 입금 계좌: ' + acc); }
@@ -349,15 +349,15 @@
     // 큰 결과 카드
     var groups = '';
     if (q.total <= 0) {
-      groups = '<div class="big-item b-main"><span class="k">1인당 내야 할 금액</span><div class="v">0<small>원</small></div><p>총 결제 금액을 입력하면 1인당 금액이 바로 나와요.</p></div>';
+      groups = '<div class="big-item b-main"><span class="k">1인당 내야 할 금액</span><div class="v">0<small>원</small></div><p>총 결제 금액을 입력하면 1인당 금액이 바로 나옵니다.</p></div>';
     } else if (!q.extraOn) {
       var aSubNoEx;
       if (q.exact) {
         aSubNoEx = q.aTiers.length > 1
           ? '정리 전 ' + fmtExact(q.rawBase) + '원 → <b>' + tierLine(q.aTiers) + '</b> (나머지 ' + fmt(q.baseRem) + '원 배분)'
-          : '정리 전 ' + fmtExact(q.rawBase) + '원 · 딱 맞아요';
+          : '정리 전 ' + fmtExact(q.rawBase) + '원 · 딱 맞습니다';
       } else {
-        aSubNoEx = '정리 전 ' + fmtExact(q.rawBase) + '원' + (q.baseRounded !== q.rawBase ? ' → <b>' + unitLabel(q.unit) + ' ' + modeLabel(q.mode) + '</b>' : ' · 딱 맞아요');
+        aSubNoEx = '정리 전 ' + fmtExact(q.rawBase) + '원' + (q.baseRounded !== q.rawBase ? ' → <b>' + unitLabel(q.unit) + ' ' + modeLabel(q.mode) + '</b>' : ' · 딱 맞습니다');
       }
       groups = '<div class="big-item b-main"><span class="k">💰 1인당 (총 ' + fmt(q.total) + '원 ÷ ' + q.n + '명)</span>' +
         bigValHtml(q.aTiers) + '<p>' + aSubNoEx + '</p></div>';
@@ -365,9 +365,9 @@
       var allSub;
       if (q.exact) {
         allSub = '기본 <b>' + shareText(q.baseShares) + '</b> + ' + esc(q.exName) + ' <b>' + shareText(q.extraShares) + '</b>' +
-          (q.bTiers.length > 1 ? ' · ' + tierLine(q.bTiers) : ' · 모두 같은 금액이에요');
+          (q.bTiers.length > 1 ? ' · ' + tierLine(q.bTiers) : ' · 모두 같은 금액입니다');
       } else {
-        allSub = '기본 <b>' + fmt(q.baseRounded) + '원</b> + ' + esc(q.exName) + ' <b>' + fmt(q.extraRounded) + '원</b> · 모두 같은 금액이에요';
+        allSub = '기본 <b>' + fmt(q.baseRounded) + '원</b> + ' + esc(q.exName) + ' <b>' + fmt(q.extraRounded) + '원</b> · 모두 같은 금액입니다';
       }
       groups = '<div class="big-item b-gold"><span class="k">' + extraEmoji(q.exName) + ' ' + q.n + '명 전원 · ' + esc(q.exName) + ' 포함</span>' +
         bigValHtml(q.bTiers) + '<p>' + allSub + '</p></div>';
@@ -376,10 +376,10 @@
       if (q.exact) {
         bSub = '기본 <b>' + shareText(q.baseShares.slice(0, q.m)) + '</b> + ' + esc(q.exName) + ' <b>' + shareText(q.extraShares) + '</b>' +
           (q.bTiers.length > 1 ? ' · ' + tierLine(q.bTiers) : '');
-        aSub = '총액에서 ' + esc(q.exName) + ' 빼고 ' + q.n + '명이 나눠요' + (q.aTiers.length > 1 ? ' · ' + tierLine(q.aTiers) : '');
+        aSub = '총액에서 ' + esc(q.exName) + ' 빼고 ' + q.n + '명이 나눕니다' + (q.aTiers.length > 1 ? ' · ' + tierLine(q.aTiers) : '');
       } else {
         bSub = '기본 <b>' + fmt(q.baseRounded) + '원</b> + ' + esc(q.exName) + ' <b>' + fmt(q.extraRounded) + '원</b>';
-        aSub = '총액에서 ' + esc(q.exName) + ' 빼고 ' + q.n + '명이 나눠요';
+        aSub = '총액에서 ' + esc(q.exName) + ' 빼고 ' + q.n + '명이 나눕니다';
       }
       groups =
         '<div class="big-item b-gold"><span class="k">' + extraEmoji(q.exName) + ' ' + esc(q.exName) + ' 내는 분 · ' + q.bCount + '명</span>' +
@@ -424,14 +424,14 @@
 
     // 걷는 총액 · 차액
     var diffHtml;
-    if (q.diff > 0) diffHtml = '<span class="diff-plus">차액 +' + fmt(q.diff) + '원 (실제 결제보다 조금 더 걷혀요)</span>';
-    else if (q.diff < 0) diffHtml = '<span class="diff-minus">차액 −' + fmt(-q.diff) + '원 (실제 결제보다 조금 덜 걷혀요)</span>';
-    else diffHtml = '<span class="diff-zero">차액 0원 · 딱 맞아요</span>';
+    if (q.diff > 0) diffHtml = '<span class="diff-plus">차액 +' + fmt(q.diff) + '원 (실제 결제보다 조금 더 걷힙니다)</span>';
+    else if (q.diff < 0) diffHtml = '<span class="diff-minus">차액 −' + fmt(-q.diff) + '원 (실제 결제보다 조금 덜 걷힙니다)</span>';
+    else diffHtml = '<span class="diff-zero">차액 0원 · 딱 맞습니다</span>';
     $('q-collect').innerHTML = '실제 결제 <b>' + fmt(q.total) + '원</b> · 걷는 총액 <b>' + fmt(q.collected) + '원</b> — ' + diffHtml;
 
     // 경고
     var warns = [];
-    if (q.clamped) warns.push('추가 항목 금액이 총 금액보다 커서 <b>총 금액(' + fmt(q.total) + '원)까지만</b> 계산했어요.');
+    if (q.clamped) warns.push('추가 항목 금액이 총 금액보다 커서 <b>총 금액(' + fmt(q.total) + '원)까지만</b> 계산했습니다.');
     var warnEl = $('q-warn');
     if (warns.length) { warnEl.hidden = false; warnEl.innerHTML = warns.join('<br>'); }
     else { warnEl.hidden = true; warnEl.innerHTML = ''; }
@@ -523,11 +523,11 @@
       state.roundUnit = d.roundUnit; state.roundMode = d.roundMode;
       syncQuickInputs();
       persist(); renderQuick();
-      toast('빠른 1/N 예시 값으로 되돌렸어요');
+      toast('빠른 1/N 예시 값으로 되돌렸습니다');
     });
 
     $('q-copy').addEventListener('click', function () {
-      copyText(buildQuickText(computeQuick()), '카톡 문구를 복사했어요 📋 단톡방에 붙여넣기!');
+      copyText(buildQuickText(computeQuick()), '카톡 문구를 복사했습니다 📋 단톡방에 붙여넣기!');
     });
   }
 
@@ -607,7 +607,7 @@
 
       if (amt <= 0) { rows.push(row); return; }
       if (members.length === 0) {
-        warnings.push("‘" + (row.name || '이름 없는 항목') + "’ 항목에 나눠 낼 참석자가 없어 계산에서 빠졌어요.");
+        warnings.push("‘" + (row.name || '이름 없는 항목') + "’ 항목에 나눠 낼 참석자가 없어 계산에서 빠졌습니다.");
         rows.push(row); return;
       }
 
@@ -650,8 +650,8 @@
   }
 
   function buildSplitText(res) {
-    if (!res.ps.length) return '참석자를 추가하면 여기에 카톡에 붙여넣을 정산표가 만들어져요.';
-    if (res.total <= 0) return '항목 금액을 입력하면 여기에 카톡에 붙여넣을 정산표가 만들어져요.';
+    if (!res.ps.length) return '참석자를 추가하면 여기에 카톡에 붙여넣을 정산표가 만들어집니다.';
+    if (res.total <= 0) return '항목 금액을 입력하면 여기에 카톡에 붙여넣을 정산표가 만들어집니다.';
 
     var L = [];
     L.push('🍻 모임 회비 정산 (' + res.ps.length + '명 · 총 ' + fmt(res.total) + '원)');
@@ -663,7 +663,7 @@
         L.push('· ' + t.from + ' → ' + t.to + ' ' + fmt(t.amount) + '원');
       });
     } else {
-      L.push('💰 정산할 돈이 없어요 (각자 딱 맞게 냈어요)');
+      L.push('💰 정산할 돈이 없습니다 (각자 딱 맞게 냈습니다)');
     }
 
     L.push('');
@@ -706,8 +706,8 @@
     var tbox = $('s-transfers');
     if (!res.transfers.length) {
       tbox.innerHTML = res.total > 0
-        ? '<p class="no-transfer">🎉 정산할 돈이 없어요 — 낸 돈과 부담할 금액이 딱 맞아요!</p>'
-        : '<p class="no-transfer">항목 금액을 입력하면 누가 누구에게 얼마 보낼지 여기에 정리돼요.</p>';
+        ? '<p class="no-transfer">🎉 정산할 돈이 없습니다 — 낸 돈과 부담할 금액이 딱 맞습니다!</p>'
+        : '<p class="no-transfer">항목 금액을 입력하면 누가 누구에게 얼마 보낼지 여기에 정리됩니다.</p>';
     } else {
       tbox.innerHTML = res.transfers.map(function (t) {
         return '<div class="transfer-row"><span class="tr-from">' + esc(t.from) + '</span>' +
@@ -745,7 +745,7 @@
         bd += '<div class="bd-line"><span><b>' + esc(r.name || '이름 없는 항목') + '</b> · ' + fmt(r.amt) + '원 · ' + esc(r.payer) + ' 결제 · ' + r.k + '명' + exclTxt + ' → ' + shareTxt + '</span></div>';
       });
     } else {
-      bd += '<div class="bd-line"><span>금액이 입력된 항목이 아직 없어요.</span></div>';
+      bd += '<div class="bd-line"><span>금액이 입력된 항목이 아직 없습니다.</span></div>';
     }
     $('s-breakdown').innerHTML = bd;
 
@@ -761,7 +761,7 @@
       if (w) {
         if (r.amt > 0 && r.k === 0) {
           w.hidden = false;
-          w.textContent = '⚠ 나눠 낼 사람을 1명 이상 선택해 주세요. 이 항목은 계산에서 빠져 있어요.';
+          w.textContent = '⚠ 나눠 낼 사람을 1명 이상 선택해 주세요. 이 항목은 계산에서 빠져 있습니다.';
         } else {
           w.hidden = true; w.textContent = '';
         }
@@ -795,18 +795,18 @@
       persist();
       renderPeople(); renderItems(); renderSplitResult();
       if (dup.length) toast("'" + added.join(', ') + "' 추가 · 중복 " + dup.length + '명은 건너뜀');
-      else toast("'" + added.join(', ') + "' 참석자를 추가했어요");
+      else toast("'" + added.join(', ') + "' 참석자를 추가했습니다");
     } else if (dup.length) {
-      toast("이미 있는 이름이에요 — 같은 이름은 구분(예: " + dup[0] + "2)을 붙여 주세요");
+      toast("이미 있는 이름입니다 — 같은 이름은 구분(예: " + dup[0] + "2)을 붙여 주세요");
     } else if (over.length) {
-      toast('참석자는 최대 20명까지 추가할 수 있어요');
+      toast('참석자는 최대 20명까지 추가할 수 있습니다');
     } else {
       toast('참석자 이름을 입력해 주세요');
     }
   }
 
   function removeParticipant(name) {
-    if (state.participants.length <= 1) { toast('참석자는 최소 1명 남아 있어야 해요'); return; }
+    if (state.participants.length <= 1) { toast('참석자는 최소 1명 남아 있어야 합니다'); return; }
     state.participants = state.participants.filter(function (p) { return p !== name; });
     state.items.forEach(function (it) {
       it.members = it.members.filter(function (m) { return m !== name; });
@@ -814,12 +814,12 @@
     });
     persist();
     renderPeople(); renderItems(); renderSplitResult();
-    toast("'" + name + "' 참석자를 지웠어요");
+    toast("'" + name + "' 참석자를 지웠습니다");
   }
 
   function addItem() {
     if (!state.participants.length) { toast('먼저 참석자를 추가해 주세요'); return; }
-    if (state.items.length >= 30) { toast('항목은 최대 30개까지 추가할 수 있어요'); return; }
+    if (state.items.length >= 30) { toast('항목은 최대 30개까지 추가할 수 있습니다'); return; }
     var it = {
       id: nextItemId(), name: '', amount: '',
       payer: state.participants[0],
@@ -830,7 +830,7 @@
     renderItems(); renderSplitResult();
     var inp = document.getElementById(it.id + '-name');
     if (inp) inp.focus();
-    toast('항목을 추가했어요 — 이름과 금액을 적어 주세요');
+    toast('항목을 추가했습니다 — 이름과 금액을 적어 주세요');
   }
 
   function bindSplit() {
@@ -878,7 +878,7 @@
         state.items = state.items.filter(function (x) { return x.id !== it.id; });
         persist();
         renderItems(); renderSplitResult();
-        toast('항목을 지웠어요');
+        toast('항목을 지웠습니다');
         return;
       }
       if (btn.getAttribute('data-act') === 'all') {
@@ -907,11 +907,11 @@
       seq = 2;
       persist();
       renderPeople(); renderItems(); renderSplitResult();
-      toast('참석자·항목을 예시 값으로 되돌렸어요');
+      toast('참석자·항목을 예시 값으로 되돌렸습니다');
     });
 
     $('s-copy').addEventListener('click', function () {
-      copyText(buildSplitText(computeSettlement()), '정산표를 복사했어요 📋 단톡방에 붙여넣기!');
+      copyText(buildSplitText(computeSettlement()), '정산표를 복사했습니다 📋 단톡방에 붙여넣기!');
     });
   }
 

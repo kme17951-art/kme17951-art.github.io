@@ -61,24 +61,24 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "와이파이 QR코드를 찍으면 정말 자동으로 연결되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "네. 카카오톡 QR 스캐너나 휴대폰 카메라로 QR을 찍으면 와이파이 연결 확인 창이 뜨고, 누르면 비밀번호를 직접 입력하지 않아도 바로 연결됩니다. 이 도구는 표준 Wi-Fi QR 형식(WIFI:T:WPA;S:네트워크이름;P:비밀번호;;)으로 만들기 때문에 아이폰·안드로이드 모두에서 동작해요." } },
-    { "@type": "Question", "name": "만료일이나 스캔 횟수 제한, 워터마크가 있나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "없습니다. QR코드는 표준 규격 모듈을 브라우저에서 직접 그려 파일로 저장하므로 만료일·스캔 제한·워터마크·추적 요소가 전혀 없어요. 한 번 저장한 PNG·SVG는 영구적으로 쓸 수 있고, 인쇄해 벽에 붙여도 계속 동작합니다." } },
-    { "@type": "Question", "name": "입력한 와이파이 비밀번호가 서버로 전송되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 와이파이 이름·비밀번호·링크·텍스트는 모두 브라우저 메모리 안에서만 QR 모듈로 바뀌고, 업로드 API가 없어 서버로 전송되지 않습니다. 페이지 방문 통계(GoatCounter)만 로드되며 입력값은 전혀 담기지 않아요." } },
-    { "@type": "Question", "name": "초록색·보라색처럼 QR 색상을 바꿔도 스캔이 되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "네. 배경은 항상 흰색으로 두고 어두운 계열 색(검정·네이비·진초록·다크브라운·버건디·보라)만 바꾸기 때문에 스캔 명암 대비가 충분해요. 너무 밝은 파스텔 색은 스캐너가 읽기 어려울 수 있으니 피해 주세요." } },
-    { "@type": "Question", "name": "가운데 아이콘을 넣어도 손님 휴대폰에서 인식되나요?",
+    { "@type": "Question", "name": "와이파이 QR코드를 찍으면 정말 자동으로 연결됩니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 카카오톡 QR 스캐너나 휴대폰 카메라로 QR을 찍으면 와이파이 연결 확인 창이 뜨고, 누르면 비밀번호를 직접 입력하지 않아도 바로 연결됩니다. 이 도구는 표준 Wi-Fi QR 형식(WIFI:T:WPA;S:네트워크이름;P:비밀번호;;)으로 만들기 때문에 아이폰·안드로이드 모두에서 동작합니다." } },
+    { "@type": "Question", "name": "만료일이나 스캔 횟수 제한, 워터마크가 있습니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "없습니다. QR코드는 표준 규격 모듈을 브라우저에서 직접 그려 파일로 저장하므로 만료일·스캔 제한·워터마크·추적 요소가 전혀 없습니다. 한 번 저장한 PNG·SVG는 영구적으로 쓸 수 있고, 인쇄해 벽에 붙여도 계속 동작합니다." } },
+    { "@type": "Question", "name": "입력한 와이파이 비밀번호가 서버로 전송됩니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 와이파이 이름·비밀번호·링크·텍스트는 모두 브라우저 메모리 안에서만 QR 모듈로 바뀌고, 업로드 API가 없어 서버로 전송되지 않습니다. 페이지 방문 통계(GoatCounter)만 로드되며 입력값은 전혀 담기지 않습니다." } },
+    { "@type": "Question", "name": "초록색·보라색처럼 QR 색상을 바꿔도 스캔이 됩니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 배경은 항상 흰색으로 두고 어두운 계열 색(검정·네이비·진초록·다크브라운·버건디·보라)만 바꾸기 때문에 스캔 명암 대비가 충분합니다. 너무 밝은 파스텔 색은 스캐너가 읽기 어려울 수 있으니 피해 주세요." } },
+    { "@type": "Question", "name": "가운데 아이콘을 넣어도 손님 휴대폰에서 인식됩니까?",
       "acceptedAnswer": { "@type": "Answer", "text": "네. 가운데 아이콘을 넣으면 오류 복원 수준을 자동으로 H(약 30% 복원)로 올려서 아이콘에 가려진 부분이 있어도 읽힙니다. 다만 아주 작게 인쇄하면 인식률이 떨어질 수 있으니, 벽에 붙이는 A4는 크게(안내 카드 사용), 명함·미니 카드는 1024px 이상으로 저장해 주세요." } },
-    { "@type": "Question", "name": "인쇄용 PNG와 SVG는 어떻게 다른가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "PNG는 512·1024·2048px 중 고르는 고화질 이미지 파일로, 인쇄에 필요한 여백(조용한 영역)이 자동으로 포함됩니다. SVG는 벡터 파일이라 얼마나 크게 확대해도 깨지지 않고 편집 프로그램(일러스트레이터·한글·PPT 등)에서 자유롭게 크기를 바꿀 수 있어요." } },
-    { "@type": "Question", "name": "A4·미니 안내 카드 인쇄는 어떻게 하나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "QR을 만든 뒤 '매장 부착용 안내 카드'에서 A4 포스터(210×297mm) 또는 미니 카드(100×140mm)를 고르고 제목을 확인한 뒤 인쇄하기를 누르면 인쇄 창이 열립니다. 인쇄 설정에서 '배경 그래픽'(또는 배경색 인쇄)을 켜면 카드 배경까지 그대로 나와요. 미니 카드는 테이블·카운터에 세워 두기 좋아요." } },
-    { "@type": "Question", "name": "공유기 비밀번호를 바꾸면 어떻게 되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "와이파이 QR에는 입력한 시점의 비밀번호가 들어 있으므로, 공유기 비밀번호를 바꾸면 QR도 다시 만들어 인쇄·부착해야 해요. 이 페이지를 다시 열어 새 비밀번호로 저장하면 됩니다." } },
-    { "@type": "Question", "name": "저장한 QR 파일은 어디에 있나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "서버가 아니라 내 기기의 다운로드 폴더에 저장됩니다. PNG는 bunzero-qr-wifi-1024.png처럼, SVG는 bunzero-qr-wifi.svg처럼 모드와 크기가 들어간 파일 이름으로 만들어져요." } }
+    { "@type": "Question", "name": "인쇄용 PNG와 SVG는 어떻게 다릅니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "PNG는 512·1024·2048px 중 고르는 고화질 이미지 파일로, 인쇄에 필요한 여백(조용한 영역)이 자동으로 포함됩니다. SVG는 벡터 파일이라 얼마나 크게 확대해도 깨지지 않고 편집 프로그램(일러스트레이터·한글·PPT 등)에서 자유롭게 크기를 바꿀 수 있습니다." } },
+    { "@type": "Question", "name": "A4·미니 안내 카드 인쇄는 어떻게 합니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "QR을 만든 뒤 '매장 부착용 안내 카드'에서 A4 포스터(210×297mm) 또는 미니 카드(100×140mm)를 고르고 제목을 확인한 뒤 인쇄하기를 누르면 인쇄 창이 열립니다. 인쇄 설정에서 '배경 그래픽'(또는 배경색 인쇄)을 켜면 카드 배경까지 그대로 나옵니다. 미니 카드는 테이블·카운터에 세워 두기 좋습니다." } },
+    { "@type": "Question", "name": "공유기 비밀번호를 바꾸면 어떻게 됩니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "와이파이 QR에는 입력한 시점의 비밀번호가 들어 있으므로, 공유기 비밀번호를 바꾸면 QR도 다시 만들어 인쇄·부착해야 합니다. 이 페이지를 다시 열어 새 비밀번호로 저장하면 됩니다." } },
+    { "@type": "Question", "name": "저장한 QR 파일은 어디에 있습니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "서버가 아니라 내 기기의 다운로드 폴더에 저장됩니다. PNG는 bunzero-qr-wifi-1024.png처럼, SVG는 bunzero-qr-wifi.svg처럼 모드와 크기가 들어간 파일 이름으로 만들어집니다." } }
   ]
 }
 </script>
@@ -103,7 +103,7 @@
   <section class="hero">
     <span class="eyebrow">📱 와이파이·링크 QR 3초 생성기 · 100% 브라우저 처리</span>
     <h1>매장 와이파이·메뉴판 링크,<br><em>QR로 3초 만에</em></h1>
-    <p class="lead">카페·식당·사무실 <b>와이파이 QR</b>은 손님이 카메라만 대면 비밀번호 입력 없이 바로 연결! 인스타·유튜브·메뉴판·명함 <b>링크 QR</b>도 로그인·워터마크·만료 없이 3초면 끝나요.<br>고화질 <b>PNG</b> · 벡터 <b>SVG</b> 저장과 <b>A4·미니 안내 카드</b> 인쇄까지 전부 여기서 끝냅니다.</p>
+    <p class="lead">카페·식당·사무실 <b>와이파이 QR</b>은 손님이 카메라만 대면 비밀번호 입력 없이 바로 연결! 인스타·유튜브·메뉴판·명함 <b>링크 QR</b>도 로그인·워터마크·만료 없이 3초면 끝납니다.<br>고화질 <b>PNG</b> · 벡터 <b>SVG</b> 저장과 <b>A4·미니 안내 카드</b> 인쇄까지 전부 여기서 끝냅니다.</p>
     <div class="trust-badge" role="note">
       <span class="lock" aria-hidden="true">🔒</span>
       <span>만료일·스캔 제한·워터마크 없는 순수 QR코드, 입력값은 서버로 전송되지 않습니다
@@ -120,14 +120,14 @@
   </section>
 
   <!-- ================================================================
-       1) 무엇을 QR로 만들까요?
+       1) 무엇을 QR로 만들겠습니까?
        ================================================================ -->
   <section class="card" id="sec-mode" aria-labelledby="h-mode">
     <div class="step-head">
       <span class="step-num" aria-hidden="true">1</span>
       <div>
-        <h2 id="h-mode">무엇을 QR로 만들까요?</h2>
-        <p class="step-sub">가장 많이 쓰는 <b>매장 와이파이</b>가 기본이에요. 모드를 고르고 칸만 채우면 바로 만들어져요.</p>
+        <h2 id="h-mode">무엇을 QR로 만들겠습니까?</h2>
+        <p class="step-sub">가장 많이 쓰는 <b>매장 와이파이</b>가 기본입니다. 모드를 고르고 칸만 채우면 바로 만들어집니다.</p>
       </div>
     </div>
 
@@ -153,7 +153,7 @@
         <input class="input" id="wifi-ssid" type="text" placeholder="예: OurCafe_WiFi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="64" inputmode="text">
       </div>
       <div class="field" id="wifi-pass-field">
-        <label class="lbl" for="wifi-pass">비밀번호 <small>손님에게는 보이지 않아요 (QR에만 담김)</small></label>
+        <label class="lbl" for="wifi-pass">비밀번호 <small>손님에게는 보이지 않습니다 (QR에만 담김)</small></label>
         <div class="input-row">
           <input class="input" id="wifi-pass" type="password" placeholder="와이파이 비밀번호" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="64">
           <button type="button" class="pass-toggle" id="wifi-pass-toggle" aria-label="비밀번호 보기">보기</button>
@@ -202,7 +202,7 @@
       </div>
       <label class="check-row" for="text-tel">
         <input type="checkbox" id="text-tel">
-        <span>📞 전화번호로 연결하기 (tel:)<small>스캔하면 바로 전화 앱에 번호가 채워져요</small></span>
+        <span>📞 전화번호로 연결하기 (tel:)<small>스캔하면 바로 전화 앱에 번호가 채워집니다</small></span>
       </label>
       <p class="hint" id="text-hint" hidden></p>
     </div>
@@ -221,7 +221,7 @@
     </div>
 
     <div class="design-block">
-      <p class="db-title" id="lbl-color">QR 색상 <span>배경은 항상 흰색이에요</span></p>
+      <p class="db-title" id="lbl-color">QR 색상 <span>배경은 항상 흰색입니다</span></p>
       <div class="swatches" role="group" aria-labelledby="lbl-color">
         <button type="button" class="swatch" data-color="#17150f" style="background:#17150f" aria-label="검정" aria-pressed="true" title="검정"></button>
         <button type="button" class="swatch" data-color="#1e3a8a" style="background:#1e3a8a" aria-label="네이비" aria-pressed="false" title="네이비"></button>
@@ -236,7 +236,7 @@
     </div>
 
     <div class="design-block">
-      <p class="db-title" id="lbl-badge">가운데 아이콘 배지 <span>넣으면 오류 복원이 H로 자동 강화돼요</span></p>
+      <p class="db-title" id="lbl-badge">가운데 아이콘 배지 <span>넣으면 오류 복원이 H로 자동 강화됩니다</span></p>
       <div class="seg seg-6" role="group" aria-labelledby="lbl-badge">
         <button type="button" class="seg-btn" data-badge="none" aria-pressed="true"><span class="sb-ico" aria-hidden="true">⬜</span><b>없음</b></button>
         <button type="button" class="seg-btn" data-badge="wifi" aria-pressed="false"><span class="sb-ico" aria-hidden="true">📶</span><b>와이파이</b></button>
@@ -253,7 +253,7 @@
         <button type="button" class="chip" id="caption-reset" style="min-height:32px;padding:5px 10px" title="모드별 기본 문구로 되돌리기">기본 문구</button>
       </p>
       <input class="input" id="caption" type="text" maxlength="40" placeholder="예: 와이파이 자동 연결 (카메라로 스캔하세요)" autocomplete="off">
-      <p class="hint">QR 아래에 크게 들어가요. 길면 폭에 맞춰 글씨가 자동으로 줄어들어요. (최대 40자)</p>
+      <p class="hint">QR 아래에 크게 들어갑니다. 길면 폭에 맞춰 글씨가 자동으로 줄어듭니다. (최대 40자)</p>
     </div>
 
     <div class="design-block">
@@ -274,7 +274,7 @@
       <span class="step-num" aria-hidden="true">3</span>
       <div>
         <h2 id="h-preview">미리보기 &amp; 저장</h2>
-        <p class="step-sub">입력하는 즉시 <b>진짜 QR</b>이 만들어져요. 만료·스캔 제한·워터마크는 없어요.</p>
+        <p class="step-sub">입력하는 즉시 <b>진짜 QR</b>이 만들어집니다. 만료·스캔 제한·워터마크는 없습니다.</p>
       </div>
     </div>
 
@@ -282,14 +282,14 @@
       <canvas id="qr-canvas" width="720" height="720" role="img" aria-label="생성된 QR코드 미리보기" hidden></canvas>
       <div class="preview-empty" id="preview-empty">
         <span class="pe-ico" aria-hidden="true">📱</span>
-        <span>와이파이 이름(SSID)을 입력하면<br>QR이 3초 만에 만들어져요</span>
+        <span>와이파이 이름(SSID)을 입력하면<br>QR이 3초 만에 만들어집니다</span>
         <small>입력값은 서버로 전송되지 않고 이 브라우저에서만 처리됩니다.</small>
       </div>
     </div>
-    <p class="qr-meta" id="qr-meta">아직 QR이 없어요</p>
+    <p class="qr-meta" id="qr-meta">아직 QR이 없습니다</p>
 
     <div class="payload-box">
-      <p class="pl-title">QR에 담기는 값 (내 화면에서만 보여요)</p>
+      <p class="pl-title">QR에 담기는 값 (내 화면에서만 보입니다)</p>
       <p id="qr-payload">—</p>
     </div>
 
@@ -297,7 +297,7 @@
       <button type="button" class="btn primary big" id="btn-png" disabled>⬇️ 고화질 PNG 저장 (1024px)</button>
       <button type="button" class="btn secondary big" id="btn-svg" disabled>⬇️ 벡터 SVG 저장</button>
     </div>
-    <p class="save-note">🖨️ <b>PNG</b>는 인쇄에 필요한 여백(조용한 영역)까지 포함해 저장돼요. <b>SVG</b>는 벡터라 한글·PPT·일러스트레이터에서 아무리 키워도 깨지지 않아요. 두 파일 모두 워터마크·만료 요소가 없습니다.</p>
+    <p class="save-note">🖨️ <b>PNG</b>는 인쇄에 필요한 여백(조용한 영역)까지 포함해 저장됩니다. <b>SVG</b>는 벡터라 한글·PPT·일러스트레이터에서 아무리 키워도 깨지지 않습니다. 두 파일 모두 워터마크·만료 요소가 없습니다.</p>
   </section>
 
   <!-- ================================================================
@@ -308,7 +308,7 @@
       <span class="step-num" aria-hidden="true">4</span>
       <div>
         <h2 id="h-print">매장 부착용 안내 카드 인쇄</h2>
-        <p class="step-sub">QR에 제목·안내 문구를 넣어 <b>벽에 붙이는 A4 포스터</b>나 <b>테이블 미니 카드</b>로 바로 인쇄해요.</p>
+        <p class="step-sub">QR에 제목·안내 문구를 넣어 <b>벽에 붙이는 A4 포스터</b>나 <b>테이블 미니 카드</b>로 바로 인쇄합니다.</p>
       </div>
     </div>
 
@@ -327,12 +327,12 @@
     </div>
 
     <div class="print-preview" id="print-preview" aria-live="polite">
-      <p class="print-empty">QR을 만들면 매장 부착용<br>A4·미니 안내 카드가 여기에 나타나요.</p>
+      <p class="print-empty">QR을 만들면 매장 부착용<br>A4·미니 안내 카드가 여기에 나타납니다.</p>
     </div>
     <div class="save-btns" style="grid-template-columns:1fr">
       <button type="button" class="btn primary big" id="print-btn" disabled>🖨️ 안내 카드 인쇄하기</button>
     </div>
-    <p class="print-note">인쇄 창에서 <b>용지 크기</b>가 카드와 맞는지 확인하고, <b>‘배경 그래픽’</b>을 켜면 카드 배경까지 그대로 나와요. 와이파이 모드 카드에는 <b>네트워크 이름만</b> 표시되고 비밀번호는 적히지 않아요.</p>
+    <p class="print-note">인쇄 창에서 <b>용지 크기</b>가 카드와 맞는지 확인하고, <b>‘배경 그래픽’</b>을 켜면 카드 배경까지 그대로 나옵니다. 와이파이 모드 카드에는 <b>네트워크 이름만</b> 표시되고 비밀번호는 적히지 않습니다.</p>
   </section>
 
   <!-- ================================================================
@@ -345,21 +345,21 @@
         <span class="n" aria-hidden="true">1</span>
         <div>
           <h3>종류 고르기</h3>
-          <p>매장 와이파이 · 링크 · 자유 텍스트 중 하나를 눌러요.</p>
+          <p>매장 와이파이 · 링크 · 자유 텍스트 중 하나를 누릅니다.</p>
         </div>
       </div>
       <div class="use-item">
         <span class="n" aria-hidden="true">2</span>
         <div>
           <h3>이름·주소 넣기</h3>
-          <p>와이파이 이름과 비밀번호(또는 주소)만 적으면 QR이 바로 생겨요.</p>
+          <p>와이파이 이름과 비밀번호(또는 주소)만 적으면 QR이 바로 생깁니다.</p>
         </div>
       </div>
       <div class="use-item">
         <span class="n" aria-hidden="true">3</span>
         <div>
           <h3>저장·인쇄하기</h3>
-          <p>고화질 PNG · 벡터 SVG로 저장하거나 A4·미니 카드로 인쇄해요.</p>
+          <p>고화질 PNG · 벡터 SVG로 저장하거나 A4·미니 카드로 인쇄합니다.</p>
         </div>
       </div>
     </div>
@@ -376,63 +376,63 @@
       <li>💼 명함·전화번호(tel:)</li>
     </ul>
 
-    <div class="note-box">📶 <b>와이파이 QR은 이렇게 동작해요.</b> QR 안에는 표준 형식 <code>WIFI:T:WPA;S:네트워크이름;P:비밀번호;;</code>이 들어 있어요. 손님이 아이폰 카메라 또는 카카오톡 QR 스캐너로 찍으면 연결 확인 창이 뜨고, 누르면 비밀번호를 몰라도 바로 연결돼요.</div>
-    <div class="note-box">🖨️ <b>인쇄 팁.</b> 벽에 붙이는 QR은 한 변이 <b>10cm 이상</b> 되도록 A4 카드로 뽑고, 카운터·테이블에는 미니 카드를 추천해요. 코팅하면 오래가요. QR 주위 여백(조용한 영역)은 지우지 말아 주세요.</div>
+    <div class="note-box">📶 <b>와이파이 QR은 이렇게 동작합니다.</b> QR 안에는 표준 형식 <code>WIFI:T:WPA;S:네트워크이름;P:비밀번호;;</code>이 들어 있습니다. 손님이 아이폰 카메라 또는 카카오톡 QR 스캐너로 찍으면 연결 확인 창이 뜨고, 누르면 비밀번호를 몰라도 바로 연결됩니다.</div>
+    <div class="note-box">🖨️ <b>인쇄 팁.</b> 벽에 붙이는 QR은 한 변이 <b>10cm 이상</b> 되도록 A4 카드로 뽑고, 카운터·테이블에는 미니 카드를 추천합니다. 코팅하면 오래갑니다. QR 주위 여백(조용한 영역)은 지우지 말아 주세요.</div>
   </section>
 
   <section class="card faq-section" aria-labelledby="faq-h">
     <h2 id="faq-h">자주 묻는 질문</h2>
     <details class="faq">
-      <summary>와이파이 QR코드를 찍으면 정말 자동으로 연결되나요?</summary>
-      <p>네. 아이폰 카메라나 카카오톡 QR 스캐너로 찍으면 <b>와이파이 연결 확인 창</b>이 뜨고, 누르면 비밀번호를 직접 입력하지 않아도 바로 연결돼요. 이 도구는 표준 Wi-Fi QR 형식 <code>WIFI:T:WPA;S:네트워크이름;P:비밀번호;;</code>으로 만들기 때문에 아이폰·안드로이드 모두에서 동작합니다.</p>
+      <summary>와이파이 QR코드를 찍으면 정말 자동으로 연결됩니까?</summary>
+      <p>네. 아이폰 카메라나 카카오톡 QR 스캐너로 찍으면 <b>와이파이 연결 확인 창</b>이 뜨고, 누르면 비밀번호를 직접 입력하지 않아도 바로 연결됩니다. 이 도구는 표준 Wi-Fi QR 형식 <code>WIFI:T:WPA;S:네트워크이름;P:비밀번호;;</code>으로 만들기 때문에 아이폰·안드로이드 모두에서 동작합니다.</p>
     </details>
     <details class="faq">
-      <summary>만료일이나 스캔 횟수 제한, 워터마크가 있나요?</summary>
-      <p><b>없습니다.</b> QR코드는 표준 규격 모듈을 브라우저에서 직접 그려 파일로 저장하므로 만료일·스캔 제한·워터마크·추적 요소가 전혀 없어요. 한 번 저장한 PNG·SVG는 계속 쓸 수 있고, 인쇄해 벽에 붙여도 그대로 동작합니다.</p>
+      <summary>만료일이나 스캔 횟수 제한, 워터마크가 있습니까?</summary>
+      <p><b>없습니다.</b> QR코드는 표준 규격 모듈을 브라우저에서 직접 그려 파일로 저장하므로 만료일·스캔 제한·워터마크·추적 요소가 전혀 없습니다. 한 번 저장한 PNG·SVG는 계속 쓸 수 있고, 인쇄해 벽에 붙여도 그대로 동작합니다.</p>
     </details>
     <details class="faq">
-      <summary>입력한 와이파이 비밀번호가 서버로 전송되나요?</summary>
-      <p><b>아니요.</b> 와이파이 이름·비밀번호·링크·텍스트는 모두 브라우저 메모리 안에서만 QR 모듈로 바뀌고, 업로드 API가 없어 서버로 전송되지 않습니다. 페이지 방문 통계(GoatCounter)만 불러오며 입력값은 전혀 담기지 않아요.</p>
+      <summary>입력한 와이파이 비밀번호가 서버로 전송됩니까?</summary>
+      <p><b>아닙니다.</b> 와이파이 이름·비밀번호·링크·텍스트는 모두 브라우저 메모리 안에서만 QR 모듈로 바뀌고, 업로드 API가 없어 서버로 전송되지 않습니다. 페이지 방문 통계(GoatCounter)만 불러오며 입력값은 전혀 담기지 않습니다.</p>
     </details>
     <details class="faq">
-      <summary>초록색·보라색처럼 QR 색상을 바꿔도 스캔이 되나요?</summary>
-      <p>네. 배경은 항상 흰색으로 두고 <b>어두운 계열 색</b>(검정·네이비·진초록·다크브라운·버건디·보라)만 바꾸기 때문에 명암 대비가 충분해요. 너무 밝은 파스텔 색은 스캐너가 읽기 어려울 수 있으니 피해 주세요.</p>
+      <summary>초록색·보라색처럼 QR 색상을 바꿔도 스캔이 됩니까?</summary>
+      <p>네. 배경은 항상 흰색으로 두고 <b>어두운 계열 색</b>(검정·네이비·진초록·다크브라운·버건디·보라)만 바꾸기 때문에 명암 대비가 충분합니다. 너무 밝은 파스텔 색은 스캐너가 읽기 어려울 수 있으니 피해 주세요.</p>
     </details>
     <details class="faq">
-      <summary>가운데 아이콘을 넣어도 손님 휴대폰에서 인식되나요?</summary>
+      <summary>가운데 아이콘을 넣어도 손님 휴대폰에서 인식됩니까?</summary>
       <p>네. 가운데 아이콘을 넣으면 오류 복원 수준을 자동으로 <b>H(약 30% 복원)</b>로 올려서 아이콘에 가려진 부분이 있어도 읽힙니다. 다만 아주 작게 인쇄하면 인식률이 떨어질 수 있으니 A4는 안내 카드로 크게, 미니 카드는 1024px 이상으로 저장해 주세요.</p>
     </details>
     <details class="faq">
-      <summary>인쇄용 PNG와 SVG는 어떻게 다른가요?</summary>
-      <p><b>PNG</b>는 512·1024·2048px 중 고르는 고화질 이미지 파일로 인쇄에 필요한 여백(조용한 영역)이 자동으로 포함됩니다. <b>SVG</b>는 벡터 파일이라 아무리 키워도 깨지지 않고 한글·PPT·일러스트레이터에서 크기를 자유롭게 바꿀 수 있어요.</p>
+      <summary>인쇄용 PNG와 SVG는 어떻게 다릅니까?</summary>
+      <p><b>PNG</b>는 512·1024·2048px 중 고르는 고화질 이미지 파일로 인쇄에 필요한 여백(조용한 영역)이 자동으로 포함됩니다. <b>SVG</b>는 벡터 파일이라 아무리 키워도 깨지지 않고 한글·PPT·일러스트레이터에서 크기를 자유롭게 바꿀 수 있습니다.</p>
     </details>
     <details class="faq">
-      <summary>A4·미니 안내 카드 인쇄는 어떻게 하나요?</summary>
-      <p>QR을 만든 뒤 <b>매장 부착용 안내 카드</b>에서 A4 포스터(210×297mm) 또는 미니 카드(100×140mm)를 고르고 제목을 확인한 뒤 <b>인쇄하기</b>를 누르면 인쇄 창이 열립니다. 인쇄 설정에서 <b>‘배경 그래픽’</b>을 켜면 카드 배경까지 그대로 나와요. 미니 카드는 테이블·카운터에 세워 두기 좋아요.</p>
+      <summary>A4·미니 안내 카드 인쇄는 어떻게 합니까?</summary>
+      <p>QR을 만든 뒤 <b>매장 부착용 안내 카드</b>에서 A4 포스터(210×297mm) 또는 미니 카드(100×140mm)를 고르고 제목을 확인한 뒤 <b>인쇄하기</b>를 누르면 인쇄 창이 열립니다. 인쇄 설정에서 <b>‘배경 그래픽’</b>을 켜면 카드 배경까지 그대로 나옵니다. 미니 카드는 테이블·카운터에 세워 두기 좋습니다.</p>
     </details>
     <details class="faq">
-      <summary>공유기 비밀번호를 바꾸면 어떻게 되나요?</summary>
-      <p>와이파이 QR에는 만들 때 입력한 비밀번호가 들어 있으므로, 공유기 비밀번호를 바꾸면 QR도 <b>다시 만들어</b> 인쇄·부착해야 해요. 이 페이지를 다시 열어 새 비밀번호로 저장하면 됩니다.</p>
+      <summary>공유기 비밀번호를 바꾸면 어떻게 됩니까?</summary>
+      <p>와이파이 QR에는 만들 때 입력한 비밀번호가 들어 있으므로, 공유기 비밀번호를 바꾸면 QR도 <b>다시 만들어</b> 인쇄·부착해야 합니다. 이 페이지를 다시 열어 새 비밀번호로 저장하면 됩니다.</p>
     </details>
     <details class="faq">
-      <summary>저장한 QR 파일은 어디에 있나요?</summary>
-      <p>서버가 아니라 <b>내 기기의 다운로드 폴더</b>에 저장돼요. PNG는 <code>bunzero-qr-wifi-1024.png</code>처럼, SVG는 <code>bunzero-qr-wifi.svg</code>처럼 모드와 크기가 들어간 파일 이름으로 만들어집니다.</p>
+      <summary>저장한 QR 파일은 어디에 있습니까?</summary>
+      <p>서버가 아니라 <b>내 기기의 다운로드 폴더</b>에 저장됩니다. PNG는 <code>bunzero-qr-wifi-1024.png</code>처럼, SVG는 <code>bunzero-qr-wifi.svg</code>처럼 모드와 크기가 들어간 파일 이름으로 만들어집니다.</p>
     </details>
   </section>
 
   <section class="card about" aria-labelledby="about-h">
-    <h2 id="about-h">이 도구는 이렇게 처리해요</h2>
-    <p><b>① 입력</b> — 와이파이 이름·비밀번호(또는 주소·텍스트)를 브라우저 메모리에서만 읽어요. 서버 요청은 0건이에요.</p>
-    <p><b>② QR 인코딩</b> — ISO/IEC 18004 표준 QR 인코더(바이트 모드·버전 1~40 자동 선택·오류 정정 Q, 아이콘 배지 사용 시 H)를 브라우저 안에서 실행해요.</p>
-    <p><b>③ 저장</b> — <code>canvas.toBlob()</code>으로 고화질 PNG를, 직접 만든 벡터 경로로 SVG를 내려받아요. 인쇄 카드도 브라우저가 만든 벡터 SVG를 그대로 인쇄해요.</p>
+    <h2 id="about-h">이 도구는 이렇게 처리합니다</h2>
+    <p><b>① 입력</b> — 와이파이 이름·비밀번호(또는 주소·텍스트)를 브라우저 메모리에서만 읽습니다. 서버 요청은 0건입니다.</p>
+    <p><b>② QR 인코딩</b> — ISO/IEC 18004 표준 QR 인코더(바이트 모드·버전 1~40 자동 선택·오류 정정 Q, 아이콘 배지 사용 시 H)를 브라우저 안에서 실행합니다.</p>
+    <p><b>③ 저장</b> — <code>canvas.toBlob()</code>으로 고화질 PNG를, 직접 만든 벡터 경로로 SVG를 내려받습니다. 인쇄 카드도 브라우저가 만든 벡터 SVG를 그대로 인쇄합니다.</p>
     <p class="source">기술: ISO/IEC 18004 QR 인코더(자체 구현) · HTML5 Canvas 2D · SVG · 100% 클라이언트 사이드. 외부 QR API·이미지 서버를 사용하지 않습니다. 기준일 2026년 12월 18일.</p>
   </section>
 
   <section class="disclaimer">
     <h2>참고용 안내 · 책임 한계</h2>
     <ul>
-      <li>이 도구는 <b>무료 QR코드 생성 도구</b>예요. QR 인식률은 인쇄 크기·용지·조명·휴대폰 기종에 따라 달라질 수 있으니, 인쇄 후 손님 휴대폰으로 <b>한 번 스캔 테스트</b>를 해 보시길 권해요.</li>
-      <li>와이파이 QR에는 비밀번호가 담겨 있으므로 <b>손님이 머무는 공용 공간에만</b> 붙여 주세요. 매장 와이파이를 바꾸면 QR도 새로 만들어야 해요.</li>
+      <li>이 도구는 <b>무료 QR코드 생성 도구</b>입니다. QR 인식률은 인쇄 크기·용지·조명·휴대폰 기종에 따라 달라질 수 있으니, 인쇄 후 손님 휴대폰으로 <b>한 번 스캔 테스트</b>를 해 보시길 권합니다.</li>
+      <li>와이파이 QR에는 비밀번호가 담겨 있으므로 <b>손님이 머무는 공용 공간에만</b> 붙여 주세요. 매장 와이파이를 바꾸면 QR도 새로 만들어야 합니다.</li>
       <li>QR에 담는 주소·문구의 내용(저작권·광고 표시 의무 등)은 이용자가 직접 확인해 주세요.</li>
       <li>문의: <a href="mailto:nixt04@naver.com?subject=%5B%EC%99%80%EC%9D%B4%ED%8C%8C%EC%9D%B4%C2%B7%EB%A7%81%ED%81%AC%20QR%20%EC%83%9D%EC%84%B1%EA%B8%B0%5D%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></li>
     </ul>

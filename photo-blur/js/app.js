@@ -218,8 +218,8 @@
     if (!file) return;
     var isImage = (file.type && file.type.indexOf('image/') === 0) ||
       /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(file.name || '');
-    if (!isImage) { toast('사진 파일만 올릴 수 있어요 (JPG · PNG · WEBP)'); return; }
-    if (file.size > MAX_BYTES) { toast('사진이 너무 커요 (60MB 이하 사진을 올려 주세요)'); return; }
+    if (!isImage) { toast('사진 파일만 올릴 수 있습니다 (JPG · PNG · WEBP)'); return; }
+    if (file.size > MAX_BYTES) { toast('사진이 너무 큽니다 (60MB 이하 사진을 올려 주세요)'); return; }
 
     if (uploadCard) uploadCard.classList.add('is-busy');
     file.arrayBuffer().then(function (buf) {
@@ -255,11 +255,11 @@
         if (info.dateTime) bits.push('촬영 시각');
         exifStrip.hidden = false;
         exifStrip.className = 'exif-strip has-data';
-        exifStrip.innerHTML = '📍 이 사진에는 <b>EXIF ' + (bits.length ? bits.join(' · ') : '촬영 정보') + '</b>가 들어 있어요 → <b>저장하면 자동으로 모두 지워져요</b>';
+        exifStrip.innerHTML = '📍 이 사진에는 <b>EXIF ' + (bits.length ? bits.join(' · ') : '촬영 정보') + '</b>가 들어 있습니다 → <b>저장하면 자동으로 모두 지워집니다</b>';
       } else {
         exifStrip.hidden = false;
         exifStrip.className = 'exif-strip clean';
-        exifStrip.innerHTML = '✅ 이 사진에는 EXIF 촬영 정보가 없어요 — 저장해도 깨끗해요';
+        exifStrip.innerHTML = '✅ 이 사진에는 EXIF 촬영 정보가 없습니다 — 저장해도 깨끗합니다';
       }
 
       uploadCard.hidden = true;
@@ -273,7 +273,7 @@
       tc('photoblur_loaded', '사진 불러오기');
     }).catch(function (err) {
       console.warn('[photo-blur] load failed', err);
-      toast('이 사진은 열 수 없어요. JPG · PNG · WEBP로 다시 시도해 주세요. (아이폰 HEIC는 사진 앱에서 JPG로 변환하거나 Safari에서 열어 주세요)');
+      toast('이 사진은 열 수 없습니다. JPG · PNG · WEBP로 다시 시도해 주세요. (아이폰 HEIC는 사진 앱에서 JPG로 변환하거나 Safari에서 열어 주세요)');
     }).then(function () {
       if (uploadCard) uploadCard.classList.remove('is-busy');
     });
@@ -562,11 +562,11 @@
     if (strengthOn) {
       strengthOut.textContent = state.strength + ' · ' + STRENGTH_WORD[Math.min(5, state.strength - 1)];
       strengthHint.textContent = state.mode === 'blur'
-        ? '블러: 흐림 정도예요. 얼굴·글씨가 안 보이게 할수록 강하게.'
-        : '모자이크: 픽셀 한 칸의 크기예요. 글씨가 안 읽히게 "보통" 이상을 권해요.';
+        ? '블러: 흐림 정도입니다. 얼굴·글씨가 안 보이게 할수록 강하게.'
+        : '모자이크: 픽셀 한 칸의 크기입니다. 글씨가 안 읽히게 "보통" 이상을 권합니다.';
     } else {
       strengthOut.textContent = '—';
-      strengthHint.textContent = '⬛ 검은 가림막은 강도 설정 없이 완전히 가려요.';
+      strengthHint.textContent = '⬛ 검은 가림막은 강도 설정 없이 완전히 가립니다.';
     }
 
     // 굵기 슬라이더
@@ -589,7 +589,7 @@
     state.draft = null;
     renderBase();
     updateUI();
-    toast('가린 곳을 모두 되돌렸어요. 사진은 그대로 있어요.');
+    toast('가린 곳을 모두 되돌렸습니다. 사진은 그대로 있습니다.');
   });
   compareBtn.addEventListener('click', function () {
     if (!state.sourceCanvas) return;
@@ -633,7 +633,7 @@
         c.toBlob(function (blob) {
           dlPng.disabled = false; dlJpg.disabled = false;
           dlPng.textContent = label0; dlJpg.textContent = label1;
-          if (!blob) { toast('저장에 실패했어요. 다시 시도해 주세요.'); return; }
+          if (!blob) { toast('저장에 실패했습니다. 다시 시도해 주세요.'); return; }
           var url = URL.createObjectURL(blob);
           var a = document.createElement('a');
           a.href = url;
@@ -643,14 +643,14 @@
           a.remove();
           setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
           var kb = blob.size >= 1048576 ? (blob.size / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(blob.size / 1024)) + 'KB';
-          toast((type === 'png' ? 'PNG' : 'JPG') + '로 저장했어요 (' + c.width + '×' + c.height + ' · ' + kb + ') — EXIF 정보도 지워졌어요');
+          toast((type === 'png' ? 'PNG' : 'JPG') + '로 저장했습니다 (' + c.width + '×' + c.height + ' · ' + kb + ') — EXIF 정보도 지워졌습니다');
           tc('photoblur_saved_' + type, '저장 ' + type.toUpperCase());
         }, mime, 0.95);
       } catch (err) {
         console.warn('[photo-blur] export failed', err);
         dlPng.disabled = false; dlJpg.disabled = false;
         dlPng.textContent = label0; dlJpg.textContent = label1;
-        toast('저장에 실패했어요. 다시 시도해 주세요.');
+        toast('저장에 실패했습니다. 다시 시도해 주세요.');
       }
     }, 30);
   }
@@ -747,7 +747,7 @@
     x.fillStyle = '#1c3f7c'; x.font = '800 30px "Noto Sans KR","Malgun Gothic",sans-serif';
     x.fillText('샘플 신분증 · SAMPLE', 130, 128);
     x.fillStyle = '#64748b'; x.font = '600 20px "Noto Sans KR","Malgun Gothic",sans-serif';
-    x.fillText('연습용 가짜 정보예요 — 실제 개인정보가 아닙니다', 130, 160);
+    x.fillText('연습용 가짜 정보입니다 — 실제 개인정보가 아닙니다', 130, 160);
     // 사진 자리
     x.fillStyle = '#e2e8f0'; roundRect(x, 130, 190, 200, 260, 16); x.fill();
     x.fillStyle = '#94a3b8'; x.beginPath(); x.arc(230, 290, 46, 0, Math.PI * 2); x.fill();

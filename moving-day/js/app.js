@@ -23,25 +23,25 @@
   var ITEMS = [
     /* D-30 ~ D-14 */
     { id: 'date_check', phase: 'pre', d: -30, title: '이사 날짜 · 잔금일 · 계약 만료일 확인',
-      desc: '새 집 잔금일과 구 집 계약 만료일을 달력에 적어 두세요. 계약 만료 2개월 전까지 갱신 통지를 안 하면 같은 조건으로 자동 연장(묵시적 갱신)돼요.' },
+      desc: '새 집 잔금일과 구 집 계약 만료일을 달력에 적어 두세요. 계약 만료 2개월 전까지 갱신 통지를 안 하면 같은 조건으로 자동 연장(묵시적 갱신)됩니다.' },
     { id: 'quote', phase: 'pre', d: -30, title: '포장이사 · 용달 견적 2~3곳 비교',
-      desc: '짐 양·엘리베이터 유무·사다리차 필요 여부를 알려 주고 받아 보세요. 이사 성수기(2~3월·월말)는 2~3주 전에 예약이 마감될 수 있어요.' },
+      desc: '짐 양·엘리베이터 유무·사다리차 필요 여부를 알려 주고 받아 보세요. 이사 성수기(2~3월·월말)는 2~3주 전에 예약이 마감될 수 있습니다.' },
     { id: 'ladder', phase: 'pre', d: -21, title: '사다리차 · 엘리베이터 예약',
-      desc: '아파트·빌라 관리사무소에 사다리차 사용 신청과 엘리베이터 예약을 해요. 관리규약에 따라 사용 시간·요금이 정해져 있어요.' },
+      desc: '아파트·빌라 관리사무소에 사다리차 사용 신청과 엘리베이터 예약을 합니다. 관리규약에 따라 사용 시간·요금이 정해져 있습니다.' },
     { id: 'waste', phase: 'pre', d: -14, title: '폐기물 스티커 · 대형폐기물 배출 신고',
-      desc: '버릴 가구·가전은 지자체(주민센터·홈페이지)에 신고하고 수수료 스티커를 붙여 배출해요. 수거일을 이사일 전으로 잡으세요.' },
+      desc: '버릴 가구·가전은 지자체(주민센터·홈페이지)에 신고하고 수수료 스티커를 붙여 배출합니다. 수거일을 이사일 전으로 잡으세요.' },
     { id: 'address_list', phase: 'pre', d: -14, title: '주소 바꿀 곳 목록 만들기',
-      desc: '은행·카드사·보험·통신사·건강보험공단·학교·어린이집. 전입신고 뒤 한 번에 바꾸면 빠뜨리지 않아요.' },
+      desc: '은행·카드사·보험·통신사·건강보험공단·학교·어린이집. 전입신고 뒤 한 번에 바꾸면 빠뜨리지 않습니다.' },
 
     /* D-7 ~ D-1 */
     { id: 'utility', phase: 'week', d: -7, title: '관리비 · 공과금 정산 예약',
-      desc: '관리사무소에 이사일을 알리고 관리비 정산 방법을 물어보세요. 도시가스는 이사 며칠 전에 전출 신청하면 미리 끊을 수 있어요.' },
+      desc: '관리사무소에 이사일을 알리고 관리비 정산 방법을 물어보세요. 도시가스는 이사 며칠 전에 전출 신청하면 미리 끊을 수 있습니다.' },
     { id: 'mail', phase: 'week', d: -5, title: '우편물 주소이전 신청',
-      desc: '인터넷우체국(epost.go.kr)에서 무료 ‘주소이전 서비스’를 신청하면 새 주소로 우편물이 옮겨져요. 전입신고 때 함께 신청할 수도 있어요.' },
+      desc: '인터넷우체국(epost.go.kr)에서 무료 ‘주소이전 서비스’를 신청하면 새 주소로 우편물이 옮겨집니다. 전입신고 때 함께 신청할 수도 있습니다.' },
     { id: 'install', phase: 'week', d: -4, title: '인터넷 · TV · 정수기 이전 설치 예약',
-      desc: '방문 시간을 이사 당일이나 D+1로 잡아요. 인터넷·TV는 이사 1주 전에 예약하는 게 안전하고, 정수기는 이전 설치비가 붙을 수 있어요.' },
+      desc: '방문 시간을 이사 당일이나 D+1로 잡습니다. 인터넷·TV는 이사 1주 전에 예약하는 게 안전하고, 정수기는 이전 설치비가 붙을 수 있습니다.' },
     { id: 'finance', phase: 'week', d: -3, title: '금융 · 보험 · 통신사 주소 변경',
-      desc: '은행·카드사·자동차보험·건강보험공단 앱이나 고객센터에서 주소를 바꿔요. 전세대출·건강보험은 전입신고서 제출이 필요할 수 있어요.' },
+      desc: '은행·카드사·자동차보험·건강보험공단 앱이나 고객센터에서 주소를 바꿉니다. 전세대출·건강보험은 전입신고서 제출이 필요할 수 있습니다.' },
     { id: 'essentials', phase: 'week', d: -2, title: '꼭 챙길 것 한 상자 따로 싸기',
       desc: '신분증·계약서·도장·현금·상비약·충전기·첫날 쓸 침구. 이사 당일 마지막에 실리니 첫 상자로 챙기세요.' },
     { id: 'final_check', phase: 'week', d: -1, title: '잔금 · 열쇠 일정 최종 확인',
@@ -51,9 +51,9 @@
 
     /* D-day */
     { id: 'balance', phase: 'day', d: 0, title: '잔금 지급 · 열쇠 수령',
-      desc: '잔금은 이체 확인증을 남기고 열쇠·비밀번호·관리사무소 연락처를 받으세요. 전세라면 보증금 반환일도 함께 확인해요.' },
+      desc: '잔금은 이체 확인증을 남기고 열쇠·비밀번호·관리사무소 연락처를 받으세요. 전세라면 보증금 반환일도 함께 확인합니다.' },
     { id: 'meter', phase: 'day', d: 0, title: '계량기 지침 사진 찍기',
-      desc: '이사 직후 전기·가스·수도 계량기 숫자를 사진으로 찍어 관리비·공과금 정산 분쟁을 막아요.' },
+      desc: '이사 직후 전기·가스·수도 계량기 숫자를 사진으로 찍어 관리비·공과금 정산 분쟁을 막습니다.' },
     { id: 'damage', phase: 'day', d: 0, title: '이삿짐 파손 · 분실 확인',
       desc: '운송사가 갈 때까지 상자와 큰 가전을 꼼꼼히 확인하고, 파손은 그 자리에서 사진과 함께 알리세요.' },
     { id: 'move_in_office', phase: 'day', d: 0, title: '새 집 입주 신고 · 관리비 예치금',
@@ -61,19 +61,19 @@
 
     /* D+1 ~ D+7 */
     { id: 'move_in', phase: 'after', d: 1, title: '전입신고 (이사한 날부터 14일 이내)',
-      desc: '주민센터·정부24에서 신고해요. 신분증·임대차계약서를 챙기고, 신고하면서 우편물 주소이전도 함께 신청할 수 있어요. 늦으면 과태료가 붙을 수 있어요.' },
+      desc: '주민센터·정부24에서 신고합니다. 신분증·임대차계약서를 챙기고, 신고하면서 우편물 주소이전도 함께 신청할 수 있습니다. 늦으면 과태료가 붙을 수 있습니다.' },
     { id: 'fixed_date', phase: 'after', d: 1, title: '확정일자 받기',
-      desc: '임대차계약서에 주민센터(또는 인터넷등기소)에서 확정일자를 받으면 후순위 세입자보다 먼저 보증금을 받을 권리(우선변제권)가 생겨요.' },
+      desc: '임대차계약서에 주민센터(또는 인터넷등기소)에서 확정일자를 받으면 후순위 세입자보다 먼저 보증금을 받을 권리(우선변제권)가 생깁니다.' },
     { id: 'opposability', phase: 'after', d: 1, title: '대항력 확인',
-      desc: '전입신고를 마치고 그 집에 실제로 살기 시작하면 그 다음 날 0시부터 대항력이 생겨요. 집주인이 바뀌어도 보증금을 지킬 수 있어요.' },
+      desc: '전입신고를 마치고 그 집에 실제로 살기 시작하면 그 다음 날 0시부터 대항력이 생깁니다. 집주인이 바뀌어도 보증금을 지킬 수 있습니다.' },
     { id: 'lease_report', phase: 'after', d: 3, title: '주택임대차 신고 (30일 이내)',
-      desc: '보증금 6천만 원 초과 또는 월세 30만 원 초과 계약은 계약일부터 30일 이내 신고해요. 주민센터 또는 부동산거래관리시스템에서 임대인·임차인 모두 신고할 의무가 있어요.' },
+      desc: '보증금 6천만 원 초과 또는 월세 30만 원 초과 계약은 계약일부터 30일 이내 신고합니다. 주민센터 또는 부동산거래관리시스템에서 임대인·임차인 모두 신고할 의무가 있습니다.' },
     { id: 'car_address', phase: 'after', d: 3, title: '자동차 주소이전 (30일 이내)',
-      desc: '자동차등록사업소·자동차민원 대국민포털에서 사용본거지를 바꿔요. 자동차보험·운전면허 주소도 함께 바꾸면 좋아요.' },
+      desc: '자동차등록사업소·자동차민원 대국민포털에서 사용본거지를 바꿉니다. 자동차보험·운전면허 주소도 함께 바꾸면 좋습니다.' },
     { id: 'sinking_fund', phase: 'after', d: 7, title: '장기수선충당금 반환 요청',
-      desc: '아파트 등 공동주택 세입자가 그동안 냈던 장기수선충당금은 이사 나갈 때 임대인에게 돌려받을 수 있어요. 관리사무소에서 납부 내역을 받아 청구하세요.' },
+      desc: '아파트 등 공동주택 세입자가 그동안 냈던 장기수선충당금은 이사 나갈 때 임대인에게 돌려받을 수 있습니다. 관리사무소에서 납부 내역을 받아 청구하세요.' },
     { id: 'defect', phase: 'after', d: 7, title: '새 집 하자 점검 · 수리 요청',
-      desc: '수압·누수·보일러·콘센트·방충망을 점검하고 하자는 임대인에게 문자로 남겨 두세요. 나중에 책임 소재가 분명해져요.' }
+      desc: '수압·누수·보일러·콘센트·방충망을 점검하고 하자는 임대인에게 문자로 남겨 두세요. 나중에 책임 소재가 분명해집니다.' }
   ];
 
   var state = { moveISO: '', year: 2026 };
@@ -130,8 +130,8 @@
         ta.select();
         var ok = document.execCommand('copy');
         document.body.removeChild(ta);
-        if (ok) toast(okMsg); else toast('복사가 안 됐어요. 길게 눌러 복사해 주세요.');
-      } catch (e) { toast('복사가 안 됐어요. 길게 눌러 복사해 주세요.'); }
+        if (ok) toast(okMsg); else toast('복사가 안 됐습니다. 길게 눌러 복사해 주세요.');
+      } catch (e) { toast('복사가 안 됐습니다. 길게 눌러 복사해 주세요.'); }
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallback);
@@ -231,8 +231,8 @@
     if (pbar) pbar.setAttribute('aria-valuenow', String(pct));
     var pnote = $('progressNote');
     if (pnote) pnote.textContent = done === total && total > 0
-      ? '🎉 오늘 이사 준비를 모두 끝냈어요. 체크 상태는 이 브라우저에만 저장돼요.'
-      : '체크한 내용은 이 브라우저(localStorage)에만 저장돼요. 다른 기기로 옮겨지지 않아요.';
+      ? '🎉 오늘 이사 준비를 모두 끝냈습니다. 체크 상태는 이 브라우저에만 저장됩니다.'
+      : '체크한 내용은 이 브라우저(localStorage)에만 저장됩니다. 다른 기기로 옮겨지지 않습니다.';
   }
 
   /* ---------- 달력 렌더 ---------- */
@@ -281,7 +281,7 @@
       }
     }
     var sum = $('calSummary');
-    if (sum) sum.innerHTML = '<b>' + year + '년 손없는날은 ' + count + '일</b> · 그중 주말(토·일)과 겹치는 날은 ' + weekend + '일이에요. 날짜를 누르면 그날이 이사일로 바뀌어요.';
+    if (sum) sum.innerHTML = '<b>' + year + '년 손없는날은 ' + count + '일</b> · 그중 주말(토·일)과 겹치는 날은 ' + weekend + '일입니다. 날짜를 누르면 그날이 이사일로 바뀝니다.';
     highlightSel();
   }
 
@@ -310,18 +310,18 @@
     $('verdictLunar').textContent = lunarText(lu);
     var msg = $('verdictMsg');
     if (son) {
-      msg.textContent = '음력 ' + lu.month + '월 ' + lu.day + '일 — 끝자리가 9·0이라 전통적으로 이사·입주하기 좋다고 여기는 날이에요.';
+      msg.textContent = '음력 ' + lu.month + '월 ' + lu.day + '일 — 끝자리가 9·0이라 전통적으로 이사·입주하기 좋다고 여기는 날입니다.';
     } else if (lu) {
-      msg.textContent = '음력 ' + lu.month + '월 ' + lu.day + '일 — 끝자리가 9·0(9·10·19·20·29·30일)이 아니라서 전통적인 손없는날은 아니에요.';
+      msg.textContent = '음력 ' + lu.month + '월 ' + lu.day + '일 — 끝자리가 9·0(9·10·19·20·29·30일)이 아니라서 전통적인 손없는날은 아닙니다.';
     } else {
-      msg.textContent = '음력 변환은 1900~2050년 사이 날짜만 지원해요.';
+      msg.textContent = '음력 변환은 1900~2050년 사이 날짜만 지원합니다.';
     }
     var near = $('nearSon');
     var prev = findSon(dt, -1), next = findSon(dt, 1);
     near.innerHTML = '<span>가장 가까운 다른 손없는날</span>';
     if (prev) near.innerHTML += '<button type="button" class="near-btn" data-goto="' + isoOf(prev) + '">← ' + fmtShort(prev) + '<small>' + lunarText(lunarOf(prev)).replace('음력 ', '음 ') + '</small></button>';
     if (next) near.innerHTML += '<button type="button" class="near-btn" data-goto="' + isoOf(next) + '">' + fmtShort(next) + ' →<small>' + lunarText(lunarOf(next)).replace('음력 ', '음 ') + '</small></button>';
-    $('verdictOneline').innerHTML = '이사일 <b>' + fmtFull(dt) + '</b> 기준으로 아래 타임라인의 날짜가 자동으로 바뀌어요.';
+    $('verdictOneline').innerHTML = '이사일 <b>' + fmtFull(dt) + '</b> 기준으로 아래 타임라인의 날짜가 자동으로 바뀝니다.';
   }
 
   function refreshAll() {
@@ -419,8 +419,8 @@
       a.click();
       document.body.removeChild(a);
       setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-      toast('캘린더 파일(.ics)을 만들었어요');
-    } catch (e) { toast('캘린더 파일을 만들지 못했어요.'); }
+      toast('캘린더 파일(.ics)을 만들었습니다');
+    } catch (e) { toast('캘린더 파일을 만들지 못했습니다.'); }
   }
 
   /* ---------- 이벤트 연결 ---------- */
@@ -484,7 +484,7 @@
 
     /* 결과 복사 */
     $('copyResult').addEventListener('click', function () {
-      copyText(buildResultText(), '체크리스트를 복사했어요');
+      copyText(buildResultText(), '체크리스트를 복사했습니다');
     });
 
     /* 초기화 */
@@ -493,7 +493,7 @@
       if (store.byDate[iso]) delete store.byDate[iso];
       saveStore();
       refreshChecklist();
-      toast('이 날짜의 체크를 모두 지웠어요');
+      toast('이 날짜의 체크를 모두 지웠습니다');
     });
 
     /* .ics 저장 */

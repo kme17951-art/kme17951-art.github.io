@@ -202,13 +202,13 @@
     $('passMethodBadge').textContent = r.refund > 0 ? ('적용: ' + methodName) : '이번 달 환급 0원';
 
     if (r.trips === 0) {
-      $('passKorean').textContent = '한 달 편도 횟수를 넣으면 바로 계산돼요';
+      $('passKorean').textContent = '한 달 편도 횟수를 넣으면 바로 계산됩니다';
     } else if (r.trips < 15) {
-      $('passKorean').textContent = '15회 미만이라 환급이 없어요 · ' + (15 - r.trips) + '회만 더 타면 시작!';
+      $('passKorean').textContent = '15회 미만이라 환급이 없습니다 · ' + (15 - r.trips) + '회만 더 타면 시작!';
     } else if (r.refund === 0) {
-      $('passKorean').textContent = '이번 달은 돌려받는 돈이 없어요';
+      $('passKorean').textContent = '이번 달은 돌려받는 돈이 없습니다';
     } else {
-      $('passKorean').textContent = winner + '로 ' + fmt(r.refund) + '원 돌려받아요 · 실제 부담 ' + fmt(r.pay) + '원';
+      $('passKorean').textContent = winner + '로 ' + fmt(r.refund) + '원 돌려받습니다 · 실제 부담 ' + fmt(r.pay) + '원';
     }
     $('passTotal').textContent = fmt(r.total) + '원';
     $('passRefund').textContent = fmt(r.refund) + '원';
@@ -269,47 +269,47 @@
   }
 
   function insight(r, t) {
-    if (r.trips === 0) return '한 달 편도 횟수를 넣으면 정률형·정액형을 각각 계산해 가장 유리한 쪽을 보여드려요.';
+    if (r.trips === 0) return '한 달 편도 횟수를 넣으면 정률형·정액형을 각각 계산해 가장 유리한 쪽을 보여드립니다.';
     if (r.trips < 15) {
-      return '이번 달은 <b>' + fmt(r.trips) + '회</b>라 환급 조건(월 15회)을 못 채웠어요. <b>' + (15 - r.trips) + '회</b>만 더 타면 정률형으로 <b>' + fmt(r.basic) + '원</b>부터 받을 수 있어요.';
+      return '이번 달은 <b>' + fmt(r.trips) + '회</b>라 환급 조건(월 15회)을 못 채웠습니다. <b>' + (15 - r.trips) + '회</b>만 더 타면 정률형으로 <b>' + fmt(r.basic) + '원</b>부터 받을 수 있습니다.';
     }
     var parts = [];
     if (r.method === 'flatN') {
-      parts.push('정액 일반형이 <b>' + fmt(r.flatN) + '원</b>으로 가장 커요. 정률형(' + fmt(r.basic) + '원)보다 <b>' + fmt(r.flatN - r.basic) + '원</b> 더 받아요.');
+      parts.push('정액 일반형이 <b>' + fmt(r.flatN) + '원</b>으로 가장 큽니다. 정률형(' + fmt(r.basic) + '원)보다 <b>' + fmt(r.flatN - r.basic) + '원</b> 더 받습니다.');
       if (Math.abs(r.pay - r.baseNormal) < 10) {
-        parts.push('이용금액이 기준금액을 넘어서 <b>실부담이 ' + fmt(r.baseNormal) + '원에서 멈췄어요</b> — 예전 기후동행카드 30일권과 같은 구조예요. 더 타도 부담은 늘지 않아요.');
+        parts.push('이용금액이 기준금액을 넘어서 <b>실부담이 ' + fmt(r.baseNormal) + '원에서 멈췄습니다</b> — 예전 기후동행카드 30일권과 같은 구조입니다. 더 타도 부담은 늘지 않습니다.');
       }
     } else if (r.method === 'flatP') {
-      parts.push('3,000원 이상 통행이 많아 <b>플러스형</b>이 <b>' + fmt(r.flatP) + '원</b>으로 가장 커요. 일반형(' + fmt(r.flatN) + '원)보다 <b>' + fmt(r.flatP - r.flatN) + '원</b> 더 받아요.');
+      parts.push('3,000원 이상 통행이 많아 <b>플러스형</b>이 <b>' + fmt(r.flatP) + '원</b>으로 가장 큽니다. 일반형(' + fmt(r.flatN) + '원)보다 <b>' + fmt(r.flatP - r.flatN) + '원</b> 더 받습니다.');
     } else {
-      parts.push('정률형이 <b>' + fmt(r.basic) + '원</b>으로 가장 커요.');
+      parts.push('정률형이 <b>' + fmt(r.basic) + '원</b>으로 가장 큽니다.');
       if (r.premCount === 0) {
         var be = r.effRate < 1 ? (r.baseNormal / (1 - r.effRate)) : Infinity;
         var need = be - r.total;
         if (need > 0) {
           var moreTrips = Math.ceil(need / Math.max(1, r.fare));
-          parts.push('정액형이 정률형보다 커지려면 한 달 <b>' + fmt(be) + '원</b> 이상 타야 해요. 지금은 <b>' + fmt(need) + '원</b>(약 ' + moreTrips + '회) 남았어요.');
+          parts.push('정액형이 정률형보다 커지려면 한 달 <b>' + fmt(be) + '원</b> 이상 타야 합니다. 지금은 <b>' + fmt(need) + '원</b>(약 ' + moreTrips + '회) 남았습니다.');
         }
       } else {
-        parts.push('광역 통행이 섞여 있어 정액 일반형은 ' + fmt(r.flatN) + '원, 플러스형은 ' + fmt(r.flatP) + '원이에요.');
+        parts.push('광역 통행이 섞여 있어 정액 일반형은 ' + fmt(r.flatN) + '원, 플러스형은 ' + fmt(r.flatP) + '원입니다.');
       }
       if (r.basic - Math.max(r.flatN, r.flatP) < 2000) {
-        parts.push('정액형과 차이가 <b>' + fmt(r.basic - Math.max(r.flatN, r.flatP)) + '원</b>뿐이에요. 조금만 더 타면 정액형으로 넘어가요.');
+        parts.push('정액형과 차이가 <b>' + fmt(r.basic - Math.max(r.flatN, r.flatP)) + '원</b>뿐입니다. 조금만 더 타면 정액형으로 넘어갑니다.');
       }
     }
     if (state.peak > 0) {
-      parts.push('출퇴근 시차시간(+' + pct(0.30 * state.peak) + ') 혜택은 <b>2026년 12월 31일 승차분까지</b>예요.');
+      parts.push('출퇴근 시차시간(+' + pct(0.30 * state.peak) + ') 혜택은 <b>2026년 12월 31일 승차분까지</b>입니다.');
     } else if (r.method === 'basic') {
-      parts.push('9~10시·16~17시처럼 <b>시차시간</b>에 타면 정률형이 최대 ' + pct(Math.min(r.rate + 0.30, 1)) + '까지 올라가요(12월 31일까지).');
+      parts.push('9~10시·16~17시처럼 <b>시차시간</b>에 타면 정률형이 최대 ' + pct(Math.min(r.rate + 0.30, 1)) + '까지 올라갑니다(12월 31일까지).');
     }
     if (state.region === 'metro') {
-      parts.push('경기·인천은 <b>더경기패스·인천 I-패스</b> 추가 환급이 따로 있어 실제 환급은 더 클 수 있어요.');
+      parts.push('경기·인천은 <b>더경기패스·인천 I-패스</b> 추가 환급이 따로 있어 실제 환급은 더 클 수 있습니다.');
     }
     if (state.region === 'support') {
-      parts.push('특별지원지역이면 기준금액이 여기서 <b>5,000원 더 낮아요</b>(일반 45,000원).');
+      parts.push('특별지원지역이면 기준금액이 여기서 <b>5,000원 더 낮습니다</b>(일반 45,000원).');
     }
     if (r.seoul) {
-      parts.push('서울은 같은 금액이면 <b>기후동행패스</b>가 청년 만 39세·서울식물원 할인까지 붙어요.');
+      parts.push('서울은 같은 금액이면 <b>기후동행패스</b>가 청년 만 39세·서울식물원 할인까지 붙습니다.');
     }
     return parts.join(' ');
   }
@@ -318,14 +318,14 @@
     var old = OLD_PASS[state.type];
     var oldWithBike = old + 3000;
     if (r.trips === 0) {
-      return '예전 기후동행카드 30일권은 <b>' + fmt(old) + '원</b>(따릉이 포함 ' + fmt(oldWithBike) + '원)이었고, 2026년 10월 1일 운영이 끝났어요. 횟수를 넣으면 지금과 비교해 드려요.';
+      return '예전 기후동행카드 30일권은 <b>' + fmt(old) + '원</b>(따릉이 포함 ' + fmt(oldWithBike) + '원)이었고, 2026년 10월 1일 운영이 끝났습니다. 횟수를 넣으면 지금과 비교해 드립니다.';
     }
     var diff = r.pay - old;
-    var s = '옛 30일권은 <span class="old-num">' + fmt(old) + '원</span>(따릉이 포함 ' + fmt(oldWithBike) + '원)에 <b>서울 시내 지하철·버스</b>를 무제한으로 탔어요(신분당선·광역버스·GTX 제외). 지금 계산한 실부담은 <span class="old-num">' + fmt(r.pay) + '원</span> — ';
-    if (diff > 0) s += '옛 30일권보다 <b>' + fmt(diff) + '원 더</b> 내요. 대신 전국 대중교통과 광역버스·GTX까지 환급 대상이에요.';
-    else if (diff < 0) s += '옛 30일권보다 <b>' + fmt(-diff) + '원 덜</b> 내요. 여기에 전국·광역 이용까지 되니 그만큼 이득이에요.';
-    else s += '옛 30일권과 <b>똑같아요</b>. 같은 돈으로 전국·광역까지 되는 셈이에요.';
-    if (r.trips < 15) s += ' 다만 15회 미만이면 환급이 0원이라, 예전 정액권이 더 쌌던 경우예요.';
+    var s = '옛 30일권은 <span class="old-num">' + fmt(old) + '원</span>(따릉이 포함 ' + fmt(oldWithBike) + '원)에 <b>서울 시내 지하철·버스</b>를 무제한으로 탔습니다(신분당선·광역버스·GTX 제외). 지금 계산한 실부담은 <span class="old-num">' + fmt(r.pay) + '원</span> — ';
+    if (diff > 0) s += '옛 30일권보다 <b>' + fmt(diff) + '원 더</b> 냅니다. 대신 전국 대중교통과 광역버스·GTX까지 환급 대상입니다.';
+    else if (diff < 0) s += '옛 30일권보다 <b>' + fmt(-diff) + '원 덜</b> 냅니다. 여기에 전국·광역 이용까지 되니 그만큼 이득입니다.';
+    else s += '옛 30일권과 <b>똑같습니다</b>. 같은 돈으로 전국·광역까지 되는 셈입니다.';
+    if (r.trips < 15) s += ' 다만 15회 미만이면 환급이 0원이라, 예전 정액권이 더 쌌던 경우입니다.';
     return s;
   }
 
@@ -342,10 +342,10 @@
   });
   function updateRegionNote() {
     var notes = {
-      seoul: '서울은 <b>기후동행패스</b>라서 환급액은 모두의카드와 같고, 청년 만 39세·서울식물원 할인 같은 서울 혜택이 더해져요.',
-      metro: '경기·인천은 <b>수도권 기준금액</b>이 적용돼요. 더경기패스·인천 I-패스처럼 지자체 추가 환급이 따로 있을 수 있어요.',
-      local: '지방은 <b>일반 지방권</b> 기준금액(일반 55,000원)이 적용돼요.',
-      support: '우대·특별지원지역은 기준금액이 더 낮아요. <b>특별지원지역</b>은 여기서 5,000원 더 낮아요(일반 45,000원).'
+      seoul: '서울은 <b>기후동행패스</b>라서 환급액은 모두의카드와 같고, 청년 만 39세·서울식물원 할인 같은 서울 혜택이 더해집니다.',
+      metro: '경기·인천은 <b>수도권 기준금액</b>이 적용됩니다. 더경기패스·인천 I-패스처럼 지자체 추가 환급이 따로 있을 수 있습니다.',
+      local: '지방은 <b>일반 지방권</b> 기준금액(일반 55,000원)이 적용됩니다.',
+      support: '우대·특별지원지역은 기준금액이 더 낮습니다. <b>특별지원지역</b>은 여기서 5,000원 더 낮습니다(일반 45,000원).'
     };
     $('region-note').innerHTML = notes[state.region];
   }
@@ -441,7 +441,7 @@
       r.seoul ? '· 서울은 기후동행패스로 같은 환급 + 서울 혜택' : '· 모두의카드(K-패스) 기준',
       'https://kme17951-art.github.io/transit-pass/'
     ];
-    copyText(lines.join('\n'), '결과를 복사했어요');
+    copyText(lines.join('\n'), '결과를 복사했습니다');
   });
 
   $('resetPass').addEventListener('click', function () {
@@ -456,7 +456,7 @@
     updateRegionNote();
     setTrips(40, null);
     setFare(1550);
-    toast('처음 값으로 되돌렸어요');
+    toast('처음 값으로 되돌렸습니다');
   });
 
   /* ---------- 탭2: 택시 ---------- */
@@ -494,7 +494,7 @@
     $('taxiKorean').textContent = wonKorean(r.total);
 
     if (state.time === 'day') {
-      $('taxiOneline').innerHTML = '지금은 <b>할증 없는 시간대</b>예요 · 22시가 넘으면 20%, 23시가 넘으면 40%가 붙어요';
+      $('taxiOneline').innerHTML = '지금은 <b>할증 없는 시간대</b>입니다 · 22시가 넘으면 20%, 23시가 넘으면 40%가 붙습니다';
     } else {
       $('taxiOneline').innerHTML = '같은 거리를 낮에 타면 <b>' + fmt(r.dayTotal) + '원</b> · 지금은 심야라 <b>' + fmt(r.total - r.dayTotal) + '원 더</b>';
     }
@@ -518,15 +518,15 @@
     var tip;
     if (state.time === 'day') {
       var n40t = taxiFor('n40', r.km).total;
-      tip = '지금은 할증이 없어요. <b>22시</b>가 넘으면 20%, <b>23시</b>가 넘으면 40%가 붙어요. ' + kmText(r.km) + ' 기준으로 23시 이후엔 <b>' + fmt(n40t - r.total) + '원</b> 더 나와요.';
+      tip = '지금은 할증이 없습니다. <b>22시</b>가 넘으면 20%, <b>23시</b>가 넘으면 40%가 붙습니다. ' + kmText(r.km) + ' 기준으로 23시 이후엔 <b>' + fmt(n40t - r.total) + '원</b> 더 나옵니다.';
     } else if (state.time === 'n20') {
       var n40t2 = taxiFor('n40', r.km).total;
-      tip = '지금은 20% 할증이에요. <b>23시</b>를 넘기면 40%로 올라서 ' + kmText(r.km) + ' 기준 <b>' + fmt(n40t2 - r.total) + '원</b> 더 나와요. 10분 일찍 나오면 그만큼 아껴요.';
+      tip = '지금은 20% 할증입니다. <b>23시</b>를 넘기면 40%로 올라서 ' + kmText(r.km) + ' 기준 <b>' + fmt(n40t2 - r.total) + '원</b> 더 나옵니다. 10분 일찍 나오면 그만큼 아낍니다.';
     } else {
       var n20t = taxiFor('n20', r.km).total;
-      tip = '지금은 40% 할증이에요. <b>02시</b>가 지나면 20%로 내려가 ' + kmText(r.km) + ' 기준 <b>' + fmt(r.total - n20t) + '원</b> 아껴요. 심야버스가 다니는 노선이면 2,500원으로 끝나요.';
+      tip = '지금은 40% 할증입니다. <b>02시</b>가 지나면 20%로 내려가 ' + kmText(r.km) + ' 기준 <b>' + fmt(r.total - n20t) + '원</b> 아낍니다. 심야버스가 다니는 노선이면 2,500원으로 끝납니다.';
     }
-    if (state.call) tip += ' 전화 호출료는 요금에 따로 붙어요.';
+    if (state.call) tip += ' 전화 호출료는 요금에 따로 붙습니다.';
     $('taxiTipText').innerHTML = tip;
   }
 
@@ -534,10 +534,10 @@
     var el = $(id);
     var diff = total - alt;
     if (diff > 0) {
-      el.textContent = fmt(diff) + '원 아껴요';
+      el.textContent = fmt(diff) + '원 아낍니다';
       el.classList.remove('is-min');
     } else {
-      el.textContent = '택시가 더 싸요';
+      el.textContent = '택시가 더 쌉니다';
       el.classList.add('is-min');
     }
   }
@@ -587,7 +587,7 @@
       document.body.appendChild(ta);
       ta.select();
       try { document.execCommand('copy'); toast(okMsg); }
-      catch (e) { toast('복사가 안 됐어요. 길게 눌러 복사해 주세요.'); }
+      catch (e) { toast('복사가 안 됐습니다. 길게 눌러 복사해 주세요.'); }
       document.body.removeChild(ta);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {

@@ -122,10 +122,10 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      toast(ok ? (okMsg || '복사했어요!') : '복사가 안 됐어요. 길게 눌러 복사해 주세요.');
+      toast(ok ? (okMsg || '복사했습니다!') : '복사가 안 됐습니다. 길게 눌러 복사해 주세요.');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast(okMsg || '복사했어요!'); }, fallback);
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg || '복사했습니다!'); }, fallback);
     } else fallback();
   }
 
@@ -296,7 +296,7 @@
         text: '<strong>' + won(incomeSum) + '</strong> (' + koAmount(incomeSum) + ') — 기준 2,000만 원 이하'
       });
     } else if (finLow && incomeNoFin <= DEP_INCOME_LIMIT) {
-      var msgFin = '연간 소득 합계 <strong>' + won(incomeSum) + '</strong> (' + koAmount(incomeSum) + ') — 기준 2,000만 원 초과. 다만 금융소득 ' + won(c.fin) + '이 1,000만 원 이하라 소득에서 빼는 해석을 따르면 <strong>' + won(incomeNoFin) + '</strong>(' + koAmount(incomeNoFin) + ')으로 기준 이하예요 — 공단 확인 필요';
+      var msgFin = '연간 소득 합계 <strong>' + won(incomeSum) + '</strong> (' + koAmount(incomeSum) + ') — 기준 2,000만 원 초과. 다만 금융소득 ' + won(c.fin) + '이 1,000만 원 이하라 소득에서 빼는 해석을 따르면 <strong>' + won(incomeNoFin) + '</strong>(' + koAmount(incomeNoFin) + ')으로 기준 이하입니다 — 공단 확인 필요';
       items.push({ level: 'caution', title: '소득 합계 · 확인 필요', text: msgFin });
       cautions.push(msgFin);
     } else {
@@ -323,7 +323,7 @@
       }
     } else if (c.reg === 'yes') {
       if (c.biz > 0) {
-        var msgBiz = '사업자등록 있음 + 사업소득 <strong>' + won(c.biz) + '</strong> (' + koAmount(c.biz) + ') — 사업자등록자는 사업소득이 0원이어야 해요';
+        var msgBiz = '사업자등록 있음 + 사업소득 <strong>' + won(c.biz) + '</strong> (' + koAmount(c.biz) + ') — 사업자등록자는 사업소득이 0원이어야 합니다';
         items.push({ level: 'fail', title: '사업소득 · 탈락', text: msgBiz });
         fails.push(msgBiz);
       } else {
@@ -370,7 +370,7 @@
           text: '재산세 과세표준 <strong>' + won(totalBase) + '</strong> (' + koAmount(totalBase) + ') — 5.4억 초과~9억 원 구간이지만 연 소득 1,000만 원 이하라 유지 가능'
         });
       } else if (finLow && incomeNoFin <= DEP_ASSET_MID_INCOME) {
-        var msgMidC = '재산세 과세표준 <strong>' + won(totalBase) + '</strong> (' + koAmount(totalBase) + ')은 5.4억 초과~9억 원 구간 — 연 소득 1,000만 원 이하일 때만 유지. 금융소득 ' + won(c.fin) + '을 빼면 소득이 1,000만 원 이하예요 — 공단 확인 필요';
+        var msgMidC = '재산세 과세표준 <strong>' + won(totalBase) + '</strong> (' + koAmount(totalBase) + ')은 5.4억 초과~9억 원 구간 — 연 소득 1,000만 원 이하일 때만 유지. 금융소득 ' + won(c.fin) + '을 빼면 소득이 1,000만 원 이하입니다 — 공단 확인 필요';
         items.push({ level: 'caution', title: '재산 · 확인 필요', text: msgMidC });
         cautions.push(msgMidC);
       } else {
@@ -388,7 +388,7 @@
     /* 4) 배우자 소득 (기혼) */
     if (c.married) {
       if (c.spouse > DEP_INCOME_LIMIT) {
-        var msgSp = '배우자 소득 <strong>' + won(c.spouse) + '</strong> (' + koAmount(c.spouse) + ') — 기혼은 부부 모두 소득 2,000만 원 이하여야 해요';
+        var msgSp = '배우자 소득 <strong>' + won(c.spouse) + '</strong> (' + koAmount(c.spouse) + ') — 기혼은 부부 모두 소득 2,000만 원 이하여야 합니다';
         items.push({ level: 'fail', title: '배우자 소득 · 초과', text: msgSp });
         fails.push(msgSp);
       } else {
@@ -418,17 +418,17 @@
       hero.classList.add('is-fail');
       main.textContent = '탈락 위험 ⚠️';
       reasonEl.innerHTML = fails.map(function (f) { return '<li>' + f + '</li>'; }).join('');
-      oneline.innerHTML = '지역가입자로 전환되면 <b>월 건보료가 새로 생겨요</b>. 아래 버튼으로 예상 금액을 계산해 보세요.';
+      oneline.innerHTML = '지역가입자로 전환되면 <b>월 건보료가 새로 생깁니다</b>. 아래 버튼으로 예상 금액을 계산해 보세요.';
     } else if (cautions.length) {
       hero.classList.add('is-caution');
       main.textContent = '확인 필요 ⚠️';
       reasonEl.innerHTML = cautions.map(function (f) { return '<li>' + f + '</li>'; }).join('');
-      oneline.innerHTML = '대부분 기준을 충족하지만 <b>공단 확인이 필요한 항목</b>이 있어요. 최종 판정은 국민건강보험공단(1577-1000)에 확인해 주세요.';
+      oneline.innerHTML = '대부분 기준을 충족하지만 <b>공단 확인이 필요한 항목</b>이 있습니다. 최종 판정은 국민건강보험공단(1577-1000)에 확인해 주세요.';
     } else {
       hero.classList.add('is-ok');
       main.textContent = '유지 가능 ✅';
       reasonEl.innerHTML = '';
-      oneline.innerHTML = '소득·재산 요건을 모두 충족해요. <b>부양요건</b>(관계·동거·미혼 등)은 공단이 별표 1 기준으로 따로 확인해요.';
+      oneline.innerHTML = '소득·재산 요건을 모두 충족합니다. <b>부양요건</b>(관계·동거·미혼 등)은 공단이 별표 1 기준으로 따로 확인합니다.';
     }
   }
 
@@ -512,11 +512,11 @@
       if (c.itype === 'work') {
         incHint.innerHTML = c.income > 0
           ? '근로·연금소득은 50%만 반영: 연 ' + won(c.income) + ' → 반영 소득 <b>' + won(R.reflected) + '</b> (소득월액 ' + won(R.monthly) + ')'
-          : '소득을 입력하면 반영 소득과 소득월액이 여기에 나와요';
+          : '소득을 입력하면 반영 소득과 소득월액이 여기에 나옵니다';
       } else {
         incHint.innerHTML = c.income > 0
           ? '사업·기타소득은 100% 반영: 반영 소득 <b>' + won(R.reflected) + '</b> (소득월액 ' + won(R.monthly) + ')'
-          : '소득을 입력하면 반영 소득과 소득월액이 여기에 나와요';
+          : '소득을 입력하면 반영 소득과 소득월액이 여기에 나옵니다';
       }
     }
 
@@ -545,11 +545,11 @@
     var debtHint = $('calc-debt-hint');
     if (debtHint) {
       if (!c.oneHouse) {
-        debtHint.innerHTML = '주택금융부채 공제는 <b>실거주 1세대 1주택</b>만 대상이에요 — 지금은 공제 0원으로 계산돼요';
+        debtHint.innerHTML = '주택금융부채 공제는 <b>실거주 1세대 1주택</b>만 대상입니다 — 지금은 공제 0원으로 계산됩니다';
       } else if (c.debt <= 0) {
-        debtHint.innerHTML = '대출이 없으면 공제 0원이에요';
+        debtHint.innerHTML = '대출이 없으면 공제 0원입니다';
       } else if (R.houseBase <= 0) {
-        debtHint.innerHTML = '주택이 있어야 주택금융부채 공제를 받을 수 있어요 (공제 0원)';
+        debtHint.innerHTML = '주택이 있어야 주택금융부채 공제를 받을 수 있습니다 (공제 0원)';
       } else {
         debtHint.innerHTML = '공제액 <b>' + won(R.debtDeduct) + '</b> = 대출잔액 × ' + pct(c.pmode === 'price' ? R.rate : (c.oneHouse ? 0.45 : 0.60))
           + ' (과세표준 한도 · 최대 5,000만 원)'
@@ -633,17 +633,17 @@
     summary.classList.add('insight');
 
     if (pay <= 0) {
-      summary.innerHTML = '퇴직 전 12개월 평균 보수월액을 입력하면 <b>임의계속가입 보험료</b>와 지금 지역보험료를 비교해 드려요.';
+      summary.innerHTML = '퇴직 전 12개월 평균 보수월액을 입력하면 <b>임의계속가입 보험료</b>와 지금 지역보험료를 비교해 드립니다.';
       return;
     }
     if (total < R.total) {
       cardCont.classList.add('is-win');
-      summary.innerHTML = '임의계속가입이 <b>월 ' + won(R.total - total) + ' 저렴해요</b>. 36개월이면 <b>' + won((R.total - total) * 36) + '</b> 차이예요. 재산·다른 소득이 클수록 차이가 벌어져요.';
+      summary.innerHTML = '임의계속가입이 <b>월 ' + won(R.total - total) + ' 저렴합니다</b>. 36개월이면 <b>' + won((R.total - total) * 36) + '</b> 차이입니다. 재산·다른 소득이 클수록 차이가 벌어집니다.';
     } else if (total > R.total) {
       cardRegion.classList.add('is-win');
-      summary.innerHTML = '지역가입자가 <b>월 ' + won(total - R.total) + ' 저렴해요</b>. 다만 재취업·소득 변동이 생기면 임의계속가입이 유리해질 수 있고, 임의계속가입은 <b>부양자 등재</b>도 유지돼요.';
+      summary.innerHTML = '지역가입자가 <b>월 ' + won(total - R.total) + ' 저렴합니다</b>. 다만 재취업·소득 변동이 생기면 임의계속가입이 유리해질 수 있고, 임의계속가입은 <b>부양자 등재</b>도 유지됩니다.';
     } else {
-      summary.innerHTML = '두 보험료가 <b>같아요</b>. 임의계속가입은 재산이 많거나 소득 변동이 있을 때 안정적이에요.';
+      summary.innerHTML = '두 보험료가 <b>같습니다</b>. 임의계속가입은 재산이 많거나 소득 변동이 있을 때 안정적입니다.';
     }
   }
 
@@ -687,7 +687,7 @@
     showTab('calc', true);
     var target = $('calc-result');
     if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    toast('탭 1의 소득(반영 비율 적용)과 재산 과세표준을 옮겼어요');
+    toast('탭 1의 소득(반영 비율 적용)과 재산 과세표준을 옮겼습니다');
   });
 
   /* ---------- 결과 복사 · 입력 비우기 ---------- */
@@ -716,7 +716,7 @@
       lines.push('· 임의계속가입(평균 보수월액 ' + won(pay) + '): 월 ' + won(optTotal) + ' (건강 ' + won(optHealth) + ' + 장기요양 ' + won(optLtc) + ')');
     }
     lines.push('※ 참고용 모의 계산 · 실제 금액은 국민건강보험공단 고지서 기준');
-    copyText(lines.join('\n'), '계산 결과를 복사했어요');
+    copyText(lines.join('\n'), '계산 결과를 복사했습니다');
   });
 
   $('calc-reset').addEventListener('click', function () {
@@ -727,7 +727,7 @@
     };
     syncCalcInputs();
     renderAll();
-    toast('입력을 비웠어요');
+    toast('입력을 비웠습니다');
   });
 
   /* ---------- 이벤트 연결 ---------- */

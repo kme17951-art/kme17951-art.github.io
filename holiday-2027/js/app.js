@@ -208,8 +208,8 @@
         ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
         document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
         var ok = document.execCommand('copy'); document.body.removeChild(ta);
-        if (ok) onDone(); else toast('복사가 안 됐어요. 주소창의 링크를 길게 눌러 복사해 주세요.');
-      } catch (e) { toast('복사가 안 됐어요. 주소창의 링크를 길게 눌러 복사해 주세요.'); }
+        if (ok) onDone(); else toast('복사가 안 됐습니다. 주소창의 링크를 길게 눌러 복사해 주세요.');
+      } catch (e) { toast('복사가 안 됐습니다. 주소창의 링크를 길게 눌러 복사해 주세요.'); }
     }
     if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(onDone, fallback);
@@ -396,7 +396,7 @@
     }
     if (calc.leave.length && !calc.holCount) {
       var hint = document.createElement('p'); hint.className = 'rr-sub';
-      hint.textContent = '이 기간에는 공휴일이 없어요. 앞뒤로 주말·공휴일을 붙이면 연차를 아낄 수 있어요.';
+      hint.textContent = '이 기간에는 공휴일이 없습니다. 앞뒤로 주말·공휴일을 붙이면 연차를 아낄 수 있습니다.';
       box.appendChild(hint);
     }
 
@@ -494,7 +494,7 @@
     /* 연차 안내 알약 */
     var leaveTxt = calc.leave.length
       ? ('연차 ' + calc.leave.length + '일 사용: ' + calc.leave.map(function (d) { return d.m + '/' + d.d + '(' + WD[d.dow] + ')'; }).join(' · '))
-      : '연차 0일! 주말·공휴일만으로 채웠어요';
+      : '연차 0일! 주말·공휴일만으로 채웠습니다';
     g.font = '700 31px ' + FONT;
     var lines = wrapLines(g, leaveTxt, W - padX * 2 - 52);
     var lh = 46;
@@ -689,7 +689,7 @@
     var hs = monthHolidayDays(m);
     if (!hs.length) {
       var li0 = document.createElement('li'); li0.className = 'empty';
-      li0.textContent = '이 달에는 공휴일이 없어요.';
+      li0.textContent = '이 달에는 공휴일이 없습니다.';
       ul.appendChild(li0);
     } else {
       hs.forEach(function (day) {
@@ -818,16 +818,16 @@
     state.canvas = canvas;
     try {
       canvas.toBlob(function (blob) {
-        if (!blob) { toast('이미지를 만들지 못했어요. 다시 시도해 주세요.'); return; }
+        if (!blob) { toast('이미지를 만들지 못했습니다. 다시 시도해 주세요.'); return; }
         var url = URL.createObjectURL(blob);
         var a = document.createElement('a');
         a.href = url; a.download = imageFileName();
         document.body.appendChild(a); a.click();
         setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 2000);
-        toast('결과 이미지 저장을 시작했어요 🖼️');
+        toast('결과 이미지 저장을 시작했습니다 🖼️');
       }, 'image/png');
     } catch (e) {
-      toast('이미지를 저장하지 못했어요. 길게 눌러 저장해 주세요.');
+      toast('이미지를 저장하지 못했습니다. 길게 눌러 저장해 주세요.');
     }
   });
 

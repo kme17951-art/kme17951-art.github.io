@@ -45,10 +45,10 @@
   }
 
   function copyText(text, okMsg) {
-    if (!text) { toast('복사할 내용이 없어요', true); return; }
+    if (!text) { toast('복사할 내용이 없습니다', true); return; }
     function done(ok) {
-      if (ok) toast(okMsg || '클립보드에 복사했어요');
-      else toast('복사에 실패했어요. 길게 눌러 직접 복사해 주세요', true);
+      if (ok) toast(okMsg || '클립보드에 복사했습니다');
+      else toast('복사에 실패했습니다. 길게 눌러 직접 복사해 주세요', true);
     }
     if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
@@ -397,7 +397,7 @@
       if (!el) return;
       if (!any) {
         el.classList.add('is-empty');
-        el.textContent = '자료 정보를 입력하면 ' + STYLE_LABEL[style] + ' 형식이 여기에 만들어져요.';
+        el.textContent = '자료 정보를 입력하면 ' + STYLE_LABEL[style] + ' 형식이 여기에 만들어집니다.';
         if (missEl) missEl.textContent = '';
       } else {
         el.classList.remove('is-empty');
@@ -460,7 +460,7 @@
     state.list.push({ id: 'r' + Date.now() + Math.random().toString(36).slice(2, 7), type: type, f: f });
     saveList();
     renderList();
-    toast('참고문헌 목록에 추가했어요 (' + state.list.length + '개)');
+    toast('참고문헌 목록에 추가했습니다 (' + state.list.length + '개)');
   }
 
   function sortKey(item) {
@@ -541,7 +541,7 @@
     if (type === 'web' && !$('web-accessed').value) $('web-accessed').value = todayISO();
     hideWarn();
     updateCite();
-    toast('예시를 채웠어요 — 숫자와 이름을 내 자료로 바꿔 보세요');
+    toast('예시를 채웠습니다 — 숫자와 이름을 내 자료로 바꿔 보세요');
   }
 
   function clearCiteFields() {
@@ -1041,7 +1041,7 @@
     var canvas = $('cover-canvas');
     var name = coverFileName('png');
     function saveBlob(blob) {
-      if (!blob) { toast('PNG를 만들지 못했어요. 다시 시도해 주세요', true); return; }
+      if (!blob) { toast('PNG를 만들지 못했습니다. 다시 시도해 주세요', true); return; }
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url;
@@ -1051,7 +1051,7 @@
       a.click();
       a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
-      toast('고화질 PNG(2480×3508px · 300dpi)로 저장했어요');
+      toast('고화질 PNG(2480×3508px · 300dpi)로 저장했습니다');
       if (window.gcEvent) { try { window.gcEvent('cover_png_saved', '표지 PNG 저장'); } catch (e) {} }
     }
     if (canvas.toBlob) {
@@ -1063,7 +1063,7 @@
       document.body.appendChild(a);
       a.click();
       a.remove();
-      toast('고화질 PNG로 저장했어요');
+      toast('고화질 PNG로 저장했습니다');
     }
   }
 
@@ -1074,7 +1074,7 @@
     img.src = canvas.toDataURL('image/png');
     var go = function () {
       setTimeout(function () {
-        try { window.print(); } catch (e) { toast('인쇄 창을 열 수 없어요. PNG 저장을 이용해 주세요', true); }
+        try { window.print(); } catch (e) { toast('인쇄 창을 열 수 없습니다. PNG 저장을 이용해 주세요', true); }
       }, 80);
     };
     if (img.decode) img.decode().then(go, go);
@@ -1098,7 +1098,7 @@
     });
     $('cv-date').value = todayISO();
     drawCover();
-    toast('예시 표지를 채웠어요 — 내 정보로 바꿔 보세요');
+    toast('예시 표지를 채웠습니다 — 내 정보로 바꿔 보세요');
   }
   function clearCover() {
     Object.keys(COVER_EXAMPLE).forEach(function (id) {
@@ -1165,7 +1165,7 @@
           return;
         }
         var f = readFields(state.type);
-        copyText(plainCite(buildForStyle(state.type, f, style)), STYLE_LABEL[style] + ' 참고문헌을 복사했어요');
+        copyText(plainCite(buildForStyle(state.type, f, style)), STYLE_LABEL[style] + ' 참고문헌을 복사했습니다');
       });
     });
 
@@ -1195,20 +1195,20 @@
       state.list = state.list.filter(function (x) { return x.id !== id; });
       saveList();
       renderList();
-      toast('삭제했어요');
+      toast('삭제했습니다');
     });
 
     $('copy-all').addEventListener('click', function () {
-      if (!state.list.length) { toast('복사할 참고문헌이 없어요', true); return; }
-      copyText(listAsText(), STYLE_LABEL[state.listStyle] + ' 목록 ' + state.list.length + '개를 복사했어요');
+      if (!state.list.length) { toast('복사할 참고문헌이 없습니다', true); return; }
+      copyText(listAsText(), STYLE_LABEL[state.listStyle] + ' 목록 ' + state.list.length + '개를 복사했습니다');
     });
     $('clear-all').addEventListener('click', function () {
       if (!state.list.length) return;
-      if (window.confirm('모아둔 참고문헌 ' + state.list.length + '개를 모두 지울까요?')) {
+      if (window.confirm('모아둔 참고문헌 ' + state.list.length + '개를 모두 지우겠습니까?')) {
         state.list = [];
         saveList();
         renderList();
-        toast('목록을 비웠어요');
+        toast('목록을 비웠습니다');
       }
     });
 

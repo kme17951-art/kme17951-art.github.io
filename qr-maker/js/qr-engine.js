@@ -452,7 +452,7 @@
       if (4 + (v <= 9 ? 8 : 16) + bytes.length * 8 <= numDataCodewords(v, eclIdx) * 8) { ver = v; break; }
     }
     if (ver < 0) {
-      var err = new Error('QR 내용이 너무 길어요');
+      var err = new Error('QR 내용이 너무 깁니다');
       err.code = 'TOO_LONG';
       err.maxBytes = maxBytes(eclName);
       throw err;

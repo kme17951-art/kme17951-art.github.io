@@ -465,7 +465,7 @@
       ta.style.top = '-1000px';
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand('copy'); toast(okMsg); } catch (e) { toast('복사에 실패했어요. 주소창의 링크를 복사해 주세요.'); }
+      try { document.execCommand('copy'); toast(okMsg); } catch (e) { toast('복사에 실패했습니다. 주소창의 링크를 복사해 주세요.'); }
       document.body.removeChild(ta);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -477,7 +477,7 @@
 
   function onCopy() {
     if (!state.result) return;
-    copyText(shareURL(), '결과 링크를 복사했어요. 친구에게 붙여넣어 보세요.');
+    copyText(shareURL(), '결과 링크를 복사했습니다. 친구에게 붙여넣어 보세요.');
   }
 
   function onShare() {
@@ -488,7 +488,7 @@
       navigator.share({ title: '2026 인생 연말정산', text: text, url: shareURL() })
         .catch(function () { /* 사용자가 취소한 경우 */ });
     } else {
-      copyText(text + ' ' + shareURL(), '공유 문구와 링크를 복사했어요.');
+      copyText(text + ' ' + shareURL(), '공유 문구와 링크를 복사했습니다.');
     }
   }
 
@@ -521,7 +521,7 @@
     saveBtn.textContent = '기기에 저장';
     saveBtn.addEventListener('click', function () {
       downloadBlob(url, '2026-인생-연말정산-' + (state.result ? state.result.type.keyword : '') + '.png');
-      toast(isIOS() ? '저장이 안 되면 이미지를 길게 눌러 저장하세요.' : '이미지 저장을 시작했어요.');
+      toast(isIOS() ? '저장이 안 되면 이미지를 길게 눌러 저장하세요.' : '이미지 저장을 시작했습니다.');
     });
     actions.appendChild(saveBtn);
 
@@ -563,12 +563,12 @@
         return new Promise(function (resolve) { canvas.toBlob(resolve, 'image/png'); });
       })
       .then(function (blob) {
-        if (!blob) { toast('이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요.'); return; }
+        if (!blob) { toast('이미지를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.'); return; }
         openModal(URL.createObjectURL(blob), blob);
       })
       .catch(function (err) {
         console.error(err);
-        toast('이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요.');
+        toast('이미지를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.');
       });
   }
 
@@ -1042,7 +1042,7 @@
 
       ctx.font = font(14, 400);
       ctx.fillStyle = '#9A917F';
-      ctx.fillText('재미로 보는 결과입니다. 금액은 답변으로 계산된 가상 수치예요.', KWX, footY + 56);
+      ctx.fillText('재미로 보는 결과입니다. 금액은 답변으로 계산된 가상 수치입니다.', KWX, footY + 56);
 
       ctx.fillStyle = '#A79C87';
       ctx.font = font(13, 500);

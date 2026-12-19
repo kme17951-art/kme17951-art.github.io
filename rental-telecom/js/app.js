@@ -181,7 +181,7 @@
     if (!v.monthly || !v.use || !v.price) {
       labelEl.textContent = '총액 비교 · 렌탈 vs 일시불';
       diffEl.textContent = '0';
-      koreanEl.textContent = '금액을 입력하면 한글로도 읽어 드려요';
+      koreanEl.textContent = '금액을 입력하면 한글로도 읽어 드립니다';
       lineEl.textContent = '월 렌탈료와 구매가, 사용 예정 개월 수를 입력해 주세요.';
       badgeEl.hidden = true;
       detailEl.innerHTML = '';
@@ -201,10 +201,10 @@
     diffEl.textContent = fmt(absDiff);
     if (absDiff === 0) {
       koreanEl.textContent = toKorean(0);
-      lineEl.textContent = v.use + '개월 기준 렌탈과 일시불 총액이 같아요.';
+      lineEl.textContent = v.use + '개월 기준 렌탈과 일시불 총액이 같습니다.';
     } else {
       koreanEl.textContent = toKorean(absDiff) + (rentalCheaper ? ' · 렌탈이 더 저렴' : ' · 일시불이 더 저렴');
-      lineEl.textContent = v.use + '개월 기준 ' + (rentalCheaper ? '렌탈' : '일시불') + '이 ' + fmt(absDiff) + '원 더 저렴해요.';
+      lineEl.textContent = v.use + '개월 기준 ' + (rentalCheaper ? '렌탈' : '일시불') + '이 ' + fmt(absDiff) + '원 더 저렴합니다.';
     }
 
     var be = breakEven(payMonthly, v.price, v.install, perMonthOwn);
@@ -215,15 +215,15 @@
     badgeEl.hidden = false;
     badgeEl.className = 'rb-badge';
     if (be === null) {
-      badgeEl.textContent = '🔁 월 렌탈료가 월 소모품비보다 낮아 계속 렌탈이 유리해요';
+      badgeEl.textContent = '🔁 월 렌탈료가 월 소모품비보다 낮아 계속 렌탈이 유리합니다';
     } else if (be === 0) {
       badgeEl.classList.add('is-warn');
-      badgeEl.textContent = '💸 처음부터 일시불이 더 싸요';
+      badgeEl.textContent = '💸 처음부터 일시불이 더 쌉니다';
     } else if (be <= v.use) {
       badgeEl.classList.add('is-warn');
-      badgeEl.textContent = be + '개월 넘기면 일시불이 더 쌈 — 지금 ' + v.use + '개월이면 이미 지났어요';
+      badgeEl.textContent = be + '개월 넘기면 일시불이 더 쌈 — 지금 ' + v.use + '개월이면 이미 지났습니다';
     } else {
-      badgeEl.textContent = be + '개월 넘기면 일시불이 더 쌈 — ' + v.use + '개월이면 아직 렌탈이 유리해요';
+      badgeEl.textContent = be + '개월 넘기면 일시불이 더 쌈 — ' + v.use + '개월이면 아직 렌탈이 유리합니다';
     }
 
     var rows = [];
@@ -246,16 +246,16 @@
     }).join('');
 
     var notes = [];
-    if (v.tier > 0) notes.push('약정 구간 할인 ' + fmt(v.tier) + '원을 반영한 계약서상 월 렌탈료는 ' + fmt(contractMonthly) + '원이에요.');
+    if (v.tier > 0) notes.push('약정 구간 할인 ' + fmt(v.tier) + '원을 반영한 계약서상 월 렌탈료는 ' + fmt(contractMonthly) + '원입니다.');
     if (cardDisc > 0) {
-      notes.push('제휴카드 월 할인 ' + fmt(cardDisc) + '원(총 ' + fmt(cardDisc * v.use) + '원)은 전월 실적 조건을 못 채우면 0원이 돼요. 그 경우 렌탈 총액은 ' + fmt(noCardTotal) + '원으로 늘고, 손익분기점은 "' + beText(noCardBe) + '"로 바뀌어요.');
+      notes.push('제휴카드 월 할인 ' + fmt(cardDisc) + '원(총 ' + fmt(cardDisc * v.use) + '원)은 전월 실적 조건을 못 채우면 0원이 됩니다. 그 경우 렌탈 총액은 ' + fmt(noCardTotal) + '원으로 늘고, 손익분기점은 "' + beText(noCardBe) + '"로 바뀝니다.');
     }
     if (earlyApplies) {
       notes.push('⚠️ 사용 예정 ' + v.use + '개월이 의무사용기간 ' + v.term + '개월보다 짧아, 기준 중도해지 비용 ' + fmt(early.total) + '원(위약금 ' + fmt(early.basePenalty) + '원' +
         (early.exemptBack > 0 ? ' + 면제금 반환 ' + fmt(early.exemptBack) + '원' : '') +
-        (early.removeFee > 0 ? ' + 철거비 ' + fmt(early.removeFee) + '원' : '') + ')을 렌탈 총액에 더했어요.');
+        (early.removeFee > 0 ? ' + 철거비 ' + fmt(early.removeFee) + '원' : '') + ')을 렌탈 총액에 더했습니다.');
     }
-    notes.push('손익분기점은 의무사용기간 이후에도 같은 월 렌탈료가 유지된다고 가정한 값이에요. 의무기간이 지나면 월 렌탈료가 바뀔 수 있어요.');
+    notes.push('손익분기점은 의무사용기간 이후에도 같은 월 렌탈료가 유지된다고 가정한 값입니다. 의무기간이 지나면 월 렌탈료가 바뀔 수 있습니다.');
     noteEl.textContent = notes.join(' ');
   }
 
@@ -268,7 +268,7 @@
     if (!contractMonthly || !v.term) {
       labelEl.textContent = '예상 중도 해지 비용';
       totalEl.textContent = '0';
-      koreanEl.textContent = '월 렌탈료를 입력하면 위약금을 계산해 드려요';
+      koreanEl.textContent = '월 렌탈료를 입력하면 위약금을 계산해 드립니다';
       reasonEl.textContent = '위 1번에서 월 렌탈료를 먼저 입력해 주세요.';
       badgeEl.hidden = true;
       detailEl.innerHTML = '';
@@ -288,20 +288,20 @@
 
     if (used < v.term) {
       if (v.term > 12) {
-        reasonEl.textContent = '의무사용기간 ' + v.term + '개월 중 ' + used + '개월 사용 → 남은 ' + e.rem + '개월분 ' + fmt(remRent) + '원의 10% = ' + fmt(e.basePenalty) + '원이 기준 위약금이에요.' +
-          (e.exemptBack > 0 || e.removeFee > 0 ? ' 여기에 ' + (e.exemptBack > 0 ? '면제 등록·설치비 잔존기간분 ' + fmt(e.exemptBack) + '원' : '') + (e.exemptBack > 0 && e.removeFee > 0 ? ' + ' : '') + (e.removeFee > 0 ? '명시된 철거비 ' + fmt(e.removeFee) + '원' : '') + '을 더하면 합계 ' + fmt(e.total) + '원이에요.' : '');
+        reasonEl.textContent = '의무사용기간 ' + v.term + '개월 중 ' + used + '개월 사용 → 남은 ' + e.rem + '개월분 ' + fmt(remRent) + '원의 10% = ' + fmt(e.basePenalty) + '원이 기준 위약금입니다.' +
+          (e.exemptBack > 0 || e.removeFee > 0 ? ' 여기에 ' + (e.exemptBack > 0 ? '면제 등록·설치비 잔존기간분 ' + fmt(e.exemptBack) + '원' : '') + (e.exemptBack > 0 && e.removeFee > 0 ? ' + ' : '') + (e.removeFee > 0 ? '명시된 철거비 ' + fmt(e.removeFee) + '원' : '') + '을 더하면 합계 ' + fmt(e.total) + '원입니다.' : '');
         badgeEl.textContent = '✅ 의무사용기간 1년 초과 → 잔여월 임대료의 10% 기준';
       } else {
         var r30 = Math.round(e.rem * contractMonthly * (M.penShortRate || 0.30));
         var c10 = Math.round(v.term * contractMonthly * (M.penShortCap || 0.10));
-        reasonEl.textContent = '의무사용기간이 1년 이하(' + v.term + '개월) → 남은 ' + e.rem + '개월분의 30%(' + fmt(r30) + '원)와 총액 ' + fmt(v.term * contractMonthly) + '원의 10%(' + fmt(c10) + '원) 중 적은 ' + fmt(e.basePenalty) + '원이 기준 위약금이에요.' +
-          (e.exemptBack > 0 || e.removeFee > 0 ? ' 여기에 ' + (e.exemptBack > 0 ? '면제 등록·설치비 잔존기간분 ' + fmt(e.exemptBack) + '원' : '') + (e.exemptBack > 0 && e.removeFee > 0 ? ' + ' : '') + (e.removeFee > 0 ? '명시된 철거비 ' + fmt(e.removeFee) + '원' : '') + '을 더하면 합계 ' + fmt(e.total) + '원이에요.' : '');
+        reasonEl.textContent = '의무사용기간이 1년 이하(' + v.term + '개월) → 남은 ' + e.rem + '개월분의 30%(' + fmt(r30) + '원)와 총액 ' + fmt(v.term * contractMonthly) + '원의 10%(' + fmt(c10) + '원) 중 적은 ' + fmt(e.basePenalty) + '원이 기준 위약금입니다.' +
+          (e.exemptBack > 0 || e.removeFee > 0 ? ' 여기에 ' + (e.exemptBack > 0 ? '면제 등록·설치비 잔존기간분 ' + fmt(e.exemptBack) + '원' : '') + (e.exemptBack > 0 && e.removeFee > 0 ? ' + ' : '') + (e.removeFee > 0 ? '명시된 철거비 ' + fmt(e.removeFee) + '원' : '') + '을 더하면 합계 ' + fmt(e.total) + '원입니다.' : '');
         badgeEl.textContent = '✅ 의무사용기간 1년 이하 → 30%와 총액 10% 중 적은 금액 기준';
       }
     } else {
-      reasonEl.textContent = '의무사용기간 ' + v.term + '개월을 채웠어요. 기준 위약금은 0원이에요.' +
-        (e.removeFee > 0 ? ' 계약서에 적힌 철거비 ' + fmt(e.removeFee) + '원은 따로 붙을 수 있어요.' : '') +
-        ' 전체 렌탈기간이 남아 있으면 철거비·면제 등록비 반환·할인 렌탈료가 청구될 수 있어요.';
+      reasonEl.textContent = '의무사용기간 ' + v.term + '개월을 채웠습니다. 기준 위약금은 0원입니다.' +
+        (e.removeFee > 0 ? ' 계약서에 적힌 철거비 ' + fmt(e.removeFee) + '원은 따로 붙을 수 있습니다.' : '') +
+        ' 전체 렌탈기간이 남아 있으면 철거비·면제 등록비 반환·할인 렌탈료가 청구될 수 있습니다.';
       badgeEl.textContent = '✅ 의무사용기간 충족 → 위약금 0원 (전체 렌탈기간은 확인)';
       if (used > v.term) badgeEl.classList.add('is-warn');
     }
@@ -321,7 +321,7 @@
       return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>';
     }).join('');
 
-    noteEl.textContent = '소비자분쟁해결기준(공정거래위원회 고시 제2025-14호, 2025. 12. 18. 시행) 기준 예상치예요. 기준 원문은 일 단위(월임대료 × (의무사용일수 − 실제사용일수) ÷ 30)로 계산해요. 실제 청구는 계약서·약관에 따라 다를 수 있으니, 업체에 위약금·등록비 반환·철거비·미납 요금을 항목별로 나눠 달라고 요청해 비교해 보세요.';
+    noteEl.textContent = '소비자분쟁해결기준(공정거래위원회 고시 제2025-14호, 2025. 12. 18. 시행) 기준 예상치입니다. 기준 원문은 일 단위(월임대료 × (의무사용일수 − 실제사용일수) ÷ 30)로 계산합니다. 실제 청구는 계약서·약관에 따라 다를 수 있으니, 업체에 위약금·등록비 반환·철거비·미납 요금을 항목별로 나눠 달라고 요청해 비교해 보세요.';
   }
 
   function renderRentalPresets() {
@@ -335,7 +335,7 @@
         var p = D.PRESETS.rental[Number(btn.getAttribute('data-preset'))];
         if (!p) return;
         applyRentalPreset(p);
-        showToast('예시 금액을 채웠어요 — 내 조건으로 바꿔 보세요.');
+        showToast('예시 금액을 채웠습니다 — 내 조건으로 바꿔 보세요.');
       });
     });
   }
@@ -376,7 +376,7 @@
     if (!curSum) {
       labelEl.textContent = '36개월(3년) 총액 비교 · 지금 vs 바꾸면';
       diffEl.textContent = '0';
-      koreanEl.textContent = '금액을 입력하면 한글로도 읽어 드려요';
+      koreanEl.textContent = '금액을 입력하면 한글로도 읽어 드립니다';
       lineEl.textContent = '지금 내는 월 통신비를 입력해 주세요.';
       badgeEl.hidden = true;
       detailEl.innerHTML = '';
@@ -402,14 +402,14 @@
       recoveryText = (Math.round(recovery * 10) / 10).toLocaleString('ko-KR') + '개월' + (recovery > 36 ? ' (3년 초과)' : '');
     } else {
       recovery = null;
-      recoveryText = '회수 불가 (월 요금이 줄지 않아요)';
+      recoveryText = '회수 불가 (월 요금이 줄지 않습니다)';
     }
 
     labelEl.textContent = '36개월(3년) 총액 비교 · 지금 vs 바꾸면';
     diffEl.textContent = fmt(absDiff);
     if (diff > 0) {
       koreanEl.textContent = toKorean(absDiff) + ' · 3년 절약';
-      lineEl.textContent = '3년(36개월) 동안 바꾸면 ' + fmt(absDiff) + '원 절약해요.';
+      lineEl.textContent = '3년(36개월) 동안 바꾸면 ' + fmt(absDiff) + '원 절약합니다.';
       badgeEl.hidden = false;
       badgeEl.className = 'rb-badge';
       badgeEl.textContent = recovery === 0
@@ -417,16 +417,16 @@
         : '✅ 위약금·설치비까지 넣어도 ' + recoveryText + '이면 회수 — 3년 동안 ' + fmt(absDiff) + '원 절약';
     } else if (diff < 0) {
       koreanEl.textContent = toKorean(absDiff) + ' · 3년 손해';
-      lineEl.textContent = '3년 총액이 ' + fmt(absDiff) + '원 더 비싸요 — 바꾸지 마세요.';
+      lineEl.textContent = '3년 총액이 ' + fmt(absDiff) + '원 더 비쌉니다 — 바꾸지 마세요.';
       badgeEl.hidden = false;
       badgeEl.className = 'rb-badge is-bad';
-      badgeEl.textContent = '⚠️ 3년 안에 비용이 안 돌아와요' + (recovery !== null && recovery > 36 ? ' (' + recoveryText + ')' : '');
+      badgeEl.textContent = '⚠️ 3년 안에 비용이 안 돌아옵니다' + (recovery !== null && recovery > 36 ? ' (' + recoveryText + ')' : '');
     } else {
       koreanEl.textContent = toKorean(0);
-      lineEl.textContent = '3년 기준 지금과 바꿨을 때 총액이 같아요.';
+      lineEl.textContent = '3년 기준 지금과 바꿨을 때 총액이 같습니다.';
       badgeEl.hidden = false;
       badgeEl.className = 'rb-badge is-warn';
-      badgeEl.textContent = '3년 총액이 같아요 — 약정·서비스 조건을 비교해 보세요';
+      badgeEl.textContent = '3년 총액이 같습니다 — 약정·서비스 조건을 비교해 보세요';
     }
 
     var rows = [];
@@ -449,11 +449,11 @@
 
     var notes = [];
     if (gift > 0) {
-      notes.push('사은품은 1년 이내 해지하면 남은 개월만큼 돌려줘야 해요(예: ' + fmt(gift) + '원 받고 6개월 해지 → 약 ' + fmt(Math.round(gift * 6 / 12)) + '원). 계약서에 금액·유지 조건이 적혀 있어야 효력이 있어요.');
+      notes.push('사은품은 1년 이내 해지하면 남은 개월만큼 돌려줘야 합니다(예: ' + fmt(gift) + '원 받고 6개월 해지 → 약 ' + fmt(Math.round(gift * 6 / 12)) + '원). 계약서에 금액·유지 조건이 적혀 있어야 효력이 있습니다.');
     }
-    if (monthlyDiff <= 0) notes.push('바꿔도 월 요금이 줄지 않아요. 월 요금이 그대로면 위약금·설치비는 회수할 수 없어요.');
-    if (recovery !== null && recovery > 36) notes.push('위약금·설치비를 회수하는 데 ' + recoveryText + '이 걸려 3년이 넘어요.');
-    notes.push('결합할인·제휴카드 할인은 조건이 바뀌면 사라질 수 있어요.');
+    if (monthlyDiff <= 0) notes.push('바꿔도 월 요금이 줄지 않습니다. 월 요금이 그대로면 위약금·설치비는 회수할 수 없습니다.');
+    if (recovery !== null && recovery > 36) notes.push('위약금·설치비를 회수하는 데 ' + recoveryText + '이 걸려 3년이 넘습니다.');
+    notes.push('결합할인·제휴카드 할인은 조건이 바뀌면 사라질 수 있습니다.');
     noteEl.textContent = notes.join(' ');
   }
 
@@ -470,7 +470,7 @@
     if (!disc) {
       labelEl.textContent = '예상 할인반환금 (위약금)';
       totalEl.textContent = '0';
-      koreanEl.textContent = '월 약정할인액을 입력하면 계산해 드려요';
+      koreanEl.textContent = '월 약정할인액을 입력하면 계산해 드립니다';
       reasonEl.textContent = '청구서에서 무약정 요금과 약정 요금의 차이를 입력하세요.';
       badgeEl.hidden = true;
       detailEl.innerHTML = '';
@@ -499,16 +499,16 @@
     badgeEl.className = 'rb-badge';
 
     if (used >= term) {
-      reasonEl.textContent = '약정기간 ' + term + '개월을 다 채웠어요. 할인반환금은 0원이에요.' + (giftBack > 0 ? ' 사은품 반환 ' + fmt(giftBack) + '원은 남아 있어요.' : ' 자동연장 기간에 해지하면 위약금이 없어요.');
+      reasonEl.textContent = '약정기간 ' + term + '개월을 다 채웠습니다. 할인반환금은 0원입니다.' + (giftBack > 0 ? ' 사은품 반환 ' + fmt(giftBack) + '원은 남아 있습니다.' : ' 자동연장 기간에 해지하면 위약금이 없습니다.');
       badgeEl.textContent = '✅ 약정 만료 — 할인반환금 0원';
     } else if (used <= free) {
-      reasonEl.textContent = '사용 ' + used + '개월은 100% 구간(' + free + '개월 이하)이라 누적 할인액 ' + fmt(cum) + '원을 그대로 돌려줘요.' +
-        (giftBack > 0 ? ' 여기에 사은품 일할 반환 ' + fmt(giftBack) + '원을 더하면 합계 ' + fmt(totalBoth) + '원이에요.' : '');
+      reasonEl.textContent = '사용 ' + used + '개월은 100% 구간(' + free + '개월 이하)이라 누적 할인액 ' + fmt(cum) + '원을 그대로 돌려줍니다.' +
+        (giftBack > 0 ? ' 여기에 사은품 일할 반환 ' + fmt(giftBack) + '원을 더하면 합계 ' + fmt(totalBoth) + '원입니다.' : '');
       badgeEl.classList.add('is-warn');
       badgeEl.textContent = '⚠️ ' + free + '개월 이하 해지 → 누적 할인액 100% 반환';
     } else {
-      reasonEl.textContent = '누적 할인액 ' + fmt(cum) + '원 × 남은 ' + (term - used) + '개월 ÷ (' + term + ' − ' + free + ')개월 = ' + fmt(back) + '원이에요.' +
-        (giftBack > 0 ? ' 여기에 사은품 일할 반환 ' + fmt(giftBack) + '원을 더하면 합계 ' + fmt(totalBoth) + '원이에요.' : '');
+      reasonEl.textContent = '누적 할인액 ' + fmt(cum) + '원 × 남은 ' + (term - used) + '개월 ÷ (' + term + ' − ' + free + ')개월 = ' + fmt(back) + '원입니다.' +
+        (giftBack > 0 ? ' 여기에 사은품 일할 반환 ' + fmt(giftBack) + '원을 더하면 합계 ' + fmt(totalBoth) + '원입니다.' : '');
       badgeEl.classList.add('is-warn');
       badgeEl.textContent = '⚠️ 약정 ' + term + '개월 중 ' + used + '개월 사용 → 잔여 약정 비율로 반환';
     }
@@ -527,7 +527,7 @@
       return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>';
     }).join('');
 
-    noteEl.textContent = '2023년 9~11월 이후 가입·약정 고객 약관을 개월 단위로 단순화한 예상치예요(SK브로드밴드 2023. 9. 27. / KT 2023. 9. 8. / LG U+ 2023. 11. 1. 이후). 면제받은 설치비도 1년 이내 해지 시 반환될 수 있어요. 실제 청구는 가입 시점·상품 약관과 해지 상담을 따르세요.';
+    noteEl.textContent = '2023년 9~11월 이후 가입·약정 고객 약관을 개월 단위로 단순화한 예상치입니다(SK브로드밴드 2023. 9. 27. / KT 2023. 9. 8. / LG U+ 2023. 11. 1. 이후). 면제받은 설치비도 1년 이내 해지 시 반환될 수 있습니다. 실제 청구는 가입 시점·상품 약관과 해지 상담을 따르세요.';
   }
 
   function instInterest(principal, annualRate, months) {
@@ -548,7 +548,7 @@
     var cardsEl = $('#ph-cards'), hintEl = $('#ph-hint');
 
     if (!price && !plan) {
-      cardsEl.innerHTML = '<p class="cv-note">요금제 월정액과 단말 출고가를 입력하면 세 가지 방법의 총비용을 비교해 드려요.</p>';
+      cardsEl.innerHTML = '<p class="cv-note">요금제 월정액과 단말 출고가를 입력하면 세 가지 방법의 총비용을 비교해 드립니다.</p>';
       hintEl.innerHTML = '';
       return;
     }
@@ -595,11 +595,11 @@
     var subTotal = carrierSub + retailSub;
     var html = '';
     if (subTotal > selDiscountTotal) {
-      html += '<b>지원금 vs 선택약정 기준선</b> — 공통·유통점 지원금 합계 <b>' + fmt(subTotal) + '원</b>이 선택약정 ' + term + '개월 할인(<b>' + fmt(selDiscountTotal) + '원</b> = 월정액 × 25% × ' + term + '개월)보다 커요. 지원금형이 조금 유리해 보여도 6개월 고가 요금제 유지·차액정산금 조건을 꼭 확인하세요.';
+      html += '<b>지원금 vs 선택약정 기준선</b> — 공통·유통점 지원금 합계 <b>' + fmt(subTotal) + '원</b>이 선택약정 ' + term + '개월 할인(<b>' + fmt(selDiscountTotal) + '원</b> = 월정액 × 25% × ' + term + '개월)보다 큽니다. 지원금형이 조금 유리해 보여도 6개월 고가 요금제 유지·차액정산금 조건을 꼭 확인하세요.';
     } else {
-      html += '<b>지원금 vs 선택약정 기준선</b> — 선택약정 ' + term + '개월 할인(<b>' + fmt(selDiscountTotal) + '원</b>)이 공통·유통점 지원금 합계(<b>' + fmt(subTotal) + '원</b>)보다 커요. 요금제가 비쌀수록 선택약정이 유리해요.';
+      html += '<b>지원금 vs 선택약정 기준선</b> — 선택약정 ' + term + '개월 할인(<b>' + fmt(selDiscountTotal) + '원</b>)이 공통·유통점 지원금 합계(<b>' + fmt(subTotal) + '원</b>)보다 큽니다. 요금제가 비쌀수록 선택약정이 유리합니다.';
     }
-    html += '<br>세 방법 중 <b>' + (totalC === best ? '자급제+알뜰폰' : (totalA === best ? '공통지원금형' : '선택약정 25%')) + '</b>이 가장 저렴해요' + (totalC === best ? ' (다음으로 싼 방법보다 ' + fmt(Math.min(totalA, totalB) - totalC) + '원 저렴)' : '') + '. 선택약정·공통지원금은 통신사 지원금과 함께 못 받지만, 유통점 추가지원금은 선택약정과도 함께 받을 수 있어요.';
+    html += '<br>세 방법 중 <b>' + (totalC === best ? '자급제+알뜰폰' : (totalA === best ? '공통지원금형' : '선택약정 25%')) + '</b>이 가장 저렴합니다' + (totalC === best ? ' (다음으로 싼 방법보다 ' + fmt(Math.min(totalA, totalB) - totalC) + '원 저렴)' : '') + '. 선택약정·공통지원금은 통신사 지원금과 함께 못 받지만, 유통점 추가지원금은 선택약정과도 함께 받을 수 있습니다.';
     hintEl.innerHTML = html;
   }
 
@@ -614,7 +614,7 @@
         var p = D.PRESETS.telecom[Number(btn.getAttribute('data-preset'))];
         if (!p) return;
         applyTelecomPreset(p);
-        showToast('예시 금액을 채웠어요 — 내 청구서로 바꿔 보세요.');
+        showToast('예시 금액을 채웠습니다 — 내 청구서로 바꿔 보세요.');
       });
     });
   }
@@ -746,7 +746,7 @@
         var totalBoth = back + giftBack;
         setVal($('#tc-penalty'), totalBoth);
         renderTelecom();
-        showToast('해지 위약금 칸에 ' + fmt(totalBoth) + '원을 넣었어요.');
+        showToast('해지 위약금 칸에 ' + fmt(totalBoth) + '원을 넣었습니다.');
       });
     }
     $$('#ph-term [data-term]').forEach(function (b) {
@@ -777,7 +777,7 @@
     renderTelecomPresets();
     renderGlossary();
 
-    // 첫 화면 예시 값 (사용자가 바꿀 수 있어요)
+    // 첫 화면 예시 값 (사용자가 바꿀 수 있습니다)
     applyRentalPreset(D.PRESETS.rental[0]);
     applyTelecomPreset(D.PRESETS.telecom[0]);
     setVal($('#ph-plan'), 69000);

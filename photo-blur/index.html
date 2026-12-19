@@ -60,21 +60,21 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "진짜 사진이 서버로 전송되지 않나요?",
+    { "@type": "Question", "name": "진짜 사진이 서버로 전송되지 않습니까?",
       "acceptedAnswer": { "@type": "Answer", "text": "네. 사진은 파일 선택 시 브라우저 메모리에서만 읽고 HTML5 Canvas로 처리합니다. 업로드 API나 사진 저장소가 없어서 사진·가림 영역이 서버로 전송되지 않습니다. 페이지 방문 통계(GoatCounter)와 광고 스크립트만 로드되며 사진 내용은 전혀 전송되지 않습니다." } },
-    { "@type": "Question", "name": "저장하면 촬영 위치·기기 정보(EXIF)가 정말 지워지나요?",
+    { "@type": "Question", "name": "저장하면 촬영 위치·기기 정보(EXIF)가 정말 지워집니까?",
       "acceptedAnswer": { "@type": "Answer", "text": "네. 저장할 때는 캔버스에 결과를 다시 그려 PNG·JPG로 새로 만들기 때문에 촬영 위치(GPS), 기기 정보, 촬영 시각 같은 EXIF 메타데이터가 파일에 담기지 않습니다. 저장 전에 원본에 어떤 EXIF가 들어 있는지 위쪽 안내 띠로 보여 줍니다." } },
-    { "@type": "Question", "name": "모자이크·블러는 되돌릴 수 없나요?",
+    { "@type": "Question", "name": "모자이크·블러는 되돌릴 수 없습니까?",
       "acceptedAnswer": { "@type": "Answer", "text": "가린 결과만 저장 파일에 담기므로 저장된 이미지에서 원본 글자·숫자를 그대로 복원하기는 어렵습니다. 다만 모자이크를 약하게 하면 글자 윤곽이 남을 수 있으니 주민등록번호·계좌번호·이름은 강도 보통 이상으로, 가릴 글자보다 넉넉하게 칠해 주세요. 검은 가림막은 위치와 관계없이 완전히 가립니다." } },
-    { "@type": "Question", "name": "아이폰 HEIC 사진도 되나요?",
+    { "@type": "Question", "name": "아이폰 HEIC 사진도 됩니까?",
       "acceptedAnswer": { "@type": "Answer", "text": "브라우저가 HEIC를 지원하면(Safari 등) 바로 열립니다. 지원하지 않는 브라우저라면 사진 앱에서 JPG로 변환하거나 아이폰 Safari에서 열어 주세요. 열 수 없는 파일은 안내 메시지를 보여 줍니다." } },
-    { "@type": "Question", "name": "사진 원본 화질은 그대로인가요?",
+    { "@type": "Question", "name": "사진 원본 화질은 그대로입니까?",
       "acceptedAnswer": { "@type": "Answer", "text": "저장은 원본 방향과 해상도 그대로 진행합니다. 다만 아주 큰 사진은 휴대폰 메모리 보호를 위해 긴 변 4096px 기준으로 맞추며, 파일 정보 줄에 원본 크기와 저장 크기를 함께 표시합니다." } },
-    { "@type": "Question", "name": "모바일에서 사진을 칠할 때 페이지가 스크롤되지 않나요?",
+    { "@type": "Question", "name": "모바일에서 사진을 칠할 때 페이지가 스크롤되지 않습니까?",
       "acceptedAnswer": { "@type": "Answer", "text": "사진(캔버스) 위에서 손가락을 움직이면 페이지 스크롤 대신 가림 영역이 칠해집니다. 사진 바깥을 문지르면 평소처럼 페이지가 스크롤됩니다. 핀치·스크롤과 겹치지 않도록 캔버스에 터치 동작을 따로 처리했습니다." } },
-    { "@type": "Question", "name": "되돌리기와 초기화는 어떻게 되나요?",
+    { "@type": "Question", "name": "되돌리기와 초기화는 어떻게 됩니까?",
       "acceptedAnswer": { "@type": "Answer", "text": "되돌리기는 한 번 그린 영역(문지르기 한 붓 또는 사각형 하나)씩 차례로 지웁니다. 전체 초기화는 가린 영역만 모두 지우고 사진은 그대로 남습니다. 원본 비교 버튼으로 가리기 전 사진과 번갈아 볼 수 있습니다." } },
-    { "@type": "Question", "name": "저장한 사진은 어디에 있나요?",
+    { "@type": "Question", "name": "저장한 사진은 어디에 있습니까?",
       "acceptedAnswer": { "@type": "Answer", "text": "서버가 아니라 내 기기의 다운로드 폴더에 저장됩니다. 파일 이름은 bunzero-photo-blur-날짜-시간.png 또는 .jpg로 만들어집니다. 브라우저를 새로 고치거나 닫으면 올린 원본은 메모리에서 사라집니다." } }
   ]
 }
@@ -100,7 +100,7 @@
   <section class="hero">
     <span class="eyebrow">🔒 사진 개인정보 가리기 · 100% 브라우저 처리</span>
     <h1>사진 속 개인정보,<br><em>3초 만에 가리세요</em></h1>
-    <p class="lead">신분증·통장사본·계약서·차량번호판·얼굴 사진을 올리고 <b>문지르거나 사각형으로 드래그</b>하면 끝. 모자이크 · 부드러운 블러 · 검은 가림막으로 가리고 바로 <b>고화질 PNG·JPG</b>로 저장해요.<br>사진은 서버로 보내지 않고 <b>내 기기(브라우저)에서만</b> 처리하며, 저장할 때 촬영 위치·기기 정보(<b>EXIF</b>)까지 자동으로 지워요.</p>
+    <p class="lead">신분증·통장사본·계약서·차량번호판·얼굴 사진을 올리고 <b>문지르거나 사각형으로 드래그</b>하면 끝. 모자이크 · 부드러운 블러 · 검은 가림막으로 가리고 바로 <b>고화질 PNG·JPG</b>로 저장합니다.<br>사진은 서버로 보내지 않고 <b>내 기기(브라우저)에서만</b> 처리하며, 저장할 때 촬영 위치·기기 정보(<b>EXIF</b>)까지 자동으로 지웁니다.</p>
     <div class="trust-badge" role="note">
       <span class="lock" aria-hidden="true">🔒</span>
       <span>입력한 사진은 서버로 절대 전송되지 않고 <b>내 기기에서만</b> 처리됩니다
@@ -135,7 +135,7 @@
       <div class="dz-btn-row">
         <button type="button" class="btn primary" id="pick-btn" data-gc="photoblur_pick" data-gc-title="사진 선택 버튼">📁 사진 선택하기</button>
       </div>
-      <p class="dz-note">🔒 사진은 서버로 올라가지 않아요 — 이 브라우저 안에서만 열립니다.</p>
+      <p class="dz-note">🔒 사진은 서버로 올라가지 않습니다 — 이 브라우저 안에서만 열립니다.</p>
     </div>
     <input type="file" id="file-input" accept="image/*" hidden>
 
@@ -188,7 +188,7 @@
         <div class="slider-top"><label for="strength-range">강도</label><output class="slider-out" id="strength-out" for="strength-range">3 · 보통</output></div>
         <input type="range" id="strength-range" min="1" max="6" step="1" value="3" aria-describedby="strength-hint">
         <div class="slider-scale"><span>약하게</span><span>강하게</span></div>
-        <p class="slider-hint" id="strength-hint">모자이크: 픽셀 한 칸의 크기예요. 글씨가 안 읽히게 "보통" 이상을 권해요.</p>
+        <p class="slider-hint" id="strength-hint">모자이크: 픽셀 한 칸의 크기입니다. 글씨가 안 읽히게 "보통" 이상을 권합니다.</p>
       </div>
     </div>
 
@@ -208,13 +208,13 @@
     <div class="save-block">
       <div class="save-head">
         <h2>3️⃣ 저장하기</h2>
-        <p>고화질 원본 해상도 그대로 · EXIF 메타데이터는 자동으로 없어져요.</p>
+        <p>고화질 원본 해상도 그대로 · EXIF 메타데이터는 자동으로 없어집니다.</p>
       </div>
       <div class="save-btns">
         <button type="button" class="btn primary big" id="dl-png" data-gc="photoblur_dl_png" data-gc-title="저장 → PNG">⬇ PNG로 저장 (고화질)</button>
         <button type="button" class="btn secondary big" id="dl-jpg" data-gc="photoblur_dl_jpg" data-gc-title="저장 → JPG">⬇ JPG로 저장</button>
       </div>
-      <p class="save-note">✅ 표시한 가림 영역이 <b>원본 해상도</b>로 적용돼요. 저장 파일에는 <b>촬영 위치(GPS) · 기기 정보 · 촬영 시각 같은 EXIF 메타데이터가 담기지 않아요.</b> (브라우저 캔버스로 새로 그려 저장하기 때문이에요.)</p>
+      <p class="save-note">✅ 표시한 가림 영역이 <b>원본 해상도</b>로 적용됩니다. 저장 파일에는 <b>촬영 위치(GPS) · 기기 정보 · 촬영 시각 같은 EXIF 메타데이터가 담기지 않습니다.</b> (브라우저 캔버스로 새로 그려 저장하기 때문입니다.)</p>
     </div>
   </section>
 
@@ -228,21 +228,21 @@
         <span class="n" aria-hidden="true">1</span>
         <div>
           <h3>사진 올리기</h3>
-          <p>끌어다 놓기 · 파일 선택 · Ctrl+V 붙여넣기. 휴대폰 사진의 EXIF 회전도 자동으로 바르게 세워요.</p>
+          <p>끌어다 놓기 · 파일 선택 · Ctrl+V 붙여넣기. 휴대폰 사진의 EXIF 회전도 자동으로 바르게 세웁니다.</p>
         </div>
       </div>
       <div class="use-item">
         <span class="n" aria-hidden="true">2</span>
         <div>
           <h3>가릴 곳 칠하기</h3>
-          <p>문지르기 또는 사각형 드래그. 모자이크 · 부드러운 블러 · 검은 가림막 중 골라 강도·굵기를 조절해요.</p>
+          <p>문지르기 또는 사각형 드래그. 모자이크 · 부드러운 블러 · 검은 가림막 중 골라 강도·굵기를 조절합니다.</p>
         </div>
       </div>
       <div class="use-item">
         <span class="n" aria-hidden="true">3</span>
         <div>
           <h3>PNG · JPG로 저장</h3>
-          <p>원본 해상도 그대로 저장되고, 촬영 위치·기기 정보(EXIF)는 자동으로 지워져요.</p>
+          <p>원본 해상도 그대로 저장되고, 촬영 위치·기기 정보(EXIF)는 자동으로 지워집니다.</p>
         </div>
       </div>
     </div>
@@ -259,61 +259,61 @@
       <li>🎓 졸업증명서 · 자격증</li>
     </ul>
 
-    <div class="note-box">🔒 <b>왜 안전한가요?</b> 사진은 파일을 고른 순간부터 브라우저 메모리 안에서만 열리고, 가림 처리와 저장도 전부 내 기기에서 끝나요. 운영자가 사진을 볼 수 있는 서버 경로가 아예 없습니다.</div>
-    <div class="note-box">🫥 <b>EXIF도 자동으로 지워져요.</b> 저장할 때 캔버스에 결과를 다시 그려 PNG·JPG를 새로 만들기 때문에 촬영 위치(GPS) · 기기 이름 · 촬영 시각 같은 메타데이터가 파일에 남지 않아요.</div>
+    <div class="note-box">🔒 <b>왜 안전합니까?</b> 사진은 파일을 고른 순간부터 브라우저 메모리 안에서만 열리고, 가림 처리와 저장도 전부 내 기기에서 끝납니다. 운영자가 사진을 볼 수 있는 서버 경로가 아예 없습니다.</div>
+    <div class="note-box">🫥 <b>EXIF도 자동으로 지워집니다.</b> 저장할 때 캔버스에 결과를 다시 그려 PNG·JPG를 새로 만들기 때문에 촬영 위치(GPS) · 기기 이름 · 촬영 시각 같은 메타데이터가 파일에 남지 않습니다.</div>
   </section>
 
   <section class="card faq-section" aria-labelledby="faq-h">
     <h2 id="faq-h">자주 묻는 질문</h2>
     <details class="faq">
-      <summary>진짜 사진이 서버로 전송되지 않나요?</summary>
-      <p>네. 사진은 파일을 고른 순간부터 브라우저 메모리에서만 읽고 <b>HTML5 Canvas</b>로 처리해요. 업로드 API도, 사진 저장소도 없습니다. 그래서 사진이나 가림 영역이 밖으로 나가지 않아요. 페이지 방문 수를 세는 GoatCounter와 광고 스크립트만 불러오며, <b>사진 내용은 전혀 전송되지 않습니다.</b></p>
+      <summary>진짜 사진이 서버로 전송되지 않습니까?</summary>
+      <p>네. 사진은 파일을 고른 순간부터 브라우저 메모리에서만 읽고 <b>HTML5 Canvas</b>로 처리합니다. 업로드 API도, 사진 저장소도 없습니다. 그래서 사진이나 가림 영역이 밖으로 나가지 않습니다. 페이지 방문 수를 세는 GoatCounter와 광고 스크립트만 불러오며, <b>사진 내용은 전혀 전송되지 않습니다.</b></p>
     </details>
     <details class="faq">
-      <summary>저장하면 촬영 위치·기기 정보(EXIF)가 정말 지워지나요?</summary>
-      <p>네. 저장할 때는 캔버스에 결과를 다시 그려 PNG·JPG를 <b>새로 만들기 때문에</b> 촬영 위치(GPS) · 기기 정보 · 촬영 시각 같은 EXIF 메타데이터가 파일에 담기지 않아요. 저장 전에 원본에 어떤 EXIF가 들어 있었는지 위쪽 안내 띠로 보여 줘요.</p>
+      <summary>저장하면 촬영 위치·기기 정보(EXIF)가 정말 지워집니까?</summary>
+      <p>네. 저장할 때는 캔버스에 결과를 다시 그려 PNG·JPG를 <b>새로 만들기 때문에</b> 촬영 위치(GPS) · 기기 정보 · 촬영 시각 같은 EXIF 메타데이터가 파일에 담기지 않습니다. 저장 전에 원본에 어떤 EXIF가 들어 있었는지 위쪽 안내 띠로 보여 줍니다.</p>
     </details>
     <details class="faq">
-      <summary>모자이크·블러는 되돌릴 수 없나요?</summary>
-      <p>저장 파일에는 가린 결과만 담기므로 원본 글자·숫자를 그대로 복원하기 어려워요. 다만 모자이크를 약하게 하면 글자 윤곽이 남을 수 있으니 주민등록번호·계좌번호·이름은 <b>강도 '보통' 이상</b>으로, 가릴 글자보다 <b>넉넉하게</b> 칠해 주세요. 검은 가림막은 위치와 관계없이 완전히 가려요.</p>
+      <summary>모자이크·블러는 되돌릴 수 없습니까?</summary>
+      <p>저장 파일에는 가린 결과만 담기므로 원본 글자·숫자를 그대로 복원하기 어렵습니다. 다만 모자이크를 약하게 하면 글자 윤곽이 남을 수 있으니 주민등록번호·계좌번호·이름은 <b>강도 '보통' 이상</b>으로, 가릴 글자보다 <b>넉넉하게</b> 칠해 주세요. 검은 가림막은 위치와 관계없이 완전히 가립니다.</p>
     </details>
     <details class="faq">
-      <summary>아이폰 HEIC 사진도 되나요?</summary>
-      <p>브라우저가 HEIC를 지원하면(Safari 등) 바로 열려요. 지원하지 않는 브라우저라면 아이폰 <b>사진 앱에서 JPG로 변환</b>하거나 아이폰 Safari에서 열어 주세요. 열 수 없는 파일은 안내 메시지가 나와요.</p>
+      <summary>아이폰 HEIC 사진도 됩니까?</summary>
+      <p>브라우저가 HEIC를 지원하면(Safari 등) 바로 열립니다. 지원하지 않는 브라우저라면 아이폰 <b>사진 앱에서 JPG로 변환</b>하거나 아이폰 Safari에서 열어 주세요. 열 수 없는 파일은 안내 메시지가 나옵니다.</p>
     </details>
     <details class="faq">
-      <summary>사진 원본 화질은 그대로인가요?</summary>
-      <p>저장은 원본 방향과 해상도 그대로 진행해요. 다만 아주 큰 사진은 휴대폰 메모리 보호를 위해 긴 변 <b>4096px</b> 기준으로 맞추며, 파일 정보 줄에 원본 크기와 저장 크기를 함께 표시해요.</p>
+      <summary>사진 원본 화질은 그대로입니까?</summary>
+      <p>저장은 원본 방향과 해상도 그대로 진행합니다. 다만 아주 큰 사진은 휴대폰 메모리 보호를 위해 긴 변 <b>4096px</b> 기준으로 맞추며, 파일 정보 줄에 원본 크기와 저장 크기를 함께 표시합니다.</p>
     </details>
     <details class="faq">
-      <summary>모바일에서 칠할 때 페이지가 스크롤되지 않나요?</summary>
-      <p>사진(캔버스) 위에서 손가락을 움직이면 페이지 스크롤 대신 <b>가림 영역이 칠해져요.</b> 사진 바깥을 문지르면 평소처럼 페이지가 스크롤돼요. 핀치·스크롤과 겹치지 않도록 캔버스에 터치 동작을 따로 처리했어요.</p>
+      <summary>모바일에서 칠할 때 페이지가 스크롤되지 않습니까?</summary>
+      <p>사진(캔버스) 위에서 손가락을 움직이면 페이지 스크롤 대신 <b>가림 영역이 칠해집니다.</b> 사진 바깥을 문지르면 평소처럼 페이지가 스크롤됩니다. 핀치·스크롤과 겹치지 않도록 캔버스에 터치 동작을 따로 처리했습니다.</p>
     </details>
     <details class="faq">
-      <summary>되돌리기와 초기화는 어떻게 되나요?</summary>
-      <p><b>되돌리기</b>는 한 번 그린 영역(문지르기 한 붓 또는 사각형 하나)씩 차례로 지워요. <b>전체 초기화</b>는 가린 영역만 모두 지우고 사진은 그대로 남아요. <b>원본 비교</b> 버튼으로 가리기 전 사진과 번갈아 볼 수 있어요.</p>
+      <summary>되돌리기와 초기화는 어떻게 됩니까?</summary>
+      <p><b>되돌리기</b>는 한 번 그린 영역(문지르기 한 붓 또는 사각형 하나)씩 차례로 지웁니다. <b>전체 초기화</b>는 가린 영역만 모두 지우고 사진은 그대로 남습니다. <b>원본 비교</b> 버튼으로 가리기 전 사진과 번갈아 볼 수 있습니다.</p>
     </details>
     <details class="faq">
-      <summary>저장한 사진은 어디에 있나요?</summary>
-      <p>서버가 아니라 <b>내 기기의 다운로드 폴더</b>에 저장돼요. 파일 이름은 <code>bunzero-photo-blur-날짜-시간.png</code> 또는 <code>.jpg</code>로 만들어져요. 브라우저를 새로 고치거나 닫으면 올린 원본은 메모리에서 사라져요.</p>
+      <summary>저장한 사진은 어디에 있습니까?</summary>
+      <p>서버가 아니라 <b>내 기기의 다운로드 폴더</b>에 저장됩니다. 파일 이름은 <code>bunzero-photo-blur-날짜-시간.png</code> 또는 <code>.jpg</code>로 만들어집니다. 브라우저를 새로 고치거나 닫으면 올린 원본은 메모리에서 사라집니다.</p>
     </details>
   </section>
 
   <section class="card about" aria-labelledby="about-h">
-    <h2 id="about-h">이 도구는 이렇게 처리해요</h2>
-    <p><b>① 읽기</b> — 파일을 고르면 브라우저 메모리에서만 사진을 열어요. 서버 요청은 0건이에요.</p>
-    <p><b>② EXIF 보정</b> — 사진에 적힌 회전 정보(Orientation)를 확인해 사진을 바르게 세우고, 촬영 위치(GPS)·기기 정보가 들었는지 안내해요.</p>
-    <p><b>③ 가리기</b> — 문지르기(브러시)·사각형 드래그 영역을 모자이크(픽셀 뭉개기) · 부드러운 블러 · 검은 가림막으로 원본 해상도에 다시 그려요.</p>
-    <p><b>④ 저장</b> — <code>canvas.toBlob()</code>으로 PNG(무손실) 또는 JPG(품질 95%)를 새로 만들어 내려받아요. 새로 그린 이미지라 EXIF 메타데이터가 자동으로 빠져요.</p>
+    <h2 id="about-h">이 도구는 이렇게 처리합니다</h2>
+    <p><b>① 읽기</b> — 파일을 고르면 브라우저 메모리에서만 사진을 엽니다. 서버 요청은 0건입니다.</p>
+    <p><b>② EXIF 보정</b> — 사진에 적힌 회전 정보(Orientation)를 확인해 사진을 바르게 세우고, 촬영 위치(GPS)·기기 정보가 들었는지 안내합니다.</p>
+    <p><b>③ 가리기</b> — 문지르기(브러시)·사각형 드래그 영역을 모자이크(픽셀 뭉개기) · 부드러운 블러 · 검은 가림막으로 원본 해상도에 다시 그립니다.</p>
+    <p><b>④ 저장</b> — <code>canvas.toBlob()</code>으로 PNG(무손실) 또는 JPG(품질 95%)를 새로 만들어 내려받습니다. 새로 그린 이미지라 EXIF 메타데이터가 자동으로 빠집니다.</p>
     <p class="source">기술: HTML5 Canvas 2D · Pointer Events(터치·마우스·펜) · EXIF(APP1/TIFF) 리더 · 클라이언트 사이드 전용. 외부 이미지 처리 서버를 사용하지 않습니다. 기준일 2026년 12월 18일.</p>
   </section>
 
   <section class="disclaimer">
     <h2>참고용 안내 · 책임 한계</h2>
     <ul>
-      <li>이 도구는 <b>사진 가림을 돕는 무료 편집 도구</b>예요. 가린 결과의 완전성(법적·행정적 요건 충족)을 보증하지는 않아요.</li>
+      <li>이 도구는 <b>사진 가림을 돕는 무료 편집 도구</b>입니다. 가린 결과의 완전성(법적·행정적 요건 충족)을 보증하지는 않습니다.</li>
       <li>중요한 개인정보(주민등록번호·계좌번호·얼굴 등)는 가린 뒤 <b>저장 파일을 한 번 미리 확인</b>하고 보내 주세요.</li>
-      <li>원본 사진은 올린 뒤 브라우저를 닫으면 메모리에서 사라지지만, <b>내 기기에 있던 원본 파일</b>은 그대로 남아요. 필요 없는 원본은 직접 정리해 주세요.</li>
+      <li>원본 사진은 올린 뒤 브라우저를 닫으면 메모리에서 사라지지만, <b>내 기기에 있던 원본 파일</b>은 그대로 남습니다. 필요 없는 원본은 직접 정리해 주세요.</li>
       <li>문의: <a href="mailto:nixt04@naver.com?subject=%5B%EC%82%AC%EC%A7%84%20%EB%AA%A8%EC%9E%90%EC%9D%B4%ED%81%AC%5D%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></li>
     </ul>
   </section>

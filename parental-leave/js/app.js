@@ -40,10 +40,10 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      toast(ok ? '계산 결과를 복사했어요!' : '복사가 안 됐어요. 길게 눌러 복사해 주세요.');
+      toast(ok ? '계산 결과를 복사했습니다!' : '복사가 안 됐습니다. 길게 눌러 복사해 주세요.');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast('계산 결과를 복사했어요!'); }, fallback);
+      navigator.clipboard.writeText(text).then(function () { toast('계산 결과를 복사했습니다!'); }, fallback);
     } else fallback();
   }
 
@@ -108,9 +108,9 @@
     });
     $('spouse-wrap').hidden = !state.joint;
     if (state.joint) {
-      $('joint-note').innerHTML = '부모가 <b>꼭 같은 기간에 쉬지 않아도</b> 되지만, 두 사람이 <b>공통으로 사용한 기간</b>만큼만 높은 상한(1·2개월 250 · 3개월 300 · 4개월 350 · 5개월 400 · 6개월 450만 원)이 적용돼요. 7개월째부터는 다시 일반 기준(80%·160만 원 상한)으로 돌아가요.';
+      $('joint-note').innerHTML = '부모가 <b>꼭 같은 기간에 쉬지 않아도</b> 되지만, 두 사람이 <b>공통으로 사용한 기간</b>만큼만 높은 상한(1·2개월 250 · 3개월 300 · 4개월 350 · 5개월 400 · 6개월 450만 원)이 적용됩니다. 7개월째부터는 다시 일반 기준(80%·160만 원 상한)으로 돌아갑니다.';
     } else {
-      $('joint-note').innerHTML = '부모가 <b>꼭 같은 기간에 쉬지 않아도</b> 되지만, 두 사람이 <b>공통으로 사용한 기간</b>만큼만 높은 상한이 적용돼요. 7개월째부터는 다시 일반 기준(80%·160만 원 상한)으로 돌아가요. 아래에서 일반 vs 6+6 금액도 나란히 비교해 드려요.';
+      $('joint-note').innerHTML = '부모가 <b>꼭 같은 기간에 쉬지 않아도</b> 되지만, 두 사람이 <b>공통으로 사용한 기간</b>만큼만 높은 상한이 적용됩니다. 7개월째부터는 다시 일반 기준(80%·160만 원 상한)으로 돌아갑니다. 아래에서 일반 vs 6+6 금액도 나란히 비교해 드립니다.';
     }
   }
 
@@ -195,9 +195,9 @@
     if (state.months > 12) {
       mw.hidden = false;
       if (state.joint) {
-        mw.innerHTML = '12개월을 넘는 <b>1년 6개월(18개월)</b> 육아휴직은 부모가 모두 각각 3개월 이상 사용·한부모·중증장애아동 부모 등 요건을 충족할 때 가능해요. 여기서는 부모 모두가 같은 기간 사용한다고 가정해요.';
+        mw.innerHTML = '12개월을 넘는 <b>1년 6개월(18개월)</b> 육아휴직은 부모가 모두 각각 3개월 이상 사용·한부모·중증장애아동 부모 등 요건을 충족할 때 가능합니다. 여기서는 부모 모두가 같은 기간 사용한다고 가정합니다.';
       } else {
-        mw.innerHTML = '<b>12개월 초과</b>는 같은 자녀를 두고 부모가 모두 각각 3개월 이상 육아휴직을 사용했거나, 한부모이거나, 장애의 정도가 심한 장애아동의 부모일 때만 1년 6개월까지 쓸 수 있어요. 지금은 일반(나 혼자) 기준으로 계산했어요.';
+        mw.innerHTML = '<b>12개월 초과</b>는 같은 자녀를 두고 부모가 모두 각각 3개월 이상 육아휴직을 사용했거나, 한부모이거나, 장애의 정도가 심한 장애아동의 부모일 때만 1년 6개월까지 쓸 수 있습니다. 지금은 일반(나 혼자) 기준으로 계산했습니다.';
       }
     } else {
       mw.hidden = true;
@@ -206,7 +206,7 @@
     // 육아휴직 급여
     if (!c.ok) {
       $('res-error').hidden = false;
-      $('res-error').innerHTML = '<b>월 통상임금</b>을 입력하면 육아휴직 급여를 계산해 드려요. (예: 3000000)';
+      $('res-error').innerHTML = '<b>월 통상임금</b>을 입력하면 육아휴직 급여를 계산해 드립니다. (예: 3000000)';
       $('leave-body').hidden = true;
     } else {
       $('res-error').hidden = true;
@@ -249,10 +249,10 @@
       c.mine.rows.forEach(function (r) { if (r.applied === 'cap') capCount++; if (r.applied === 'floor') floorCount++; });
       if (c.wage < C.FLOOR) {
         lw.hidden = false;
-        lw.innerHTML = '월 통상임금(' + C.won(c.wage) + ')이 하한 70만 원보다 낮아 <b>월 70만 원 하한</b>이 적용됐어요. 이 경우에도 월 70만 원 이상은 지급돼요.';
+        lw.innerHTML = '월 통상임금(' + C.won(c.wage) + ')이 하한 70만 원보다 낮아 <b>월 70만 원 하한</b>이 적용됐습니다. 이 경우에도 월 70만 원 이상은 지급됩니다.';
       } else if (capCount > 0 && c.mine.total > 0) {
         lw.hidden = false;
-        lw.innerHTML = '월 통상임금이 상한을 넘어 <b>' + capCount + '개월</b>에 상한이 적용됐어요. 월급이 올라도 상한을 넘는 부분은 급여에 반영되지 않아요.';
+        lw.innerHTML = '월 통상임금이 상한을 넘어 <b>' + capCount + '개월</b>에 상한이 적용됐습니다. 월급이 올라도 상한을 넘는 부분은 급여에 반영되지 않습니다.';
       } else {
         lw.hidden = true;
       }
@@ -260,9 +260,9 @@
       renderTable(c);
 
       var noteParts = [];
-      noteParts.push('세전 금액이며, 실제 지급액은 통상임금 범위(상여·식대·교통비 포함 여부)·실제 휴직 일수·사업주 지급 금품에 따른 감액에 따라 달라질 수 있어요.');
-      noteParts.push('2025년 1월 1일 이후 육아휴직부터 사후지급금이 폐지되어 매월 전액(100%) 지급돼요.');
-      if (floorCount > 0) noteParts.push('하한이 적용된 달이 ' + floorCount + '개월 있어요.');
+      noteParts.push('세전 금액이며, 실제 지급액은 통상임금 범위(상여·식대·교통비 포함 여부)·실제 휴직 일수·사업주 지급 금품에 따른 감액에 따라 달라질 수 있습니다.');
+      noteParts.push('2025년 1월 1일 이후 육아휴직부터 사후지급금이 폐지되어 매월 전액(100%) 지급됩니다.');
+      if (floorCount > 0) noteParts.push('하한이 적용된 달이 ' + floorCount + '개월 있습니다.');
       $('leave-note').innerHTML = noteParts.join(' ');
     }
 
@@ -286,9 +286,9 @@
     $('sup-final-desc').textContent = '① 첫만남이용권 + ②③ 부모급여 + ④ 아동수당';
     $('sup-oneline').innerHTML = '첫만남이용권 <b>' + C.won(s.firstMeeting) + '</b> + 부모급여 <b>' + C.won(s.parentBenefit.total) + '</b> + 아동수당 <b>' + C.won(s.childAllowance.total) + '</b>';
     if (s.care === 'daycare') {
-      $('sup-note').innerHTML = '어린이집을 이용하면 부모급여는 <b>영유아보육료를 먼저 바우처로 쓰고 남는 차액만 현금</b>으로 받아요. 2026년 기준 0세는 보육료 58만 4,000원을 뺀 월 41만 6,000원, 1세는 보육료 51만 5,000원이 부모급여 50만 원보다 커서 현금 차액이 없어요. 보육료 바우처는 별도로 신청해야 하고, 종일제 아이돌봄서비스와는 하나만 고를 수 있어요.';
+      $('sup-note').innerHTML = '어린이집을 이용하면 부모급여는 <b>영유아보육료를 먼저 바우처로 쓰고 남는 차액만 현금</b>으로 받습니다. 2026년 기준 0세는 보육료 58만 4,000원을 뺀 월 41만 6,000원, 1세는 보육료 51만 5,000원이 부모급여 50만 원보다 커서 현금 차액이 없습니다. 보육료 바우처는 별도로 신청해야 하고, 종일제 아이돌봄서비스와는 하나만 고를 수 있습니다.';
     } else {
-      $('sup-note').innerHTML = '가정양육 기준이에요. 부모급여는 매월 25일에 지급되고, 부모급여·아동수당은 <b>출생일을 포함한 60일 이내</b> 신청하면 출생한 달부터 소급 지급돼요. 아동수당 156개월은 2026년 개정(2017년 이후 출생아는 만 13세 생일 전달까지) 기준이에요.';
+      $('sup-note').innerHTML = '가정양육 기준입니다. 부모급여는 매월 25일에 지급되고, 부모급여·아동수당은 <b>출생일을 포함한 60일 이내</b> 신청하면 출생한 달부터 소급 지급됩니다. 아동수당 156개월은 2026년 개정(2017년 이후 출생아는 만 13세 생일 전달까지) 기준입니다.';
     }
 
     // 배우자 출산휴가
@@ -321,7 +321,7 @@
       $('sp-total-desc').textContent = '1일 통상임금 × 20일';
       $('sp-ins-desc').textContent = '20일분 통상임금 · 2026년 상한 1,684,210원';
       $('sp-gap-desc').textContent = '20일분 통상임금 − 고용보험 지원금';
-      $('sp-note').innerHTML = '월 통상임금을 입력하면 <b>배우자 출산휴가 20일 급여</b>를 계산해 드려요.';
+      $('sp-note').innerHTML = '월 통상임금을 입력하면 <b>배우자 출산휴가 20일 급여</b>를 계산해 드립니다.';
       return;
     }
     $('sp-daily').textContent = C.won(sl.daily);
@@ -335,9 +335,9 @@
       ? '20일분 ' + C.won(sl.total20) + ' − 지원금 ' + C.won(sl.insurance)
       : '20일분이 상한 이내라 회사가 채울 차액 없음';
     if (sl.capped) {
-      $('sp-note').innerHTML = '통상임금이 2026년 상한(1,684,210원)보다 많아요. <b>우선지원대상기업</b>이면 고용보험에서 ' + C.won(sl.insurance) + '을 받고, 차액 <b>' + C.won(sl.gap) + '</b>은 회사가 지급해야 해요.';
+      $('sp-note').innerHTML = '통상임금이 2026년 상한(1,684,210원)보다 많습니다. <b>우선지원대상기업</b>이면 고용보험에서 ' + C.won(sl.insurance) + '을 받고, 차액 <b>' + C.won(sl.gap) + '</b>은 회사가 지급해야 합니다.';
     } else {
-      $('sp-note').innerHTML = '20일분 통상임금(' + C.won(sl.total20) + ')이 2026년 상한(1,684,210원) 이내라 <b>우선지원대상기업</b>이면 고용보험에서 전액 지원돼요. 회사가 먼저 급여를 지급했다면 회사가 대위 신청할 수 있어요.';
+      $('sp-note').innerHTML = '20일분 통상임금(' + C.won(sl.total20) + ')이 2026년 상한(1,684,210원) 이내라 <b>우선지원대상기업</b>이면 고용보험에서 전액 지원됩니다. 회사가 먼저 급여를 지급했다면 회사가 대위 신청할 수 있습니다.';
     }
   }
 
@@ -350,13 +350,13 @@
     $('cmp-joint-desc').textContent = '내 ' + C.won(c.jointMe.total) + ' + 배우자 ' + C.won(c.jointSpouse.total);
     var diff = $('cmp-diff');
     if (!c.ok) {
-      diff.textContent = '월 통상임금을 입력하면 6+6와 일반의 차이를 계산해 드려요.';
+      diff.textContent = '월 통상임금을 입력하면 6+6와 일반의 차이를 계산해 드립니다.';
     } else if (c.jointGain > 0) {
-      diff.innerHTML = '<span class="is-joint">6+6 부모함께육아휴직제</span>를 쓰면 부부 합산 <b>' + C.won(c.jointGain) + '</b> 더 받아요. (일반 부부 ' + C.won(c.normalCouple) + ' → 6+6 부부 ' + C.won(c.jointCouple) + ')';
+      diff.innerHTML = '<span class="is-joint">6+6 부모함께육아휴직제</span>를 쓰면 부부 합산 <b>' + C.won(c.jointGain) + '</b> 더 받습니다. (일반 부부 ' + C.won(c.normalCouple) + ' → 6+6 부부 ' + C.won(c.jointCouple) + ')';
     } else if (c.jointGain < 0) {
-      diff.innerHTML = '이 조건에서는 일반 급여가 더 많아요.';
+      diff.innerHTML = '이 조건에서는 일반 급여가 더 많습니다.';
     } else {
-      diff.innerHTML = '이 조건에서는 6+6와 일반 부부 합산이 <b>같아요</b>. (첫 1~2개월 상한이 같고 월급이 상한 이하인 경우예요)';
+      diff.innerHTML = '이 조건에서는 6+6와 일반 부부 합산이 <b>같습니다</b>. (첫 1~2개월 상한이 같고 월급이 상한 이하인 경우입니다)';
     }
   }
 

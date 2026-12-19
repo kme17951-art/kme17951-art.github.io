@@ -983,7 +983,7 @@
       luckCard('행운의 숫자', d.yong.numbers.join(' · '), '비밀번호·좌석·금액 끝자리에') +
       luckCard('행운의 방향', d.yong.direction, '책상·침대 머리·자주 가는 방향') +
       luckCard('행운의 시간', d.time, '중요한 일정·미팅을 잡기 좋은 때') +
-      luckCard('행운의 소품', d.yong.item, '가방·책상·차 안에 두면 좋아요') +
+      luckCard('행운의 소품', d.yong.item, '가방·책상·차 안에 두면 좋습니다') +
       luckCard('행운의 계절', d.yong.season, '이 계절에 새 시작·계약을') +
       '</div>';
     h += thSection('용신을 돕는 희신(喜神) — ' + d.helper.elem + '(' + d.helper.hanja + ') ' + d.helper.percent + '%',

@@ -276,11 +276,11 @@
     var files = Array.prototype.slice.call(fileList || []);
     if (!files.length) return;
     var imgs = files.filter(isImageFile);
-    if (!imgs.length) { toast('사진 파일만 올릴 수 있어요 (JPG · PNG · WebP)'); return; }
+    if (!imgs.length) { toast('사진 파일만 올릴 수 있습니다 (JPG · PNG · WebP)'); return; }
     var room = MAX_FILES - state.items.length;
-    if (room <= 0) { toast('한 번에 최대 ' + MAX_FILES + '장까지 올릴 수 있어요'); return; }
+    if (room <= 0) { toast('한 번에 최대 ' + MAX_FILES + '장까지 올릴 수 있습니다'); return; }
     if (imgs.length > room) {
-      toast('한 번에 최대 ' + MAX_FILES + '장까지라 ' + room + '장만 올렸어요');
+      toast('한 번에 최대 ' + MAX_FILES + '장까지라 ' + room + '장만 올렸습니다');
       imgs = imgs.slice(0, room);
     }
     imgs.forEach(function (f) { loadFile(f); });
@@ -288,7 +288,7 @@
 
   function loadFile(file) {
     if (file.size > MAX_BYTES) {
-      toast('"' + String(file.name || '사진').slice(0, 20) + '"은(는) 60MB를 넘어요 — 60MB 이하 사진을 올려 주세요');
+      toast('"' + String(file.name || '사진').slice(0, 20) + '"은(는) 60MB를 넘습니다 — 60MB 이하 사진을 올려 주세요');
       return;
     }
     var it = {
@@ -330,7 +330,7 @@
     }).catch(function (err) {
       console.warn('[image-resize] load failed', err);
       it.status = 'error';
-      it.error = '이 사진은 열 수 없어요. JPG · PNG · WebP로 다시 시도해 주세요. (아이폰 HEIC는 사진 앱에서 JPG로 변환하거나 Safari에서 열어 주세요)';
+      it.error = '이 사진은 열 수 없습니다. JPG · PNG · WebP로 다시 시도해 주세요. (아이폰 HEIC는 사진 앱에서 JPG로 변환하거나 Safari에서 열어 주세요)';
       updateItemEl(it);
       updateSummary();
     });
@@ -419,7 +419,7 @@
       cut.className = 'cut-badge is-up'; cut.textContent = '오류';
       meta.textContent = '';
       exifEl.textContent = '';
-      warnEl.textContent = it.error || '변환하지 못했어요';
+      warnEl.textContent = it.error || '변환하지 못했습니다';
       dl.disabled = true;
       note.textContent = '';
       return;
@@ -469,8 +469,8 @@
     if (state.preset !== 'custom') {
       var p = PRESETS[state.preset];
       if (r.size > p.bytes) {
-        warn = '⚠️ 목표 ' + p.label + '를 넘었어요 — ' + (r.type === 'image/png'
-          ? 'PNG는 압축률이 낮아요. JPG나 WebP를 고르면 훨씬 작아져요.'
+        warn = '⚠️ 목표 ' + p.label + '를 넘었습니다 — ' + (r.type === 'image/png'
+          ? 'PNG는 압축률이 낮습니다. JPG나 WebP를 고르면 훨씬 작아집니다.'
           : '화질을 더 낮춰 보세요.');
       }
     }
@@ -509,7 +509,7 @@
     listEl.innerHTML = '';
     resultSection.hidden = true;
     updateSummary();
-    toast('사진을 모두 지웠어요');
+    toast('사진을 모두 지웠습니다');
   }
 
   // ================================================================ 변환
@@ -546,8 +546,8 @@
           console.warn('[image-resize] convert failed', err);
           it.status = 'error';
           it.error = err && err.message === 'webp-unsupported'
-            ? '이 브라우저는 WebP 저장을 지원하지 않아요 — JPG를 골라 주세요.'
-            : '변환하지 못했어요. 다른 사진이나 형식으로 시도해 주세요.';
+            ? '이 브라우저는 WebP 저장을 지원하지 않습니다 — JPG를 골라 주세요.'
+            : '변환하지 못했습니다. 다른 사진이나 형식으로 시도해 주세요.';
         }).then(function () {
           if (run !== state.runId) return;
           updateItemEl(it);
@@ -735,9 +735,9 @@
     } else if (working) {
       sumStatus.textContent = '압축 중… (' + done.length + '/' + items.length + '장 완료)';
     } else if (errored) {
-      sumStatus.textContent = '일부 사진을 변환하지 못했어요 — 목록의 안내를 확인해 주세요.';
+      sumStatus.textContent = '일부 사진을 변환하지 못했습니다 — 목록의 안내를 확인해 주세요.';
     } else {
-      sumStatus.textContent = '✅ ' + done.length + '장 모두 준비됐어요 — 개별 저장하거나 전체 저장을 누르세요.';
+      sumStatus.textContent = '✅ ' + done.length + '장 모두 준비됐습니다 — 개별 저장하거나 전체 저장을 누르세요.';
     }
 
     dlAllBtn.disabled = done.length === 0;
@@ -759,7 +759,7 @@
     if (!it || it.status !== 'done' || !it.result || !it.result.url) return;
     triggerDownload(it.result.url, downloadName(it));
     tc('imgres_save', '이미지 저장');
-    toast(fmtBytes(it.result.size) + ' · ' + fmtMime(it.result.type) + ' 저장을 시작했어요');
+    toast(fmtBytes(it.result.size) + ' · ' + fmtMime(it.result.type) + ' 저장을 시작했습니다');
   }
 
   function downloadAll() {
@@ -769,7 +769,7 @@
       setTimeout(function () { triggerDownload(it.result.url, downloadName(it)); }, i * 220);
     });
     tc('imgres_save_all', '이미지 전체 저장');
-    toast(done.length + '장 저장을 시작했어요' + (done.length > 1 ? ' — 브라우저가 여러 파일 다운로드를 물으면 ‘허용’을 눌러 주세요' : ''));
+    toast(done.length + '장 저장을 시작했습니다' + (done.length > 1 ? ' — 브라우저가 여러 파일 다운로드를 물으면 ‘허용’을 눌러 주세요' : ''));
   }
 
   // ================================================================ 설정 UI
@@ -786,11 +786,11 @@
 
   function updateFmtNote() {
     if (state.format === 'png') {
-      fmtNote.innerHTML = '💡 PNG는 <b>투명 배경을 그대로 유지</b>해요. 사진은 PNG가 JPG보다 3~10배 커서, 목표 용량을 맞추려면 해상도가 많이 줄 수 있어요 — 같은 용량이면 JPG·WebP가 훨씬 화질이 좋아요.';
+      fmtNote.innerHTML = '💡 PNG는 <b>투명 배경을 그대로 유지</b>합니다. 사진은 PNG가 JPG보다 3~10배 커서, 목표 용량을 맞추려면 해상도가 많이 줄 수 있습니다 — 같은 용량이면 JPG·WebP가 훨씬 화질이 좋습니다.';
     } else if (state.format === 'webp') {
-      fmtNote.innerHTML = '💡 WebP는 <b>투명 배경을 유지</b>하면서 JPG보다 20~30% 더 작아요. 요즘 브라우저는 모두 열지만, 아주 오래된 문서 프로그램(한글 2010 등)은 못 열 수 있어요.';
+      fmtNote.innerHTML = '💡 WebP는 <b>투명 배경을 유지</b>하면서 JPG보다 20~30% 더 작습니다. 요즘 브라우저는 모두 열지만, 아주 오래된 문서 프로그램(한글 2010 등)은 못 열 수 있습니다.';
     } else {
-      fmtNote.innerHTML = '💡 JPG는 사진에 가장 작고 어디서나 열려요. 투명 배경(로고·도장)은 PNG나 WebP를 고르세요 — JPG는 투명한 부분이 흰색으로 채워져요.';
+      fmtNote.innerHTML = '💡 JPG는 사진에 가장 작고 어디서나 열립니다. 투명 배경(로고·도장)은 PNG나 WebP를 고르세요 — JPG는 투명한 부분이 흰색으로 채워집니다.';
     }
   }
 
@@ -804,7 +804,7 @@
     scheduleProcess();
   }
   function setFormat(fmtKey) {
-    if (fmtKey === 'webp' && !canWebp) { toast('이 브라우저는 WebP 저장을 지원하지 않아요 — JPG를 골라 주세요'); return; }
+    if (fmtKey === 'webp' && !canWebp) { toast('이 브라우저는 WebP 저장을 지원하지 않습니다 — JPG를 골라 주세요'); return; }
     state.format = fmtKey;
     $$('#format-group .fmt-btn').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-format') === fmtKey));
@@ -887,7 +887,7 @@
     if (files.length) {
       e.preventDefault();
       addFiles(files);
-      toast('붙여넣은 이미지를 추가했어요');
+      toast('붙여넣은 이미지를 추가했습니다');
     }
   });
 

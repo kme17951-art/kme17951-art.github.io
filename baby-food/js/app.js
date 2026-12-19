@@ -109,7 +109,7 @@
     if (st === 'ban') {
       whyBox = '<p class="f-ban"><b>왜 금지?</b> ' + esc(f.banWhy || f.why) + '</p>';
     } else if (st === 'wait') {
-      whyBox = '<p class="f-why"><b>' + f.s + '개월부터 가능해요.</b> ' + esc(f.why) + '</p>';
+      whyBox = '<p class="f-why"><b>' + f.s + '개월부터 가능합니다.</b> ' + esc(f.why) + '</p>';
     } else {
       whyBox = '<p class="f-why">' + (st === 'allergy' ? '<b>알레르기 테스트 후 가능.</b> ' : '') + esc(f.why) + '</p>';
     }
@@ -155,7 +155,7 @@
       '<b>지금 가능 ' + counts.ok + '</b> · 테스트 후 ' + counts.allergy + ' · 소량 주의 ' + counts.caution +
       ' · 아직 ' + counts.wait + ' · 금지 ' + counts.ban + '종';
     if (q || state.cat !== 'all' || state.status !== 'all' || state.allergenOnly) {
-      sum += '<br>조건에 맞는 재료 <b>' + list.length + '종</b>을 보여주고 있어요.';
+      sum += '<br>조건에 맞는 재료 <b>' + list.length + '종</b>을 보여주고 있습니다.';
     }
     $('food-summary').innerHTML = sum;
 
@@ -172,10 +172,10 @@
   // ─────────── 렌더: 단계별 한눈에 표 ───────────
   function renderStageTables() {
     var groups = [
-      { id: 'early', name: '초기', range: '4~6개월', emoji: '🥣', min: 4, max: 6, note: '쌀미음으로 시작해 한 가지씩. 소고기는 초기부터 철분 공급을 위해 챙겨요.' },
-      { id: 'mid', name: '중기', range: '7~8개월', emoji: '🍲', min: 7, max: 8, note: '이유식 2회로 늘리고 닭고기·연두부·달걀 노른자·흰살생선을 시도해요.' },
+      { id: 'early', name: '초기', range: '4~6개월', emoji: '🥣', min: 4, max: 6, note: '쌀미음으로 시작해 한 가지씩. 소고기는 초기부터 철분 공급을 위해 챙깁니다.' },
+      { id: 'mid', name: '중기', range: '7~8개월', emoji: '🍲', min: 7, max: 8, note: '이유식 2회로 늘리고 닭고기·연두부·달걀 노른자·흰살생선을 시도합니다.' },
       { id: 'late', name: '후기', range: '9~11개월', emoji: '🍚', min: 9, max: 11, note: '이유식 3회. 달걀 흰자·치즈·새우·베리류는 알레르기 테스트 후 소량부터.' },
-      { id: 'done', name: '완료기', range: '12~24개월', emoji: '🧑‍🍳', min: 12, max: 24, note: '꿀·생우유·고등어는 12개월부터, 소금·간장은 최소 간만. 설탕은 2세 전까지 피해요.' }
+      { id: 'done', name: '완료기', range: '12~24개월', emoji: '🧑‍🍳', min: 12, max: 24, note: '꿀·생우유·고등어는 12개월부터, 소금·간장은 최소 간만. 설탕은 2세 전까지 피합니다.' }
     ];
     var html = '';
     groups.forEach(function (g) {
@@ -233,19 +233,19 @@
     if (age <= 5) {
       if (hasW) {
         var f150 = Math.min(1000, Math.round(w * 150));
-        wNote = '체중 공식: <b>' + w + 'kg × 150mL = ' + (w * 150 > 1000 ? '1,000mL(상한)' : f150.toLocaleString('ko-KR') + 'mL') + '</b> — 대한소아청소년과학회·미국소아과학회 일반 공식(최대 1,000mL). 아기마다 먹는 양 차이가 커요.';
+        wNote = '체중 공식: <b>' + w + 'kg × 150mL = ' + (w * 150 > 1000 ? '1,000mL(상한)' : f150.toLocaleString('ko-KR') + 'mL') + '</b> — 대한소아청소년과학회·미국소아과학회 일반 공식(최대 1,000mL). 아기마다 먹는 양 차이가 큽니다.';
       } else {
-        wNote = '몸무게를 넣으면 <b>체중 × 150mL(최대 1,000mL)</b> 기준 하루 수유량도 함께 계산해 드려요.';
+        wNote = '몸무게를 넣으면 <b>체중 × 150mL(최대 1,000mL)</b> 기준 하루 수유량도 함께 계산해 드립니다.';
       }
     } else {
-      wNote = '6개월 이후에는 체중 공식보다 <b>아이의 식욕·이유식 양</b>에 맞춰 조절해요. 질병관리청 기준 6~11개월 모유 평균 섭취량은 하루 약 600mL예요.';
+      wNote = '6개월 이후에는 체중 공식보다 <b>아이의 식욕·이유식 양</b>에 맞춰 조절합니다. 질병관리청 기준 6~11개월 모유 평균 섭취량은 하루 약 600mL입니다.';
     }
     $('feed-weight-note').innerHTML = wNote;
 
     var modeNote = {
-      breast: '<b>모유 수유:</b> mL를 정확히 계량할 수 없으니 하루 소변 기저귀 6회 이상, 체중 증가, 잘 노는 모습으로 충분한지 확인하세요. 모유는 원하는 만큼 2세까지 계속해도 좋아요.',
-      formula: '<b>분유 수유:</b> 제품 설명서의 농도대로 먹이기 직전에 타고, 먹다 남은 분유는 다시 먹이지 말고 버려요. 수유 후에는 트림을 시켜요.',
-      mix: '<b>혼합 수유:</b> 모유를 먼저 물린 뒤 부족한 만큼 분유를 보충해요. 분유 양은 아기 반응을 보며 천천히 늘려요.'
+      breast: '<b>모유 수유:</b> mL를 정확히 계량할 수 없으니 하루 소변 기저귀 6회 이상, 체중 증가, 잘 노는 모습으로 충분한지 확인하세요. 모유는 원하는 만큼 2세까지 계속해도 좋습니다.',
+      formula: '<b>분유 수유:</b> 제품 설명서의 농도대로 먹이기 직전에 타고, 먹다 남은 분유는 다시 먹이지 말고 버립니다. 수유 후에는 트림을 시킵니다.',
+      mix: '<b>혼합 수유:</b> 모유를 먼저 물린 뒤 부족한 만큼 분유를 보충합니다. 분유 양은 아기 반응을 보며 천천히 늘립니다.'
     }[state.mode];
     $('feed-mode-note').innerHTML = (modeNote || '') + ' ' + (st.note ? '<br>' + esc(st.note) : '');
 
@@ -362,7 +362,7 @@
       qEl.value = ''; $('search-clear').hidden = true;
       syncFilterUI();
       renderFoods();
-      toast('검색·필터를 초기화했어요');
+      toast('검색·필터를 초기화했습니다');
     });
 
     // 빈 결과의 추천 칩

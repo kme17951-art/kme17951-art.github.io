@@ -251,7 +251,7 @@
       if (box) box.hidden = true;
       if (hint) {
         hint.hidden = false;
-        hint.innerHTML = '나이(15~100세) · 키(120~230cm) · 몸무게(30~250kg)를 입력하면 <b>기초대사량과 목표 칼로리, BMI, 물 섭취량</b>이 바로 계산돼요.';
+        hint.innerHTML = '나이(15~100세) · 키(120~230cm) · 몸무게(30~250kg)를 입력하면 <b>기초대사량과 목표 칼로리, BMI, 물 섭취량</b>이 바로 계산됩니다.';
       }
       return;
     }
@@ -270,12 +270,12 @@
     if (high < bmr) {
       goalText = fmt(bmr) + '~' + fmt(Math.round(bmr * 1.08));
       warnCls = 'warn-box';
-      warnHtml = '<b>⚠️ 절식 경고</b> — 활동량이 적어 감량 여지가 거의 없어요. TDEE−300(' + fmt(high) + 'kcal)도 기초대사량(' + fmt(bmr) + 'kcal)보다 낮아요. 먼저 활동량을 늘리거나, 유지 칼로리(' + fmt(tdee) + 'kcal)부터 지켜 보세요.';
-      goalNote.textContent = '기초대사량 미만은 먹지 않도록 잡았어요.';
+      warnHtml = '<b>⚠️ 절식 경고</b> — 활동량이 적어 감량 여지가 거의 없습니다. TDEE−300(' + fmt(high) + 'kcal)도 기초대사량(' + fmt(bmr) + 'kcal)보다 낮습니다. 먼저 활동량을 늘리거나, 유지 칼로리(' + fmt(tdee) + 'kcal)부터 지켜 보세요.';
+      goalNote.textContent = '기초대사량 미만은 먹지 않도록 잡았습니다.';
     } else if (low < bmr) {
       goalText = fmt(bmr) + '~' + fmt(high);
       warnCls = 'warn-box warn-soft';
-      warnHtml = '<b>⚠️ 기초대사량 미만 절식 주의</b> — TDEE−500(' + fmt(low) + 'kcal)은 기초대사량(' + fmt(bmr) + 'kcal)보다 낮아요. 기초대사량 미만으로 먹으면 근손실·요요·생리불순 위험이 커서, 목표를 <b>' + fmt(bmr) + '~' + fmt(high) + 'kcal</b>로 맞췄어요.';
+      warnHtml = '<b>⚠️ 기초대사량 미만 절식 주의</b> — TDEE−500(' + fmt(low) + 'kcal)은 기초대사량(' + fmt(bmr) + 'kcal)보다 낮습니다. 기초대사량 미만으로 먹으면 근손실·요요·생리불순 위험이 커서, 목표를 <b>' + fmt(bmr) + '~' + fmt(high) + 'kcal</b>로 맞췄습니다.';
       goalNote.textContent = 'TDEE −300~500kcal (기초대사량 이상).';
     } else {
       goalText = fmt(low) + '~' + fmt(high);
@@ -294,8 +294,8 @@
     var pace = $('r-pace');
     if (pace) {
       pace.innerHTML = (high >= bmr)
-        ? '이대로면 <b>주 약 0.3~0.5kg · 한 달 약 1.5~2kg</b> 감량 페이스예요. (지방 1kg ≈ 7,700kcal)'
-        : '활동량을 늘려 소비를 키우는 것이 먼저예요.';
+        ? '이대로면 <b>주 약 0.3~0.5kg · 한 달 약 1.5~2kg</b> 감량 페이스입니다. (지방 1kg ≈ 7,700kcal)'
+        : '활동량을 늘려 소비를 키우는 것이 먼저입니다.';
     }
     if (age < 18) {
       pace.innerHTML += '<br>18세 미만은 성인용 공식이라 참고만 하고, 성장기에는 전문가와 상의하세요.';
@@ -346,7 +346,7 @@
       '· 감량 목표 칼로리: ' + r.goalText + ' kcal\n' +
       '· BMI: ' + r.bmi.toFixed(1) + ' (' + r.bmiName + ')\n' +
       '· 하루 물 섭취량: ' + fmt(r.waterLow) + '~' + fmt(r.waterHigh) + ' mL (500mL 생수 약 ' + r.bottles + '병)';
-    var done = function () { toast('결과를 복사했어요 📋'); };
+    var done = function () { toast('결과를 복사했습니다 📋'); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt, done); });
     } else fallbackCopy(txt, done);

@@ -114,7 +114,7 @@
 
     if (!target) {
       panel.classList.remove('is-over', 'is-warn');
-      $('progress-text').textContent = '목표 글자 수를 고르면 남은 글자 수를 알려드려요.';
+      $('progress-text').textContent = '목표 글자 수를 고르면 남은 글자 수를 알려드립니다.';
       $('progress-pct').textContent = '';
       fill.style.width = '0%';
       bar.setAttribute('aria-valuenow', '0');
@@ -136,11 +136,11 @@
     $('progress-pct').textContent = Math.round(pct) + '%';
 
     if (over) {
-      $('progress-text').textContent = '⚠️ 목표 ' + fmt(target) + unit + ' 초과! ' + fmt(-diff) + unit + ' 넘었어요 (' + fmt(used) + unit + ' 입력)';
+      $('progress-text').textContent = '⚠️ 목표 ' + fmt(target) + unit + ' 초과! ' + fmt(-diff) + unit + ' 넘었습니다 (' + fmt(used) + unit + ' 입력)';
     } else if (diff === 0) {
-      $('progress-text').textContent = '딱 맞았어요! 목표 ' + fmt(target) + unit + '와 똑같아요';
+      $('progress-text').textContent = '딱 맞았습니다! 목표 ' + fmt(target) + unit + '와 똑같습니다';
     } else if (warn) {
-      $('progress-text').textContent = '남은 ' + noun + ' ' + fmt(diff) + unit + ' · 거의 다 왔어요! (목표 ' + fmt(target) + unit + ' 중 ' + fmt(used) + unit + ' 사용)';
+      $('progress-text').textContent = '남은 ' + noun + ' ' + fmt(diff) + unit + ' · 거의 다 왔습니다! (목표 ' + fmt(target) + unit + ' 중 ' + fmt(used) + unit + ' 사용)';
     } else {
       $('progress-text').textContent = '남은 ' + noun + ' ' + fmt(diff) + unit + ' · 목표 ' + fmt(target) + unit + ' 중 ' + fmt(used) + unit + ' 사용';
     }
@@ -230,7 +230,7 @@
       }));
       setSaveStatus('✓ 이 기기에만 임시저장됨 · ' + hhmmss(new Date()));
     } catch (e) {
-      setSaveStatus('이 브라우저에서는 임시저장이 안 돼요', 'is-off');
+      setSaveStatus('이 브라우저에서는 임시저장이 안 됩니다', 'is-off');
     }
   }
 
@@ -260,7 +260,7 @@
       ta.value = d.text;
       var note = $('restore-note');
       var when = d.at ? new Date(d.at) : null;
-      $('restore-text').textContent = '이 기기에 임시저장된 글을 불러왔어요' + (when && !isNaN(when.getTime()) ? ' (' + stamp(when) + ' 저장)' : '');
+      $('restore-text').textContent = '이 기기에 임시저장된 글을 불러왔습니다' + (when && !isNaN(when.getTime()) ? ' (' + stamp(when) + ' 저장)' : '');
       note.hidden = false;
     }
   }
@@ -347,7 +347,7 @@
     var before = ta.value;
     if (!before) { showToast('먼저 글을 입력하거나 붙여넣어 주세요'); return; }
     var after = fn(before);
-    if (after === before) { showToast(doneMsg || '이미 깔끔해요! 바뀐 내용이 없어요'); return; }
+    if (after === before) { showToast(doneMsg || '이미 깔끔합니다! 바뀐 내용이 없습니다'); return; }
     var b = compute(before), a = compute(after);
     ta.value = after;
     render();
@@ -356,7 +356,7 @@
       ta.value = before;
       render();
       saveNow();
-      showToast('되돌렸어요');
+      showToast('되돌렸습니다');
     });
   }
 
@@ -378,17 +378,17 @@
 
   function copyText() {
     var all = ta.value;
-    if (!all) { showToast('복사할 내용이 없어요'); return; }
+    if (!all) { showToast('복사할 내용이 없습니다'); return; }
     var sel = '';
     try {
       if (ta.selectionStart !== ta.selectionEnd) sel = all.slice(ta.selectionStart, ta.selectionEnd);
     } catch (e) { sel = ''; }
     var payload = sel || all;
     var n = Array.from(payload).length;
-    var done = function () { showToast((sel ? '선택한 ' : '') + fmt(n) + '자 복사했어요 ✓'); };
+    var done = function () { showToast((sel ? '선택한 ' : '') + fmt(n) + '자 복사했습니다 ✓'); };
     var fail = function () {
       if (fallbackCopy(payload)) done();
-      else showToast('복사가 막혔어요. 글을 길게 눌러 직접 복사해 주세요');
+      else showToast('복사가 막혔습니다. 글을 길게 눌러 직접 복사해 주세요');
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(payload).then(done, fail);
@@ -407,17 +407,17 @@
 
   function clearAll() {
     var before = ta.value;
-    if (!before) { showToast('이미 비어 있어요'); return; }
+    if (!before) { showToast('이미 비어 있습니다'); return; }
     var n = compute(before).withSpace;
     ta.value = '';
     render();
     saveNow();
     $('restore-note').hidden = true;
-    showToast('모두 비웠어요 (' + fmt(n) + '자)', function () {
+    showToast('모두 비웠습니다 (' + fmt(n) + '자)', function () {
       ta.value = before;
       render();
       saveNow();
-      showToast('비우기 전 글로 되돌렸어요');
+      showToast('비우기 전 글로 되돌렸습니다');
     });
   }
 
@@ -493,12 +493,12 @@
   $('btn-copy').addEventListener('click', copyText);
 
   $('btn-clear').addEventListener('click', function () {
-    if (!ta.value) { showToast('이미 비어 있어요'); return; }
+    if (!ta.value) { showToast('이미 비어 있습니다'); return; }
     if (!clearArmed) {
       clearArmed = true;
       var btn = this;
       btn.classList.add('is-armed');
-      btn.innerHTML = '<span aria-hidden="true">⚠️</span> 한 번 더 누르면 비워요';
+      btn.innerHTML = '<span aria-hidden="true">⚠️</span> 한 번 더 누르면 비웁니다';
       if (clearArmTimer) clearTimeout(clearArmTimer);
       clearArmTimer = setTimeout(disarmClear, 3000);
       return;
@@ -514,11 +514,11 @@
     render();
     saveNow();
     $('restore-note').hidden = true;
-    showToast('새로 쓰기를 시작할게요', function () {
+    showToast('새로 쓰기를 시작하겠습니다', function () {
       ta.value = before;
       render();
       saveNow();
-      showToast('되돌렸어요');
+      showToast('되돌렸습니다');
     });
   });
 

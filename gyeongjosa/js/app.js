@@ -111,11 +111,11 @@
   function buildReason(c) {
     var s = c.s;
     var attendTxt = state.attend === 'yes' ? s.attendYes : s.attendNo;
-    var head = RELS[state.rel] + ' · ' + CLOSES[state.close] + ' · ' + attendTxt + ' · ' + c.region.label + ' 기준이에요. ';
+    var head = RELS[state.rel] + ' · ' + CLOSES[state.close] + ' · ' + attendTxt + ' · ' + c.region.label + ' 기준입니다. ';
     var tail = state.attend === 'yes' ? s.tip : s.tipNo;
     var regionNote = '';
-    if (c.regionMul >= 1.3) regionNote = ' 식대가 높은 곳이라 조금 더 잡았어요.';
-    else if (c.regionMul <= 0.85) regionNote = ' 규모가 작거나 지방이라 조금 낮췄어요.';
+    if (c.regionMul >= 1.3) regionNote = ' 식대가 높은 곳이라 조금 더 잡았습니다.';
+    else if (c.regionMul <= 0.85) regionNote = ' 규모가 작거나 지방이라 조금 낮췄습니다.';
     return head + tail + regionNote;
   }
 
@@ -148,13 +148,13 @@
       ' × 친밀도(' + CLOSES[state.close] + ') ' + c.closeMul +
       ' × ' + attendTxt + ' ' + c.attendMul +
       ' × ' + c.region.label + ' ' + c.regionMul +
-      ' = ' + c.raw.toFixed(1) + '만 원 → ' + man(c.mid) + ' (4·9가 들어간 금기 금액을 피해 가장 가까운 매너 단위로 맞췄어요)';
+      ' = ' + c.raw.toFixed(1) + '만 원 → ' + man(c.mid) + ' (4·9가 들어간 금기 금액을 피해 가장 가까운 매너 단위로 맞췄습니다)';
 
     var rounded = Math.round(c.raw);
     if (/[49]/.test(String(rounded))) {
-      $('#rec-note').textContent = '계산값 ' + c.raw.toFixed(1) + '만 원은 4·9가 들어간 금액이라 건너뛰고 ' + man(c.mid) + '으로 맞췄어요. 5·7·10·15·20만 원처럼 깔끔한 단위가 매너예요.';
+      $('#rec-note').textContent = '계산값 ' + c.raw.toFixed(1) + '만 원은 4·9가 들어간 금액이라 건너뛰고 ' + man(c.mid) + '으로 맞췄습니다. 5·7·10·15·20만 원처럼 깔끔한 단위가 매너입니다.';
     } else {
-      $('#rec-note').textContent = '계산값 ' + c.raw.toFixed(1) + '만 원을 매너 금액 단위(3·5·7·10·15·20·30·50만 원)에 맞췄어요. 4·9가 들어간 금액은 쓰지 않아요.';
+      $('#rec-note').textContent = '계산값 ' + c.raw.toFixed(1) + '만 원을 매너 금액 단위(3·5·7·10·15·20·30·50만 원)에 맞췄습니다. 4·9가 들어간 금액은 쓰지 않습니다.';
     }
   }
 
@@ -247,7 +247,7 @@
     var warn = $('#env-warn');
     if (state.sit === 'funeral') {
       warn.hidden = false;
-      warn.textContent = '🕯️ 장례식 봉투는 흰 봉투에 검은 글씨로 쓰고 붉은색 펜은 피해요. 축하용 봉투(祝結婚 등)를 가져가지 않도록 문구를 꼭 확인하세요.';
+      warn.textContent = '🕯️ 장례식 봉투는 흰 봉투에 검은 글씨로 쓰고 붉은색 펜은 피합니다. 축하용 봉투(祝結婚 등)를 가져가지 않도록 문구를 꼭 확인하세요.';
     } else {
       warn.hidden = true;
     }
@@ -427,7 +427,7 @@
     var sitName = SITS[state.sit].name;
     c.toBlob(function (blob) {
       if (!blob) {
-        showToast('PNG를 만들지 못했어요. 다시 시도해 주세요.');
+        showToast('PNG를 만들지 못했습니다. 다시 시도해 주세요.');
         return;
       }
       var url = URL.createObjectURL(blob);
@@ -438,7 +438,7 @@
       a.click();
       a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-      showToast('봉투 앞·뒷면 PNG를 저장했어요.');
+      showToast('봉투 앞·뒷면 PNG를 저장했습니다.');
     }, 'image/png');
   }
 
@@ -562,9 +562,9 @@
         '이유: ' + buildReason(c) + '\n' +
         '※ 4만 원·9만 원은 피하는 매너 금액 기준입니다. (번제로 경조사 키트)';
       copyText(text).then(function () {
-        showToast('추천 금액과 이유를 복사했어요.');
+        showToast('추천 금액과 이유를 복사했습니다.');
       }).catch(function () {
-        showToast('복사하지 못했어요. 화면의 금액을 길게 눌러 복사해 주세요.');
+        showToast('복사하지 못했습니다. 화면의 금액을 길게 눌러 복사해 주세요.');
       });
     });
 
@@ -631,9 +631,9 @@
       if (!base[idx]) return;
       var txt = personalize(base[idx]);
       copyText(txt).then(function () {
-        showToast('문자를 복사했어요. 카톡·문자에 붙여 넣으세요.');
+        showToast('문자를 복사했습니다. 카톡·문자에 붙여 넣으세요.');
       }).catch(function () {
-        showToast('복사하지 못했어요. 문장을 길게 눌러 복사해 주세요.');
+        showToast('복사하지 못했습니다. 문장을 길게 눌러 복사해 주세요.');
       });
     });
   }

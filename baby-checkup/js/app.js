@@ -108,12 +108,12 @@
         $('sum-dday-num').textContent = 'D-' + next.dday;
         $('sum-dday-unit').textContent = next.isNow ? ' 마감' : ' 시작';
       }
-      $('sum-next-title').textContent = kindIcon(next.kind) + ' ' + itemTitle(next) + (next.isNow ? ' — 지금 받을 때예요' : ' — 다음 일정');
+      $('sum-next-title').textContent = kindIcon(next.kind) + ' ' + itemTitle(next) + (next.isNow ? ' — 지금 받을 때입니다' : ' — 다음 일정');
       $('sum-next-when').textContent = periodText(next) + (next.kind === 'vac' ? ' · 표준 ' + next.timing : ' · ' + next.timing);
     } else {
       $('sum-dday-num').textContent = '완료';
       $('sum-dday-unit').textContent = '';
-      $('sum-next-title').textContent = '표준 일정을 모두 체크했어요';
+      $('sum-next-title').textContent = '표준 일정을 모두 체크했습니다';
       $('sum-next-when').textContent = '아이가 자라면서 새 일정이 생기면 다시 확인해 주세요.';
     }
 
@@ -137,11 +137,11 @@
       lines.push('<b>지금 기간인 일정 ' + nowItems.length + '개</b> — ' + shown.join(', ') + more);
     }
     if (pastItems.length) {
-      lines.push('<b>지난 일정 ' + pastItems.length + '개</b> — 접종은 늦었어도 지금 맞을 수 있어요. 검진은 그 차수를 놓치면 다음 차수로 넘어가요.');
+      lines.push('<b>지난 일정 ' + pastItems.length + '개</b> — 접종은 늦었어도 지금 맞을 수 있습니다. 검진은 그 차수를 놓치면 다음 차수로 넘어갑니다.');
     }
-    if (age.months >= 6) lines.push('독감(인플루엔자)은 <b>매년</b> 맞아요. 2026-27절기는 생후 6개월~14세 무료예요.');
-    if (!lines.length && p.doneCount === 0) lines.push('생년월일을 넣으면 <b>다음 접종·검진</b>을 여기서 알려 드려요.');
-    tip.innerHTML = lines.length ? lines.join('<br>') : '지금 기간에 해당하는 일정이 없어요. 아래 일정표에서 다음 일정을 확인하세요.';
+    if (age.months >= 6) lines.push('독감(인플루엔자)은 <b>매년</b> 맞습니다. 2026-27절기는 생후 6개월~14세 무료입니다.');
+    if (!lines.length && p.doneCount === 0) lines.push('생년월일을 넣으면 <b>다음 접종·검진</b>을 여기서 알려 드립니다.');
+    tip.innerHTML = lines.length ? lines.join('<br>') : '지금 기간에 해당하는 일정이 없습니다. 아래 일정표에서 다음 일정을 확인하세요.';
     tip.hidden = false;
 
     $('s2-sub').textContent = '오늘(' + C.fmtDateW(p.today) + ') 기준 · ' + age.main;
@@ -154,7 +154,7 @@
       return p.vaccines.some(function (v) { return v.group === g.id; });
     });
     if (!groups.length) {
-      host.innerHTML = '<div class="result-empty">생년월일을 넣으면 <b>출생부터 만 12세까지</b> 접종 일정이 여기에 나와요.</div>';
+      host.innerHTML = '<div class="result-empty">생년월일을 넣으면 <b>출생부터 만 12세까지</b> 접종 일정이 여기에 나옵니다.</div>';
       return;
     }
     var html = '';
@@ -170,7 +170,7 @@
           '<label class="ck" for="' + cid + '">' +
             '<input type="checkbox" id="' + cid + '" data-done="' + it.id + '"' + (it.done ? ' checked' : '') + ' data-gc="baby_done_' + it.id + '" data-gc-title="완료 체크 → ' + esc(it.name + ' ' + it.dose) + '">' +
             '<span class="ck-box" aria-hidden="true"></span>' +
-            '<span class="sr-only">' + esc(itemTitle(it)) + ' 맞았어요</span>' +
+            '<span class="sr-only">' + esc(itemTitle(it)) + ' 맞았습니다</span>' +
           '</label>' +
           '<div class="vac-main">' +
             '<div class="vac-top"><b>' + esc(it.name) + '</b>' + (it.dose ? '<span class="dose">' + esc(it.dose) + '</span>' : '') + '</div>' +
@@ -202,7 +202,7 @@
         '<label class="ck" for="' + cid + '">' +
           '<input type="checkbox" id="' + cid + '" data-done="' + it.id + '"' + (it.done ? ' checked' : '') + ' data-gc="baby_done_' + it.id + '" data-gc-title="완료 체크 → ' + esc(label + ' ' + it.no + '차') + '">' +
           '<span class="ck-box" aria-hidden="true"></span>' +
-          '<span class="sr-only">' + esc(label + ' ' + it.no + '차 받았어요') + '</span>' +
+          '<span class="sr-only">' + esc(label + ' ' + it.no + '차 받았습니다') + '</span>' +
         '</label>' +
         '<div class="chk-main">' +
           '<div class="chk-top"><b>' + it.no + '차 ' + esc(label) + '</b>' + statusBadge(it) + '</div>' +
@@ -225,10 +225,10 @@
     if (!birth) {
       $('sum-empty').hidden = false;
       $('sum-body').hidden = true;
-      $('vac-groups').innerHTML = '<div class="result-empty">생년월일을 넣으면 <b>출생부터 만 12세까지</b> 접종 일정이 여기에 나와요.</div>';
-      $('chk-list').innerHTML = '<div class="result-empty">생년월일을 넣으면 <b>차수별 시작일과 마감일</b>이 여기에 나와요.</div>';
-      $('dent-list').innerHTML = '<div class="result-empty">생년월일을 넣으면 <b>구강검진 기간</b>이 여기에 나와요.</div>';
-      $('s2-sub').textContent = '생년월일을 넣으면 바로 계산해 드려요';
+      $('vac-groups').innerHTML = '<div class="result-empty">생년월일을 넣으면 <b>출생부터 만 12세까지</b> 접종 일정이 여기에 나옵니다.</div>';
+      $('chk-list').innerHTML = '<div class="result-empty">생년월일을 넣으면 <b>차수별 시작일과 마감일</b>이 여기에 나옵니다.</div>';
+      $('dent-list').innerHTML = '<div class="result-empty">생년월일을 넣으면 <b>구강검진 기간</b>이 여기에 나옵니다.</div>';
+      $('s2-sub').textContent = '생년월일을 넣으면 바로 계산해 드립니다';
       lastPlan = null;
       return;
     }
@@ -300,7 +300,7 @@
         if (t.checked) li.classList.add('is-done'); else li.classList.remove('is-done');
       }
       render();
-      toast(t.checked ? '체크했어요. 이 기기에 저장했어요.' : '체크를 지웠어요.');
+      toast(t.checked ? '체크했습니다. 이 기기에 저장했습니다.' : '체크를 지웠습니다.');
     });
 
     $('ics-btn').addEventListener('click', downloadICS);
@@ -309,7 +309,7 @@
     $('copy-btn-top').addEventListener('click', function () { copyText(buildCopyText()); });
 
     $('reset-btn').addEventListener('click', function () {
-      if (!window.confirm('체크한 접종·검진과 생년월일을 모두 지울까요?\n(이 기기에 저장된 내용만 지워져요)')) return;
+      if (!window.confirm('체크한 접종·검진과 생년월일을 모두 지우겠습니까?\n(이 기기에 저장된 내용만 지워집니다)')) return;
       state.birthISO = '';
       state.done = {};
       state.je = 'ijev';
@@ -318,7 +318,7 @@
       $('birth').value = '';
       syncSegs();
       render();
-      toast('지웠어요. 새로 시작할 수 있어요.');
+      toast('지웠습니다. 새로 시작할 수 있습니다.');
     });
   }
 
@@ -365,10 +365,10 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      toast(ok ? '일정을 복사했어요! 카톡에 붙여 넣으세요.' : '복사가 안 됐어요. 길게 눌러 복사해 주세요.');
+      toast(ok ? '일정을 복사했습니다! 카톡에 붙여 넣으세요.' : '복사가 안 됐습니다. 길게 눌러 복사해 주세요.');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast('일정을 복사했어요! 카톡에 붙여 넣으세요.'); }, fallback);
+      navigator.clipboard.writeText(text).then(function () { toast('일정을 복사했습니다! 카톡에 붙여 넣으세요.'); }, fallback);
     } else fallback();
   }
 
@@ -386,7 +386,7 @@
     var out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Bunzero//Baby Checkup//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
     var all = p.vaccines.concat(p.checkups, p.dental);
     all.forEach(function (it) {
-      if (it.status === 'past' && !it.done) return;   /* 이미 지난 일정은 캘린더에 넣지 않아요 */
+      if (it.status === 'past' && !it.done) return;   /* 이미 지난 일정은 캘린더에 넣지 않습니다 */
       var longSpan = it.span > 31 || it.annual;   /* 두 달 넘는 기간·매년 접종은 시작일에 하루 일정으로 */
       var summary = (it.done ? '✓ ' : '') + kindIcon(it.kind) + ' ' + itemTitle(it) +
         (longSpan && !it.annual ? ' (마감 ' + C.fmtDot(it.end) + ')' : '');
@@ -419,9 +419,9 @@
       a.click();
       document.body.removeChild(a);
       setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-      toast('캘린더 파일을 만들었어요. 열어서 가져오세요.');
+      toast('캘린더 파일을 만들었습니다. 열어서 가져오세요.');
     } catch (e) {
-      toast('캘린더 파일을 만들지 못했어요.');
+      toast('캘린더 파일을 만들지 못했습니다.');
     }
   }
 

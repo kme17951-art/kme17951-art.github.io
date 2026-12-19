@@ -354,7 +354,7 @@
           state.chips.splice(idx, 1);
         } else {
           if (state.chips.length >= MAX_CHIPS) {
-            toast('장점은 최대 ' + MAX_CHIPS + '개까지 고를 수 있어요');
+            toast('장점은 최대 ' + MAX_CHIPS + '개까지 고를 수 있습니다');
             return;
           }
           state.chips.push(c.id);
@@ -488,7 +488,7 @@
         copyText(liveTextOf(i), function () {
           copy.classList.add('done');
           copy.textContent = '✓ 복사됨';
-          toast('복사했어요! 리뷰창에 붙여넣기(Ctrl+V) 하세요.');
+          toast('복사했습니다! 리뷰창에 붙여넣기(Ctrl+V) 하세요.');
           setTimeout(function () {
             copy.classList.remove('done');
             copy.textContent = '📋 복사하기';
@@ -507,7 +507,7 @@
       fill.textContent = '+' + cat.threshold + '자까지 문장 보태기';
       fill.addEventListener('click', function () {
         var c = current[i];
-        if (c.fills.length >= cat.fillers.length) { toast('더 보탤 문장이 없어요'); return; }
+        if (c.fills.length >= cat.fillers.length) { toast('더 보탤 문장이 없습니다'); return; }
         // 아직 안 쓴 다음 문장을 하나 보탠다
         c.fills.push(cat.fillers[c.fills.length]);
         var nt = liveTextOf(i);
@@ -547,9 +547,9 @@
         var ok = document.execCommand('copy');
         document.body.removeChild(ta);
         if (ok) onDone();
-        else toast('복사가 안 됐어요. 문장을 길게 눌러 복사해 주세요.');
+        else toast('복사가 안 됐습니다. 문장을 길게 눌러 복사해 주세요.');
       } catch (e) {
-        toast('복사가 안 됐어요. 문장을 길게 눌러 복사해 주세요.');
+        toast('복사가 안 됐습니다. 문장을 길게 눌러 복사해 주세요.');
       }
     }
     if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
@@ -586,7 +586,7 @@
       state.reroll = (state.reroll + 1) % 997;
       fills = [null, null, null];
       renderOutput();
-      toast('문장 구조를 바꿔 3개를 다시 만들었어요');
+      toast('문장 구조를 바꿔 3개를 다시 만들었습니다');
     });
   }
 

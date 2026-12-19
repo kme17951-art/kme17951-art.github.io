@@ -65,7 +65,7 @@
     '소비기한': 1, '유통기한': 1, '소비': 1, '기한': 1, '유통': 1, '보관법': 1, '보관': 1, '기간': 1,
     '며칠': 1, '얼마나': 1, '얼마': 1, '언제까지': 1, '어떻게': 1, '방법': 1, '되나요': 1, '인가요': 1,
     '은': 1, '는': 1, '이': 1, '가': 1, '을': 1, '를': 1, '요': 1, '때': 1, '꿀팁': 1, '팁': 1,
-    '알려줘': 1, '뭐야': 1, '뭔가요': 1, '에서': 1, '으로': 1, '로': 1, '와': 1, '과': 1, '도': 1, '의': 1,
+    '알려줘': 1, '뭐야': 1, '무엇입니까': 1, '에서': 1, '으로': 1, '로': 1, '와': 1, '과': 1, '도': 1, '의': 1,
     '몇': 1, '몇ml': 1, '몇g': 1, '그램': 1, '밀리리터': 1, '컵': 1, '술': 1, '스푼': 1,
     'g': 1, 'ml': 1, 'cc': 1
   };
@@ -100,12 +100,12 @@
   function convLine(c) {
     var ing = c.ing, unit = c.unit, amt = c.amt;
     if (unit.ml == null) {
-      return ing.short + ' ' + fmtQty(amt) + 'g = 약 ' + fmtQty(c.ml / 180) + '종이컵(' + fmtNum(c.ml) + 'mL)이에요.';
+      return ing.short + ' ' + fmtQty(amt) + 'g = 약 ' + fmtQty(c.ml / 180) + '종이컵(' + fmtNum(c.ml) + 'mL)입니다.';
     }
     if (unit.id === 'ml') {
-      return ing.short + ' ' + fmtQty(amt) + 'mL = 약 ' + fmtNum(c.g) + 'g이에요.';
+      return ing.short + ' ' + fmtQty(amt) + 'mL = 약 ' + fmtNum(c.g) + 'g입니다.';
     }
-    return ing.short + ' ' + fmtQty(amt) + unit.name + ' = 약 ' + fmtNum(c.g) + 'g (' + fmtNum(c.ml) + 'mL)이에요.';
+    return ing.short + ' ' + fmtQty(amt) + unit.name + ' = 약 ' + fmtNum(c.g) + 'g (' + fmtNum(c.ml) + 'mL)입니다.';
   }
 
   function renderConverter() {
@@ -136,7 +136,7 @@
     // 분량이 비었거나 음수면 이전 결과를 지우고 안내 문구만 보여 준다
     if (invalidAmount) {
       var emptyLine = $('#conv-line');
-      if (emptyLine) emptyLine.textContent = '분량을 0 이상의 숫자로 입력하면 변환 결과가 여기에 바로 나와요.';
+      if (emptyLine) emptyLine.textContent = '분량을 0 이상의 숫자로 입력하면 변환 결과가 여기에 바로 나옵니다.';
       var emptySub = $('#conv-sub');
       if (emptySub) emptySub.textContent = '';
       var emptyGrid = $('#conv-grid');
@@ -254,8 +254,8 @@
     if (empty) {
       empty.hidden = shown > 0;
       if (shown === 0) {
-        var msg = '<p><b>이 탭에는 맞는 식품이 없어요.</b></p>';
-        if (state.query.trim()) msg += '<p class="empty-q">‘' + esc(state.query.trim()) + '’ 검색 결과가 없어요. 검색어를 지우거나 다른 탭의 1초 정답을 확인해 보세요.</p>';
+        var msg = '<p><b>이 탭에는 맞는 식품이 없습니다.</b></p>';
+        if (state.query.trim()) msg += '<p class="empty-q">‘' + esc(state.query.trim()) + '’ 검색 결과가 없습니다. 검색어를 지우거나 다른 탭의 1초 정답을 확인해 보세요.</p>';
         msg += '<div class="empty-btns"><button type="button" class="mini-btn" data-clear-q="1">검색어 지우기</button>' +
           (state.query.trim() ? '<button type="button" class="mini-btn mini-go" data-goto-answer="1">1초 정답 보기 ↑</button>' : '') + '</div>';
         empty.innerHTML = msg;
@@ -311,8 +311,8 @@
     if (empty) {
       empty.hidden = shown > 0;
       if (shown === 0) {
-        var msg = '<p><b>이 탭에는 맞는 꿀팁이 없어요.</b></p>';
-        if (state.query.trim()) msg += '<p class="empty-q">‘' + esc(state.query.trim()) + '’ 검색 결과가 없어요. 검색어를 지우거나 다른 탭의 1초 정답을 확인해 보세요.</p>';
+        var msg = '<p><b>이 탭에는 맞는 꿀팁이 없습니다.</b></p>';
+        if (state.query.trim()) msg += '<p class="empty-q">‘' + esc(state.query.trim()) + '’ 검색 결과가 없습니다. 검색어를 지우거나 다른 탭의 1초 정답을 확인해 보세요.</p>';
         msg += '<div class="empty-btns"><button type="button" class="mini-btn" data-clear-q="1">검색어 지우기</button>' +
           (state.query.trim() ? '<button type="button" class="mini-btn mini-go" data-goto-answer="1">1초 정답 보기 ↑</button>' : '') + '</div>';
         empty.innerHTML = msg;
@@ -441,32 +441,32 @@
       var line, tip, title;
       if (!cand.unit) {
         title = '🥄 요리 계량 단위 기준';
-        line = '종이컵 1컵 = 180mL, 계량컵 1컵 = 200mL, 밥숟가락 1큰술 = 15mL, 티스푼 1작은술 = 5mL예요.';
-        tip = '같은 1컵이라도 물 180g, 밀가루 약 101g, 쌀 약 150g으로 재료마다 무게가 달라요.';
+        line = '종이컵 1컵 = 180mL, 계량컵 1컵 = 200mL, 밥숟가락 1큰술 = 15mL, 티스푼 1작은술 = 5mL입니다.';
+        tip = '같은 1컵이라도 물 180g, 밀가루 약 101g, 쌀 약 150g으로 재료마다 무게가 다릅니다.';
         unitId = 'papercup';
       } else if (unitId === 'papercup') {
         title = '🥄 종이컵 1컵은 몇 mL?';
-        line = '종이컵 1컵 = 180mL예요. 같은 1컵도 물 180g, 밀가루 약 101g, 쌀 약 150g으로 재료마다 달라요.';
-        tip = '계량컵은 200mL, 밥숟가락 1큰술은 15mL, 티스푼 1작은술은 5mL예요.';
+        line = '종이컵 1컵 = 180mL입니다. 같은 1컵도 물 180g, 밀가루 약 101g, 쌀 약 150g으로 재료마다 다릅니다.';
+        tip = '계량컵은 200mL, 밥숟가락 1큰술은 15mL, 티스푼 1작은술은 5mL입니다.';
       } else if (unitId === 'cup') {
         title = '🥄 계량컵 1컵은 몇 mL?';
-        line = '계량컵 1컵 = 200mL예요. 종이컵(180mL)보다 20mL 커요.';
-        tip = '밥숟가락으로는 약 13.3큰술, 티스푼으로는 40작은술이에요.';
+        line = '계량컵 1컵 = 200mL입니다. 종이컵(180mL)보다 20mL 큽니다.';
+        tip = '밥숟가락으로는 약 13.3큰술, 티스푼으로는 40작은술입니다.';
       } else if (unitId === 'spoon') {
         title = '🥄 밥숟가락 1큰술은 몇 mL?';
-        line = '밥숟가락 1큰술 = 15mL예요. 티스푼 1작은술(5mL)의 3배예요.';
-        tip = '같은 1큰술도 물 15g, 밀가루 약 8g, 꿀 약 21g처럼 재료마다 무게가 달라요.';
+        line = '밥숟가락 1큰술 = 15mL입니다. 티스푼 1작은술(5mL)의 3배입니다.';
+        tip = '같은 1큰술도 물 15g, 밀가루 약 8g, 꿀 약 21g처럼 재료마다 무게가 다릅니다.';
       } else if (unitId === 'tsp') {
         title = '🥄 티스푼 1작은술은 몇 mL?';
-        line = '티스푼 1작은술 = 5mL예요. 밥숟가락 1/3큰술이에요.';
-        tip = '소금·후추·베이킹파우더처럼 적게 넣는 양념에 써요.';
+        line = '티스푼 1작은술 = 5mL입니다. 밥숟가락 1/3큰술입니다.';
+        tip = '소금·후추·베이킹파우더처럼 적게 넣는 양념에 씁니다.';
       } else if (unitId === 'ml') {
         title = '🥄 mL·cc 부피 기준';
-        line = '1mL = 1cc예요. 물 1mL = 1g이지만 밀가루는 약 0.56g, 식용유는 약 0.92g이에요.';
-        tip = 'g으로 바꿀 때는 재료의 비중을 곱해요. g = mL × 비중.';
+        line = '1mL = 1cc입니다. 물 1mL = 1g이지만 밀가루는 약 0.56g, 식용유는 약 0.92g입니다.';
+        tip = 'g으로 바꿀 때는 재료의 비중을 곱합니다. g = mL × 비중.';
       } else {
         title = '⚖️ g(그램) 무게 기준';
-        line = '1g은 무게 단위예요. 물 1g = 1mL, 밀가루 1g ≈ 1.8mL(약 1/3티스푼)예요.';
+        line = '1g은 무게 단위입니다. 물 1g = 1mL, 밀가루 1g ≈ 1.8mL(약 1/3티스푼)입니다.';
         tip = '정확한 베이킹은 저울이 최고! 저울이 없으면 종이컵·밥숟가락 환산을 참고하세요.';
       }
       return {
@@ -485,7 +485,7 @@
     var c = computeConv(ing, unit, amt);
     var line2 = convLine(c);
     var tip2 = ing.tip;
-    if (!cand.unit) tip2 = '종이컵 기준이에요. 계량컵(200mL)으로 바꾸려면 위 변환기에서 단위를 눌러 보세요. ' + ing.tip;
+    if (!cand.unit) tip2 = '종이컵 기준입니다. 계량컵(200mL)으로 바꾸려면 위 변환기에서 단위를 눌러 보세요. ' + ing.tip;
     return {
       type: 'convert',
       badge: '🥄 요리 계량',
@@ -542,9 +542,9 @@
       generic = {
         type: 'guide',
         badge: '📅 소비기한 제도',
-        title: '소비기한과 유통기한, 뭐가 달라요?',
-        line: '유통기한은 판매할 수 있는 기한, 소비기한은 표시된 보관법을 지켰을 때 안전하게 먹을 수 있는 기한이에요. 2023년 1월 1일부터 소비기한 표시제가 시행됐어요.',
-        tip: '포장에 적힌 소비기한·보관법이 항상 우선! 냉장 우유류는 2031년까지 유통기한 표시예요.',
+        title: '소비기한과 유통기한, 뭐가 달랍니까?',
+        line: '유통기한은 판매할 수 있는 기한, 소비기한은 표시된 보관법을 지켰을 때 안전하게 먹을 수 있는 기한입니다. 2023년 1월 1일부터 소비기한 표시제가 시행됐습니다.',
+        tip: '포장에 적힌 소비기한·보관법이 항상 우선! 냉장 우유류는 2031년까지 유통기한 표시입니다.',
         tab: 'storage'
       };
     } else if (generic == null && /계량|단위|환산|변환/.test(qn) && !candidates.length) {
@@ -611,7 +611,7 @@
       if (body) {
         body.innerHTML =
           '<div class="ans-top"><span class="ans-badge">🤔 검색 결과 없음</span><span class="ans-kicker">1초 정답</span></div>' +
-          '<p class="ans-line">‘' + esc(q.trim()) + '’에 딱 맞는 답을 못 찾았어요. <b>종이컵</b>, <b>달걀</b>, <b>찌개</b>처럼 짧게 검색해 보세요.</p>' +
+          '<p class="ans-line">‘' + esc(q.trim()) + '’에 딱 맞는 답을 못 찾았습니다. <b>종이컵</b>, <b>달걀</b>, <b>찌개</b>처럼 짧게 검색해 보세요.</p>' +
           '<div class="ans-sugs"><span>이렇게 검색해 보세요</span>' +
           '<button type="button" class="mini-btn" data-suggest="종이컵 몇 mL">종이컵 몇 mL</button>' +
           '<button type="button" class="mini-btn" data-suggest="달걀 소비기한">달걀 소비기한</button>' +

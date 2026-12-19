@@ -198,14 +198,14 @@
     box.classList.remove('is-warn');
     if (age.level === 'emergency') {
       box.innerHTML = '🚨 <b>생후 3개월 미만 · 지금 바로 진료!</b> 생후 3개월 미만 아기가 38℃ 이상 열이 나면 해열제를 먹이기 전에 <b>즉시 119 또는 응급실</b>로 가세요. 컨디션이 좋아 보여도 진료가 먼저입니다.' +
-        '<span>아래 용량은 표시하지 않아요 — 의료진 안내를 따르세요.</span>';
+        '<span>아래 용량은 표시하지 않습니다 — 의료진 안내를 따르세요.</span>';
     } else if (age.level === 'acet_caution') {
       box.classList.add('is-warn');
-      box.innerHTML = '⚠️ <b>생후 4개월 미만 (' + esc(age.months) + '개월)</b> — 아세트아미노펜 시럽 허가사항은 생후 4개월부터예요. <b>의사·약사 상담 후</b> 사용하고, <b>이부프로펜·덱시부프로펜은 사용하지 마세요.</b>' +
+      box.innerHTML = '⚠️ <b>생후 4개월 미만 (' + esc(age.months) + '개월)</b> — 아세트아미노펜 시럽 허가사항은 생후 4개월부터입니다. <b>의사·약사 상담 후</b> 사용하고, <b>이부프로펜·덱시부프로펜은 사용하지 마세요.</b>' +
         '<span>생후 3개월 미만에서 38℃ 이상이면 즉시 119·응급실입니다.</span>';
     } else if (age.level === 'acet_only') {
       box.classList.add('is-warn');
-      box.innerHTML = '⚠️ <b>생후 6개월 미만 (' + esc(age.months) + '개월)</b> — <b>아세트아미노펜만</b> 사용할 수 있어요. <b>이부프로펜·덱시부프로펜은 생후 6개월 미만에게 사용하지 않아요.</b>' +
+      box.innerHTML = '⚠️ <b>생후 6개월 미만 (' + esc(age.months) + '개월)</b> — <b>아세트아미노펜만</b> 사용할 수 있습니다. <b>이부프로펜·덱시부프로펜은 생후 6개월 미만에게 사용하지 않습니다.</b>' +
         '<span>아세트아미노펜도 제품 설명서·의사·약사 안내를 우선하세요.</span>';
     } else {
       box.hidden = true;
@@ -242,7 +242,7 @@
           doseEl.textContent = '사용 금지';
         }
         mgEl.textContent = status === 'blocked_age'
-          ? '생후 6개월 미만은 이부프로펜·덱시부프로펜을 사용하지 않아요.'
+          ? '생후 6개월 미만은 이부프로펜·덱시부프로펜을 사용하지 않습니다.'
           : '의료진 안내를 따르세요.';
         maxEl.textContent = d.maxPerDay + '회 · ' + d.dailyLabel;
         return;
@@ -286,7 +286,7 @@
       $('cross-countdown').textContent = '--';
       $('next-same-countdown').classList.remove('is-now');
       $('cross-countdown').classList.remove('is-now');
-      note.textContent = '먹인 시각을 넣으면 다음 복용 시각을 계산해요.';
+      note.textContent = '먹인 시각을 넣으면 다음 복용 시각을 계산합니다.';
       state.lastTiming = null;
       return;
     }
@@ -296,12 +296,12 @@
 
     $('next-same-time').textContent = C.fmtWhen(t.sameMinAt, now);
     $('next-same-range').innerHTML = '먹인 시각 <b>' + esc(C.fmtWhen(takenAt, now)) + '</b> + ' + d.intervalMinH + '~' + d.intervalMaxH + '시간 → <b>' + esc(C.fmtWhen(t.sameMinAt, now)) + ' ~ ' + esc(C.fmtWhen(t.sameMaxAt, now)) + '</b>';
-    $('next-same-sub').textContent = d.name + ': ' + d.intervalLabel + ' 간격 · 1일 최대 ' + d.dailyLabel + ' (최대 ' + d.maxPerDay + '회). 가장 빠른 시각이에요.';
+    $('next-same-sub').textContent = d.name + ': ' + d.intervalLabel + ' 간격 · 1일 최대 ' + d.dailyLabel + ' (최대 ' + d.maxPerDay + '회). 가장 빠른 시각입니다.';
 
     var others = t.crossDrugIds.map(function (x) { return DRUGS[x].name; }).join(' 또는 ');
     $('cross-time').textContent = C.fmtWhen(t.crossAt, now);
     $('cross-range').innerHTML = '먹인 시각 <b>' + esc(C.fmtWhen(takenAt, now)) + '</b> + 2시간 → <b>' + esc(others) + '</b> 중 하나만 교차복용 가능';
-    $('cross-sub').textContent = '2시간이 지나도 아이가 매우 힘들어할 때만 고려하고, 다른 계열 약의 복용 간격과 1일 최대 횟수도 지켜야 해요.';
+    $('cross-sub').textContent = '2시간이 지나도 아이가 매우 힘들어할 때만 고려하고, 다른 계열 약의 복용 간격과 1일 최대 횟수도 지켜야 합니다.';
 
     var rule = $('cross-rule');
     if (id === 'acet') {
@@ -310,7 +310,7 @@
       rule.textContent = '⛔ 지금은 아세트아미노펜만 교차복용 가능 — 이부프로펜 ↔ 덱시부프로펜은 같은 NSAIDs 계열이라 절대 교차복용 금지!';
     }
 
-    var rolled = C.dayDiff(takenAt, now) < 0 ? ' (밤 12시가 넘어 어제로 계산했어요)' : '';
+    var rolled = C.dayDiff(takenAt, now) < 0 ? ' (밤 12시가 넘어 어제로 계산했습니다)' : '';
     note.innerHTML = '먹인 약: <b>' + esc(d.name) + '</b> · 먹인 시각: <b>' + esc(C.fmtFullWhen(takenAt, now)) + '</b>' + rolled;
     updateCountdowns();
   }
@@ -442,7 +442,7 @@
     saveState();
     renderRecords();
     renderCounts();
-    toast('복용 기록을 저장했어요. 다음 복용 시각을 기록에서도 볼 수 있어요.');
+    toast('복용 기록을 저장했습니다. 다음 복용 시각을 기록에서도 볼 수 있습니다.');
     return true;
   }
 
@@ -451,7 +451,7 @@
     saveState();
     renderRecords();
     renderCounts();
-    toast('기록을 삭제했어요.');
+    toast('기록을 삭제했습니다.');
   }
 
   function clearRecordsNow() {
@@ -461,7 +461,7 @@
     saveState();
     renderRecords();
     renderCounts();
-    toast('복용 기록을 모두 삭제했어요.');
+    toast('복용 기록을 모두 삭제했습니다.');
   }
 
   function updateClearButton() {
@@ -478,7 +478,7 @@
     setTakenTime(pad2(at.getHours()) + ':' + pad2(at.getMinutes()), false);
     var card = $('time-card');
     if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    toast('기록의 약과 시각을 불러왔어요.');
+    toast('기록의 약과 시각을 불러왔습니다.');
   }
 
   /* ---------------- 초기값·이벤트 ---------------- */
@@ -547,11 +547,11 @@
     $('save-record').addEventListener('click', function () { saveRecord(); });
 
     $('clear-records').addEventListener('click', function () {
-      if (!state.records.length) { toast('삭제할 기록이 없어요.'); return; }
+      if (!state.records.length) { toast('삭제할 기록이 없습니다.'); return; }
       if (!state.clearArmed) {
         state.clearArmed = true;
         updateClearButton();
-        toast('한 번 더 누르면 복용 기록을 모두 삭제해요.');
+        toast('한 번 더 누르면 복용 기록을 모두 삭제합니다.');
         setTimeout(function () {
           if (state.clearArmed) { state.clearArmed = false; updateClearButton(); }
         }, 4000);

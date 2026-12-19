@@ -204,7 +204,7 @@
     if (sigMeta) {
       sigMeta.textContent = has
         ? ('획 ' + sig.strokes.length + '개 · 여백 자동 트림 ' + (sig.crop ? '켜짐(저장할 때 빈 공간을 잘라냄)' : '꺼짐(전체 크기로 저장)'))
-        : '서명을 그리면 저장 버튼이 켜져요. 저장 크기는 최대 2000×1040px(2배 해상도)예요.';
+        : '서명을 그리면 저장 버튼이 켜집니다. 저장 크기는 최대 2000×1040px(2배 해상도)입니다.';
     }
   }
 
@@ -321,7 +321,7 @@
     sigEraserBtn.addEventListener('click', function () {
       sig.eraser = !sig.eraser;
       sigEraserBtn.setAttribute('aria-pressed', String(sig.eraser));
-      showToast(sig.eraser ? '지우개 켜짐 — 지우고 싶은 부분을 문지르세요' : '펜으로 돌아왔어요');
+      showToast(sig.eraser ? '지우개 켜짐 — 지우고 싶은 부분을 문지르세요' : '펜으로 돌아왔습니다');
     });
   }
   if (sigUndoBtn) {
@@ -341,11 +341,11 @@
   var sigClearBtn = $('#sig-clear');
   if (sigClearBtn) {
     sigClearBtn.addEventListener('click', function () {
-      if (!sig.strokes.length) { showToast('지울 서명이 없어요'); return; }
+      if (!sig.strokes.length) { showToast('지울 서명이 없습니다'); return; }
       sig.redo = sig.strokes.slice().reverse();
       sig.strokes = [];
       redrawSig();
-      showToast('서명을 모두 지웠어요 — 필요하면 ‘다시 실행’을 누르세요');
+      showToast('서명을 모두 지웠습니다 — 필요하면 ‘다시 실행’을 누르세요');
     });
   }
   var sigCrop = $('#sig-crop');
@@ -708,7 +708,7 @@
       reqs.push(document.fonts.load('400 100px "SM Brush"', t));
       reqs.push(document.fonts.load('400 100px "SM Hanja"', t));
     } catch (e) { return Promise.resolve(); }
-    return Promise.all(reqs).catch(function () { /* 글꼴을 못 불러도 기본 글꼴로 그려요 */ });
+    return Promise.all(reqs).catch(function () { /* 글꼴을 못 불러도 기본 글꼴로 그립니다 */ });
   }
 
   function syncStampControls() {
@@ -743,7 +743,7 @@
       st.shape = b.getAttribute('data-shape');
       if (st.shape === 'square' && st.layout === 'ring') {
         st.layout = 'auto';
-        showToast('사각 도장은 세로줄·가로 배치를 써요');
+        showToast('사각 도장은 세로줄·가로 배치를 씁니다');
       }
       setPressed(stampShapeRoot, 'data-shape', st.shape);
       if (stampLayoutRoot) setPressed(stampLayoutRoot, 'data-layout', st.layout);

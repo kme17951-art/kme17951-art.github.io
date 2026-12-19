@@ -73,10 +73,10 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      toast(ok ? (okMsg || '복사했어요!') : '복사가 안 됐어요. 길게 눌러 복사해 주세요.');
+      toast(ok ? (okMsg || '복사했습니다!') : '복사가 안 됐습니다. 길게 눌러 복사해 주세요.');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast(okMsg || '복사했어요!'); }, fallback);
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg || '복사했습니다!'); }, fallback);
     } else fallback();
   }
 
@@ -282,8 +282,8 @@
     $('#pay-now').innerHTML = fmt(m.pay) + '<small>원</small>';
     $('#pay-now-word').textContent = toKoreanAmount(m.pay);
     $('#pay-oneline').innerHTML = m.key === 1
-      ? '<b>' + m.name + '</b>으로 내면 정기분 합계 <b>' + won(r.annual) + '</b>보다 <b>' + won(m.save) + '</b> 아껴요 (연세액의 ' + pct2(m.rate) + ' 절약). ' + m.short + '이 지나면 공제가 줄어요.'
-      : '<b>' + m.name + '</b>으로 내면 정기분 합계 <b>' + won(r.annual) + '</b>보다 <b>' + won(m.save) + '</b> 아껴요 (연세액의 ' + pct2(m.rate) + ' 절약). 1월 연납(' + won(r.months[1].pay) + ')보다 ' + won(m.pay - r.months[1].pay) + ' 더 내요.';
+      ? '<b>' + m.name + '</b>으로 내면 정기분 합계 <b>' + won(r.annual) + '</b>보다 <b>' + won(m.save) + '</b> 아낍니다 (연세액의 ' + pct2(m.rate) + ' 절약). ' + m.short + '이 지나면 공제가 줄어듭니다.'
+      : '<b>' + m.name + '</b>으로 내면 정기분 합계 <b>' + won(r.annual) + '</b>보다 <b>' + won(m.save) + '</b> 아낍니다 (연세액의 ' + pct2(m.rate) + ' 절약). 1월 연납(' + won(r.months[1].pay) + ')보다 ' + won(m.pay - r.months[1].pay) + ' 더 냅니다.';
 
     $('#ann-total').textContent = won(r.annual);
     $('#save-label').textContent = m.name + ' 아끼는 돈';
@@ -347,7 +347,7 @@
     var low = $('#low-note');
     if (r.lowRule) {
       low.hidden = false;
-      low.innerHTML = '💡 <b>자동차세 본세가 연 10만 원 이하</b>(' + won(r.autoAnnual) + ')라 6월 제1기분 부과 시 1년 치가 <b>한꺼번에 고지</b>될 수 있어요(지방세법 제128조제4항). 이때 2기분의 5%가 이미 공제돼 6월 금액은 위 <b>6월 연납</b>과 같아요. 10만 원 이하 차량은 1월·3월 연납만 신청할 수 있는 경우가 있어요.';
+      low.innerHTML = '💡 <b>자동차세 본세가 연 10만 원 이하</b>(' + won(r.autoAnnual) + ')라 6월 제1기분 부과 시 1년 치가 <b>한꺼번에 고지</b>될 수 있습니다(지방세법 제128조제4항). 이때 2기분의 5%가 이미 공제돼 6월 금액은 위 <b>6월 연납</b>과 같습니다. 10만 원 이하 차량은 1월·3월 연납만 신청할 수 있는 경우가 있습니다.';
     } else {
       low.hidden = true;
     }
@@ -393,7 +393,7 @@
     $('#m-fuel-period').textContent = '연 ' + fmt(c.km * 12) + 'km 주행 기준';
     $('#m-fuel').innerHTML = fmt(c.monthlyFuel) + '<small>원</small>';
     $('#m-fuel-word').textContent = toKoreanAmount(c.monthlyFuel);
-    $('#m-fuel-oneline').innerHTML = '한 달에 <b>' + c.units.toFixed(1) + 'L</b> 정도 쓰고, 1년 유류비는 <b>' + won(c.yearlyFuel) + '</b>이에요. 여기에 보험료·자동차세·정비비를 더하면 1년 총 유지비는 <b>' + won(c.total) + '</b>이에요.'.replace('L</b>', (state.fuel === 'ev' ? 'kWh</b>' : 'L</b>'));
+    $('#m-fuel-oneline').innerHTML = '한 달에 <b>' + c.units.toFixed(1) + 'L</b> 정도 쓰고, 1년 유류비는 <b>' + won(c.yearlyFuel) + '</b>입니다. 여기에 보험료·자동차세·정비비를 더하면 1년 총 유지비는 <b>' + won(c.total) + '</b>입니다.'.replace('L</b>', (state.fuel === 'ev' ? 'kWh</b>' : 'L</b>'));
 
     $('#y-total').textContent = won(c.total);
     $('#y-month').textContent = won(Math.round(c.total / 12));
@@ -433,9 +433,9 @@
     $('#mt-total').textContent = won(c.yearlyFuel + c.taxAmt);
 
     $('#month-note').textContent = (state.taxMode === 'annual'
-      ? '1월 연납 기준이라 자동차세 ' + won(c.taxAmt) + '이 1월에 한 번에 들어가요. '
-      : '정기분 기준이라 자동차세 1기분 ' + won(c.regularTax[6]) + '(6월)과 2기분 ' + won(c.regularTax[12]) + '(12월)이 나뉘어 들어가요. ')
-      + '보험료(' + won(c.ins) + ')와 정비비(' + won(c.maint) + ')는 연 1회 지출로 보고 월별 표에는 넣지 않았어요. 주차비·통행료·할부금·감가상각은 제외예요.';
+      ? '1월 연납 기준이라 자동차세 ' + won(c.taxAmt) + '이 1월에 한 번에 들어갑니다. '
+      : '정기분 기준이라 자동차세 1기분 ' + won(c.regularTax[6]) + '(6월)과 2기분 ' + won(c.regularTax[12]) + '(12월)이 나뉘어 들어갑니다. ')
+      + '보험료(' + won(c.ins) + ')와 정비비(' + won(c.maint) + ')는 연 1회 지출로 보고 월별 표에는 넣지 않았습니다. 주차비·통행료·할부금·감가상각은 제외입니다.';
 
     // chips/inputs 상태
     $$('.fuel-btn').forEach(function (b) {
@@ -454,7 +454,7 @@
     $('#eff-unit').textContent = f.unit;
     $('#price-unit').textContent = f.priceUnit;
     $('#eff-sublabel').textContent = state.fuel === 'ev' ? '1kWh로 가는 거리 (km/kWh) · 내 차 평균 전비' : '1L로 가는 거리 (km/L) · 내 차 평균 연비';
-    $('#price-sublabel').textContent = f.src + (state.fuel === 'ev' ? '' : ' · 직접 바꿔도 돼요');
+    $('#price-sublabel').textContent = f.src + (state.fuel === 'ev' ? '' : ' · 직접 바꿔도 됩니다');
   }
 
   function renderEffChips() {
@@ -567,7 +567,7 @@
       '선택: ' + m.name + ' 실납부액 ' + won(m.pay) + ' (' + toKoreanAmount(m.pay) + ')',
       '※ 지자체 조례·중도 취득에 따라 고지서와 소액 차이 가능 · 위택스(wetax.go.kr) 확인'
     ];
-    copyText(lines.join('\n'), '자동차세 연납 결과를 복사했어요!');
+    copyText(lines.join('\n'), '자동차세 연납 결과를 복사했습니다!');
   });
   $('#reset-btn').addEventListener('click', function () {
     state.vtype = DEFAULTS.vtype; state.cc = DEFAULTS.cc; state.regYear = DEFAULTS.regYear;
@@ -575,7 +575,7 @@
     elCC.value = fmt(state.cc);
     elRegYear.value = String(state.regYear);
     renderTax();
-    toast('처음 값으로 되돌렸어요.');
+    toast('처음 값으로 되돌렸습니다.');
   });
 
   // 유지비: 연료 종류
@@ -644,7 +644,7 @@
       '연간 총 유지비: ' + won(c.total) + ' (월평균 ' + won(Math.round(c.total / 12)) + ', 하루 ' + won(Math.round(c.total / 365)) + ')',
       '※ 주차비·통행료·할부금·감가상각 제외 간이 계산'
     ];
-    copyText(lines.join('\n'), '유지비 결과를 복사했어요!');
+    copyText(lines.join('\n'), '유지비 결과를 복사했습니다!');
   });
 
   /* ---------------- 초기화 ---------------- */

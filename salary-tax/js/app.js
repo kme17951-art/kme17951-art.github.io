@@ -70,10 +70,10 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      toast(ok ? (okMsg || '복사했어요!') : '복사가 안 됐어요. 길게 눌러 복사해 주세요.');
+      toast(ok ? (okMsg || '복사했습니다!') : '복사가 안 됐습니다. 길게 눌러 복사해 주세요.');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast(okMsg || '복사했어요!'); }, fallback);
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg || '복사했습니다!'); }, fallback);
     } else fallback();
   }
 
@@ -267,11 +267,11 @@
   function syncAmountMode() {
     var annual = state.salary.inmode === 'annual';
     $('#s-amount-label').innerHTML = annual
-      ? '연봉 (세전) <span>1년 동안 받는 계약 연봉 · 12개월로 나눠 월급을 계산해요</span>'
-      : '월급 (세전) <span>한 달 동안 받는 계약 급여 · ×12개월로 연봉을 계산해요</span>';
+      ? '연봉 (세전) <span>1년 동안 받는 계약 연봉 · 12개월로 나눠 월급을 계산합니다</span>'
+      : '월급 (세전) <span>한 달 동안 받는 계약 급여 · ×12개월로 연봉을 계산합니다</span>';
     $('#s-inmode-note').textContent = annual
-      ? '연봉을 넣으면 12로 나눠 월급여로 계산해요. 상여금·성과급이 따로 있으면 빼고 입력하는 게 더 정확해요.'
-      : '월급을 넣으면 ×12개월로 연봉을 환산해요. 상여금·성과급이 따로 있으면 빼고 입력하는 게 더 정확해요.';
+      ? '연봉을 넣으면 12로 나눠 월급여로 계산합니다. 상여금·성과급이 따로 있으면 빼고 입력하는 게 더 정확합니다.'
+      : '월급을 넣으면 ×12개월로 연봉을 환산합니다. 상여금·성과급이 따로 있으면 빼고 입력하는 게 더 정확합니다.';
     $$('.inmode-btn').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-inmode') === state.salary.inmode ? 'true' : 'false');
     });
@@ -318,12 +318,12 @@
 
     var insSum = r.nps + r.health + r.ltc + r.employ;
     var taxSum = r.tax + r.local;
-    $('#s-oneline').innerHTML = '세전 월 ' + won(r.monthlyGross) + '에서 4대보험 <b>' + won(insSum) + '</b>, 소득세·지방소득세 <b>' + won(taxSum) + '</b>를 빼면 통장에 <b>' + won(r.net) + '</b>이 들어와요.';
+    $('#s-oneline').innerHTML = '세전 월 ' + won(r.monthlyGross) + '에서 4대보험 <b>' + won(insSum) + '</b>, 소득세·지방소득세 <b>' + won(taxSum) + '</b>를 빼면 통장에 <b>' + won(r.net) + '</b>이 들어옵니다.';
     var clampNote = $('#s-clamp-note');
     if (clampNote) {
       if (r.netClamped) {
         clampNote.hidden = false;
-        clampNote.innerHTML = '⚠️ 세전 월급여 ' + won(r.monthlyGross) + '이 4대보험 하한(국민연금 기준소득월액 하한 41만 원 등) 때문에 생기는 공제액 <b>' + won(r.totalDed) + '</b>보다 적어요. 이 경우 월 실수령액은 <b>0원</b>으로 처리했으며, 실제 급여명세서에서는 회사·공단 기준에 따라 달라질 수 있어요.';
+        clampNote.innerHTML = '⚠️ 세전 월급여 ' + won(r.monthlyGross) + '이 4대보험 하한(국민연금 기준소득월액 하한 41만 원 등) 때문에 생기는 공제액 <b>' + won(r.totalDed) + '</b>보다 적습니다. 이 경우 월 실수령액은 <b>0원</b>으로 처리했으며, 실제 급여명세서에서는 회사·공단 기준에 따라 달라질 수 있습니다.';
       } else {
         clampNote.hidden = true;
         clampNote.innerHTML = '';
@@ -343,7 +343,7 @@
       mealRow.hidden = false;
       $('#bd-meal').textContent = minusWon(r.nonTaxable);
       $('#bd-meal-note').textContent = r.mealExcess > 0
-        ? '비과세 한도 20만 원 초과분 ' + won(r.mealExcess) + '은 과세에 포함돼요'
+        ? '비과세 한도 20만 원 초과분 ' + won(r.mealExcess) + '은 과세에 포함됩니다'
         : '월 20만 원까지 비과세 (세금·4대보험 제외)';
     } else { mealRow.hidden = true; }
     $('#bd-taxable').textContent = won(r.taxable);
@@ -375,15 +375,15 @@
     $('#cmp-cell-2027').classList.toggle('is-on', s.year === 2027);
     var cd = $('#cmp-diff');
     if (diff === 0) {
-      cd.innerHTML = '2026년과 2027년 월 실수령액이 <b>같아요</b>.';
+      cd.innerHTML = '2026년과 2027년 월 실수령액이 <b>같습니다</b>.';
     } else if (diff < 0) {
-      cd.innerHTML = '2027년에는 같은 급여로 2026년보다 월 <span class="is-down">' + won(-diff) + '</span> 덜 받아요 (연 ' + won(-diff * 12) + ').';
+      cd.innerHTML = '2027년에는 같은 급여로 2026년보다 월 <span class="is-down">' + won(-diff) + '</span> 덜 받습니다 (연 ' + won(-diff * 12) + ').';
     } else {
-      cd.innerHTML = '2027년에는 같은 급여로 2026년보다 월 <span class="is-up">' + won(diff) + '</span> 더 받아요 (연 ' + won(diff * 12) + ').';
+      cd.innerHTML = '2027년에는 같은 급여로 2026년보다 월 <span class="is-up">' + won(diff) + '</span> 더 받습니다 (연 ' + won(diff * 12) + ').';
     }
     var extraEmploy = floor10(r27.taxable * EMPLOY_2027_PROPOSED) - r27.employ;
-    $('#cmp-emp-note').innerHTML = '2027년 차이는 <b>국민연금 4.75% → 5.0%</b>, <b>장기요양 13.14% → 13.9%</b>에서 나와요(건강보험 7.19% 동결). '
-      + '고용보험은 현행 0.9% 기준이고, 1.0% 인상안(입법예고)이 확정되면 2027년엔 월 <b>' + won(Math.max(0, extraEmploy)) + '</b>이 더 빠져요.';
+    $('#cmp-emp-note').innerHTML = '2027년 차이는 <b>국민연금 4.75% → 5.0%</b>, <b>장기요양 13.14% → 13.9%</b>에서 나옵니다(건강보험 7.19% 동결). '
+      + '고용보험은 현행 0.9% 기준이고, 1.0% 인상안(입법예고)이 확정되면 2027년엔 월 <b>' + won(Math.max(0, extraEmploy)) + '</b>이 더 빠집니다.';
   }
 
   /* 입력 이벤트 */
@@ -463,7 +463,7 @@
       '→ 연 실수령액: ' + won(r.netYear),
       '2026년 대비: ' + (r27.net - r26.net === 0 ? '0원' : (r27.net - r26.net > 0 ? '+' : '-') + won(Math.abs(r27.net - r26.net)))
     ];
-    copyText(lines.join('\n'), '실수령액 결과를 복사했어요!');
+    copyText(lines.join('\n'), '실수령액 결과를 복사했습니다!');
   });
   $('#s-reset').addEventListener('click', function () {
     state.salary.amount = 0; state.salary.meal = 200000; state.salary.family = 1; state.salary.children = 0;
@@ -479,7 +479,7 @@
     var toNet = state.free.dir === 'toNet';
     $('#f-label').innerHTML = toNet
       ? '계약금액 (세전) <span>용역 계약서에 적힌 돈 · 3.3%를 떼기 전 금액</span>'
-      : '받고 싶은 실수령액 <span>통장에 딱 들어와야 하는 금액 · 여기서 세전 청구금액을 거꾸로 계산해요</span>';
+      : '받고 싶은 실수령액 <span>통장에 딱 들어와야 하는 금액 · 여기서 세전 청구금액을 거꾸로 계산합니다</span>';
     $$('.dir-btn').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-dir') === state.free.dir ? 'true' : 'false');
     });
@@ -496,7 +496,7 @@
       $('#f-tonet-base').textContent = '세전 ' + won(r.gross) + ' 기준';
       $('#f-net').innerHTML = fmt(r.net) + '<small>원</small>';
       $('#f-net-word').textContent = toKoreanAmount(r.net);
-      $('#f-tonet-oneline').innerHTML = '계약금액 <b>' + won(r.gross) + '</b>에서 소득세 3% <b>' + won(r.incomeTax) + '</b>, 지방소득세 0.3% <b>' + won(r.localTax) + '</b>를 떼고 <b>' + won(r.net) + '</b>이 들어와요.';
+      $('#f-tonet-oneline').innerHTML = '계약금액 <b>' + won(r.gross) + '</b>에서 소득세 3% <b>' + won(r.incomeTax) + '</b>, 지방소득세 0.3% <b>' + won(r.localTax) + '</b>를 떼고 <b>' + won(r.net) + '</b>이 들어옵니다.';
       $('#f-gross').textContent = won(r.gross);
       $('#f-tax').textContent = minusWon(r.incomeTax);
       $('#f-local').textContent = minusWon(r.localTax);
@@ -507,7 +507,7 @@
       $('#f-togross-base').textContent = '실수령 ' + won(f.amount) + ' 기준';
       $('#f-gross2').innerHTML = fmt(g.gross) + '<small>원</small>';
       $('#f-gross2-word').textContent = toKoreanAmount(g.gross);
-      $('#f-togross-oneline').innerHTML = '통장에 <b>' + won(f.amount) + '</b>을 받으려면 <b>' + won(g.gross) + '</b>을 청구하세요. 소득세·지방소득세 <b>' + won(g.withheld) + '</b>이 빠지고 <b>' + won(g.net) + '</b>이 들어와요.';
+      $('#f-togross-oneline').innerHTML = '통장에 <b>' + won(f.amount) + '</b>을 받으려면 <b>' + won(g.gross) + '</b>을 청구하세요. 소득세·지방소득세 <b>' + won(g.withheld) + '</b>이 빠지고 <b>' + won(g.net) + '</b>이 들어옵니다.';
       $('#f-target').textContent = won(f.amount);
       $('#f-tax2').textContent = minusWon(g.incomeTax);
       $('#f-local2').textContent = minusWon(g.localTax);
@@ -559,7 +559,7 @@
         '실제 입금액: ' + won(g.net)
       ];
     }
-    copyText(lines.join('\n'), '3.3% 결과를 복사했어요!');
+    copyText(lines.join('\n'), '3.3% 결과를 복사했습니다!');
   });
 
   /* ======================================================================
@@ -569,7 +569,7 @@
   function syncVatMode() {
     var incl = state.vat.mode === 'incl';
     $('#v-label').innerHTML = incl
-      ? '합계금액 (부가세 포함) <span>부가세가 이미 포함된 금액 · 공급가액과 부가세로 나눠요</span>'
+      ? '합계금액 (부가세 포함) <span>부가세가 이미 포함된 금액 · 공급가액과 부가세로 나눕니다</span>'
       : '공급가액 (부가세 별도) <span>부가세를 붙이기 전 본래 가격</span>';
     $$('.vatmode-btn').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-vatmode') === state.vat.mode ? 'true' : 'false');
@@ -599,15 +599,15 @@
     var note = $('#v-simple-note');
     note.classList.remove('is-warn');
     if (v.sales <= 0) {
-      note.textContent = '1년 공급대가(부가세 포함 매출)를 넣으면 간이과세 예상 납부세액을 계산해요.';
+      note.textContent = '1년 공급대가(부가세 포함 매출)를 넣으면 간이과세 예상 납부세액을 계산합니다.';
     } else if (r.exempt) {
       note.classList.add('is-warn');
-      note.innerHTML = '<b>연 공급대가 4,800만 원 미만 → 납부의무 면제 (납부세액 0원).</b> 다만 확정신고는 다음 해 1월 25일까지 해야 해요.';
+      note.innerHTML = '<b>연 공급대가 4,800만 원 미만 → 납부의무 면제 (납부세액 0원).</b> 다만 확정신고는 다음 해 1월 25일까지 해야 합니다.';
     } else if (r.over) {
       note.classList.add('is-warn');
-      note.innerHTML = '<b>연 공급대가 1억 400만 원 이상 → 다음 해 7월 1일부터 일반과세자로 전환돼요.</b> 일반과세(매출세액 − 매입세액)와 비교해 보세요.';
+      note.innerHTML = '<b>연 공급대가 1억 400만 원 이상 → 다음 해 7월 1일부터 일반과세자로 전환됩니다.</b> 일반과세(매출세액 − 매입세액)와 비교해 보세요.';
     } else {
-      note.innerHTML = '예상 납부세액은 <b>' + won(r.payable) + '</b>이에요. 세금계산서·카드 매입 공제(0.5%)만 반영했고, 신용카드·현금영수증 발행세액공제(2027년 1%·연 500만 원 한도) 등은 넣지 않았어요.';
+      note.innerHTML = '예상 납부세액은 <b>' + won(r.payable) + '</b>입니다. 세금계산서·카드 매입 공제(0.5%)만 반영했고, 신용카드·현금영수증 발행세액공제(2027년 1%·연 500만 원 한도) 등은 넣지 않았습니다.';
     }
   }
   elVat.addEventListener('input', function () {
@@ -636,7 +636,7 @@
       '부가세 10%: ' + won(r.vat),
       '합계금액: ' + won(r.total) + ' (' + toKoreanAmount(r.total) + ')'
     ].join('\n');
-    copyText(text, '부가세 결과를 복사했어요!');
+    copyText(text, '부가세 결과를 복사했습니다!');
   });
   $('#v-simple-biz').addEventListener('change', function () {
     state.vat.biz = this.value;

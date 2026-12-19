@@ -178,10 +178,10 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      toast(ok ? (okMsg || '복사했어요!') : '복사가 안 됐어요. 길게 눌러 복사해 주세요.');
+      toast(ok ? (okMsg || '복사했습니다!') : '복사가 안 됐습니다. 길게 눌러 복사해 주세요.');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast(okMsg || '복사했어요!'); }, fallback);
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg || '복사했습니다!'); }, fallback);
     } else fallback();
   }
 
@@ -350,17 +350,17 @@
     /* ① 무주택기간 */
     var h = r.house;
     if (!birth) {
-      h.state = 'caution'; h.detail = '생년월일을 입력하세요'; h.note = '생년월일을 입력하면 만 30세가 되는 날을 자동으로 계산해요.';
+      h.state = 'caution'; h.detail = '생년월일을 입력하세요'; h.note = '생년월일을 입력하면 만 30세가 되는 날을 자동으로 계산합니다.';
     } else {
       var b30 = addYears(birth, 30);
       if (S.ownState === 'owned') {
         h.state = 'fail'; h.score = 0; h.months = 0; h.start = null;
         h.detail = '현재 주택 보유 · 가점제 제외';
-        h.note = '입주자모집공고일 현재 세대에 주택(분양권 포함)이 있으면 1순위 가점제 대상에서 빠지고 추첨제 대상이 돼요.';
+        h.note = '입주자모집공고일 현재 세대에 주택(분양권 포함)이 있으면 1순위 가점제 대상에서 빠지고 추첨제 대상이 됩니다.';
       } else if (notice < b30 && !(married && marriage)) {
         h.state = 'under30'; h.score = 0; h.months = 0; h.start = b30;
         h.detail = '만 30세 미만 미혼 · 0점 (' + dotDate(b30) + '부터 기산)';
-        h.note = '만 30세 미만 미혼 무주택자는 아직 무주택기간이 시작되지 않아 0점이에요. 만 30세가 되는 ' + dotDate(b30) + '부터 기간을 세요.';
+        h.note = '만 30세 미만 미혼 무주택자는 아직 무주택기간이 시작되지 않아 0점입니다. 만 30세가 되는 ' + dotDate(b30) + '부터 기간을 셉니다.';
       } else {
         var base = b30;
         if (married && marriage && marriage < b30) base = marriage;
@@ -368,7 +368,7 @@
         h.start = base;
         if (S.ownState === 'disposed' && !dispose) {
           h.state = 'caution';
-          h.note = '주택 처분일을 입력하면 무주택기간이 정확해져요. (지금은 만 30세·혼인신고일 기준으로 계산)';
+          h.note = '주택 처분일을 입력하면 무주택기간이 정확해집니다. (지금은 만 30세·혼인신고일 기준으로 계산)';
         }
         var m = notice > base ? diffMonths(base, notice) : 0;
         h.months = m;
@@ -391,7 +391,7 @@
       a.ownMonths = a.credit.months;
       a.ownScore = acctScore(a.ownMonths);
       if (a.credit.capped && a.credit.minorRaw > a.credit.minorCredited) {
-        r.warn.push('미성년 가입기간은 최대 5년(2023년 이전 최대 2년 + 2024년 이후 합산)까지만 인정돼 ' + a.credit.minorRaw + '개월 중 ' + a.credit.minorCredited + '개월을 인정했어요.');
+        r.warn.push('미성년 가입기간은 최대 5년(2023년 이전 최대 2년 + 2024년 이후 합산)까지만 인정돼 ' + a.credit.minorRaw + '개월 중 ' + a.credit.minorCredited + '개월을 인정했습니다.');
       }
     } else {
       a.ownScore = 0;
@@ -426,7 +426,7 @@
     h += '<span class="rh-title">내 예상 청약 가점</span>';
     h += '<span class="rh-amount">' + r.total + '<small>점</small></span>';
     h += '<p class="rh-korean">84점 만점에 ' + r.total + '점 (' + Math.round(r.total / 84 * 100) + '%)</p>';
-    h += '<p class="rh-oneline">무주택기간 <b>' + r.house.score + '점</b> + 부양가족 <b>' + r.fam.score + '점</b> + 청약통장 <b>' + r.acct.total + '점</b> = <b>' + r.total + '점</b>. 가점 동점이면 통장 가입기간이 긴 사람이 유리해요.</p>';
+    h += '<p class="rh-oneline">무주택기간 <b>' + r.house.score + '점</b> + 부양가족 <b>' + r.fam.score + '점</b> + 청약통장 <b>' + r.acct.total + '점</b> = <b>' + r.total + '점</b>. 가점 동점이면 통장 가입기간이 긴 사람이 유리합니다.</p>';
     h += '</div>';
 
     h += '<div class="score-bar" aria-hidden="true"><span style="width:' + w1 + '%;background:#1d4ed8"></span><span style="width:' + w2 + '%;background:#0b7a52"></span><span style="width:' + w3 + '%;background:#b45309"></span></div>';
@@ -442,7 +442,7 @@
     var notes = [];
     if (r.house.note) notes.push({ state: r.house.state === 'fail' || r.house.state === 'caution' ? 'caution' : 'off', text: r.house.note });
     r.warn.forEach(function (t) { notes.push({ state: 'caution', text: t }); });
-    if (r.ownedNow) notes.push({ state: 'caution', text: '추첨제로는 청약할 수 있어요. 다만 전용면적 60㎡ 이하·공시가격 1.3억 원(비수도권 8천만 원) 이하 소형·저가주택 1호는 무주택으로 인정돼요.' });
+    if (r.ownedNow) notes.push({ state: 'caution', text: '추첨제로는 청약할 수 있습니다. 다만 전용면적 60㎡ 이하·공시가격 1.3억 원(비수도권 8천만 원) 이하 소형·저가주택 1호는 무주택으로 인정됩니다.' });
     if (notes.length) {
       h += '<div class="chk-list">';
       notes.forEach(function (n) {
@@ -465,7 +465,7 @@
     h += '<button type="button" class="btn primary" id="calc-copy" data-gc="housing_calc_copy" data-gc-title="청약가점 → 결과 복사">📋 결과 복사</button>';
     h += '<button type="button" class="btn" id="calc-reset" data-gc="housing_calc_reset" data-gc-title="청약가점 → 예시 값으로 되돌리기">↺ 예시 값으로</button>';
     h += '</div>';
-    h += '<p class="res-note">※ 점수는 「주택공급에 관한 규칙」 별표 1(2026.11.24 개정) 기준으로 입력값에서 단순 계산한 참고용이에요. 부양가족 인정(같이 거주·등재기간·해외체류·주택소유)과 무주택 여부는 청약홈 ‘청약자격확인’과 공고문에서 최종 확인하세요.</p>';
+    h += '<p class="res-note">※ 점수는 「주택공급에 관한 규칙」 별표 1(2026.11.24 개정) 기준으로 입력값에서 단순 계산한 참고용입니다. 부양가족 인정(같이 거주·등재기간·해외체류·주택소유)과 무주택 여부는 청약홈 ‘청약자격확인’과 공고문에서 최종 확인하세요.</p>';
 
     $('calc-result').innerHTML = h;
 
@@ -481,8 +481,8 @@
     /* 상단 보조 문구 */
     var sl = $('spouse-line');
     if (sl) sl.innerHTML = r.married
-      ? '배우자 있음 — 부양가족 <b>1명</b>으로 자동 포함돼요 (주민등록이 분리돼 있어도 포함).'
-      : '미혼 — 배우자는 부양가족에 포함되지 않아요.';
+      ? '배우자 있음 — 부양가족 <b>1명</b>으로 자동 포함됩니다 (주민등록이 분리돼 있어도 포함).'
+      : '미혼 — 배우자는 부양가족에 포함되지 않습니다.';
   }
 
   /* ==========================================================================
@@ -626,10 +626,10 @@
     h += '<span class="rh-title">예상 최대 주택담보대출 한도</span>';
     if (r.income <= 0) {
       h += '<span class="rh-amount is-word">연소득을 입력하세요</span>';
-      h += '<p class="rh-korean">연소득을 넣으면 DSR 기준 한도를 계산해요</p>';
+      h += '<p class="rh-korean">연소득을 넣으면 DSR 기준 한도를 계산합니다</p>';
     } else if (noCap) {
       h += '<span class="rh-amount is-word">0원</span>';
-      h += '<p class="rh-korean">기존 대출 상환액이 DSR 한도를 넘어 신규 대출 여력이 없어요</p>';
+      h += '<p class="rh-korean">기존 대출 상환액이 DSR 한도를 넘어 신규 대출 여력이 없습니다</p>';
     } else {
       h += '<span class="rh-amount is-word">' + eokShort(r.finalLimit) + '</span>';
       h += '<p class="rh-korean">' + fmt(r.finalLimit) + '원 (' + koAmount(r.finalLimit) + ')</p>';
@@ -638,8 +638,8 @@
     h += '</div>';
 
     if (r.cap.binding !== 'dsr' && r.cap.house > 0) {
-      h += '<div class="reason-box is-caution"><h3>주택가격·LTV 한도가 더 작아요</h3><ul>';
-      h += '<li>DSR 기준 한도는 <b>' + eokShort(r.dsrLimit) + '</b>인데, ' + (r.cap.binding === 'ltv' ? 'LTV ' + Math.round(r.cap.ltvRate * 100) + '% 한도' : '수도권·규제지역 주택가격별 한도') + '가 <b>' + eokShort(r.finalLimit) + '</b>로 더 작아 최종 한도에 반영됐어요.</li>';
+      h += '<div class="reason-box is-caution"><h3>주택가격·LTV 한도가 더 작습니다</h3><ul>';
+      h += '<li>DSR 기준 한도는 <b>' + eokShort(r.dsrLimit) + '</b>인데, ' + (r.cap.binding === 'ltv' ? 'LTV ' + Math.round(r.cap.ltvRate * 100) + '% 한도' : '수도권·규제지역 주택가격별 한도') + '가 <b>' + eokShort(r.finalLimit) + '</b>로 더 작아 최종 한도에 반영됐습니다.</li>';
       h += '</ul></div>';
     }
 
@@ -684,24 +684,24 @@
 
     /* 인사이트 */
     h += '<div class="insight"><h3>💡 한도 더 알아보기</h3>';
-    h += '<p><b>실제 내는 이자는 약정금리 연 ' + pct2(r.rate) + '% 그대로</b>예요. 스트레스 금리는 대출 한도 계산에만 쓰여요.</p>';
+    h += '<p><b>실제 내는 이자는 약정금리 연 ' + pct2(r.rate) + '% 그대로</b>입니다. 스트레스 금리는 대출 한도 계산에만 쓰입니다.</p>';
     if (r.capacity > 0 && S.dRateType !== 'mix5' && r.term > 5) {
       var stMix = stressFor(S.dRegion, 'mix5', r.term);
       var limMix = Math.floor(limitFor(r.method, r.capacity, (r.rate + stMix.addOn) / 100, r.term));
       var diff = limMix - r.dsrLimit;
-      h += '<p>금리유형을 <b>혼합형 5년 고정</b>으로 바꾸면 스트레스 가산이 ' + signPct(r.st.addOn) + '%p → ' + signPct(stMix.addOn) + '%p로 줄어 DSR 한도가 약 <b>' + eokShort(limMix) + '</b>' + (diff !== 0 ? ' (' + (diff > 0 ? '+' : '−') + eokShort(Math.abs(diff)) + ')' : '') + '로 바뀌어요.</p>';
+      h += '<p>금리유형을 <b>혼합형 5년 고정</b>으로 바꾸면 스트레스 가산이 ' + signPct(r.st.addOn) + '%p → ' + signPct(stMix.addOn) + '%p로 줄어 DSR 한도가 약 <b>' + eokShort(limMix) + '</b>' + (diff !== 0 ? ' (' + (diff > 0 ? '+' : '−') + eokShort(Math.abs(diff)) + ')' : '') + '로 바뀝니다.</p>';
     }
     if (r.capacity > 0 && S.dRegion === 'metro') {
       var stLoc = stressFor('local', S.dRateType, r.term);
       var limLoc = Math.floor(limitFor(r.method, r.capacity, (r.rate + stLoc.addOn) / 100, r.term));
-      h += '<p>담보 주택이 <b>지방(비수도권 비규제)</b>이라면 스트레스 가산이 ' + signPct(stLoc.addOn) + '%p로 낮아져 DSR 한도가 약 <b>' + eokShort(limLoc) + '</b>' + (limLoc !== r.dsrLimit ? ' (' + (limLoc > r.dsrLimit ? '+' : '−') + eokShort(Math.abs(limLoc - r.dsrLimit)) + ')' : '') + '가 돼요.</p>';
+      h += '<p>담보 주택이 <b>지방(비수도권 비규제)</b>이라면 스트레스 가산이 ' + signPct(stLoc.addOn) + '%p로 낮아져 DSR 한도가 약 <b>' + eokShort(limLoc) + '</b>' + (limLoc !== r.dsrLimit ? ' (' + (limLoc > r.dsrLimit ? '+' : '−') + eokShort(Math.abs(limLoc - r.dsrLimit)) + ')' : '') + '가 됩니다.</p>';
     }
     if (r.capacity > 0 && S.dLender === 'bank') {
       var limNb = Math.floor(limitFor(r.method, Math.max(0, r.income * 0.5 - r.existing), r.auditRate / 100, r.term));
-      h += '<p><b>비은행권(DSR 50%)</b> 기준으로 보면 한도가 약 <b>' + eokShort(limNb) + '</b>' + (limNb !== r.dsrLimit ? ' (' + (limNb > r.dsrLimit ? '+' : '−') + eokShort(Math.abs(limNb - r.dsrLimit)) + ')' : '') + '예요. 다만 금리가 더 높은 경우가 많아요.</p>';
+      h += '<p><b>비은행권(DSR 50%)</b> 기준으로 보면 한도가 약 <b>' + eokShort(limNb) + '</b>' + (limNb !== r.dsrLimit ? ' (' + (limNb > r.dsrLimit ? '+' : '−') + eokShort(Math.abs(limNb - r.dsrLimit)) + ')' : '') + '입니다. 다만 금리가 더 높은 경우가 많습니다.</p>';
     }
     if (r.capacity > 0) {
-      h += '<p>만기를 <b>30년 → 40년</b>으로 늘리면 같은 소득으로도 DSR 한도가 커지지만, 그만큼 <b>총이자</b>가 늘어나요. ‘DSR·대출한도’ 탭에서 만기를 바꿔 비교해 보세요.</p>';
+      h += '<p>만기를 <b>30년 → 40년</b>으로 늘리면 같은 소득으로도 DSR 한도가 커지지만, 그만큼 <b>총이자</b>가 늘어납니다. ‘DSR·대출한도’ 탭에서 만기를 바꿔 비교해 보세요.</p>';
     }
     h += '</div>';
 
@@ -709,7 +709,7 @@
     h += '<button type="button" class="btn primary" id="dsr-copy" data-gc="housing_dsr_copy" data-gc-title="DSR → 결과 복사">📋 결과 복사</button>';
     h += '<button type="button" class="btn" id="dsr-reset" data-gc="housing_dsr_reset" data-gc-title="DSR → 예시 값으로 되돌리기">↺ 예시 값으로</button>';
     h += '</div>';
-    h += '<p class="res-note">※ 차주단위 DSR은 총대출액 <b>1억 원 초과</b> 차주에 적용돼요(기존 대출 잔액 포함). 실제 대출 한도·금리는 금융회사 심사(기존 대출의 표준화 환산, 은행별 내규, 우대금리, 신용도, 규제지역 지정 시점 등)에 따라 달라질 수 있어요. 스트레스 금리·지방 적용 단계는 반기마다 바뀌어요.</p>';
+    h += '<p class="res-note">※ 차주단위 DSR은 총대출액 <b>1억 원 초과</b> 차주에 적용됩니다(기존 대출 잔액 포함). 실제 대출 한도·금리는 금융회사 심사(기존 대출의 표준화 환산, 은행별 내규, 우대금리, 신용도, 규제지역 지정 시점 등)에 따라 달라질 수 있습니다. 스트레스 금리·지방 적용 단계는 반기마다 바뀝니다.</p>';
 
     $('dsr-result').innerHTML = h;
 
@@ -761,71 +761,71 @@
     var checks = [];
     function add(state, title, desc, note) { checks.push({ state: state, title: title, desc: desc, note: note || '' }); }
 
-    var incomeNote = '가구원 ' + S.spHousehold + '명 기준 100% ' + fmt(base) + '원 · 상한 ' + limitPct + '% = ' + fmt(Math.round(base * limitPct / 100)) + '원 · 내 소득은 100%의 ' + pct.toFixed(1) + '% 수준이에요.';
+    var incomeNote = '가구원 ' + S.spHousehold + '명 기준 100% ' + fmt(base) + '원 · 상한 ' + limitPct + '% = ' + fmt(Math.round(base * limitPct / 100)) + '원 · 내 소득은 100%의 ' + pct.toFixed(1) + '% 수준입니다.';
 
     if (S.spType === 'first') {
       add(S.spNoHouse ? 'ok' : 'fail', '무주택세대구성원',
-        S.spNoHouse ? '세대원 전원이 주택을 소유하지 않았어요.' : '세대원 중 주택을 소유한 사람이 있으면 신청할 수 없어요.',
-        '분양권 등도 주택으로 봐요.');
+        S.spNoHouse ? '세대원 전원이 주택을 소유하지 않았습니다.' : '세대원 중 주택을 소유한 사람이 있으면 신청할 수 없습니다.',
+        '분양권 등도 주택으로 봅니다.');
       add(!S.spEverOwned ? 'ok' : 'fail', '세대원 전원 과거 주택 소유 이력 없음 (생애최초)',
-        !S.spEverOwned ? '평생 한 번도 주택을 소유한 적이 없어요.' : '세대원 중 과거 주택을 소유한 적이 있으면 생애최초 특별공급을 받을 수 없어요.',
-        '배우자가 혼인 전 주택을 소유했다가 혼인 전 처분한 이력은 배제돼요(제55조의3).');
+        !S.spEverOwned ? '평생 한 번도 주택을 소유한 적이 없습니다.' : '세대원 중 과거 주택을 소유한 적이 있으면 생애최초 특별공급을 받을 수 없습니다.',
+        '배우자가 혼인 전 주택을 소유했다가 혼인 전 처분한 이력은 배제됩니다(제55조의3).');
       add(S.spAcctOk ? 'ok' : 'fail', '청약통장 1순위',
-        S.spAcctOk ? '1순위 요건을 갖췄어요.' : '청약통장 1순위 요건(가입기간·예치금/납입)이 필요해요.',
-        '국민주택은 저축총액 600만 원 이상(월 납입 인정 25만 원)이어야 해요.');
+        S.spAcctOk ? '1순위 요건을 갖췄습니다.' : '청약통장 1순위 요건(가입기간·예치금/납입)이 필요합니다.',
+        '국민주택은 저축총액 600만 원 이상(월 납입 인정 25만 원)이어야 합니다.');
       if (S.spMarried || S.spChild) {
-        add('ok', '혼인 중이거나 미혼 자녀 있음', '혼인 중이거나 자녀(태아·입양 포함)가 있어 일반 공급 대상이에요.', '');
+        add('ok', '혼인 중이거나 미혼 자녀 있음', '혼인 중이거나 자녀(태아·입양 포함)가 있어 일반 공급 대상입니다.', '');
       } else if (S.spSingle) {
-        add('caution', '1인 가구', '1인 가구는 추첨제(물량 30%)로만 신청할 수 있고, 단독세대주는 전용 60㎡ 이하만 가능해요.', '우선·일반공급(물량 50·20%)에는 넣을 수 없어요.');
+        add('caution', '1인 가구', '1인 가구는 추첨제(물량 30%)로만 신청할 수 있고, 단독세대주는 전용 60㎡ 이하만 가능합니다.', '우선·일반공급(물량 50·20%)에는 넣을 수 없습니다.');
       } else {
-        add('fail', '혼인 중이거나 미혼 자녀 있음', '혼인 중이거나 자녀(태아·입양 포함)가 없어요. 1인 가구 조건도 체크해 보세요.', '1인 가구는 추첨제로만 신청할 수 있어요.');
+        add('fail', '혼인 중이거나 미혼 자녀 있음', '혼인 중이거나 자녀(태아·입양 포함)가 없습니다. 1인 가구 조건도 체크해 보세요.', '1인 가구는 추첨제로만 신청할 수 있습니다.');
       }
       add(S.spTax5 ? 'ok' : 'fail', '5년 이상 소득세 납부',
-        S.spTax5 ? '근로자·자영업자로서 5년 이상 소득세를 납부했어요.' : '근로자·자영업자로서 통산 5년 이상 소득세 납부 이력이 필요해요.',
-        '소득공제·세액공제·감면으로 낼 세금이 없던 해도 포함돼요. 입주자모집공고일 현재 근로자·자영업자이거나 과거 1년 내 소득세 납부 사실이 있어야 해요.');
-      if (incomePass) add('ok', '소득 기준 (국민 130% · 민영 160% 이하)', incomeNote, S.spHouseType === 'public' ? '국민주택 생애최초 기준 130% 이하예요.' : '민영주택 생애최초 기준 160% 이하예요. 50% 물량은 130% 이하 우선공급이에요.');
-      else if (propPass) add('caution', '소득 기준 초과 — 자산 기준으로 추첨 가능', incomeNote, '소득이 상한을 넘었지만 부동산가액이 3억 3,100만 원 이하라면 추첨(물량 30%)으로 신청할 수 있어요.');
-      else add('fail', '소득 기준 (국민 130% · 민영 160% 이하)', incomeNote, '부동산가액 3억 3,100만 원 이하라면 추첨으로 신청할 수 있어요.');
-      if (S.spBorn2024) add('ok', '2024.6.19 이후 출생 자녀', '2024.6.19 이후 출생 자녀가 있으면 특별공급 1회를 더 신청할 수 있어요.', '1세대 1주택 기준으로 한 차례 한정(제55조의3 ③).');
+        S.spTax5 ? '근로자·자영업자로서 5년 이상 소득세를 납부했습니다.' : '근로자·자영업자로서 통산 5년 이상 소득세 납부 이력이 필요합니다.',
+        '소득공제·세액공제·감면으로 낼 세금이 없던 해도 포함됩니다. 입주자모집공고일 현재 근로자·자영업자이거나 과거 1년 내 소득세 납부 사실이 있어야 합니다.');
+      if (incomePass) add('ok', '소득 기준 (국민 130% · 민영 160% 이하)', incomeNote, S.spHouseType === 'public' ? '국민주택 생애최초 기준 130% 이하입니다.' : '민영주택 생애최초 기준 160% 이하입니다. 50% 물량은 130% 이하 우선공급입니다.');
+      else if (propPass) add('caution', '소득 기준 초과 — 자산 기준으로 추첨 가능', incomeNote, '소득이 상한을 넘었지만 부동산가액이 3억 3,100만 원 이하라면 추첨(물량 30%)으로 신청할 수 있습니다.');
+      else add('fail', '소득 기준 (국민 130% · 민영 160% 이하)', incomeNote, '부동산가액 3억 3,100만 원 이하라면 추첨으로 신청할 수 있습니다.');
+      if (S.spBorn2024) add('ok', '2024.6.19 이후 출생 자녀', '2024.6.19 이후 출생 자녀가 있으면 특별공급 1회를 더 신청할 수 있습니다.', '1세대 1주택 기준으로 한 차례 한정(제55조의3 ③).');
     } else if (S.spType === 'newlywed') {
       add(S.spNoHouse ? 'ok' : 'fail', '무주택세대구성원',
-        S.spNoHouse ? '세대원 전원이 주택을 소유하지 않았어요.' : '세대원 중 주택을 소유한 사람이 있으면 신청할 수 없어요.', '분양권 등도 주택으로 봐요.');
+        S.spNoHouse ? '세대원 전원이 주택을 소유하지 않았습니다.' : '세대원 중 주택을 소유한 사람이 있으면 신청할 수 없습니다.', '분양권 등도 주택으로 봅니다.');
       if (!S.spMarried) {
-        add('fail', '혼인기간 7년 이내', '신혼부부 특별공급은 혼인 중인 분만 신청할 수 있어요.', '미혼은 생애최초·신생아 특별공급을 확인해 보세요.');
+        add('fail', '혼인기간 7년 이내', '신혼부부 특별공급은 혼인 중인 분만 신청할 수 있습니다.', '미혼은 생애최초·신생아 특별공급을 확인해 보세요.');
       } else {
         var mDate = parseISO(S.spMarriageDate);
-        if (!mDate) add('caution', '혼인기간 7년 이내', '혼인신고일을 입력하면 7년 이내인지 계산해요.', '');
+        if (!mDate) add('caution', '혼인기간 7년 이내', '혼인신고일을 입력하면 7년 이내인지 계산합니다.', '');
         else {
           var months = diffMonths(mDate, notice);
           var ok7 = months <= 84;
           add(ok7 ? 'ok' : 'fail', '혼인기간 7년 이내',
             '혼인신고일 ' + dotDate(mDate) + ' · 공고일 기준 ' + ymdShort(mDate, notice) + (ok7 ? ' (7년 이내)' : ' (7년 초과)'),
-            '혼인신고일 기준 · 재혼 포함. 공고일은 1번 탭의 공고일을 써요.');
+            '혼인신고일 기준 · 재혼 포함. 공고일은 1번 탭의 공고일을 씁니다.');
         }
       }
       add(S.spAcctOk ? 'ok' : 'fail', '청약통장 가입 6개월 경과 · 자격',
-        S.spAcctOk ? '가입 6개월 경과와 납입·예치금 요건을 갖췄어요.' : '가입 6개월 경과 + 납입·예치금 요건이 필요해요.',
-        '국민주택은 6회 이상 납입, 민영주택은 예치기준금액. 민영 1순위는 가입 1년(수도권)·예치금이 기본이에요.');
-      if (incomePass) add('ok', '소득 기준 ' + limitPct + '% 이하' + (S.spDual ? ' (맞벌이)' : ' (외벌이)'), incomeNote, (S.spDual ? '맞벌이 160% 이하 · 부부 중 1인 소득 140% 이하' : '외벌이 140% 이하') + ' · 우선공급 50%는 100%(맞벌이 120%) 이하예요.');
-      else if (propPass) add('caution', '소득 기준 초과 — 자산 기준으로 추첨 가능', incomeNote, '부동산가액이 3억 3,100만 원 이하라면 추첨으로 신청할 수 있어요.');
-      else add('fail', '소득 기준 ' + limitPct + '% 이하' + (S.spDual ? ' (맞벌이)' : ' (외벌이)'), incomeNote, '부동산가액 3억 3,100만 원 이하라면 추첨으로 신청할 수 있어요.');
-      if (S.spChild) add('ok', '1순위 — 혼인 중 출산 미성년 자녀 있음', '혼인기간 중 출산(임신·입양 포함)으로 미성년 자녀가 있어 1순위예요.', '같은 순위에서 거주자 → 미성년 자녀 수 → 추첨 순.');
-      else add('caution', '2순위로 신청', '혼인 중 출산 미성년 자녀가 없으면 2순위로 신청해요.', '1순위(혼인 중 출산 자녀)가 있으면 2순위는 밀릴 수 있어요.');
-      if (S.spBorn2024) add('ok', '2024.6.19 이후 출생 자녀', '2024.6.19 이후 출생 자녀가 있으면 특별공급 1회를 더 신청할 수 있어요.', '1세대 1주택 기준으로 한 차례 한정(제55조의3 ③).');
+        S.spAcctOk ? '가입 6개월 경과와 납입·예치금 요건을 갖췄습니다.' : '가입 6개월 경과 + 납입·예치금 요건이 필요합니다.',
+        '국민주택은 6회 이상 납입, 민영주택은 예치기준금액. 민영 1순위는 가입 1년(수도권)·예치금이 기본입니다.');
+      if (incomePass) add('ok', '소득 기준 ' + limitPct + '% 이하' + (S.spDual ? ' (맞벌이)' : ' (외벌이)'), incomeNote, (S.spDual ? '맞벌이 160% 이하 · 부부 중 1인 소득 140% 이하' : '외벌이 140% 이하') + ' · 우선공급 50%는 100%(맞벌이 120%) 이하입니다.');
+      else if (propPass) add('caution', '소득 기준 초과 — 자산 기준으로 추첨 가능', incomeNote, '부동산가액이 3억 3,100만 원 이하라면 추첨으로 신청할 수 있습니다.');
+      else add('fail', '소득 기준 ' + limitPct + '% 이하' + (S.spDual ? ' (맞벌이)' : ' (외벌이)'), incomeNote, '부동산가액 3억 3,100만 원 이하라면 추첨으로 신청할 수 있습니다.');
+      if (S.spChild) add('ok', '1순위 — 혼인 중 출산 미성년 자녀 있음', '혼인기간 중 출산(임신·입양 포함)으로 미성년 자녀가 있어 1순위입니다.', '같은 순위에서 거주자 → 미성년 자녀 수 → 추첨 순.');
+      else add('caution', '2순위로 신청', '혼인 중 출산 미성년 자녀가 없으면 2순위로 신청합니다.', '1순위(혼인 중 출산 자녀)가 있으면 2순위는 밀릴 수 있습니다.');
+      if (S.spBorn2024) add('ok', '2024.6.19 이후 출생 자녀', '2024.6.19 이후 출생 자녀가 있으면 특별공급 1회를 더 신청할 수 있습니다.', '1세대 1주택 기준으로 한 차례 한정(제55조의3 ③).');
     } else {
       add(S.spNoHouse ? 'ok' : 'fail', '무주택세대구성원',
-        S.spNoHouse ? '세대원 전원이 주택을 소유하지 않았어요.' : '세대원 중 주택을 소유한 사람이 있으면 신청할 수 없어요.', '분양권 등도 주택으로 봐요.');
+        S.spNoHouse ? '세대원 전원이 주택을 소유하지 않았습니다.' : '세대원 중 주택을 소유한 사람이 있으면 신청할 수 없습니다.', '분양권 등도 주택으로 봅니다.');
       add(S.spUnder2 ? 'ok' : 'fail', '2세 미만 자녀 있음 (태아·입양 포함)',
-        S.spUnder2 ? '입주자모집공고일 현재 2세 미만(2세가 되는 날 포함) 자녀가 있어요.' : '입주자모집공고일 현재 2세 미만인 자녀(태아·입양 포함)가 있어야 해요.',
-        '태아·입양으로 당첨되면 출산 자료 제출 또는 입주까지 입양 유지가 필요해요.');
+        S.spUnder2 ? '입주자모집공고일 현재 2세 미만(2세가 되는 날 포함) 자녀가 있습니다.' : '입주자모집공고일 현재 2세 미만인 자녀(태아·입양 포함)가 있어야 합니다.',
+        '태아·입양으로 당첨되면 출산 자료 제출 또는 입주까지 입양 유지가 필요합니다.');
       add(S.spAcctOk ? 'ok' : 'fail', '청약통장 1순위',
-        S.spAcctOk ? '1순위 요건을 갖췄어요.' : '청약통장 1순위 요건(가입기간·예치금/납입)이 필요해요.',
-        '국민주택은 6개월 경과·6회 납입, 민영주택은 6개월 경과·예치기준금액이에요.');
+        S.spAcctOk ? '1순위 요건을 갖췄습니다.' : '청약통장 1순위 요건(가입기간·예치금/납입)이 필요합니다.',
+        '국민주택은 6개월 경과·6회 납입, 민영주택은 6개월 경과·예치기준금액입니다.');
       if (incomePass) add('ok', '소득 기준 (국민 130% · 민영 160% 이하)', incomeNote, S.spHouseType === 'public' ? '국민주택 신생아 130% 이하 · 50%는 100% 이하 우선공급.' : '민영주택 신생아 160% 이하(2026.6.15 신설) · 50%는 130% 이하 우선공급.');
-      else if (propPass) add('caution', '소득 기준 초과 — 자산 기준으로 추첨 가능', incomeNote, '부동산가액이 3억 3,100만 원 이하라면 추첨으로 신청할 수 있어요.');
-      else add('fail', '소득 기준 (국민 130% · 민영 160% 이하)', incomeNote, '부동산가액 3억 3,100만 원 이하라면 추첨으로 신청할 수 있어요.');
-      add('ok', '1회 한정', '신생아 특별공급은 1세대 1주택 기준으로 한 차례만 신청할 수 있어요.', '물량: 국민주택 15% · 민영주택 10% (추첨).');
-      if (S.spBorn2024) add('ok', '2024.6.19 이후 출생 자녀', '2024.6.19 이후 출생 자녀가 있으면 특별공급 1회를 더 신청할 수 있어요.', '1세대 1주택 기준으로 한 차례 한정(제55조의3 ③).');
+      else if (propPass) add('caution', '소득 기준 초과 — 자산 기준으로 추첨 가능', incomeNote, '부동산가액이 3억 3,100만 원 이하라면 추첨으로 신청할 수 있습니다.');
+      else add('fail', '소득 기준 (국민 130% · 민영 160% 이하)', incomeNote, '부동산가액 3억 3,100만 원 이하라면 추첨으로 신청할 수 있습니다.');
+      add('ok', '1회 한정', '신생아 특별공급은 1세대 1주택 기준으로 한 차례만 신청할 수 있습니다.', '물량: 국민주택 15% · 민영주택 10% (추첨).');
+      if (S.spBorn2024) add('ok', '2024.6.19 이후 출생 자녀', '2024.6.19 이후 출생 자녀가 있으면 특별공급 1회를 더 신청할 수 있습니다.', '1세대 1주택 기준으로 한 차례 한정(제55조의3 ③).');
     }
 
     var fails = checks.filter(function (c) { return c.state === 'fail'; }).length;
@@ -839,7 +839,7 @@
     var r = calcSp();
     var h = '';
     var heroCls = r.status === 'ok' ? ' is-ok' : (r.status === 'fail' ? ' is-fail' : ' is-caution');
-    var label = r.status === 'ok' ? '가능성이 있어요' : (r.status === 'fail' ? '요건이 부족해요' : '조건을 확인하세요');
+    var label = r.status === 'ok' ? '가능성이 있습니다' : (r.status === 'fail' ? '요건이 부족합니다' : '조건을 확인하세요');
     var title = r.typeName + ' 특별공급 자격 체크';
 
     h += '<div class="result-hero' + heroCls + '">';
@@ -867,13 +867,13 @@
       h += '<tr' + (on ? ' class="is-on"' : '') + '><td>' + p + '%' + (on ? ' (상한)' : '') + '</td><td>' + fmt(amt) + '원</td><td>' + verdict + '</td></tr>';
     });
     h += '</tbody></table></div>';
-    h += '<p class="res-note">※ 2026년 적용 도시근로자 가구원수별 가구당 월평균소득(2025년도 통계) 기준 · 1·2인 가구는 분양 특공에서 3인 이하 금액을 써요. 6인 이상·9인 이상(8인 금액 + 1인당 579,278원) 금액과 공고문의 ‘전년도’ 표를 최종 확인하세요.</p>';
+    h += '<p class="res-note">※ 2026년 적용 도시근로자 가구원수별 가구당 월평균소득(2025년도 통계) 기준 · 1·2인 가구는 분양 특공에서 3인 이하 금액을 씁니다. 6인 이상·9인 이상(8인 금액 + 1인당 579,278원) 금액과 공고문의 ‘전년도’ 표를 최종 확인하세요.</p>';
 
     h += '<div class="result-actions">';
     h += '<button type="button" class="btn primary" id="sp-copy" data-gc="housing_sp_copy" data-gc-title="특공 → 결과 복사">📋 결과 복사</button>';
     h += '<button type="button" class="btn" id="sp-reset" data-gc="housing_sp_reset" data-gc-title="특공 → 예시 값으로 되돌리기">↺ 예시 값으로</button>';
     h += '</div>';
-    h += '<p class="res-note">※ <b>간단 체크</b>예요. 최종 자격·당첨 순위는 입주자모집공고문과 청약홈 ‘청약자격확인’으로 확인하세요. 소득 기준은 2027년 공고부터 2026년도 통계로 바뀔 수 있어요.</p>';
+    h += '<p class="res-note">※ <b>간단 체크</b>입니다. 최종 자격·당첨 순위는 입주자모집공고문과 청약홈 ‘청약자격확인’으로 확인하세요. 소득 기준은 2027년 공고부터 2026년도 통계로 바뀔 수 있습니다.</p>';
 
     $('sp-result').innerHTML = h;
 
@@ -881,7 +881,7 @@
       '[번제로 특별공급 자격 간단 체크]',
       r.typeName + ' 특별공급 · ' + (S.spHouseType === 'public' ? '국민주택(공공분양)' : '민영주택'),
       '가구원 ' + S.spHousehold + '명 · 세대 월평균소득 ' + fmt(S.spIncome) + '원 (100%의 ' + r.pct.toFixed(1) + '% · 상한 ' + r.limitPct + '%)',
-      '판정: ' + (r.status === 'ok' ? '가능성이 있어요' : (r.status === 'fail' ? '요건이 부족해요' : '조건을 확인하세요')) + ' (통과 ' + r.checks.filter(function (c) { return c.state === 'ok'; }).length + ' · 확인 ' + r.cautions + ' · 부족 ' + r.fails + ')'
+      '판정: ' + (r.status === 'ok' ? '가능성이 있습니다' : (r.status === 'fail' ? '요건이 부족합니다' : '조건을 확인하세요')) + ' (통과 ' + r.checks.filter(function (c) { return c.state === 'ok'; }).length + ' · 확인 ' + r.cautions + ' · 부족 ' + r.fails + ')'
     ].concat(r.checks.map(function (c) { return (c.state === 'ok' ? '✓ ' : c.state === 'fail' ? '✕ ' : '! ') + c.title; })).join('\n');
   }
 
@@ -986,7 +986,7 @@
       }
     });
     var tl = $('term-line');
-    if (tl) tl.innerHTML = '현재 <b>' + S.dTerm + '년 (' + (S.dTerm * 12) + '개월)</b> 만기로 계산해요.';
+    if (tl) tl.innerHTML = '현재 <b>' + S.dTerm + '년 (' + (S.dTerm * 12) + '개월)</b> 만기로 계산합니다.';
   }
 
   function bindInput(id, key, kind) {
@@ -1162,22 +1162,22 @@
     document.addEventListener('click', function (e) {
       var t = e.target && e.target.closest ? e.target.closest('button') : null;
       if (!t) return;
-      if (t.id === 'calc-copy') copyText(lastCalcCopy, '청약 가점 결과를 복사했어요!');
-      else if (t.id === 'dsr-copy') copyText(lastDsrCopy, 'DSR·대출한도 결과를 복사했어요!');
-      else if (t.id === 'sp-copy') copyText(lastSpCopy, '특별공급 체크 결과를 복사했어요!');
+      if (t.id === 'calc-copy') copyText(lastCalcCopy, '청약 가점 결과를 복사했습니다!');
+      else if (t.id === 'dsr-copy') copyText(lastDsrCopy, 'DSR·대출한도 결과를 복사했습니다!');
+      else if (t.id === 'sp-copy') copyText(lastSpCopy, '특별공급 체크 결과를 복사했습니다!');
       else if (t.id === 'calc-reset') {
         var keep = { dIncome: S.dIncome, dExisting: S.dExisting, dRate: S.dRate, dTerm: S.dTerm, dMethod: S.dMethod, dRateType: S.dRateType, dRegion: S.dRegion, dLender: S.dLender, dHousePrice: S.dHousePrice, dRegulated: S.dRegulated, spType: S.spType, spNoHouse: S.spNoHouse, spEverOwned: S.spEverOwned, spAcctOk: S.spAcctOk, spTax5: S.spTax5, spBorn2024: S.spBorn2024, spProp3_3: S.spProp3_3, spMarried: S.spMarried, spMarriageDate: S.spMarriageDate, spChild: S.spChild, spUnder2: S.spUnder2, spSingle: S.spSingle, spIncome: S.spIncome, spHousehold: S.spHousehold, spDual: S.spDual, spHouseType: S.spHouseType };
         var d = copyDefaults();
         Object.keys(keep).forEach(function (k) { d[k] = keep[k]; });
-        S = d; save(); syncInputs(); renderAll(); toast('청약 가점을 예시 값으로 되돌렸어요.');
+        S = d; save(); syncInputs(); renderAll(); toast('청약 가점을 예시 값으로 되돌렸습니다.');
       } else if (t.id === 'dsr-reset') {
         var keep2 = copyDefaults();
         ['noticeDate', 'birth', 'married', 'marriageDate', 'ownState', 'disposeDate', 'parents', 'children', 'acctDate', 'spouseAcctDate', 'spType', 'spNoHouse', 'spEverOwned', 'spAcctOk', 'spTax5', 'spBorn2024', 'spProp3_3', 'spMarried', 'spMarriageDate', 'spChild', 'spUnder2', 'spSingle', 'spIncome', 'spHousehold', 'spDual', 'spHouseType'].forEach(function (k) { keep2[k] = S[k]; });
-        S = keep2; save(); syncInputs(); renderAll(); toast('DSR 조건을 예시 값으로 되돌렸어요.');
+        S = keep2; save(); syncInputs(); renderAll(); toast('DSR 조건을 예시 값으로 되돌렸습니다.');
       } else if (t.id === 'sp-reset') {
         var keep3 = copyDefaults();
         ['noticeDate', 'birth', 'married', 'marriageDate', 'ownState', 'disposeDate', 'parents', 'children', 'acctDate', 'spouseAcctDate', 'dIncome', 'dExisting', 'dRate', 'dTerm', 'dMethod', 'dRateType', 'dRegion', 'dLender', 'dHousePrice', 'dRegulated', 'spType'].forEach(function (k) { keep3[k] = S[k]; });
-        S = keep3; save(); syncInputs(); renderAll(); toast('특별공급 체크를 예시 값으로 되돌렸어요.');
+        S = keep3; save(); syncInputs(); renderAll(); toast('특별공급 체크를 예시 값으로 되돌렸습니다.');
       }
     });
   }

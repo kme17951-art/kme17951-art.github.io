@@ -46,12 +46,12 @@
 
   /* ── 기념일 종류 ── */
   var CATS = {
-    couple:  { emoji: '💞', name: '커플', startLabel: '사귄 날 (첫 만남)', targetLabel: '다음 기념일·목표일 (선택)', startK: '사귄 지', startGoal: '목표일(다음 기념일·여행 등)을 넣으면 D-day를 계산해요' },
-    wedding: { emoji: '💍', name: '결혼', startLabel: '결혼식 날 (예식일)', targetLabel: '기념일·목표일 (선택)', startK: '결혼한 지', startGoal: '목표일(예: 신혼여행·집들이)을 넣으면 D-day를 계산해요' },
-    baby:    { emoji: '👶', name: '아기', startLabel: '태어난 날 (출산 예정일)', targetLabel: '목표일 (선택)', startK: '태어난 지', startGoal: '목표일(예: 백일잔치·첫돌)을 넣으면 D-day를 계산해요' },
-    exam:    { emoji: '📚', name: '시험', startLabel: '공부 시작일 (선택)', targetLabel: '시험 날 (D-day)', startK: '공부한 지', startGoal: '시험 날을 넣으면 D-day와 D-100·D-30·D-7·D-1 날짜를 계산해요' },
-    travel:  { emoji: '✈️', name: '여행', startLabel: '여행 준비 시작일 (선택)', targetLabel: '출발일 (D-day)', startK: '준비한 지', startGoal: '출발일을 넣으면 D-day와 D-100·D-30·D-7·D-1 날짜를 계산해요' },
-    etc:     { emoji: '🎉', name: '기타', startLabel: '시작일', targetLabel: '목표일 (선택)', startK: '시작일부터', startGoal: '목표일을 넣으면 D-day를 계산해요' }
+    couple:  { emoji: '💞', name: '커플', startLabel: '사귄 날 (첫 만남)', targetLabel: '다음 기념일·목표일 (선택)', startK: '사귄 지', startGoal: '목표일(다음 기념일·여행 등)을 넣으면 D-day를 계산합니다' },
+    wedding: { emoji: '💍', name: '결혼', startLabel: '결혼식 날 (예식일)', targetLabel: '기념일·목표일 (선택)', startK: '결혼한 지', startGoal: '목표일(예: 신혼여행·집들이)을 넣으면 D-day를 계산합니다' },
+    baby:    { emoji: '👶', name: '아기', startLabel: '태어난 날 (출산 예정일)', targetLabel: '목표일 (선택)', startK: '태어난 지', startGoal: '목표일(예: 백일잔치·첫돌)을 넣으면 D-day를 계산합니다' },
+    exam:    { emoji: '📚', name: '시험', startLabel: '공부 시작일 (선택)', targetLabel: '시험 날 (D-day)', startK: '공부한 지', startGoal: '시험 날을 넣으면 D-day와 D-100·D-30·D-7·D-1 날짜를 계산합니다' },
+    travel:  { emoji: '✈️', name: '여행', startLabel: '여행 준비 시작일 (선택)', targetLabel: '출발일 (D-day)', startK: '준비한 지', startGoal: '출발일을 넣으면 D-day와 D-100·D-30·D-7·D-1 날짜를 계산합니다' },
+    etc:     { emoji: '🎉', name: '기타', startLabel: '시작일', targetLabel: '목표일 (선택)', startK: '시작일부터', startGoal: '목표일을 넣으면 D-day를 계산합니다' }
   };
   var MILESTONES = [
     { key: '100', label: '100일', offset: 99 },
@@ -156,10 +156,10 @@
     return res;
   }
   function lunarBirthText(b) {
-    if (!LUNAR) return '음력 변환 범위(1900~2050년) 밖이에요';
+    if (!LUNAR) return '음력 변환 범위(1900~2050년) 밖입니다';
     var a = ymd(b);
     var lu = LUNAR.solarToLunar(a.y, a.m, a.d);
-    if (!lu) return '음력 변환 범위(1900~2050년) 밖이에요';
+    if (!lu) return '음력 변환 범위(1900~2050년) 밖입니다';
     return '음력 ' + lu.year + '년 ' + lu.month + '월 ' + lu.day + '일' + (lu.leap ? ' (윤달)' : '');
   }
 
@@ -217,14 +217,14 @@
     var ok = false;
     try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
     document.body.removeChild(ta);
-    if (ok) toast('📋 복사했어요! 카톡·메모에 붙여넣어 보세요.');
-    else toast('복사가 막혀 있어요. 화면의 내용을 길게 눌러 복사해 주세요.');
+    if (ok) toast('📋 복사했습니다! 카톡·메모에 붙여넣어 보세요.');
+    else toast('복사가 막혀 있습니다. 화면의 내용을 길게 눌러 복사해 주세요.');
   }
   function copyText(text) {
     if (!text) return;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
-        toast('📋 복사했어요! 카톡·메모에 붙여넣어 보세요.');
+        toast('📋 복사했습니다! 카톡·메모에 붙여넣어 보세요.');
       }, function () { fallbackCopy(text); });
     } else fallbackCopy(text);
   }
@@ -232,7 +232,7 @@
   /* ── 상태 배지 ── */
   function relInfo(target) {
     var dd = diffDays(TODAY, target);
-    if (dd === 0) return { cls: 'is-today', text: '오늘이에요' };
+    if (dd === 0) return { cls: 'is-today', text: '오늘입니다' };
     if (dd > 0) return { cls: '', text: 'D-' + dd };
     return { cls: 'is-past', text: 'D+' + (-dd) + ' 지남' };
   }
@@ -253,13 +253,13 @@
     warnEl.hidden = true;
     if (b > TODAY) {
       resEl.hidden = true; emptyEl.hidden = false;
-      emptyEl.textContent = '생일이 오늘보다 미래예요. 생년월일을 다시 확인해 주세요.';
+      emptyEl.textContent = '생일이 오늘보다 미래입니다. 생년월일을 다시 확인해 주세요.';
       lifeGrid.hidden = true; lifeEmpty.hidden = false;
       lastAgeText = '';
       return;
     }
     emptyEl.hidden = true; resEl.hidden = false; lifeEmpty.hidden = true; lifeGrid.hidden = false;
-    emptyEl.textContent = '생년월일을 입력하면 만 나이·띠·별자리·다음 생일 D-day가 바로 나와요.';
+    emptyEl.textContent = '생년월일을 입력하면 만 나이·띠·별자리·다음 생일 D-day가 바로 나옵니다.';
 
     var a = ymd(b), t = ymd(TODAY);
     var det = ageDetail(b, TODAY);
@@ -277,7 +277,7 @@
     var ageAfter = fullAge(b, nb.today ? nb.next : nb.date);
     if (nb.today) {
       setText('r-next-bday', 'D-0');
-      setText('r-next-bday-sub', '🎉 오늘이 생일이에요! 내년 생일 ' + fmtDot(nb.next) + ' (' + wkName(nb.next) + ')');
+      setText('r-next-bday-sub', '🎉 오늘이 생일입니다! 내년 생일 ' + fmtDot(nb.next) + ' (' + wkName(nb.next) + ')');
     } else {
       var left = diffDays(TODAY, nb.date);
       setText('r-next-bday', 'D-' + left);
@@ -303,7 +303,7 @@
     setText('r-full-exact', det.years + '세 ' + det.months + '개월 ' + det.days + '일 (만 ' + det.years + '세)');
     setText('r-lunar', lunarBirthText(b));
     var thisYearBday = birthdayInYear(b, t.y);
-    var relT = thisYearBday < TODAY ? '지났어요' : (thisYearBday.getTime() === TODAY.getTime() ? '오늘이에요 🎉' : 'D-' + diffDays(TODAY, thisYearBday));
+    var relT = thisYearBday < TODAY ? '지났습니다' : (thisYearBday.getTime() === TODAY.getTime() ? '오늘입니다 🎉' : 'D-' + diffDays(TODAY, thisYearBday));
     setText('r-this-bday', fmtFull(thisYearBday) + ' · ' + relT);
     var lived = diffDays(b, TODAY) + 1;
     setText('r-days-lived', fmtNum(lived) + '일째 (' + fmtNum(Math.floor(diffDays(b, TODAY) / 365.2425)) + '년)');
@@ -399,7 +399,7 @@
 
     if (!hasStart && !hasTarget) {
       resEl.hidden = true; emptyEl.hidden = false;
-      emptyEl.textContent = '기준일이나 목표일을 하나 이상 넣으면 D-day와 기념일 날짜가 바로 나와요.';
+      emptyEl.textContent = '기준일이나 목표일을 하나 이상 넣으면 D-day와 기념일 날짜가 바로 나옵니다.';
       lastDdayText = ''; lastDdayIcs = null;
       return;
     }
@@ -408,7 +408,7 @@
     // 경고: 기준일이 목표일보다 늦음
     if (hasStart && hasTarget && start > target) {
       warnEl.hidden = false;
-      warnEl.innerHTML = '⚠️ <b>기준일이 목표일보다 늦어요.</b> 날짜를 한 번 더 확인해 주세요. (그래도 두 날짜 각각은 아래에 계산했어요)';
+      warnEl.innerHTML = '⚠️ <b>기준일이 목표일보다 늦습니다.</b> 날짜를 한 번 더 확인해 주세요. (그래도 두 날짜 각각은 아래에 계산했습니다)';
     } else {
       warnEl.hidden = true;
     }
@@ -418,8 +418,8 @@
       var dd = diffDays(TODAY, target);
       var ddayTxt, sub;
       if (dd > 0) { ddayTxt = 'D-' + dd; sub = fmtFull(target) + ' · ' + fmtNum(dd) + '일 남음'; }
-      else if (dd === 0) { ddayTxt = 'D-day'; sub = fmtFull(target) + ' · 🎉 오늘이 바로 그날이에요!'; }
-      else { ddayTxt = 'D+' + (-dd); sub = fmtFull(target) + ' · ' + fmtNum(-dd) + '일 지났어요'; }
+      else if (dd === 0) { ddayTxt = 'D-day'; sub = fmtFull(target) + ' · 🎉 오늘이 바로 그날입니다!'; }
+      else { ddayTxt = 'D+' + (-dd); sub = fmtFull(target) + ' · ' + fmtNum(-dd) + '일 지났습니다'; }
       setText('r-dday', ddayTxt);
       setText('r-dday-sub', sub);
     } else {
@@ -435,11 +435,11 @@
         setText('r-dplus-sub', fmtFull(start) + ' 기준 · 오늘은 ' + fmtNum(dplus + 1) + '일째');
       } else {
         setText('r-dplus', 'D-' + fmtNum(-dplus));
-        setText('r-dplus-sub', fmtFull(start) + ' · 아직 시작 전이에요');
+        setText('r-dplus-sub', fmtFull(start) + ' · 아직 시작 전입니다');
       }
     } else {
       setText('r-dplus', '—');
-      setText('r-dplus-sub', '기준일을 넣으면 D+N일째와 기념일 날짜를 계산해요');
+      setText('r-dplus-sub', '기준일을 넣으면 D+N일째와 기념일 날짜를 계산합니다');
     }
 
     // 목표일 기준 역산
@@ -545,9 +545,9 @@
       a.href = url; a.download = lastDdayIcs.name;
       document.body.appendChild(a); a.click();
       setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1200);
-      toast('📅 캘린더 파일(.ics)을 저장했어요. 파일을 열면 캘린더 앱에 추가할 수 있어요.');
+      toast('📅 캘린더 파일(.ics)을 저장했습니다. 파일을 열면 캘린더 앱에 추가할 수 있습니다.');
     } catch (e) {
-      toast('캘린더 파일을 만들지 못했어요. 브라우저를 다시 열어 시도해 주세요.');
+      toast('캘린더 파일을 만들지 못했습니다. 브라우저를 다시 열어 시도해 주세요.');
     }
   }
 
@@ -630,9 +630,9 @@
     } else { hl.hidden = true; hl.innerHTML = ''; }
 
     var warns = [];
-    if (r.swapped) warns.push('ℹ️ 종료일이 시작일보다 빨라서 두 날짜를 바꿔 계산했어요.');
-    if (!r.covered && r.anyHolData) warns.push('ℹ️ 공휴일 데이터는 2026~2027년만 있어요. 그 밖의 날짜는 공휴일 없이 평일만 셌어요.');
-    if (!r.anyHolData) warns.push('ℹ️ 2026~2027년 밖의 날짜예요. 공휴일을 빼지 않고 평일 수만 계산했어요.');
+    if (r.swapped) warns.push('ℹ️ 종료일이 시작일보다 빨라서 두 날짜를 바꿔 계산했습니다.');
+    if (!r.covered && r.anyHolData) warns.push('ℹ️ 공휴일 데이터는 2026~2027년만 있습니다. 그 밖의 날짜는 공휴일 없이 평일만 셌습니다.');
+    if (!r.anyHolData) warns.push('ℹ️ 2026~2027년 밖의 날짜입니다. 공휴일을 빼지 않고 평일 수만 계산했습니다.');
     if (warns.length) { warnEl.hidden = false; warnEl.innerHTML = warns.join('<br>'); }
     else { warnEl.hidden = true; warnEl.innerHTML = ''; }
 

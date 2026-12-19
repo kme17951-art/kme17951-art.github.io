@@ -559,7 +559,7 @@
       $('#cb-ded').textContent = '0원';
       $('#cb-bar-fill').style.width = '0%';
       $('#cb-bar-label').textContent = '0%';
-      $('#cb-note').textContent = '총급여를 넣으면 25% 문턱과 카드 소득공제를 계산해 드려요.';
+      $('#cb-note').textContent = '총급여를 넣으면 25% 문턱과 카드 소득공제를 계산해 드립니다.';
       return;
     }
     var card = c.card;
@@ -574,14 +574,14 @@
 
     var parts = [];
     if (card.total <= card.threshold) {
-      parts.push('아직 25% 문턱까지 ' + won(card.threshold - card.total) + ' 남았어요. 문턱을 넘기 전까지는 카드 소득공제가 0원이에요.');
-      parts.push('문턱까지는 신용카드(15%)로 채우고, 넘는 금액부터 체크카드·현금영수증(30%)으로 쓰는 게 유리해요.');
+      parts.push('아직 25% 문턱까지 ' + won(card.threshold - card.total) + ' 남았습니다. 문턱을 넘기 전까지는 카드 소득공제가 0원입니다.');
+      parts.push('문턱까지는 신용카드(15%)로 채우고, 넘는 금액부터 체크카드·현금영수증(30%)으로 쓰는 게 유리합니다.');
     } else {
-      parts.push('총급여 25% 문턱을 넘은 금액에 결제수단별 공제율을 곱했어요.');
-      if (card.deduction >= card.baseLimit && card.additional > 0) parts.push('기본 한도를 채워 전통시장·대중교통 추가 한도에서 ' + won(card.additional) + '을 더 공제했어요.');
-      if (card.additional === 0 && card.raw > card.baseLimit) parts.push('기본 한도를 넘어 더 공제되지 않은 금액이 있어요. 전통시장·대중교통(40%)으로 쓰면 추가 한도(' + won(card.addLimit) + ')를 쓸 수 있어요.');
+      parts.push('총급여 25% 문턱을 넘은 금액에 결제수단별 공제율을 곱했습니다.');
+      if (card.deduction >= card.baseLimit && card.additional > 0) parts.push('기본 한도를 채워 전통시장·대중교통 추가 한도에서 ' + won(card.additional) + '을 더 공제했습니다.');
+      if (card.additional === 0 && card.raw > card.baseLimit) parts.push('기본 한도를 넘어 더 공제되지 않은 금액이 있습니다. 전통시장·대중교통(40%)으로 쓰면 추가 한도(' + won(card.addLimit) + ')를 쓸 수 있습니다.');
     }
-    if (card.over70) parts.push('총급여 7,000만 원을 넘어 도서·공연·영화·체육시설 사용분은 공제되지 않아요.');
+    if (card.over70) parts.push('총급여 7,000만 원을 넘어 도서·공연·영화·체육시설 사용분은 공제되지 않습니다.');
     else if (card.cultureIgnored) parts.push('');
     $('#cb-note').textContent = parts.join(' ');
   }
@@ -609,20 +609,20 @@
     $('#res-diff').textContent = (isRefund ? '+' : '−') + won(abs);
 
     var oneline = isRefund
-      ? '1년 동안 미리 낸 세금 ' + won(c.withheldTotal) + '보다 다시 계산한 세금 ' + won(c.determinedTotal) + '이 ' + won(abs) + ' 적어요. 2027년 2월 급여 정산 때 <b>' + won(abs) + '</b>을 돌려받아요.'
-      : '1년 동안 미리 낸 세금 ' + won(c.withheldTotal) + '보다 다시 계산한 세금 ' + won(c.determinedTotal) + '이 ' + won(abs) + ' 많아요. 2027년 2월 급여 정산 때 <b>' + won(abs) + '</b>을 더 내요.';
+      ? '1년 동안 미리 낸 세금 ' + won(c.withheldTotal) + '보다 다시 계산한 세금 ' + won(c.determinedTotal) + '이 ' + won(abs) + ' 적습니다. 2027년 2월 급여 정산 때 <b>' + won(abs) + '</b>을 돌려받습니다.'
+      : '1년 동안 미리 낸 세금 ' + won(c.withheldTotal) + '보다 다시 계산한 세금 ' + won(c.determinedTotal) + '이 ' + won(abs) + ' 많습니다. 2027년 2월 급여 정산 때 <b>' + won(abs) + '</b>을 더 냅니다.';
     $('#res-oneline').innerHTML = oneline;
 
     var notes = [];
     if (c.withheldEst) {
-      if (c.withheldInfo && c.withheldInfo.noTable) notes.push('간이세액표를 불러오지 못해 기납부세액을 0원으로 계산했어요. 직접 입력해 주세요.');
-      else if (c.withheldInfo && c.withheldInfo.capped) notes.push('총급여가 1억 2,000만 원을 넘어 간이세액표 한도(월 1,000만 원)로 추정했어요. 원천징수영수증의 기납부세액을 직접 입력하면 더 정확해요.');
-      else notes.push('기납부세액은 2026년 근로소득 간이세액표로 추정했어요 (총급여 ÷ 12 · 공제대상가족 ' + (c.withheldInfo ? c.withheldInfo.family : 1) + '명 · 자녀 ' + state.kids9 + '명 반영). 상여금·중도입사·원천징수 비율을 바꿨다면 원천징수영수증의 기납부세액을 직접 넣어 주세요.');
+      if (c.withheldInfo && c.withheldInfo.noTable) notes.push('간이세액표를 불러오지 못해 기납부세액을 0원으로 계산했습니다. 직접 입력해 주세요.');
+      else if (c.withheldInfo && c.withheldInfo.capped) notes.push('총급여가 1억 2,000만 원을 넘어 간이세액표 한도(월 1,000만 원)로 추정했습니다. 원천징수영수증의 기납부세액을 직접 입력하면 더 정확합니다.');
+      else notes.push('기납부세액은 2026년 근로소득 간이세액표로 추정했습니다 (총급여 ÷ 12 · 공제대상가족 ' + (c.withheldInfo ? c.withheldInfo.family : 1) + '명 · 자녀 ' + state.kids9 + '명 반영). 상여금·중도입사·원천징수 비율을 바꿨다면 원천징수영수증의 기납부세액을 직접 넣어 주세요.');
     } else {
-      notes.push('기납부세액은 직접 입력한 값을 사용했어요 (지방소득세 10% 자동 합산).');
+      notes.push('기납부세액은 직접 입력한 값을 사용했습니다 (지방소득세 10% 자동 합산).');
     }
-    if (c.unusedCredit > 0) notes.push('결정세액이 0원이 되어 다 쓰지 못한 세액공제가 ' + won(c.unusedCredit) + ' 있어요. 세액공제는 낼 세금을 넘어서면 돌려주지 않아요.');
-    if (c.useB) notes.push('의료비·보험료·월세 등 대신 표준세액공제 13만 원이 더 유리해 그쪽으로 계산했어요.');
+    if (c.unusedCredit > 0) notes.push('결정세액이 0원이 되어 다 쓰지 못한 세액공제가 ' + won(c.unusedCredit) + ' 있습니다. 세액공제는 낼 세금을 넘어서면 돌려주지 않습니다.');
+    if (c.useB) notes.push('의료비·보험료·월세 등 대신 표준세액공제 13만 원이 더 유리해 그쪽으로 계산했습니다.');
     $('#res-limit-note').innerHTML = notes.join(' ');
 
     renderBreakdown(c);
@@ -663,7 +663,7 @@
     h += bdRow(c.diff >= 0 ? '= 예상 환급액 (기납부 − 결정)' : '= 예상 추가 납부액 (결정 − 기납부)', (c.diff >= 0 ? '' : '−') + won(Math.abs(c.diff)), 'is-sum');
     h += '</div>';
 
-    h += '<p class="bd-note">※ 표준세액공제(13만 원)와 특별소득·세액공제(건강보험료·의료비·교육비·기부금·보장성보험료·월세 등) 중 <b>세금이 더 적어지는 쪽을 자동으로</b> 골라 계산했어요. 카드 소득공제·국민연금·자녀·연금계좌·결혼·출산·고향사랑기부금 공제는 두 방식 모두에 들어가요.</p>';
+    h += '<p class="bd-note">※ 표준세액공제(13만 원)와 특별소득·세액공제(건강보험료·의료비·교육비·기부금·보장성보험료·월세 등) 중 <b>세금이 더 적어지는 쪽을 자동으로</b> 골라 계산했습니다. 카드 소득공제·국민연금·자녀·연금계좌·결혼·출산·고향사랑기부금 공제는 두 방식 모두에 들어갑니다.</p>';
     $('#bd-body').innerHTML = h;
   }
 
@@ -674,7 +674,7 @@
     var card = c.card;
     var html = '';
     if (c.determined <= 0) {
-      el.innerHTML = '<p class="tip-warn">이미 결정세액이 0원이라, 공제를 더 늘려도 환급은 늘지 않아요. 1년 동안 미리 낸 세금 ' + won(c.withheldTotal) + '을 전부 돌려받아요.</p>' +
+      el.innerHTML = '<p class="tip-warn">이미 결정세액이 0원이라, 공제를 더 늘려도 환급은 늘지 않습니다. 1년 동안 미리 낸 세금 ' + won(c.withheldTotal) + '을 전부 돌려받습니다.</p>' +
         '<p>대신 <b>내년(2027년 귀속)</b>을 위해 지금부터 <b>25% 문턱까지는 신용카드, 넘는 금액은 체크카드·현금영수증(30%)</b>, 연금저축·IRP 900만 원 한도를 기억해 두세요.</p>';
       return;
     }
@@ -696,27 +696,27 @@
     var plusMt = deltaFor(function (e2) { e2.cardMt += 1000000; });
 
     if (toTh > 0) {
-      html += '<p>지금까지 카드·현금영수증 사용액은 <b>' + won(card.total) + '</b>이에요. 총급여 25% 문턱(<b>' + won(card.threshold) + '</b>)까지 <b>' + won(toTh) + '</b> 남았어요.</p>';
-      html += '<p><b>황금비율:</b> 문턱까지는 신용카드(공제율 15%)로 채우고, 문턱을 넘는 순간부터 <b>체크카드·현금영수증(30%)</b>으로 바꾸는 게 유리해요. 문턱을 넘기 전까지는 아무리 써도 소득공제가 0원이에요.</p>';
+      html += '<p>지금까지 카드·현금영수증 사용액은 <b>' + won(card.total) + '</b>입니다. 총급여 25% 문턱(<b>' + won(card.threshold) + '</b>)까지 <b>' + won(toTh) + '</b> 남았습니다.</p>';
+      html += '<p><b>황금비율:</b> 문턱까지는 신용카드(공제율 15%)로 채우고, 문턱을 넘는 순간부터 <b>체크카드·현금영수증(30%)</b>으로 바꾸는 게 유리합니다. 문턱을 넘기 전까지는 아무리 써도 소득공제가 0원입니다.</p>';
       html += '<div class="tip-nums">';
       html += '<div class="tip-num"><span>문턱을 넘긴 뒤 체크카드 100만 원</span><b>소득공제 +' + won(300000) + '</b></div>';
       html += '<div class="tip-num"><span>지금 체크카드 100만 원 더 쓰면</span><b>예상 환급 ' + (plusDebit > 0 ? '+' + won(plusDebit) : '0원 (문턱 미달)') + '</b></div>';
       html += '</div>';
     } else if (baseRemain > 0) {
-      html += '<p>25% 문턱을 넘었어요. 지금 카드 소득공제는 <b>' + won(card.deduction) + '</b>이고, 기본 한도까지 <b>' + won(baseRemain) + '</b> 남았어요. 남은 한도는 <b>체크카드·현금영수증(30%)</b>으로 채우는 게 가장 효율이 좋아요.</p>';
+      html += '<p>25% 문턱을 넘었습니다. 지금 카드 소득공제는 <b>' + won(card.deduction) + '</b>이고, 기본 한도까지 <b>' + won(baseRemain) + '</b> 남았습니다. 남은 한도는 <b>체크카드·현금영수증(30%)</b>으로 채우는 게 가장 효율이 좋습니다.</p>';
       html += '<div class="tip-nums">';
       html += '<div class="tip-num"><span>체크카드 100만 원 더 쓰면</span><b>예상 환급 +' + won(plusDebit) + '</b></div>';
       html += '<div class="tip-num"><span>신용카드 100만 원 더 쓰면</span><b>예상 환급 +' + won(plusCredit) + '</b></div>';
       html += '</div>';
-      html += '<p>같은 100만 원을 써도 체크카드가 신용카드보다 <b>' + won(Math.max(0, plusDebit - plusCredit)) + '</b> 더 돌려받아요.</p>';
+      html += '<p>같은 100만 원을 써도 체크카드가 신용카드보다 <b>' + won(Math.max(0, plusDebit - plusCredit)) + '</b> 더 돌려받습니다.</p>';
     } else {
-      html += '<p>기본 한도(<b>' + won(card.baseLimit) + '</b>)를 다 채웠어요. 이제부터는 <b>전통시장·대중교통(40%)</b>으로 쓰면 추가 한도 <b>' + won(addRemain) + '</b>까지 소득공제를 더 받을 수 있어요.</p>';
+      html += '<p>기본 한도(<b>' + won(card.baseLimit) + '</b>)를 다 채웠습니다. 이제부터는 <b>전통시장·대중교통(40%)</b>으로 쓰면 추가 한도 <b>' + won(addRemain) + '</b>까지 소득공제를 더 받을 수 있습니다.</p>';
       html += '<div class="tip-nums">';
       html += '<div class="tip-num"><span>전통시장·대중교통 100만 원 더 쓰면</span><b>예상 환급 +' + won(plusMt) + '</b></div>';
       html += '<div class="tip-num"><span>추가 한도 남은 금액</span><b>' + won(addRemain) + '</b></div>';
       html += '</div>';
     }
-    html += '<p style="font-size:11.5px; color:#8a6a1f">※ 예상 환급 증가분은 지금 입력한 조건(총급여·세율·다른 공제) 기준이에요. 카드 사용액은 12월 31일 결제분까지 올해 공제에 들어가요.</p>';
+    html += '<p style="font-size:11.5px; color:#8a6a1f">※ 예상 환급 증가분은 지금 입력한 조건(총급여·세율·다른 공제) 기준입니다. 카드 사용액은 12월 31일 결제분까지 올해 공제에 들어갑니다.</p>';
     el.innerHTML = html;
   }
 
@@ -745,9 +745,9 @@
 
     var activeCount = ITEM_KEYS.filter(function (k) { return active[k]; }).length;
     var desc;
-    if (!cur) desc = '총급여를 먼저 넣어 주세요. 총급여를 넣으면 체크한 공제의 추가 환급액을 계산해 드려요.';
-    else if (activeCount === 0) desc = '아직 체크한 공제가 없어요. 하나씩 체크해 보세요.';
-    else desc = activeCount + '개 항목을 체크했어요. 1분 계산기의 기본 입력(총급여·가족·카드·병원비) 위에 더한 금액이에요.';
+    if (!cur) desc = '총급여를 먼저 넣어 주세요. 총급여를 넣으면 체크한 공제의 추가 환급액을 계산해 드립니다.';
+    else if (activeCount === 0) desc = '아직 체크한 공제가 없습니다. 하나씩 체크해 보세요.';
+    else desc = activeCount + '개 항목을 체크했습니다. 1분 계산기의 기본 입력(총급여·가족·카드·병원비) 위에 더한 금액입니다.';
     $('#c-total-desc').textContent = desc;
 
     ITEM_KEYS.forEach(function (item) {
@@ -810,11 +810,11 @@
       var ta = document.createElement('textarea');
       ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); toast('결과를 복사했어요'); } catch (e) { toast('복사에 실패했어요'); }
+      try { document.execCommand('copy'); toast('결과를 복사했습니다'); } catch (e) { toast('복사에 실패했습니다'); }
       document.body.removeChild(ta);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast('결과를 복사했어요'); }, fallback);
+      navigator.clipboard.writeText(text).then(function () { toast('결과를 복사했습니다'); }, fallback);
     } else fallback();
   }
 
@@ -826,7 +826,7 @@
     state.withheldMode = 'auto';
     ITEM_KEYS.forEach(function (k) { active[k] = false; });
     render();
-    toast('입력값을 비웠어요');
+    toast('입력값을 비웠습니다');
   }
 
   function bindEvents() {
@@ -899,7 +899,7 @@
           (ITEM_FIELDS[item] || []).forEach(function (k) {
             state[k] = (typeof state[k] === 'boolean') ? false : 0;
           });
-          toast('‘' + ITEM_LABEL[item] + '’ 항목을 껐어요');
+          toast('‘' + ITEM_LABEL[item] + '’ 항목을 껐습니다');
         }
         render();
       });

@@ -153,7 +153,7 @@
         btn.className = 'cross-btn';
         btn.setAttribute('data-gc', 'sr_cross_tab');
         btn.setAttribute('data-gc-title', '다른 탭 결과 보기 → ' + other);
-        btn.innerHTML = '<span>' + ICON[other] + ' <b>' + LABEL[other] + ' 1초 찾기</b>에도 <b>' + counts[other] + '개</b> 결과가 있어요</span><span class="arw" aria-hidden="true">보기 →</span>';
+        btn.innerHTML = '<span>' + ICON[other] + ' <b>' + LABEL[other] + ' 1초 찾기</b>에도 <b>' + counts[other] + '개</b> 결과가 있습니다</span><span class="arw" aria-hidden="true">보기 →</span>';
         btn.addEventListener('click', function () { setTab(other, true, true); });
         crossHint.appendChild(btn);
       } else {
@@ -167,7 +167,7 @@
       if (searching && counts.stain === 0 && counts.recycle === 0) {
         emptyBox.hidden = false;
         if (emptyText) {
-          emptyText.innerHTML = '<b>‘' + escapeHtml(raw.trim()) + '’</b>에 맞는 항목을 찾지 못했어요.<br>짧은 단어로 다시 검색해 보세요. (예: 김치, 피, 기름 / 아이스팩, 약병, 유리)';
+          emptyText.innerHTML = '<b>‘' + escapeHtml(raw.trim()) + '’</b>에 맞는 항목을 찾지 못했습니다.<br>짧은 단어로 다시 검색해 보세요. (예: 김치, 피, 기름 / 아이스팩, 약병, 유리)';
         }
       } else {
         emptyBox.hidden = true;

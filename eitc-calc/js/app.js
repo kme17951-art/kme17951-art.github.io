@@ -126,10 +126,10 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      toast(ok ? (okMsg || '복사했어요!') : '복사가 안 됐어요. 길게 눌러 복사해 주세요.');
+      toast(ok ? (okMsg || '복사했습니다!') : '복사가 안 됐습니다. 길게 눌러 복사해 주세요.');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast(okMsg || '복사했어요!'); }, fallback);
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg || '복사했습니다!'); }, fallback);
     } else fallback();
   }
 
@@ -352,14 +352,14 @@
       var hh1 = HHQ.dep === 'yes' ? 'one' : 'single';
       setHh(hh1, true);
       out.innerHTML = hh1 === 'one'
-        ? '→ 배우자 없이 부양자녀·70세 이상 직계존속이 있으면 <b>홑벌이 가구</b>예요.'
-        : '→ 배우자·부양자녀·70세 이상 직계존속이 모두 없으면 <b>단독가구</b>예요.';
+        ? '→ 배우자 없이 부양자녀·70세 이상 직계존속이 있으면 <b>홑벌이 가구</b>입니다.'
+        : '→ 배우자·부양자녀·70세 이상 직계존속이 모두 없으면 <b>단독가구</b>입니다.';
     } else if (HHQ.spouse === 'yes' && HHQ.spouseInc) {
       var hh2 = HHQ.spouseInc === 'high' ? 'dual' : 'one';
       setHh(hh2, true);
       out.innerHTML = hh2 === 'dual'
-        ? '→ 부부 각각의 총급여액 등이 300만 원 이상이면 <b>맞벌이 가구</b>예요.'
-        : '→ 배우자의 총급여액 등이 300만 원 미만이면 <b>홑벌이 가구</b>예요.';
+        ? '→ 부부 각각의 총급여액 등이 300만 원 이상이면 <b>맞벌이 가구</b>입니다.'
+        : '→ 배우자의 총급여액 등이 300만 원 미만이면 <b>홑벌이 가구</b>입니다.';
     } else {
       out.innerHTML = '';
     }
@@ -398,7 +398,7 @@
     var c = convValue();
     var out = $('conv-out');
     if (!out) return;
-    if (!c.amt) { out.innerHTML = '총수입금액을 넣으면 조정률을 곱한 총급여액 등이 나와요.'; return; }
+    if (!c.amt) { out.innerHTML = '총수입금액을 넣으면 조정률을 곱한 총급여액 등이 나옵니다.'; return; }
     out.innerHTML = '환산한 사업소득의 총급여액 등: <b>' + won(c.out) + '</b> (' + won(c.amt) + ' × ' + c.rate + '%) '
       + '<button type="button" class="chip" id="conv-apply" style="margin-left:4px">이 금액을 총급여액 등에 넣기</button>';
   }
@@ -428,8 +428,8 @@
     var yearNote = $('year-note');
     if (yearNote) {
       yearNote.innerHTML = year === 2027
-        ? '<b>2027년 귀속(2028년 신청)</b>은 2026.12.2 국회 통과 확대 기준이에요 — 단독 2,600만·180만 / 홑벌이 3,700만·310만 / 맞벌이 5,200만·360만. 세부 산정표(시행령 별표)는 개정 전이라 <b>예상치</b>예요.'
-        : '<b>2026년 귀속(2027년 신청)</b>은 지금 신청할 수 있는 <b>현행 기준</b>이에요. 2025년 귀속(2026년 신청)도 같은 기준을 썼어요.';
+        ? '<b>2027년 귀속(2028년 신청)</b>은 2026.12.2 국회 통과 확대 기준입니다 — 단독 2,600만·180만 / 홑벌이 3,700만·310만 / 맞벌이 5,200만·360만. 세부 산정표(시행령 별표)는 개정 전이라 <b>예상치</b>입니다.'
+        : '<b>2026년 귀속(2027년 신청)</b>은 지금 신청할 수 있는 <b>현행 기준</b>입니다. 2025년 귀속(2026년 신청)도 같은 기준을 썼습니다.';
     }
     var yearBadge = $('res-year-badge');
     if (yearBadge) yearBadge.textContent = year === 2027 ? '2027년 귀속 · 확대(예상)' : '2026년 귀속 · 현행';
@@ -455,7 +455,7 @@
       if (R.totalIncome < T.limit) {
         inHint.innerHTML = '총소득 <b>' + won(R.totalIncome) + '</b>' + extraTxt + ' — ' + T.name + ' 기준 ' + fmt(T.limit / 10000) + '만 원보다 <b>' + won(diff) + ' 여유</b> ✓';
       } else {
-        inHint.innerHTML = '총소득 <b>' + won(R.totalIncome) + '</b>' + extraTxt + ' — ' + T.name + ' 기준 ' + fmt(T.limit / 10000) + '만 원을 <b>' + won(-diff) + ' 초과</b>해 근로장려금 대상이 아니에요' + (R.totalIncome < CTC_LIMIT ? ' (자녀장려금은 총소득 7,000만 원 미만이라 가능)' : '') + '.';
+        inHint.innerHTML = '총소득 <b>' + won(R.totalIncome) + '</b>' + extraTxt + ' — ' + T.name + ' 기준 ' + fmt(T.limit / 10000) + '만 원을 <b>' + won(-diff) + ' 초과</b>해 근로장려금 대상이 아닙니다' + (R.totalIncome < CTC_LIMIT ? ' (자녀장려금은 총소득 7,000만 원 미만이라 가능)' : '') + '.';
       }
     }
 
@@ -489,21 +489,21 @@
     if (R.total > 0) {
       if (!e.amt && c.amt) {
         hero.classList.add('is-caution');
-        statusEl.textContent = '자녀장려금은 받을 수 있어요';
+        statusEl.textContent = '자녀장려금은 받을 수 있습니다';
       } else {
         hero.classList.add('is-ok');
-        statusEl.textContent = '받을 수 있어요 ✅';
+        statusEl.textContent = '받을 수 있습니다 ✅';
       }
     } else {
       hero.classList.add('is-fail');
-      statusEl.textContent = '받을 수 없어요';
-      if (S.exProf) reasons.push('전문직 사업자(본인·배우자)는 근로·자녀장려금을 받을 수 없어요.');
-      if (S.exForeign) reasons.push('대한민국 국적이 아니면 받을 수 없어요. (국적자와 혼인하거나 국적 부양자녀가 있으면 가능)');
-      if (R.assetFail) reasons.push('가구원 재산 합계액이 2억 4천만 원 이상이에요. (부채 차감 안 함)');
-      if (R.gross <= 0) reasons.push('근로·사업·종교인 소득이 없으면 대상이 아니에요.');
-      if (!R.incomePass && R.gross > 0) reasons.push('총소득 ' + won(R.totalIncome) + '이 ' + T.name + ' 기준 ' + fmt(T.limit / 10000) + '만 원 이상이에요.');
-      if (e.reason === 'highwage' && !c.amt) reasons.push('계속 근무 상용근로자 월평균 근로소득 500만 원 이상이면 근로장려금을 받을 수 없어요.');
-      if (e.eligible && e.minNote === 'zero') reasons.push('산정액이 1만 5천 원 미만이라 지급액이 없어요. (점증 구간은 1만 5천 원 이상이면 최소 10만 원)' ); 
+      statusEl.textContent = '받을 수 없습니다';
+      if (S.exProf) reasons.push('전문직 사업자(본인·배우자)는 근로·자녀장려금을 받을 수 없습니다.');
+      if (S.exForeign) reasons.push('대한민국 국적이 아니면 받을 수 없습니다. (국적자와 혼인하거나 국적 부양자녀가 있으면 가능)');
+      if (R.assetFail) reasons.push('가구원 재산 합계액이 2억 4천만 원 이상입니다. (부채 차감 안 함)');
+      if (R.gross <= 0) reasons.push('근로·사업·종교인 소득이 없으면 대상이 아닙니다.');
+      if (!R.incomePass && R.gross > 0) reasons.push('총소득 ' + won(R.totalIncome) + '이 ' + T.name + ' 기준 ' + fmt(T.limit / 10000) + '만 원 이상입니다.');
+      if (e.reason === 'highwage' && !c.amt) reasons.push('계속 근무 상용근로자 월평균 근로소득 500만 원 이상이면 근로장려금을 받을 수 없습니다.');
+      if (e.eligible && e.minNote === 'zero') reasons.push('산정액이 1만 5천 원 미만이라 지급액이 없습니다. (점증 구간은 1만 5천 원 이상이면 최소 10만 원)' ); 
     }
     totalEl.textContent = fmt(R.total);
     totalKr.textContent = R.total > 0 ? koAmount(R.total) : '예상 지급액 0원';
@@ -517,12 +517,12 @@
       if (R.timing === 'regular') parts.push('정기 신청 100% 기준');
       else if (R.timing === 'late') parts.push('기한 후 신청 95% 기준');
       else if (R.timing === 'semi') parts.push('반기 신청 · 상반기분 35% 선지급');
-      onelineTxt = parts.join(' · ') + '. ' + (R.assetCut ? '재산이 1.7억 원 이상이라 산정액의 절반만 반영했어요.' : '');
+      onelineTxt = parts.join(' · ') + '. ' + (R.assetCut ? '재산이 1.7억 원 이상이라 산정액의 절반만 반영했습니다.' : '');
     } else {
-      if (!R.incomePass && R.ctcIncomePass) onelineTxt = '근로장려금 소득 기준을 넘었어요. 자녀장려금은 총소득 7,000만 원 미만이면 따로 받을 수 있어요.';
-      else if (R.assetFail) onelineTxt = '재산 기준(2억 4천만 원 미만)을 넘어 두 장려금 모두 받을 수 없어요.';
-      else if (!R.ctcIncomePass) onelineTxt = '총소득이 7,000만 원 이상이라 근로장려금·자녀장려금 모두 대상이 아니에요.';
-      else onelineTxt = '입력한 조건에서는 예상 지급액이 0원이에요. 아래 체크리스트와 계산 내역을 확인해 주세요.';
+      if (!R.incomePass && R.ctcIncomePass) onelineTxt = '근로장려금 소득 기준을 넘었습니다. 자녀장려금은 총소득 7,000만 원 미만이면 따로 받을 수 있습니다.';
+      else if (R.assetFail) onelineTxt = '재산 기준(2억 4천만 원 미만)을 넘어 두 장려금 모두 받을 수 없습니다.';
+      else if (!R.ctcIncomePass) onelineTxt = '총소득이 7,000만 원 이상이라 근로장려금·자녀장려금 모두 대상이 아닙니다.';
+      else onelineTxt = '입력한 조건에서는 예상 지급액이 0원입니다. 아래 체크리스트와 계산 내역을 확인해 주세요.';
     }
     oneline.innerHTML = onelineTxt;
 
@@ -534,15 +534,15 @@
         text: '총소득 <b>' + won(R.totalIncome) + '</b> &lt; ' + T.name + ' 기준 <b>' + fmt(T.limit / 10000) + '만 원</b> 미만' });
     } else {
       items.push({ level: 'fail', title: '소득 요건 · 초과',
-        text: '총소득 <b>' + won(R.totalIncome) + '</b> ≥ ' + T.name + ' 기준 <b>' + fmt(T.limit / 10000) + '만 원</b> — 근로장려금 대상이 아니에요' + (R.totalIncome < CTC_LIMIT ? ' (자녀장려금은 총소득 7,000만 원 미만이라 가능)' : '') });
+        text: '총소득 <b>' + won(R.totalIncome) + '</b> ≥ ' + T.name + ' 기준 <b>' + fmt(T.limit / 10000) + '만 원</b> — 근로장려금 대상이 아닙니다' + (R.totalIncome < CTC_LIMIT ? ' (자녀장려금은 총소득 7,000만 원 미만이라 가능)' : '') });
     }
     // 2) 재산 요건
     if (R.assetFail) {
       items.push({ level: 'fail', title: '재산 요건 · 초과',
-        text: '가구원 재산 <b>' + won(R.asset) + '</b> ≥ 2억 4천만 원 — 대상이 아니에요 (부채 차감 안 함)' });
+        text: '가구원 재산 <b>' + won(R.asset) + '</b> ≥ 2억 4천만 원 — 대상이 아닙니다 (부채 차감 안 함)' });
     } else if (R.assetCut) {
       items.push({ level: 'caution', title: '재산 요건 · 통과 (50% 감액)',
-        text: '가구원 재산 <b>' + won(R.asset) + '</b> — 1억 7천만 원 이상 2억 4천만 원 미만이라 산정액의 <b>50%만</b> 지급해요' });
+        text: '가구원 재산 <b>' + won(R.asset) + '</b> — 1억 7천만 원 이상 2억 4천만 원 미만이라 산정액의 <b>50%만</b> 지급합니다' });
     } else {
       items.push({ level: 'ok', title: '재산 요건 · 통과',
         text: '가구원 재산 <b>' + won(R.asset) + '</b> &lt; 2억 4천만 원 · 1억 7천만 원 미만이라 <b>감액 없음</b>' });
@@ -550,32 +550,32 @@
     // 3) 가구·부양자녀
     if (hh === 'single' && R.children > 0) {
       items.push({ level: 'caution', title: '가구 유형을 확인해 주세요',
-        text: '단독가구는 배우자·부양자녀·70세 이상 직계존속이 모두 없는 가구예요. 부양자녀가 있으면 <b>홑벌이 가구</b>를 골라 주세요. (지금은 단독가구로 계산)' });
+        text: '단독가구는 배우자·부양자녀·70세 이상 직계존속이 모두 없는 가구입니다. 부양자녀가 있으면 <b>홑벌이 가구</b>를 골라 주세요. (지금은 단독가구로 계산)' });
     } else if (hh === 'single') {
       items.push({ level: 'off', title: '단독가구 — 근로장려금만 대상',
-        text: '자녀장려금은 부양자녀(18세 미만)가 있는 <b>홑벌이·맞벌이</b> 가구만 받을 수 있어요' });
+        text: '자녀장려금은 부양자녀(18세 미만)가 있는 <b>홑벌이·맞벌이</b> 가구만 받을 수 있습니다' });
     } else if (R.children <= 0) {
       items.push({ level: 'off', title: T.name + ' — 근로장려금만 대상',
-        text: '부양자녀가 0명이라 자녀장려금은 해당 없어요. 부양자녀가 있으면 1명당 최대 100만 원을 더 받을 수 있어요' });
+        text: '부양자녀가 0명이라 자녀장려금은 해당 없습니다. 부양자녀가 있으면 1명당 최대 100만 원을 더 받을 수 있습니다' });
     } else {
       items.push({ level: 'ok', title: T.name + ' · 부양자녀 ' + R.children + '명',
-        text: '근로장려금 + 자녀장려금(1명당 최대 100만 원) 대상이에요' });
+        text: '근로장려금 + 자녀장려금(1명당 최대 100만 원) 대상입니다' });
     }
     // 4) 제외 사유
     if (S.exProf || S.exForeign) {
       items.push({ level: 'fail', title: '제외 사유 해당',
-        text: (S.exProf ? '<b>전문직 사업자</b>' : '') + (S.exProf && S.exForeign ? ' · ' : '') + (S.exForeign ? '<b>국적 요건</b>' : '') + ' — 근로·자녀장려금을 받을 수 없어요' });
+        text: (S.exProf ? '<b>전문직 사업자</b>' : '') + (S.exProf && S.exForeign ? ' · ' : '') + (S.exForeign ? '<b>국적 요건</b>' : '') + ' — 근로·자녀장려금을 받을 수 없습니다' });
     } else if (S.exHighWage) {
       items.push({ level: 'caution', title: '근로장려금만 제외',
-        text: '계속 근무 상용근로자 월평균 근로소득 <b>500만 원 이상</b> — 근로장려금은 받을 수 없고 <b>자녀장려금은 가능</b>해요' });
+        text: '계속 근무 상용근로자 월평균 근로소득 <b>500만 원 이상</b> — 근로장려금은 받을 수 없고 <b>자녀장려금은 가능</b>합니다' });
     } else {
       items.push({ level: 'ok', title: '제외 사유 없음',
-        text: '전문직·상용근로자 500만 원·국적 등 제외 사유에 해당하지 않아요' });
+        text: '전문직·상용근로자 500만 원·국적 등 제외 사유에 해당하지 않습니다' });
     }
     // 5) 신청 일정
     var win = currentAndUpcomingWindows();
     if (win.cur) {
-      items.push({ level: 'ok', title: '지금 신청 기간이에요',
+      items.push({ level: 'ok', title: '지금 신청 기간입니다',
         text: windowText(win.cur) });
     } else if (win.upcoming.length) {
       items.push({ level: 'ok', title: '다음 신청 기간',
@@ -594,23 +594,23 @@
     /* ── 추가 안내(reason-box) ── */
     var warnHtml = '';
     if (R.timing === 'late' && R.total > 0) {
-      warnHtml += '<div class="reason-box is-caution"><h3>⏳ 기한 후 신청 95% 반영</h3><ul><li>정기 신청 기간에 신청하면 산정액의 100%를 받을 수 있어요.</li></ul></div>';
+      warnHtml += '<div class="reason-box is-caution"><h3>⏳ 기한 후 신청 95% 반영</h3><ul><li>정기 신청 기간에 신청하면 산정액의 100%를 받을 수 있습니다.</li></ul></div>';
     }
     if (R.assetCut && R.total > 0) {
-      warnHtml += '<div class="reason-box is-caution"><h3>🏠 재산 1.7억 원 이상 → 50% 감액 반영</h3><ul><li>재산 합계액이 1억 7천만 원 이상 2억 4천만 원 미만이라 산정액의 절반만 반영했어요. (부채는 차감하지 않아요)</li></ul></div>';
+      warnHtml += '<div class="reason-box is-caution"><h3>🏠 재산 1.7억 원 이상 → 50% 감액 반영</h3><ul><li>재산 합계액이 1억 7천만 원 이상 2억 4천만 원 미만이라 산정액의 절반만 반영했습니다. (부채는 차감하지 않습니다)</li></ul></div>';
     }
     if (S.exHighWage && !S.exProf && !S.exForeign && !R.assetFail && c.amt > 0) {
-      warnHtml += '<div class="reason-box is-caution"><h3>🚫 상용근로자 월평균 500만 원 이상 — 근로장려금만 제외</h3><ul><li>근로장려금은 0원이지만 <b>자녀장려금 ' + won(c.amt) + '</b>은 받을 수 있어요.</li></ul></div>';
+      warnHtml += '<div class="reason-box is-caution"><h3>🚫 상용근로자 월평균 500만 원 이상 — 근로장려금만 제외</h3><ul><li>근로장려금은 0원이지만 <b>자녀장려금 ' + won(c.amt) + '</b>은 받을 수 있습니다.</li></ul></div>';
     }
     if (year === 2027) {
-      warnHtml += '<div class="reason-box is-caution"><h3>📅 2027년 귀속 확대 기준(예상)</h3><ul><li>2026.12.2 국회 통과 개정안 기준이에요. 세부 산정표(시행령 별표)는 개정 후 확정되므로 실제 금액과 천 원 단위 차이가 날 수 있어요.</li></ul></div>';
+      warnHtml += '<div class="reason-box is-caution"><h3>📅 2027년 귀속 확대 기준(예상)</h3><ul><li>2026.12.2 국회 통과 개정안 기준입니다. 세부 산정표(시행령 별표)는 개정 후 확정되므로 실제 금액과 천 원 단위 차이가 날 수 있습니다.</li></ul></div>';
     }
     if (S.timing === 'semi' && R.total > 0) {
       var semiFirst = floor10(e.amt * 0.35);
       var semiTxt = semiFirst >= 150000
-        ? '상반기분 근로장려금 예상 <b>' + won(semiFirst) + '</b>(연간 근로장려금의 35%)을 먼저 받고, 하반기 정산 때 차액을 받아요.'
-        : '상반기분이 15만 원 미만이라 하반기 정산 때 함께 지급돼요.';
-      warnHtml += '<div class="reason-box is-caution"><h3>📅 반기 신청 — 상반기 35% 선지급</h3><ul><li>' + semiTxt + '</li><li>자녀장려금은 상반기에 지급하지 않고 <b>하반기 정산(다음 해 6월)</b>에 함께 지급돼요.</li><li>근로소득만 있는 가구만 반기 신청을 할 수 있어요. 사업·종교인 소득이 있으면 정기 신청만 가능해요.</li></ul></div>';
+        ? '상반기분 근로장려금 예상 <b>' + won(semiFirst) + '</b>(연간 근로장려금의 35%)을 먼저 받고, 하반기 정산 때 차액을 받습니다.'
+        : '상반기분이 15만 원 미만이라 하반기 정산 때 함께 지급됩니다.';
+      warnHtml += '<div class="reason-box is-caution"><h3>📅 반기 신청 — 상반기 35% 선지급</h3><ul><li>' + semiTxt + '</li><li>자녀장려금은 상반기에 지급하지 않고 <b>하반기 정산(다음 해 6월)</b>에 함께 지급됩니다.</li><li>근로소득만 있는 가구만 반기 신청을 할 수 있습니다. 사업·종교인 소득이 있으면 정기 신청만 가능합니다.</li></ul></div>';
     }
     $('reason-warn').innerHTML = warnHtml;
 
@@ -678,13 +678,13 @@
     if (!out) return;
     var lines = [];
     if (win.cur) {
-      lines.push('지금은 <b>' + win.cur.label + '</b> 기간이에요 (' + shortRange(win.cur) + '). ' + win.cur.note);
+      lines.push('지금은 <b>' + win.cur.label + '</b> 기간입니다 (' + shortRange(win.cur) + '). ' + win.cur.note);
     }
     var up = win.upcoming.slice(0, 3);
     if (up.length) {
       lines.push('다음 신청은 ' + up.map(function (w) {
         return '<b>' + w.label + '</b> (' + shortRange(w) + ') — ' + w.note;
-      }).join(' / ') + ' 순서예요.');
+      }).join(' / ') + ' 순서입니다.');
     }
     if (!lines.length) lines.push('홈택스에서 다음 신청 기간을 확인해 주세요. 국세상담센터 126.');
     out.innerHTML = lines.join('<br>');
@@ -711,7 +711,7 @@
       lines.push('• 반기 신청 상반기분 예상(35%): ' + won(sf) + (sf < 150000 ? ' (15만 원 미만 → 정산 때 함께 지급)' : ''));
     }
     lines.push('= 예상 합계: ' + won(R.total));
-    lines.push('※ 조세특례제한법 제100조의5·제100조의29 산정식 기준 예상액. 실제 결정액은 국세청 산정표(시행령 별표 11·11의2)·소득·재산 심사·자녀세액공제 차감·체납 충당(30% 한도)에 따라 달라질 수 있어요.');
+    lines.push('※ 조세특례제한법 제100조의5·제100조의29 산정식 기준 예상액. 실제 결정액은 국세청 산정표(시행령 별표 11·11의2)·소득·재산 심사·자녀세액공제 차감·체납 충당(30% 한도)에 따라 달라질 수 있습니다.');
     return lines.join('\n');
   }
 
@@ -785,13 +785,13 @@
         S.gross = c.out;
         $('in-gross').value = fmt(c.out);
         save(); render();
-        toast('총급여액 등에 ' + won(c.out) + '을 넣었어요.');
+        toast('총급여액 등에 ' + won(c.out) + '을 넣었습니다.');
       });
     }
 
     $('res-copy').addEventListener('click', function () {
       lastCopy = buildCopyText();
-      copyText(lastCopy, '결과를 복사했어요!');
+      copyText(lastCopy, '결과를 복사했습니다!');
     });
     $('res-reset').addEventListener('click', function () {
       S = copyDefaults();
@@ -801,7 +801,7 @@
       syncHhFinder();
       syncInputsFromState();
       save(); render();
-      toast('예시 값으로 되돌렸어요.');
+      toast('예시 값으로 되돌렸습니다.');
     });
   }
 

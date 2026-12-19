@@ -194,16 +194,16 @@
     var condText = (state.region === 'all' ? '전체(국내+해외)' : state.region === 'domestic' ? '국내' : '해외') +
       ' · ' + labelOf(SCHEDULES, state.schedule) + ' · ' + labelOf(COMPANIONS, state.companion) + ' · ' + labelOf(VIBES, state.vibe);
     var condEl = $('#pick-cond');
-    if (condEl) condEl.innerHTML = '<b>' + esc(condText) + '</b> 조건으로 ' + ranked.length + '곳 중 TOP ' + shown.length + '곳을 골랐어요.';
+    if (condEl) condEl.innerHTML = '<b>' + esc(condText) + '</b> 조건으로 ' + ranked.length + '곳 중 TOP ' + shown.length + '곳을 골랐습니다.';
 
     // 조건 안내 (해외 당일치기 등)
     var hintEl = $('#pick-hint');
     if (hintEl) {
       var msg = '';
       if (state.region === 'overseas' && state.schedule === 'day') {
-        msg = '🌍 해외 당일치기는 사실상 어려워요. 최소 1박2일을 권장합니다 — 아래는 1박 일정에 가장 가까운 참고 순위예요.';
+        msg = '🌍 해외 당일치기는 사실상 어렵습니다. 최소 1박2일을 권장합니다 — 아래는 1박 일정에 가장 가까운 참고 순위입니다.';
       } else if (ranked.length && ranked[0].pct < 42) {
-        msg = '🤔 선택한 조건과 꼭 맞는 곳이 적어요. 조건을 하나만 바꿔 보면 더 잘 맞는 여행지가 나와요 — 아래는 참고 순위예요.';
+        msg = '🤔 선택한 조건과 꼭 맞는 곳이 적습니다. 조건을 하나만 바꿔 보면 더 잘 맞는 여행지가 나옵니다 — 아래는 참고 순위입니다.';
       }
       if (msg) { hintEl.textContent = msg; hintEl.removeAttribute('hidden'); }
       else hintEl.setAttribute('hidden', '');
@@ -294,8 +294,8 @@
     var note = $('#ck-progress-note');
     if (note) {
       note.textContent = p.done === 0
-        ? '체크한 내용은 이 브라우저에 자동 저장돼요. 필수 배지 항목부터 챙겨 보세요.'
-        : (p.done === p.total ? '🎉 준비물을 모두 챙겼어요! 즐거운 여행 되세요.' : '체크한 내용은 이 브라우저에 자동 저장돼요 · ' + (p.total - p.done) + '개 남았어요');
+        ? '체크한 내용은 이 브라우저에 자동 저장됩니다. 필수 배지 항목부터 챙겨 보세요.'
+        : (p.done === p.total ? '🎉 준비물을 모두 챙겼습니다! 즐거운 여행 되세요.' : '체크한 내용은 이 브라우저에 자동 저장됩니다 · ' + (p.total - p.done) + '개 남았습니다');
     }
   }
 
@@ -347,7 +347,7 @@
         '<div class="wh-field"><label for="wh-wh">제품에 적힌 Wh</label><input id="wh-wh" type="text" inputmode="decimal" placeholder="예: 74" autocomplete="off" aria-label="제품 표기 Wh"></div>' +
       '</div>' +
       '<div class="wh-out" id="wh-out" aria-live="polite"><div class="wh-num"><b id="wh-num">74.0</b><span id="wh-unit">Wh</span></div><p class="wh-verdict" id="wh-verdict">✅ 100Wh 이하 — 승인 없이 기내 휴대 가능 (1인 2개까지 · 위탁 불가)</p></div>' +
-      '<p class="field-note">※ 제품에 적힌 <b>Wh 표기가 우선</b>이에요. 100Wh≈27,000mAh, 160Wh≈43,000mAh (국토교통부 안내).</p>' +
+      '<p class="field-note">※ 제품에 적힌 <b>Wh 표기가 우선</b>입니다. 100Wh≈27,000mAh, 160Wh≈43,000mAh (국토교통부 안내).</p>' +
     '</div>';
 
   function verdictBadge(kind, status, text) {
@@ -396,7 +396,7 @@
       resultsEl.innerHTML = '';
       resultsEl.setAttribute('hidden', '');
       if (emptyEl) {
-        emptyEl.innerHTML = '🔍 <b>“' + esc(q) + '”</b> 검색 결과가 없어요.<br>다른 이름으로 검색하거나 아래 <b>전체 품목</b>에서 찾아보세요.<br><span style="color:var(--muted)">예: 보조배터리, 전자담배, 면도기, 고데기, 김치, 고추장, 화장품, 삼각대</span>';
+        emptyEl.innerHTML = '🔍 <b>“' + esc(q) + '”</b> 검색 결과가 없습니다.<br>다른 이름으로 검색하거나 아래 <b>전체 품목</b>에서 찾아보세요.<br><span style="color:var(--muted)">예: 보조배터리, 전자담배, 면도기, 고데기, 김치, 고추장, 화장품, 삼각대</span>';
         emptyEl.removeAttribute('hidden');
       }
       return;
@@ -430,7 +430,7 @@
     if (isNaN(wh)) {
       num.textContent = '—';
       if (unit) unit.textContent = 'Wh';
-      verdict.textContent = 'mAh(또는 제품 표기 Wh)를 입력하면 1초 만에 판정해 드려요.';
+      verdict.textContent = 'mAh(또는 제품 표기 Wh)를 입력하면 1초 만에 판정해 드립니다.';
       return;
     }
     num.textContent = wh.toFixed(1);
@@ -498,7 +498,7 @@
       state.expanded = false;
       saveState();
       renderPick();
-      toast('조건을 처음 상태로 되돌렸어요');
+      toast('조건을 처음 상태로 되돌렸습니다');
     });
 
     // 준비물 지역 토글
@@ -520,7 +520,7 @@
       state.checks[state.checkRegion] = {};
       saveState();
       renderChecklist();
-      toast((state.checkRegion === 'domestic' ? '국내' : '해외') + ' 체크리스트를 모두 해제했어요');
+      toast((state.checkRegion === 'domestic' ? '국내' : '해외') + ' 체크리스트를 모두 해제했습니다');
     });
 
     // 기내 검색

@@ -93,9 +93,9 @@
         ta.select();
         var ok = document.execCommand('copy');
         document.body.removeChild(ta);
-        showToast(ok ? okMsg : '복사에 실패했어요. 길게 눌러 직접 복사해 주세요.');
+        showToast(ok ? okMsg : '복사에 실패했습니다. 길게 눌러 직접 복사해 주세요.');
         return ok;
-      } catch (e) { showToast('복사에 실패했어요. 길게 눌러 직접 복사해 주세요.'); return false; }
+      } catch (e) { showToast('복사에 실패했습니다. 길게 눌러 직접 복사해 주세요.'); return false; }
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }, fallback);
@@ -170,7 +170,7 @@
       if (by100 > 0 && by100 < 50000000) {
         amount = dep + rent * 70;
         formula = '보증금 + (월세 × 70)';
-        convertNote = '환산보증금 = 보증금 ' + shortWon(dep) + ' + (월세 ' + shortWon(rent) + ' × 100 = ' + shortWon(by100) + ')이 5천만 원 미만이라 월세 × 70으로 다시 계산했어요. → 거래금액 ' + shortWon(amount) + '(' + fmt(amount) + '원)';
+        convertNote = '환산보증금 = 보증금 ' + shortWon(dep) + ' + (월세 ' + shortWon(rent) + ' × 100 = ' + shortWon(by100) + ')이 5천만 원 미만이라 월세 × 70으로 다시 계산했습니다. → 거래금액 ' + shortWon(amount) + '(' + fmt(amount) + '원)';
       } else {
         amount = by100;
         formula = '보증금 + (월세 × 100)';
@@ -188,8 +188,8 @@
     if (!amount) {
       labelEl.textContent = '중개보수 상한 · 부가세 포함';
       totalEl.textContent = '0';
-      koreanEl.textContent = '금액을 입력하면 한글로도 읽어 드려요';
-      reasonEl.textContent = '거래 금액을 입력하면 법정 상한요율로 최대 중개보수를 계산해 드려요.';
+      koreanEl.textContent = '금액을 입력하면 한글로도 읽어 드립니다';
+      reasonEl.textContent = '거래 금액을 입력하면 법정 상한요율로 최대 중개보수를 계산해 드립니다.';
       badgeEl.hidden = true;
       quoteOut.hidden = true;
       detailEl.innerHTML = '';
@@ -212,11 +212,11 @@
 
     reasonEl.textContent = '(' + kindName + ' ' + dealName + ') ' + formula + ' ' + shortWon(amount) + ' × ' + pct(info.rate).replace('.0%', '%') +
       (capped ? ' → 한도액 ' + fmt(info.cap) + '원 적용' : ' = ' + fmt(fee) + '원') +
-      ', 부가세 10%를 더하면 최대 ' + fmt(total) + '원이에요. 이보다 많이 요구하면 과다 청구예요.';
+      ', 부가세 10%를 더하면 최대 ' + fmt(total) + '원입니다. 이보다 많이 요구하면 과다 청구입니다.';
 
     badgeEl.hidden = false;
     badgeEl.className = 'rb-badge';
-    badgeEl.textContent = '✅ 이 금액을 넘게 요구하면 과다 청구 — 초과분 반환을 요구할 수 있어요';
+    badgeEl.textContent = '✅ 이 금액을 넘게 요구하면 과다 청구 — 초과분 반환을 요구할 수 있습니다';
 
     // 상세 내역
     var rows = [
@@ -241,10 +241,10 @@
       quoteOut.hidden = false;
       if (quote > total) {
         quoteOut.className = 'rb-compare is-bad';
-        quoteOut.innerHTML = '요구 금액 <b>' + fmt(quote) + '원</b>은 상한보다 <b>' + fmt(quote - total) + '원 초과</b>예요. 상한을 넘겨 받은 중개보수는 돌려달라고 요구할 수 있어요(공인중개사법 제32조).';
+        quoteOut.innerHTML = '요구 금액 <b>' + fmt(quote) + '원</b>은 상한보다 <b>' + fmt(quote - total) + '원 초과</b>입니다. 상한을 넘겨 받은 중개보수는 돌려달라고 요구할 수 있습니다(공인중개사법 제32조).';
       } else {
         quoteOut.className = 'rb-compare is-ok';
-        quoteOut.innerHTML = '요구 금액 <b>' + fmt(quote) + '원</b>은 상한 이내예요. (상한까지 ' + fmt(total - quote) + '원 여유)';
+        quoteOut.innerHTML = '요구 금액 <b>' + fmt(quote) + '원</b>은 상한 이내입니다. (상한까지 ' + fmt(total - quote) + '원 여유)';
       }
     } else {
       quoteOut.hidden = true;
@@ -294,7 +294,7 @@
 
     var cardsEl = $('#cv-cards'), warnEl = $('#cv-warn');
     if (!jeonse) {
-      cardsEl.innerHTML = '<p class="cv-note">전세 보증금(시세)을 입력하면 세 가지 조건의 실질 월 부담을 비교해 드려요.</p>';
+      cardsEl.innerHTML = '<p class="cv-note">전세 보증금(시세)을 입력하면 세 가지 조건의 실질 월 부담을 비교해 드립니다.</p>';
       warnEl.hidden = true;
       return;
     }
@@ -355,12 +355,12 @@
       warnEl.hidden = false;
       warnEl.className = 'cv-warn';
       warnEl.innerHTML = '🚨 ' + overs.map(function (c) {
-        return '<b>' + c.o.name + '</b> 전환율 ' + pct(c.rate).replace(/(\.\d)0%/, '$1%') + '는 법정 상한 <b>' + pct(cap).replace('.00%', '%').replace(/\.0+%/, '%') + '</b>를 넘어요. 월 <b>' + fmt(c.overAmt) + '원</b> 초과 — 상한 내 최대 월세는 <b>' + fmt(Math.floor(c.maxRent)) + '원</b>이에요.';
-      }).join('<br>') + '<br><span style="font-weight:600">초과분은 반환을 청구할 수 있어요(주택임대차보호법 제10조의2). 단, 새 세입자와 새로 맺는 계약에는 이 상한이 적용되지 않을 수 있어요.</span>';
+        return '<b>' + c.o.name + '</b> 전환율 ' + pct(c.rate).replace(/(\.\d)0%/, '$1%') + '는 법정 상한 <b>' + pct(cap).replace('.00%', '%').replace(/\.0+%/, '%') + '</b>를 넘습니다. 월 <b>' + fmt(c.overAmt) + '원</b> 초과 — 상한 내 최대 월세는 <b>' + fmt(Math.floor(c.maxRent)) + '원</b>입니다.';
+      }).join('<br>') + '<br><span style="font-weight:600">초과분은 반환을 청구할 수 있습니다(주택임대차보호법 제10조의2). 단, 새 세입자와 새로 맺는 계약에는 이 상한이 적용되지 않을 수 있습니다.</span>';
     } else if (computed.some(function (c) { return c.convertible; })) {
       warnEl.hidden = false;
       warnEl.className = 'cv-warn is-ok';
-      warnEl.innerHTML = '✅ 제안된 전환율이 모두 법정 상한 <b>' + pct(cap).replace('.00%', '%').replace(/\.0+%/, '%') + '</b> 이내예요.';
+      warnEl.innerHTML = '✅ 제안된 전환율이 모두 법정 상한 <b>' + pct(cap).replace('.00%', '%').replace(/\.0+%/, '%') + '</b> 이내입니다.';
     } else {
       warnEl.hidden = true;
     }
@@ -371,14 +371,14 @@
     var dep = toNum($('#rn-deposit').value), rent = toNum($('#rn-rent').value);
     var nd = toNum($('#rn-new-deposit').value), nr = toNum($('#rn-new-rent').value);
     if (!dep && !rent) {
-      out.innerHTML = '지금 보증금·월세를 입력하면 5% 상한과 비교해 드려요.';
+      out.innerHTML = '지금 보증금·월세를 입력하면 5% 상한과 비교해 드립니다.';
       out.style.borderColor = ''; out.style.background = '';
       return;
     }
     var maxDep = Math.round(dep * 1.05), maxRent = Math.round(rent * 1.05);
     if (!nd && !nr) {
       out.innerHTML = '갱신 상한(5%)까지: 보증금 <b>' + fmt(maxDep) + '원</b>' + (dep ? ' (최대 +' + fmt(maxDep - dep) + '원)' : '') +
-        (rent ? ' · 월세 <b>' + fmt(maxRent) + '원</b> (최대 +' + fmt(maxRent - rent) + '원)' : '') + '이에요.';
+        (rent ? ' · 월세 <b>' + fmt(maxRent) + '원</b> (최대 +' + fmt(maxRent - rent) + '원)' : '') + '입니다.';
       out.style.borderColor = ''; out.style.background = '';
       return;
     }
@@ -390,13 +390,13 @@
     if (depOver > 0 || rentOver > 0) {
       out.style.borderColor = 'var(--bad-line)'; out.style.background = 'var(--bad-soft)';
       out.innerHTML = '⚠️ <span class="is-bad">5% 상한 초과!</span> ' +
-        (depOver > 0 ? '보증금은 최대 <b>' + fmt(maxDep) + '원</b>까지인데 <b>' + fmt(depOver) + '원 초과</b>했어요. ' : '') +
-        (rentOver > 0 ? '월세는 최대 <b>' + fmt(maxRent) + '원</b>까지인데 <b>' + fmt(rentOver) + '원 초과</b>했어요. ' : '') +
-        '<br>갱신요구권을 행사한 갱신이라면 넘는 부분은 효력이 없고, 이미 냈다면 돌려달라고 청구할 수 있어요(주택임대차보호법 제7조·제10조의2).';
+        (depOver > 0 ? '보증금은 최대 <b>' + fmt(maxDep) + '원</b>까지인데 <b>' + fmt(depOver) + '원 초과</b>했습니다. ' : '') +
+        (rentOver > 0 ? '월세는 최대 <b>' + fmt(maxRent) + '원</b>까지인데 <b>' + fmt(rentOver) + '원 초과</b>했습니다. ' : '') +
+        '<br>갱신요구권을 행사한 갱신이라면 넘는 부분은 효력이 없고, 이미 냈다면 돌려달라고 청구할 수 있습니다(주택임대차보호법 제7조·제10조의2).';
     } else {
       out.style.borderColor = 'var(--ok-line)'; out.style.background = 'var(--ok-soft)';
-      out.innerHTML = '✅ <span class="is-ok">5% 상한 이내예요.</span> 보증금은 최대 <b>' + fmt(maxDep) + '원</b>' +
-        (rent ? ' · 월세는 최대 <b>' + fmt(maxRent) + '원</b>' : '') + '까지 올릴 수 있어요.';
+      out.innerHTML = '✅ <span class="is-ok">5% 상한 이내입니다.</span> 보증금은 최대 <b>' + fmt(maxDep) + '원</b>' +
+        (rent ? ' · 월세는 최대 <b>' + fmt(maxRent) + '원</b>' : '') + '까지 올릴 수 있습니다.';
     }
   }
 
@@ -418,7 +418,7 @@
     if (!price || !deposit) {
       levelEl.textContent = '—'; levelEl.className = 'sf-level';
       rateEl.textContent = '—';
-      sumEl.textContent = '집값과 전세보증금을 입력하면 안전도를 판정해 드려요.';
+      sumEl.textContent = '집값과 전세보증금을 입력하면 안전도를 판정해 드립니다.';
       detailEl.innerHTML = ''; checksEl.innerHTML = '';
       return;
     }
@@ -428,16 +428,16 @@
     var level, cls, summary;
     if (rate <= 80) {
       level = '안전'; cls = 'is-ok';
-      summary = '전세가율이 80% 이하로 여유가 있어요. 보증금을 돌려받지 못할 위험이 낮은 편이에요.';
+      summary = '전세가율이 80% 이하로 여유가 있습니다. 보증금을 돌려받지 못할 위험이 낮은 편입니다.';
     } else if (rate <= 90) {
       level = '주의'; cls = 'is-warn';
-      summary = '90% 이내라 HUG 기준은 맞지만 여유가 적어요. 시세가 내려가면 위험해질 수 있어요.';
+      summary = '90% 이내라 HUG 기준은 맞지만 여유가 적습니다. 시세가 내려가면 위험해질 수 있습니다.';
     } else if (rate <= 100) {
       level = '위험'; cls = 'is-bad';
-      summary = '보증금 + 선순위가 집값의 90%를 넘어요. HUG 보증 가입이 어렵고 깡통전세 위험이 있어요.';
+      summary = '보증금 + 선순위가 집값의 90%를 넘습니다. HUG 보증 가입이 어렵고 깡통전세 위험이 있습니다.';
     } else {
       level = '매우 위험'; cls = 'is-bad';
-      summary = '보증금 + 선순위가 집값을 넘어요(깡통전세). 이 조건은 계약을 다시 생각해 보세요.';
+      summary = '보증금 + 선순위가 집값을 넘습니다(깡통전세). 이 조건은 계약을 다시 생각해 보세요.';
     }
     levelEl.textContent = level;
     levelEl.className = 'sf-level ' + cls;
@@ -475,7 +475,7 @@
     if (type === 'danga') {
       checks.push(item(senior + other <= market * (M.hugDangaRatio || 0.8) + 1, '단독·다가구: 선순위 + 다른 세입자 보증금 ≤ 주택가격 × 80%', '기준 ' + fmt(Math.round(market * 0.8)) + '원 · 실제 ' + fmt(senior + other) + '원'));
     } else {
-      checks.push('<li class="na"><span class="ck" aria-hidden="true">–</span><span><b>단독·다가구 80% 기준</b><span class="ck-desc">단독·다가구·다중주택만 해당해요</span></span></li>');
+      checks.push('<li class="na"><span class="ck" aria-hidden="true">–</span><span><b>단독·다가구 80% 기준</b><span class="ck-desc">단독·다가구·다중주택만 해당합니다</span></span></li>');
     }
     checksEl.innerHTML = checks.join('');
   }
@@ -499,7 +499,7 @@
         var id = btn.getAttribute('data-copy');
         var c = (D.CLAUSES || []).filter(function (x) { return x.id === id; })[0];
         if (!c) return;
-        copyText(c.text, '복사했어요. 계약서 특약란에 붙여넣고 빈칸을 채우세요.');
+        copyText(c.text, '복사했습니다. 계약서 특약란에 붙여넣고 빈칸을 채우세요.');
         var card = btn.closest('.clause');
         if (card) { card.classList.add('is-copied'); setTimeout(function () { card.classList.remove('is-copied'); }, 1800); }
       });
@@ -508,7 +508,7 @@
     if (all) {
       all.addEventListener('click', function () {
         var txt = (D.CLAUSES || []).map(function (c, i) { return '[' + (i + 1) + '. ' + c.title + ']\n' + c.text; }).join('\n\n');
-        copyText(txt, '특약 8종을 모두 복사했어요. 필요한 것만 골라 쓰세요.');
+        copyText(txt, '특약 8종을 모두 복사했습니다. 필요한 것만 골라 쓰세요.');
       });
     }
   }
@@ -594,7 +594,7 @@
     renderClauses();
     renderGlossary();
 
-    // 첫 화면에 보여 줄 예시 값 (사용자가 바꿀 수 있어요)
+    // 첫 화면에 보여 줄 예시 값 (사용자가 바꿀 수 있습니다)
     setVal($('#fee-price'), 500000000);
     setVal($('#cv-jeonse'), 300000000);
     setVal($('#cv-ban-deposit'), 200000000);

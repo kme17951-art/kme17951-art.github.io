@@ -60,9 +60,9 @@
     if ((v === '' || v === undefined) && f.optional) return '';
     switch (f.kind) {
       case 'cell':
-        return XL.parseCell(v) ? '' : '칸 주소가 조금 이상해요. A2, $A$2, 시트2!A2처럼 적어 주세요.';
+        return XL.parseCell(v) ? '' : '칸 주소가 조금 이상합니다. A2, $A$2, 시트2!A2처럼 적어 주세요.';
       case 'range':
-        return XL.parseRange(v) ? '' : '범위가 조금 이상해요. A2:A100, B:C, 시트2!A:C처럼 적어 주세요. (시트 이름에 띄어쓰기가 있으면 \'시트 2\'!A:C처럼 따옴표로 감싸요.)';
+        return XL.parseRange(v) ? '' : '범위가 조금 이상합니다. A2:A100, B:C, 시트2!A:C처럼 적어 주세요. (시트 이름에 띄어쓰기가 있으면 \'시트 2\'!A:C처럼 따옴표로 감쌉니다.)';
       case 'cellOrToday':
         return XL.parseCellOrToday(v) ? '' : '칸 주소(D2)나 TODAY()로 적어 주세요.';
       case 'num': {
@@ -70,7 +70,7 @@
         if (!/^\d+$/.test(s)) return '숫자만 적어 주세요.';
         var n = parseInt(s, 10);
         if (f.min != null && n < f.min) return f.min + ' 이상의 숫자를 적어 주세요.';
-        if (f.max != null && n > f.max) return '숫자가 너무 커요. ' + f.max + ' 이하로 적어 주세요.';
+        if (f.max != null && n > f.max) return '숫자가 너무 큽니다. ' + f.max + ' 이하로 적어 주세요.';
         return '';
       }
       case 'sep':
@@ -107,9 +107,9 @@
         var ok = document.execCommand('copy');
         document.body.removeChild(ta);
         if (ok) onDone();
-        else toast('복사가 안 됐어요. 수식을 길게 눌러 직접 복사해 주세요.');
+        else toast('복사가 안 됐습니다. 수식을 길게 눌러 직접 복사해 주세요.');
       } catch (e) {
-        toast('복사가 안 됐어요. 수식을 길게 눌러 직접 복사해 주세요.');
+        toast('복사가 안 됐습니다. 수식을 길게 눌러 직접 복사해 주세요.');
       }
     }
     if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
@@ -197,7 +197,7 @@
     if (!fields.length) {
       var p = document.createElement('p');
       p.className = 'fields-empty';
-      p.textContent = '단축키 편은 바꿀 칸이 없어요. 아래 "필수 실무 단축키"를 바로 보면 돼요.';
+      p.textContent = '단축키 편은 바꿀 칸이 없습니다. 아래 "필수 실무 단축키"를 바로 보면 됩니다.';
       elFields.appendChild(p);
       return;
     }
@@ -582,7 +582,7 @@
       ex.appendChild(eh);
       var p1 = document.createElement('p');
       p1.className = 'f4-cap';
-      p1.textContent = 'Before — A2를 그냥 쓴 수식 (아래로 채우면 A3, A4로 밀려요)';
+      p1.textContent = 'Before — A2를 그냥 쓴 수식 (아래로 채우면 A3, A4로 밀립니다)';
       var pre1 = document.createElement('pre');
       pre1.className = 'fx-code sm';
       var c1 = document.createElement('code');

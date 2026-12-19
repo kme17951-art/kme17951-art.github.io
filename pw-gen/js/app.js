@@ -27,7 +27,7 @@
     var c = window.crypto || window.msCrypto;
     if (!c || !c.getRandomValues) {
       // (모던 브라우저에서는 도달하지 않음) 안전하지 않음을 알리기 위한 흔적
-      throw new Error('crypto.getRandomValues를 쓸 수 없어요');
+      throw new Error('crypto.getRandomValues를 쓸 수 없습니다');
     }
     if (max <= 0x100000000) {
       var limit = Math.floor(0x100000000 / max) * max;
@@ -60,13 +60,13 @@
 
   /* ---------------- 엔트로피 · 등급 ---------------- */
   var GRADE_LABEL = ['매우 위험', '약함', '보통', '강함', '매우 강함'];
-  var GRADE_SUB = ['금방 뚫려요', '아직 약해요', '무난하지만 부족', '충분히 강해요', '사실상 뚫리지 않음'];
+  var GRADE_SUB = ['금방 뚫립니다', '아직 약합니다', '무난하지만 부족', '충분히 강합니다', '사실상 뚫리지 않음'];
   var GRADE_NOTE = [
-    '이대로는 금방 뚫려요. 12자 이상 새 비밀번호를 만드세요.',
-    '약해요. 길이를 늘리고 대/소문자·숫자·특수문자를 섞어 주세요.',
-    '보통이에요. 12자 이상으로 늘리고 글자 종류를 섞으면 더 안전해요.',
-    '강해요! 사이트마다 새로 만들어 쓰면 충분히 안전합니다.',
-    '매우 강해요! 무차별 대입으로는 사실상 뚫리지 않습니다.'
+    '이대로는 금방 뚫립니다. 12자 이상 새 비밀번호를 만드세요.',
+    '약합니다. 길이를 늘리고 대/소문자·숫자·특수문자를 섞어 주세요.',
+    '보통입니다. 12자 이상으로 늘리고 글자 종류를 섞으면 더 안전합니다.',
+    '강합니다! 사이트마다 새로 만들어 쓰면 충분히 안전합니다.',
+    '매우 강합니다! 무차별 대입으로는 사실상 뚫리지 않습니다.'
   ];
 
   function gradeFromEntropy(e) {
@@ -222,21 +222,21 @@
     var exactCommon = len > 0 && COMMON_EXACT[low] === true;
     if (exactCommon) {
       capped = true;
-      warnings.push({ lv: 'bad', ico: '🚨', text: '자주 쓰이는(유출된) 비밀번호 목록에 있어요 — 반드시 다른 비밀번호로 바꾸세요' });
+      warnings.push({ lv: 'bad', ico: '🚨', text: '자주 쓰이는(유출된) 비밀번호 목록에 있습니다 — 반드시 다른 비밀번호로 바꾸세요' });
     }
 
     if (len > 0) {
-      if (len < 8) warnings.push({ lv: 'bad', ico: '⚠️', text: '길이가 ' + len + '자 — 8자 미만은 너무 짧아요 (12자 이상 권장)' });
-      else if (len < 12) warnings.push({ lv: 'warn', ico: '⚠️', text: '길이가 ' + len + '자 — 12자 이상이면 훨씬 안전해요' });
+      if (len < 8) warnings.push({ lv: 'bad', ico: '⚠️', text: '길이가 ' + len + '자 — 8자 미만은 너무 짧습니다 (12자 이상 권장)' });
+      else if (len < 12) warnings.push({ lv: 'warn', ico: '⚠️', text: '길이가 ' + len + '자 — 12자 이상이면 훨씬 안전합니다' });
 
       if (typeCount === 1 && !exactCommon) {
-        warnings.push({ lv: 'warn', ico: '⚠️', text: (typeNames[0] || '한 종류') + '만 써요 — 대문자·소문자·숫자·특수문자를 섞어 주세요' });
+        warnings.push({ lv: 'warn', ico: '⚠️', text: (typeNames[0] || '한 종류') + '만 씁니다 — 대문자·소문자·숫자·특수문자를 섞어 주세요' });
       }
 
       if (!exactCommon) {
         for (var p = 0; p < COMMON_PARTS.length; p++) {
           if (low.indexOf(COMMON_PARTS[p]) !== -1) {
-            warnings.push({ lv: 'warn', ico: '⚠️', text: '흔한 단어 "' + COMMON_PARTS[p] + '"가 들어 있어요 — 해커가 먼저 시도하는 단어예요' });
+            warnings.push({ lv: 'warn', ico: '⚠️', text: '흔한 단어 "' + COMMON_PARTS[p] + '"가 들어 있습니다 — 해커가 먼저 시도하는 단어입니다' });
             penalty += 10;
             break;
           }
@@ -245,22 +245,22 @@
 
       var seqHit = SEQ_DIGITS.test(pw) || SEQ_LETTERS.test(pw);
       if (seqHit) {
-        warnings.push({ lv: 'warn', ico: '⚠️', text: '연속된 숫자·문자(예: 1234, abcd)가 들어 있어요' });
+        warnings.push({ lv: 'warn', ico: '⚠️', text: '연속된 숫자·문자(예: 1234, abcd)가 들어 있습니다' });
         penalty += 10;
       }
 
       if (hasKeyboardRun(low)) {
-        warnings.push({ lv: 'warn', ico: '⚠️', text: '키보드 배열(qwerty, asdfgh 등)이 그대로 보여요' });
+        warnings.push({ lv: 'warn', ico: '⚠️', text: '키보드 배열(qwerty, asdfgh 등)이 그대로 보입니다' });
         penalty += 10;
       }
 
       if (/(.)\1{2,}/u.test(pw)) {
-        warnings.push({ lv: 'warn', ico: '⚠️', text: '같은 글자가 3번 이상 반복돼요 (예: aaa, 111)' });
+        warnings.push({ lv: 'warn', ico: '⚠️', text: '같은 글자가 3번 이상 반복됩니다 (예: aaa, 111)' });
         penalty += 6;
       }
 
       if (hasRepeatedBlock(pw)) {
-        warnings.push({ lv: 'warn', ico: '⚠️', text: '되풀이되는 패턴(예: abcabc, 1212)이 있어요' });
+        warnings.push({ lv: 'warn', ico: '⚠️', text: '되풀이되는 패턴(예: abcabc, 1212)이 있습니다' });
         penalty += 8;
       }
 
@@ -268,14 +268,14 @@
       var yearHit = /(?:19|20)\d{2}/.test(pw);
       var phoneHit = /01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}/.test(pw);
       if (dateHit) {
-        warnings.push({ lv: 'warn', ico: '⚠️', text: '생일·날짜(8자리) 패턴이 보여요 — 생년월일은 가장 먼저 시도됩니다' });
+        warnings.push({ lv: 'warn', ico: '⚠️', text: '생일·날짜(8자리) 패턴이 보입니다 — 생년월일은 가장 먼저 시도됩니다' });
         penalty += 12;
       } else if (yearHit) {
-        warnings.push({ lv: 'warn', ico: '⚠️', text: '연도(예: 1990, 2026)가 들어 있어요' });
+        warnings.push({ lv: 'warn', ico: '⚠️', text: '연도(예: 1990, 2026)가 들어 있습니다' });
         penalty += 8;
       }
       if (phoneHit) {
-        warnings.push({ lv: 'warn', ico: '⚠️', text: '휴대폰 번호 패턴이 보여요 — 이름·전화번호는 바로 추측됩니다' });
+        warnings.push({ lv: 'warn', ico: '⚠️', text: '휴대폰 번호 패턴이 보입니다 — 이름·전화번호는 바로 추측됩니다' });
         penalty += 12;
       }
 
@@ -300,16 +300,16 @@
       var pp = wordlistEstimate(pw);
       if (pp && pp.bits < eff) {
         eff = Math.max(4, pp.bits);
-        warnings.push({ lv: 'info', ico: '💬', text: '단어 ' + pp.words + '개를 이어 붙인 문장형(패스프레이즈)으로 추정 — 단어 4개 이상 + 숫자·기호를 권해요' });
+        warnings.push({ lv: 'info', ico: '💬', text: '단어 ' + pp.words + '개를 이어 붙인 문장형(패스프레이즈)으로 추정 — 단어 4개 이상 + 숫자·기호를 권합니다' });
       }
     }
 
     if (len > 0) {
       var hasBadOrWarn = warnings.some(function (w) { return w.lv === 'bad' || w.lv === 'warn'; });
-      if (len >= 12 && !hasBadOrWarn) warnings.push({ lv: 'good', ico: '✅', text: '12자 이상으로 충분한 길이예요' });
-      if (typeCount >= 3) warnings.push({ lv: 'good', ico: '✅', text: typeNames.join('·') + ' — ' + typeCount + '종류의 글자를 섞었어요' });
-      if (!hasBadOrWarn) warnings.push({ lv: 'good', ico: '✅', text: '흔한 비밀번호·연속 숫자·반복·생일 패턴이 보이지 않아요' });
-      if (eff >= 85) warnings.push({ lv: 'good', ico: '🛡️', text: '무차별 대입으로는 사실상 뚫리지 않는 수준이에요' });
+      if (len >= 12 && !hasBadOrWarn) warnings.push({ lv: 'good', ico: '✅', text: '12자 이상으로 충분한 길이입니다' });
+      if (typeCount >= 3) warnings.push({ lv: 'good', ico: '✅', text: typeNames.join('·') + ' — ' + typeCount + '종류의 글자를 섞었습니다' });
+      if (!hasBadOrWarn) warnings.push({ lv: 'good', ico: '✅', text: '흔한 비밀번호·연속 숫자·반복·생일 패턴이 보이지 않습니다' });
+      if (eff >= 85) warnings.push({ lv: 'good', ico: '🛡️', text: '무차별 대입으로는 사실상 뚫리지 않는 수준입니다' });
     }
     var grade = len === 0 ? -1 : gradeFromEntropy(eff);
     var points = len === 0 ? 0 : Math.min(100, Math.max(0, Math.round(eff)));
@@ -432,8 +432,8 @@
     try {
       out = gen.mode === 'pass' ? passphrase() : randomPassword();
     } catch (e) {
-      $('pw-value').textContent = '이 브라우저에서는 암호학적 난수(crypto.getRandomValues)를 쓸 수 없어요';
-      showToast('이 브라우저에서는 안전한 난수를 만들 수 없어요');
+      $('pw-value').textContent = '이 브라우저에서는 암호학적 난수(crypto.getRandomValues)를 쓸 수 없습니다';
+      showToast('이 브라우저에서는 안전한 난수를 만들 수 없습니다');
       return;
     }
     gen.current = out.value;
@@ -524,10 +524,10 @@
   function copyGenerated() {
     if (!gen.current) { showToast('먼저 비밀번호를 만들어 주세요'); return; }
     var payload = gen.current;
-    var done = function () { showToast('복사했어요 ✓ 붙여넣은 뒤 클립보드도 비워 주세요'); };
+    var done = function () { showToast('복사했습니다 ✓ 붙여넣은 뒤 클립보드도 비워 주세요'); };
     var fail = function () {
       if (fallbackCopy(payload)) done();
-      else showToast('복사가 막혔어요. 비밀번호를 길게 눌러 직접 복사해 주세요');
+      else showToast('복사가 막혔습니다. 비밀번호를 길게 눌러 직접 복사해 주세요');
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(payload).then(done, fail);
@@ -638,7 +638,7 @@
         ['upper', 'lower', 'digit', 'symbol'].forEach(function (k2) { if (k2 !== key && gen.sets[k2]) any = true; });
         if (!any) {
           this.checked = true;
-          showToast('글자 종류는 최소 1개는 선택해야 해요');
+          showToast('글자 종류는 최소 1개는 선택해야 합니다');
           return;
         }
       }
@@ -709,7 +709,7 @@
     checkInput.value = '';
     renderCheck();
     checkInput.focus();
-    showToast('입력한 비밀번호를 지웠어요');
+    showToast('입력한 비밀번호를 지웠습니다');
   });
   $('btn-go-gen').addEventListener('click', function () {
     selectTab(0);

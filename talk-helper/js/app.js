@@ -61,9 +61,9 @@
         var ok = document.execCommand('copy');
         document.body.removeChild(ta);
         if (ok) onDone();
-        else toast('복사가 안 됐어요. 문장을 길게 눌러 복사해 주세요.');
+        else toast('복사가 안 됐습니다. 문장을 길게 눌러 복사해 주세요.');
       } catch (e) {
-        toast('복사가 안 됐어요. 문장을 길게 눌러 복사해 주세요.');
+        toast('복사가 안 됐습니다. 문장을 길게 눌러 복사해 주세요.');
       }
     }
     if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {

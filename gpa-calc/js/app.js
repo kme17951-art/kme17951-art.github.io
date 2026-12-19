@@ -49,10 +49,10 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      toast(ok ? '결과를 복사했어요!' : '복사가 안 됐어요. 길게 눌러 복사해 주세요.');
+      toast(ok ? '결과를 복사했습니다!' : '복사가 안 됐습니다. 길게 눌러 복사해 주세요.');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast('결과를 복사했어요!'); }, fallback);
+      navigator.clipboard.writeText(text).then(function () { toast('결과를 복사했습니다!'); }, fallback);
     } else fallback();
   }
 
@@ -272,8 +272,8 @@
 
     if (r.gpa === null) {
       $('gpa-big').innerHTML = '—<small id="gpa-max">/ ' + state.scale + '</small>';
-      $('gpa-oneline').textContent = '과목을 추가하고 학점·등급을 넣으면 바로 계산돼요.';
-      $('gpa-detail').textContent = '평점에 반영된 과목이 아직 없어요.';
+      $('gpa-oneline').textContent = '과목을 추가하고 학점·등급을 넣으면 바로 계산됩니다.';
+      $('gpa-detail').textContent = '평점에 반영된 과목이 아직 없습니다.';
     } else {
       $('gpa-big').innerHTML = C.fmt(r.gpa, 2) + '<small id="gpa-max">/ ' + state.scale + '</small>';
       $('gpa-oneline').textContent = '총 ' + fmtNum(r.credits) + '학점 · 100점 환산 ' + C.fmt(r.percent, 1) + '점';
@@ -289,9 +289,9 @@
       fw.hidden = false;
       fw.className = 'warn-box';
       if (state.includeF) {
-        fw.innerHTML = 'F <b>' + fmtNum(r.fCredits) + '학점</b>이 0점으로 평점에 포함됐어요. F가 없을 때와 비교하려면 <b>F 제외</b>를 눌러 보세요.';
+        fw.innerHTML = 'F <b>' + fmtNum(r.fCredits) + '학점</b>이 0점으로 평점에 포함됐습니다. F가 없을 때와 비교하려면 <b>F 제외</b>를 눌러 보세요.';
       } else {
-        fw.innerHTML = 'F <b>' + fmtNum(r.fCredits) + '학점</b>을 평점 계산에서 뺐어요(제외). 이때 F 학점은 이수학점에도 들어가지 않아요.';
+        fw.innerHTML = 'F <b>' + fmtNum(r.fCredits) + '학점</b>을 평점 계산에서 뺐습니다(제외). 이때 F 학점은 이수학점에도 들어가지 않습니다.';
       }
     } else {
       fw.hidden = true;
@@ -344,7 +344,7 @@
       $('goal-status-label').textContent = '목표 ' + C.fmt(t, 2);
       $('goal-big').innerHTML = '—<small id="goal-max">/ ' + state.scale + '</small>';
       $('goal-oneline').textContent = '남은 학점을 1학점 이상 입력해 주세요.';
-      $('goal-detail').textContent = '남은 학점이 0이면 필요한 평균을 계산할 수 없어요.';
+      $('goal-detail').textContent = '남은 학점이 0이면 필요한 평균을 계산할 수 없습니다.';
       $('goal-tile-pct').textContent = '—';
       warn.hidden = false;
       warn.classList.add('bad');
@@ -362,34 +362,34 @@
       box.classList.add('is-impossible');
       $('goal-status-label').textContent = '목표 ' + C.fmt(t, 2) + ' · 달성 불가';
       $('goal-big').innerHTML = C.fmt(need.required, 2) + '<small id="goal-max">/ ' + state.scale + '</small>';
-      $('goal-oneline').textContent = '남은 학점을 모두 만점 받아도 목표 ' + C.fmt(t, 2) + '에 못 미쳐요';
+      $('goal-oneline').textContent = '남은 학점을 모두 만점 받아도 목표 ' + C.fmt(t, 2) + '에 못 미칩니다';
       $('goal-detail').textContent = '(목표 ' + C.fmt(t, 2) + ' × ' + fmtNum(need.totalCredits) + '학점 − 현재 ' + C.fmt(need.currentGpSum, 2) + ') ÷ 남은 ' + fmtNum(rem) + '학점 = ' + C.fmt(need.required, 2) + ' (만점 ' + state.scale + ' 초과)';
       var maxFinal = need.totalCredits > 0 ? (need.currentGpSum + max * rem) / need.totalCredits : max;
       warn.hidden = false;
       warn.classList.add('bad');
-      warn.innerHTML = '남은 ' + fmtNum(rem) + '학점을 모두 <b>만점(' + state.scale + ')</b>으로 받아도 최종 평점은 최대 <b>' + C.fmt(maxFinal, 2) + '</b>이에요. 목표를 낮추거나 남은 학점을 늘려 보세요.';
+      warn.innerHTML = '남은 ' + fmtNum(rem) + '학점을 모두 <b>만점(' + state.scale + ')</b>으로 받아도 최종 평점은 최대 <b>' + C.fmt(maxFinal, 2) + '</b>입니다. 목표를 낮추거나 남은 학점을 늘려 보세요.';
     } else if (need.already) {
       box.classList.add('is-done');
       $('goal-status-label').textContent = '목표 ' + C.fmt(t, 2) + ' · 이미 달성';
       $('goal-big').innerHTML = '0.00<small id="goal-max">/ ' + state.scale + '</small>';
-      $('goal-oneline').textContent = '이미 목표 ' + C.fmt(t, 2) + ' 이상이에요! 남은 학기에 F만 안 받으면 유지돼요.';
+      $('goal-oneline').textContent = '이미 목표 ' + C.fmt(t, 2) + ' 이상입니다! 남은 학기에 F만 안 받으면 유지됩니다.';
       $('goal-detail').textContent = '현재 ' + C.fmt(need.currentGpa, 2) + ' · ' + fmtNum(need.currentCredits) + '학점 → 남은 ' + fmtNum(rem) + '학점에서 0점만 받지 않으면 목표 유지';
       warn.hidden = false;
       warn.classList.add('ok');
-      warn.innerHTML = '현재 평점 <b>' + C.fmt(need.currentGpa, 2) + '</b>이 목표보다 높아요. 남은 학기에 <b>F(0점)</b>만 받지 않으면 목표를 지킬 수 있어요.';
+      warn.innerHTML = '현재 평점 <b>' + C.fmt(need.currentGpa, 2) + '</b>이 목표보다 높습니다. 남은 학기에 <b>F(0점)</b>만 받지 않으면 목표를 지킬 수 있습니다.';
     } else {
-      $('goal-status-label').textContent = '목표 ' + C.fmt(t, 2) + ' · 가능해요';
+      $('goal-status-label').textContent = '목표 ' + C.fmt(t, 2) + ' · 가능합니다';
       $('goal-big').innerHTML = C.fmt(need.required, 2) + '<small id="goal-max">/ ' + state.scale + '</small>';
       $('goal-oneline').textContent = '남은 ' + fmtNum(rem) + '학점에서 매 학기 평균 ' + C.fmt(need.required, 2) + '/' + state.scale + ' 필요';
       $('goal-detail').textContent = '(목표 ' + C.fmt(t, 2) + ' × ' + fmtNum(need.totalCredits) + '학점 − 현재 ' + C.fmt(need.currentGpSum, 2) + ') ÷ 남은 ' + fmtNum(rem) + '학점 = ' + C.fmt(need.required, 2);
       warn.hidden = false;
       if (need.deltaVsCurrent !== null && need.deltaVsCurrent > 0.005) {
-        warn.innerHTML = '지금 평점(' + C.fmt(need.currentGpa, 2) + ')보다 <b>' + C.fmt(need.deltaVsCurrent, 2) + '점 높아요</b>. 남은 학기에 평균 <b>' + C.fmt(need.required, 2) + '</b> 이상을 받아야 해요.';
+        warn.innerHTML = '지금 평점(' + C.fmt(need.currentGpa, 2) + ')보다 <b>' + C.fmt(need.deltaVsCurrent, 2) + '점 높습니다</b>. 남은 학기에 평균 <b>' + C.fmt(need.required, 2) + '</b> 이상을 받아야 합니다.';
       } else if (need.deltaVsCurrent !== null) {
         warn.classList.add('ok');
-        warn.innerHTML = '지금 평점(' + C.fmt(need.currentGpa, 2) + ')보다 낮거나 같아요. 꾸준히만 하면 목표 <b>' + C.fmt(t, 2) + '</b>을 지킬 수 있어요.';
+        warn.innerHTML = '지금 평점(' + C.fmt(need.currentGpa, 2) + ')보다 낮거나 같습니다. 꾸준히만 하면 목표 <b>' + C.fmt(t, 2) + '</b>을 지킬 수 있습니다.';
       } else {
-        warn.innerHTML = '아직 과목이 없어요. 위에서 과목을 넣으면 지금 평점 기준으로 다시 계산돼요.';
+        warn.innerHTML = '아직 과목이 없습니다. 위에서 과목을 넣으면 지금 평점 기준으로 다시 계산됩니다.';
       }
     }
   }
@@ -428,7 +428,7 @@
     if (total <= 0) {
       $('abs-big').innerHTML = '—<small>번</small>';
       $('abs-oneline').textContent = '총 수업일수를 1일 이상 넣어 주세요.';
-      $('abs-detail').textContent = '총 수업일수가 0이면 결석 허용 횟수를 계산할 수 없어요.';
+      $('abs-detail').textContent = '총 수업일수가 0이면 결석 허용 횟수를 계산할 수 없습니다.';
       $('abs-tile-fat').textContent = '—';
       $('abs-tile-late').textContent = '—';
       $('abs-tile-remain').textContent = '—';
@@ -440,7 +440,7 @@
     }
 
     $('abs-big').innerHTML = r.allowed + '번<small>까지 OK</small>';
-    $('abs-oneline').textContent = '최대 ' + r.allowed + '번까지 빠져도 F를 안 받아요 · ' + r.fAt + '번째 결석부터 F';
+    $('abs-oneline').textContent = '최대 ' + r.allowed + '번까지 빠져도 F를 안 받습니다 · ' + r.fAt + '번째 결석부터 F';
     var frac = ab.rule === 'quarter' ? '1/4' : '1/3';
     $('abs-detail').textContent = '총 ' + total + '일의 ' + frac + ' = ' + fmtDec(r.threshold) + '일 → ' + fmtDec(r.threshold) + '일 초과(' + r.fAt + '일째) 결석 시 F';
     $('abs-tile-fat').textContent = r.fAt + '번째';
@@ -455,10 +455,10 @@
     if (r.isFail) {
       warn.hidden = false;
       warn.classList.add('bad');
-      warn.innerHTML = '지각 ' + r.lates + '회가 결석 <b>' + r.lateAsAbsence + '회</b>로 환산돼 허용 결석(' + r.allowed + '번)을 넘었어요. <b>이미 F 기준</b>이에요!';
+      warn.innerHTML = '지각 ' + r.lates + '회가 결석 <b>' + r.lateAsAbsence + '회</b>로 환산돼 허용 결석(' + r.allowed + '번)을 넘었습니다. <b>이미 F 기준</b>입니다!';
     } else if (r.remaining === 0) {
       warn.hidden = false;
-      warn.innerHTML = '지각 환산 결석이 허용 결석 <b>' + r.allowed + '번</b>에 딱 맞았어요. 이제 <b>결석 1번(또는 지각 1회 추가로 결석 1회 환산)만 더 하면 F</b>예요.';
+      warn.innerHTML = '지각 환산 결석이 허용 결석 <b>' + r.allowed + '번</b>에 딱 맞았습니다. 이제 <b>결석 1번(또는 지각 1회 추가로 결석 1회 환산)만 더 하면 F</b>입니다.';
     }
   }
 
@@ -490,7 +490,7 @@
 
     var note;
     if (method === 'ratio') {
-      note = '비례식: ' + C.fmt(val, 2) + ' ÷ ' + max + ' × 100 = ' + C.fmt(pct, 1) + '점 · 만점끼리는 비례 환산(' + C.fmt(val, 2) + ' ÷ ' + max + ' × ' + (from === '4.5' ? '4.3' : '4.5') + ' = ' + C.fmt(from === '4.5' ? v43 : v45, 2) + ')이에요.';
+      note = '비례식: ' + C.fmt(val, 2) + ' ÷ ' + max + ' × 100 = ' + C.fmt(pct, 1) + '점 · 만점끼리는 비례 환산(' + C.fmt(val, 2) + ' ÷ ' + max + ' × ' + (from === '4.5' ? '4.3' : '4.5') + ' = ' + C.fmt(from === '4.5' ? v43 : v45, 2) + ')입니다.';
     } else if (method === 'school45') {
       note = '4.5 만점 학교식: ' + C.fmt(val, 2) + ' × 10 + 55 = ' + C.fmt(pct, 1) + '점 (인하대·세종대 등 안내 방식)';
     } else {
@@ -501,7 +501,7 @@
     var warn = $('conv-warn');
     if (over) {
       warn.hidden = false;
-      warn.innerHTML = '학점은 <b>0 ~ ' + max + '</b> 사이로 넣어 주세요. ' + max + '을 넘는 값은 ' + max + '으로 계산했어요.';
+      warn.innerHTML = '학점은 <b>0 ~ ' + max + '</b> 사이로 넣어 주세요. ' + max + '을 넘는 값은 ' + max + '으로 계산했습니다.';
     } else {
       warn.hidden = true;
     }
@@ -557,7 +557,7 @@
         renderGoalChips();
         updateAll();
         save();
-        if (changed > 0) toast('새 만점에 없는 등급은 가까운 등급으로 바꿨어요.');
+        if (changed > 0) toast('새 만점에 없는 등급은 가까운 등급으로 바꿨습니다.');
       });
     });
 
@@ -574,13 +574,13 @@
       var rows = $$('#course-list .course-row');
       var last = rows[rows.length - 1];
       if (last) { var inp = last.querySelector('.c-name'); if (inp) inp.focus(); }
-      toast('과목을 추가했어요. 학점·등급을 골라 주세요.');
+      toast('과목을 추가했습니다. 학점·등급을 골라 주세요.');
     });
 
     $('fill-example').addEventListener('click', function () {
       state.courses = exampleCourses();
       renderCourses(); renderGoalChips(); updateAll(); save();
-      toast('예시 3과목을 채웠어요.');
+      toast('예시 3과목을 채웠습니다.');
     });
 
     $('course-list').addEventListener('input', function (e) {
@@ -619,7 +619,7 @@
       var id = row && row.getAttribute('data-id');
       state.courses = state.courses.filter(function (c) { return c.id !== id; });
       renderCourses(); updateAll(); save();
-      toast('과목을 삭제했어요.');
+      toast('과목을 삭제했습니다.');
     });
 
     $('copy-result').addEventListener('click', function () {
@@ -627,7 +627,7 @@
       var lines = [];
       lines.push('🎓 내 학점 (' + state.scale + ' 만점 · ' + (state.includeF ? 'F 포함' : 'F 제외') + ')');
       if (r.gpa === null) {
-        lines.push('• 아직 입력한 과목이 없어요.');
+        lines.push('• 아직 입력한 과목이 없습니다.');
       } else {
         lines.push('• 평점: ' + C.fmt(r.gpa, 2) + ' / ' + state.scale + ' (100점 환산 ' + C.fmt(r.percent, 1) + '점)');
         lines.push('• 이수학점: ' + fmtNum(r.earnedCredits) + '학점');
@@ -649,14 +649,14 @@
 
     $('reset-all').addEventListener('click', function () {
       var ok = true;
-      try { ok = window.confirm('입력한 과목·목표 학점·결석 설정을 모두 지우고 예시 상태로 되돌릴까요?'); } catch (e) { ok = true; }
+      try { ok = window.confirm('입력한 과목·목표 학점·결석 설정을 모두 지우고 예시 상태로 되돌리겠습니까?'); } catch (e) { ok = true; }
       if (!ok) return;
       state = defaultState();
       hydrateDom();
       renderCourses(); renderGoalChips(); renderAbsenceStatic();
       setTab(state.tab);
       updateAll(); save();
-      toast('처음 상태로 초기화했어요.');
+      toast('처음 상태로 초기화했습니다.');
     });
   }
 
@@ -833,7 +833,7 @@
 
     setTab(initialTab);
     updateAll();
-    $('save-state').textContent = '💾 입력 내용은 이 브라우저에 자동 저장돼요.';
+    $('save-state').textContent = '💾 입력 내용은 이 브라우저에 자동 저장됩니다.';
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

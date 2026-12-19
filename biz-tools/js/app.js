@@ -453,7 +453,7 @@
         var pos = state.review.keywords.indexOf(id);
         if (pos >= 0) state.review.keywords.splice(pos, 1);
         else {
-          if (state.review.keywords.length >= 4) { toast('키워드는 4개까지 고를 수 있어요.'); return; }
+          if (state.review.keywords.length >= 4) { toast('키워드는 4개까지 고를 수 있습니다.'); return; }
           state.review.keywords.push(id);
         }
         fillReviewForm();
@@ -478,7 +478,7 @@
           setTimeout(function () { copyBtn.textContent = '복사'; copyBtn.classList.remove('is-done'); }, 2200);
           toast('답글을 복사했습니다. 리뷰 답글창에 붙여넣으세요.');
         }).catch(function () {
-          toast('복사 권한이 막혀 있어요. 글자를 길게 눌러 복사해 주세요.');
+          toast('복사 권한이 막혀 있습니다. 글자를 길게 눌러 복사해 주세요.');
         });
         return;
       }

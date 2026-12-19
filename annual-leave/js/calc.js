@@ -138,7 +138,7 @@
         nextEvent: {
           date: iso(anniv),
           dday: Math.max(0, diffDays(basis, anniv)),
-          note: (nextMonth ? '다음 월차는 ' + iso(nextMonth) + '에 1일 생겨요. ' : '') + '입사 1주년(' + iso(anniv) + ')이 지나면 15일의 연차가 새로 생겨요. 지금 발생한 월차는 그때까지 다 쓰거나 수당으로 정산받아요.'
+          note: (nextMonth ? '다음 월차는 ' + iso(nextMonth) + '에 1일 생깁니다. ' : '') + '입사 1주년(' + iso(anniv) + ')이 지나면 15일의 연차가 새로 생깁니다. 지금 발생한 월차는 그때까지 다 쓰거나 수당으로 정산받습니다.'
         }
       };
     }
@@ -164,7 +164,7 @@
       nextEvent: {
         date: iso(addYears(hire, fy + 1)),
         dday: Math.max(0, diffDays(basis, addYears(hire, fy + 1))),
-        note: '다음 입사일 기념일(' + iso(addYears(hire, fy + 1)) + ')에 새 연차가 생겨요.'
+        note: '다음 입사일 기념일(' + iso(addYears(hire, fy + 1)) + ')에 새 연차가 생깁니다.'
       }
     };
   }
@@ -198,7 +198,7 @@
         nextEvent: {
           date: (Y + 1) + '-01-01',
           dday: Math.max(0, diffDays(basis, new Date(Y + 1, 0, 1, 12))),
-          note: (nextMonthF ? '다음 월차는 ' + iso(nextMonthF) + '에 1일 생겨요. ' : '') + '내년 1월 1일에 비례 연차 ' + fmtDays(prorata) + '일이 부여돼요. 입사 1주년(' + iso(anniv) + ')까지 월차도 계속 생겨요.'
+          note: (nextMonthF ? '다음 월차는 ' + iso(nextMonthF) + '에 1일 생깁니다. ' : '') + '내년 1월 1일에 비례 연차 ' + fmtDays(prorata) + '일이 부여됩니다. 입사 1주년(' + iso(anniv) + ')까지 월차도 계속 생깁니다.'
         }
       };
     }
@@ -224,7 +224,7 @@
         nextEvent: {
           date: (Y + 1) + '-01-01',
           dday: Math.max(0, diffDays(basis, new Date(Y + 1, 0, 1, 12))),
-          note: '내년 1월 1일에 새 연차가 부여돼요.'
+          note: '내년 1월 1일에 새 연차가 부여됩니다.'
         }
       };
     }
@@ -252,7 +252,7 @@
       nextEvent: {
         date: (Y + 1) + '-01-01',
         dday: Math.max(0, diffDays(basis, new Date(Y + 1, 0, 1, 12))),
-        note: '내년 1월 1일에 15일의 연차가 부여돼요 (입사 1주년 ' + iso(anniv2) + ' 이후). 월차는 1주년까지 계속 생겨요.'
+        note: '내년 1월 1일에 15일의 연차가 부여됩니다 (입사 1주년 ' + iso(anniv2) + ' 이후). 월차는 1주년까지 계속 생깁니다.'
       }
     };
   }

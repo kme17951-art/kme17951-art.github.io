@@ -67,7 +67,7 @@ window.SAJU_CONFIG = {
     items: [
       {
         element: '공통', badge: '생활 정리', title: '안 쓰는 중고폰, 지금 매입가 확인',
-        desc: '서랍 속 폰을 정리하면 새해 실탄이 됩니다. 내 폰 상태만 넣으면 1분 만에 예상 매입가를 볼 수 있어요.',
+        desc: '서랍 속 폰을 정리하면 새해 실탄이 됩니다. 내 폰 상태만 넣으면 1분 만에 예상 매입가를 볼 수 있습니다.',
         price: '무료 견적', url: 'https://poery.me/t8hhnvl15v'
       },
       {
@@ -77,7 +77,7 @@ window.SAJU_CONFIG = {
       },
       {
         element: '목', badge: '새해 자격증', title: '약용식물자원관리사 무료 상담',
-        desc: '배움의 해에 도전해 볼 만한 자격 과정입니다. 준비생을 대상으로 무료 상담을 받을 수 있어요.',
+        desc: '배움의 해에 도전해 볼 만한 자격 과정입니다. 준비생을 대상으로 무료 상담을 받을 수 있습니다.',
         price: '무료 상담', url: 'https://poery.me/t8hhnvnzlv'
       },
       {

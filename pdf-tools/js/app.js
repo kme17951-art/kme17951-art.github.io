@@ -115,10 +115,10 @@
     for (var i = 0; i < parts.length; i++) {
       var part = parts[i];
       var m = /^(\d+)\s*(?:-\s*(\d+))?$/.exec(part);
-      if (!m) return { ok: false, error: '“' + part + '” 형식이 올바르지 않아요. 예: 1-3, 5, 8-10' };
+      if (!m) return { ok: false, error: '“' + part + '” 형식이 올바르지 않습니다. 예: 1-3, 5, 8-10' };
       var a = parseInt(m[1], 10), b = m[2] ? parseInt(m[2], 10) : a;
-      if (a > b) return { ok: false, error: '“' + part + '”는 시작 번호가 끝 번호보다 커요. 예: 3-1 대신 1-3' };
-      if (a < 1 || b > total) return { ok: false, error: '페이지 번호는 1~' + total + ' 사이여야 해요. (“' + part + '”)' };
+      if (a > b) return { ok: false, error: '“' + part + '”는 시작 번호가 끝 번호보다 큽니다. 예: 3-1 대신 1-3' };
+      if (a < 1 || b > total) return { ok: false, error: '페이지 번호는 1~' + total + ' 사이여야 합니다. (“' + part + '”)' };
       for (var k = a; k <= b; k++) { if (!seen[k]) { seen[k] = true; out.push(k); } }
     }
     return { ok: true, pages: out };
@@ -151,16 +151,16 @@
     try {
       var doc = await PDFLib.PDFDocument.load(bytes.slice(), { updateMetadata: false });
       var pages = doc.getPages();
-      if (!pages.length) return { ok: false, error: '페이지가 없는 빈 PDF예요.' };
+      if (!pages.length) return { ok: false, error: '페이지가 없는 빈 PDF입니다.' };
       var sizes = pages.map(function (p) { var s = p.getSize(); return { w: s.width, h: s.height }; });
       return { ok: true, pageCount: pages.length, sizes: sizes };
     } catch (err) {
       var name = err && err.name ? String(err.name) : '';
       var msg = err && err.message ? String(err.message) : '';
       if (/encrypt/i.test(name) || /encrypt|password/i.test(msg)) {
-        return { ok: false, error: '비밀번호(암호화)가 걸린 PDF는 열 수 없어요. 비밀번호를 푼 뒤 다시 올려 주세요.' };
+        return { ok: false, error: '비밀번호(암호화)가 걸린 PDF는 열 수 없습니다. 비밀번호를 푼 뒤 다시 올려 주세요.' };
       }
-      return { ok: false, error: 'PDF를 읽지 못했어요. 파일이 손상되었거나 PDF가 아닐 수 있어요.' };
+      return { ok: false, error: 'PDF를 읽지 못했습니다. 파일이 손상되었거나 PDF가 아닐 수 있습니다.' };
     }
   }
 
@@ -333,7 +333,7 @@
     var hint = $('#m-hint');
     if (hint) {
       if (!n) hint.textContent = '';
-      else hint.textContent = '총 ' + totalPages + '페이지를 1개 PDF로 묶어요. 결과 파일 이름을 확인한 뒤 [하나로 합치기]를 누르세요.';
+      else hint.textContent = '총 ' + totalPages + '페이지를 1개 PDF로 묶습니다. 결과 파일 이름을 확인한 뒤 [하나로 합치기]를 누르세요.';
     }
     var go = $('#m-go');
     if (go) go.disabled = n === 0 || merge.busy;
@@ -431,11 +431,11 @@
 
     for (var i = 0; i < files.length; i++) {
       var file = files[i];
-      if (file.size === 0) { errs.push(file.name + ' — 빈 파일이에요.'); continue; }
+      if (file.size === 0) { errs.push(file.name + ' — 빈 파일입니다.'); continue; }
       var isPdf = /\.pdf$/i.test(file.name) || file.type === 'application/pdf';
-      if (!isPdf) { errs.push(file.name + ' — PDF 파일만 올릴 수 있어요. (이미지 → PDF는 🖼️ 이미지 탭)'); continue; }
+      if (!isPdf) { errs.push(file.name + ' — PDF 파일만 올릴 수 있습니다. (이미지 → PDF는 🖼️ 이미지 탭)'); continue; }
       var bytes;
-      try { bytes = await readFileBytes(file); } catch (e) { errs.push(file.name + ' — 파일을 읽지 못했어요.'); continue; }
+      try { bytes = await readFileBytes(file); } catch (e) { errs.push(file.name + ' — 파일을 읽지 못했습니다.'); continue; }
       var info = await inspectPdf(bytes);
       if (!info.ok) { errs.push(file.name + ' — ' + info.error); continue; }
       merge.items.push({
@@ -444,11 +444,11 @@
       });
     }
     merge.loading--;
-    if (empty) empty.textContent = '아직 올린 PDF가 없어요. 파일을 올리면 페이지 수·용량·종이 크기가 여기에 표시돼요.';
+    if (empty) empty.textContent = '아직 올린 PDF가 없습니다. 파일을 올리면 페이지 수·용량·종이 크기가 여기에 표시됩니다.';
     if (errs.length) mergeShowError(errs.join('\n'));
     mergeRenderList();
     mergePaintThumbs();
-    if (files.length && merge.items.length && !errs.length) toast('📄 PDF ' + merge.items.length + '개를 읽었어요');
+    if (files.length && merge.items.length && !errs.length) toast('📄 PDF ' + merge.items.length + '개를 읽었습니다');
   }
 
   async function mergeRun() {
@@ -482,11 +482,11 @@
         bytes: bytes, badge: 'PDF',
         meta: total + '페이지 · ' + fmtBytes(bytes.length) + ' · 파일 ' + merge.items.length + '개 합침',
         list: merge.items.map(function (x, k) { return (k + 1) + '. ' + x.name + ' (' + x.pageCount + '페이지)'; }),
-        note: '다운로드 버튼을 누르면 브라우저 다운로드 폴더에 저장돼요. 원본 PDF는 그대로 남아 있어요.'
+        note: '다운로드 버튼을 누르면 브라우저 다운로드 폴더에 저장됩니다. 원본 PDF는 그대로 남아 있습니다.'
       });
       toast('✅ ' + fname + ' 완성!');
     } catch (err) {
-      mergeShowError('합치지 못했어요: ' + (err && err.message ? err.message : '알 수 없는 오류'));
+      mergeShowError('합치지 못했습니다: ' + (err && err.message ? err.message : '알 수 없는 오류'));
     } finally {
       merge.busy = false;
       btn.classList.remove('is-busy');
@@ -637,33 +637,33 @@
     var ok = true, hintText = '', hintCls = 'hint-line', btnLabel = '✂️ 만들기', modeNote = '';
 
     if (mode === 'extract') {
-      modeNote = '선택한 페이지 ' + selCount + '장을 입력한 순서대로 하나의 PDF로 만들어요.';
+      modeNote = '선택한 페이지 ' + selCount + '장을 입력한 순서대로 하나의 PDF로 만듭니다.';
       if (!parsed.ok) { ok = false; hintText = parsed.error; hintCls = 'hint-line is-bad'; }
       else if (selCount === 0) { ok = false; hintText = '뽑을 페이지를 하나 이상 선택하세요.'; hintCls = 'hint-line is-bad'; }
-      else hintText = selCount + '페이지를 하나의 PDF로 뽑아요: ' + compactRange(split.sel);
+      else hintText = selCount + '페이지를 하나의 PDF로 뽑습니다: ' + compactRange(split.sel);
       btnLabel = '✂️ 선택 페이지 추출하기';
     } else if (mode === 'delete') {
       var remain = split.pageCount - selCount;
-      modeNote = '선택한 페이지 ' + selCount + '장을 빼고 나머지 ' + Math.max(0, remain) + '장만 하나의 PDF로 만들어요.';
+      modeNote = '선택한 페이지 ' + selCount + '장을 빼고 나머지 ' + Math.max(0, remain) + '장만 하나의 PDF로 만듭니다.';
       if (!parsed.ok) { ok = false; hintText = parsed.error; hintCls = 'hint-line is-bad'; }
-      else if (remain <= 0) { ok = false; hintText = '모든 페이지가 선택되어 삭제하면 남는 페이지가 없어요. 선택을 줄여 주세요.'; hintCls = 'hint-line is-bad'; }
-      else hintText = '선택한 ' + selCount + '페이지를 빼고 ' + remain + '페이지를 저장해요.';
+      else if (remain <= 0) { ok = false; hintText = '모든 페이지가 선택되어 삭제하면 남는 페이지가 없습니다. 선택을 줄여 주세요.'; hintCls = 'hint-line is-bad'; }
+      else hintText = '선택한 ' + selCount + '페이지를 빼고 ' + remain + '페이지를 저장합니다.';
       btnLabel = '🗑️ 선택 페이지 삭제한 PDF 만들기';
     } else if (mode === 'single') {
-      modeNote = '전체 ' + split.pageCount + '페이지를 1페이지짜리 PDF ' + split.pageCount + '개로 나눠 ZIP 하나로 묶어요. 선택은 쓰지 않아요.';
-      hintText = '모든 페이지를 낱장 PDF로 분리해 ZIP으로 만들어요. (페이지 회전도 반영)';
+      modeNote = '전체 ' + split.pageCount + '페이지를 1페이지짜리 PDF ' + split.pageCount + '개로 나눠 ZIP 하나로 묶습니다. 선택은 쓰지 않습니다.';
+      hintText = '모든 페이지를 낱장 PDF로 분리해 ZIP으로 만듭니다. (페이지 회전도 반영)';
       btnLabel = '📄 낱장 PDF ZIP으로 만들기';
       ok = split.pageCount > 0;
     } else if (mode === 'rotate') {
-      modeNote = '페이지 회전(' + rotCount + '페이지 변경됨)만 반영해 전체 ' + split.pageCount + '페이지를 하나의 PDF로 저장해요.';
-      if (!rotCount) { ok = false; hintText = '회전을 바꾼 페이지가 없어요. 페이지 카드의 ↺ ↻ 버튼으로 회전하세요.'; hintCls = 'hint-line is-warn'; }
-      else hintText = rotCount + '페이지의 회전을 반영해 저장해요.';
+      modeNote = '페이지 회전(' + rotCount + '페이지 변경됨)만 반영해 전체 ' + split.pageCount + '페이지를 하나의 PDF로 저장합니다.';
+      if (!rotCount) { ok = false; hintText = '회전을 바꾼 페이지가 없습니다. 페이지 카드의 ↺ ↻ 버튼으로 회전하세요.'; hintCls = 'hint-line is-warn'; }
+      else hintText = rotCount + '페이지의 회전을 반영해 저장합니다.';
       btnLabel = '🔄 회전 적용해 저장하기';
     }
 
     if (note) note.textContent = modeNote;
     if (hint) { hint.className = hintCls; hint.textContent = hintText; }
-    if (extHint) extHint.textContent = (mode === 'single') ? '.zip 으로 저장돼요' : '.pdf 는 자동으로 붙어요';
+    if (extHint) extHint.textContent = (mode === 'single') ? '.zip 으로 저장됩니다' : '.pdf 는 자동으로 붙습니다';
     if (go) { go.disabled = !ok || split.busy; if (!split.busy) go.textContent = btnLabel; }
     return { ok: ok, parsed: parsed, parsedOk: parsed.ok };
   }
@@ -751,17 +751,17 @@
       }
     })();
     splitValidate();
-    toast('↺ 페이지 회전을 모두 되돌렸어요');
+    toast('↺ 페이지 회전을 모두 되돌렸습니다');
   }
 
   async function splitLoadFile(file) {
     splitShowError('');
     if (!file) return;
-    if (file.size === 0) { splitShowError(file.name + ' — 빈 파일이에요.'); return; }
+    if (file.size === 0) { splitShowError(file.name + ' — 빈 파일입니다.'); return; }
     var isPdf = /\.pdf$/i.test(file.name) || file.type === 'application/pdf';
-    if (!isPdf) { splitShowError(file.name + ' — PDF 파일만 올릴 수 있어요.'); return; }
+    if (!isPdf) { splitShowError(file.name + ' — PDF 파일만 올릴 수 있습니다.'); return; }
     var bytes;
-    try { bytes = await readFileBytes(file); } catch (e) { splitShowError('파일을 읽지 못했어요.'); return; }
+    try { bytes = await readFileBytes(file); } catch (e) { splitShowError('파일을 읽지 못했습니다.'); return; }
     var info = await inspectPdf(bytes);
     if (!info.ok) { splitShowError(file.name + ' — ' + info.error); return; }
 
@@ -773,7 +773,7 @@
 
     try { split.pdfjs = await makePdfjsDoc(bytes); }
     catch (e) {
-      splitShowError(file.name + ' — PDF 미리보기를 열지 못했어요. ' + (e && e.message ? e.message : ''));
+      splitShowError(file.name + ' — PDF 미리보기를 열지 못했습니다. ' + (e && e.message ? e.message : ''));
       return;
     }
 
@@ -796,7 +796,7 @@
     splitSetDefaultName();
     splitApplyRangeFromInput();
     splitRenderNext();
-    toast('📄 ' + file.name + ' · ' + info.pageCount + '페이지를 읽었어요');
+    toast('📄 ' + file.name + ' · ' + info.pageCount + '페이지를 읽었습니다');
   }
 
   async function splitRun() {
@@ -845,9 +845,9 @@
           bytes: zipBytes, badge: 'ZIP · 낱장 PDF ' + split.pageCount + '개', zip: true,
           meta: split.pageCount + '개 낱장 PDF · ' + fmtBytes(zipBytes.length),
           list: names.slice(0, 3).concat(names.length > 3 ? ['… 외 ' + (names.length - 3) + '개 파일'] : []),
-          note: 'ZIP을 풀면 페이지마다 1장짜리 PDF가 나와요. 페이지 회전도 반영됐어요.'
+          note: 'ZIP을 풀면 페이지마다 1장짜리 PDF가 나옵니다. 페이지 회전도 반영됐습니다.'
         });
-        toast('✅ 낱장 PDF ' + split.pageCount + '개를 ZIP으로 만들었어요');
+        toast('✅ 낱장 PDF ' + split.pageCount + '개를 ZIP으로 만들었습니다');
       } else {
         var pages;
         var desc = '';
@@ -861,7 +861,7 @@
           pages = allPagesArr(split.pageCount);
           desc = '전체 ' + pages.length + '페이지 · 회전한 페이지: ' + (Object.keys(split.rot).filter(function (k) { return split.rot[k]; }).join(', ') || '없음');
         }
-        if (!pages.length) throw new Error('결과로 만들 페이지가 없어요.');
+        if (!pages.length) throw new Error('결과로 만들 페이지가 없습니다.');
         var out = await PDFLib.PDFDocument.create();
         var copied = await out.copyPages(src, pages.map(function (x) { return x - 1; }));
         for (var k = 0; k < copied.length; k++) {
@@ -885,12 +885,12 @@
           bytes: bytes, badge: 'PDF',
           meta: pages.length + '페이지 · ' + fmtBytes(bytes.length),
           list: [desc],
-          note: '다운로드 버튼을 누르면 브라우저 다운로드 폴더에 저장돼요. 원본 PDF는 그대로 남아 있어요.'
+          note: '다운로드 버튼을 누르면 브라우저 다운로드 폴더에 저장됩니다. 원본 PDF는 그대로 남아 있습니다.'
         });
         toast('✅ ' + fname + ' 완성!');
       }
     } catch (err) {
-      splitShowError('만들지 못했어요: ' + (err && err.message ? err.message : '알 수 없는 오류'));
+      splitShowError('만들지 못했습니다: ' + (err && err.message ? err.message : '알 수 없는 오류'));
     } finally {
       split.busy = false;
       btn.classList.remove('is-busy');
@@ -902,7 +902,7 @@
   wireDropzone($('#sz'), $('#s-file'), function (files) {
     var list = Array.prototype.slice.call(files || []);
     if (!list.length) return;
-    if (list.length > 1) toast('PDF는 한 개씩 처리해요 — 첫 번째 파일만 열었어요');
+    if (list.length > 1) toast('PDF는 한 개씩 처리합니다 — 첫 번째 파일만 열었습니다');
     splitLoadFile(list[0]);
   });
 
@@ -1002,7 +1002,7 @@
       wrap.innerHTML = '';
       wrap.appendChild(c);
     } catch (e) {
-      wrap.innerHTML = '<span class="pg-loading">미리보기를 그리지 못했어요.</span>';
+      wrap.innerHTML = '<span class="pg-loading">미리보기를 그리지 못했습니다.</span>';
     }
   }
   function closeLightbox() {
@@ -1071,7 +1071,7 @@
     if (info) {
       if (parsed.ok) {
         info.className = 'hint-line is-ok';
-        info.textContent = '✔ ' + parsed.pages.length + '페이지를 ' + p2i.scale + 'x(' + (p2i.scale * 72) + 'dpi) ' + (p2i.fmt === 'jpeg' ? 'JPG' : 'PNG') + '로 변환해요 — ' + compactRange(parsed.pages);
+        info.textContent = '✔ ' + parsed.pages.length + '페이지를 ' + p2i.scale + 'x(' + (p2i.scale * 72) + 'dpi) ' + (p2i.fmt === 'jpeg' ? 'JPG' : 'PNG') + '로 변환합니다 — ' + compactRange(parsed.pages);
       } else {
         info.className = 'hint-line is-bad';
         info.textContent = '❌ ' + parsed.error;
@@ -1081,8 +1081,8 @@
       hint.className = 'hint-line';
       if (parsed.ok) {
         hint.textContent = parsed.pages.length === 1
-          ? '1페이지를 이미지 파일 하나로 받아요.'
-          : parsed.pages.length + '페이지를 ZIP 파일 하나로 받아요.';
+          ? '1페이지를 이미지 파일 하나로 받습니다.'
+          : parsed.pages.length + '페이지를 ZIP 파일 하나로 받습니다.';
       } else hint.textContent = '';
     }
     if (go) go.disabled = !ok || p2i.busy;
@@ -1099,7 +1099,7 @@
     if (!parsed.ok || !p2i.pdfjs) { note.textContent = ''; return; }
     var pages = parsed.pages.slice(0, PREVIEW_MAX);
     note.textContent = parsed.pages.length > PREVIEW_MAX
-      ? '미리보기는 앞 ' + PREVIEW_MAX + '페이지까지 보여요 (선택 ' + parsed.pages.length + '페이지).'
+      ? '미리보기는 앞 ' + PREVIEW_MAX + '페이지까지 보입니다 (선택 ' + parsed.pages.length + '페이지).'
       : '';
     for (var i = 0; i < pages.length; i++) {
       var p = pages[i];
@@ -1120,11 +1120,11 @@
   async function p2iLoadFile(file) {
     p2iShowError('');
     if (!file) return;
-    if (file.size === 0) { p2iShowError(file.name + ' — 빈 파일이에요.'); return; }
+    if (file.size === 0) { p2iShowError(file.name + ' — 빈 파일입니다.'); return; }
     var isPdf = /\.pdf$/i.test(file.name) || file.type === 'application/pdf';
-    if (!isPdf) { p2iShowError(file.name + ' — PDF 파일만 올릴 수 있어요.'); return; }
+    if (!isPdf) { p2iShowError(file.name + ' — PDF 파일만 올릴 수 있습니다.'); return; }
     var bytes;
-    try { bytes = await readFileBytes(file); } catch (e) { p2iShowError('파일을 읽지 못했어요.'); return; }
+    try { bytes = await readFileBytes(file); } catch (e) { p2iShowError('파일을 읽지 못했습니다.'); return; }
     var info = await inspectPdf(bytes);
     if (!info.ok) { p2iShowError(file.name + ' — ' + info.error); return; }
 
@@ -1136,7 +1136,7 @@
 
     try { p2i.pdfjs = await makePdfjsDoc(bytes); }
     catch (e) {
-      p2iShowError(file.name + ' — PDF 미리보기를 열지 못했어요. ' + (e && e.message ? e.message : ''));
+      p2iShowError(file.name + ' — PDF 미리보기를 열지 못했습니다. ' + (e && e.message ? e.message : ''));
       return;
     }
 
@@ -1152,7 +1152,7 @@
     p2iSetDefaultName();
     p2iValidate();
     p2iRenderPreview();
-    toast('🖼️ ' + file.name + ' · ' + info.pageCount + '페이지를 읽었어요');
+    toast('🖼️ ' + file.name + ' · ' + info.pageCount + '페이지를 읽었습니다');
   }
 
   async function p2iRun() {
@@ -1192,7 +1192,7 @@
         var blob = await new Promise(function (res) {
           canvas.toBlob(function (b) { res(b); }, mime, fmt === 'jpeg' ? p2i.quality : undefined);
         });
-        if (!blob) throw new Error(p + '페이지를 이미지로 바꾸지 못했어요.');
+        if (!blob) throw new Error(p + '페이지를 이미지로 바꾸지 못했습니다.');
         var u8 = new Uint8Array(await blob.arrayBuffer());
         results.push({ page: p, bytes: u8, w: canvas.width, h: canvas.height, capped: capped });
         canvas.width = 0; canvas.height = 0; // 메모리 해제
@@ -1205,7 +1205,7 @@
           bytes: results[0].bytes, badge: ext.toUpperCase() + ' 이미지',
           meta: dims + ' · ' + fmtBytes(results[0].bytes.length) + ' · ' + results[0].page + '페이지',
           list: [],
-          note: '다운로드 버튼을 누르면 브라우저 다운로드 폴더에 저장돼요.'
+          note: '다운로드 버튼을 누르면 브라우저 다운로드 폴더에 저장됩니다.'
         });
         toast('✅ ' + oneFname + ' 완성!');
       } else {
@@ -1224,12 +1224,12 @@
           bytes: zipBytes, badge: 'ZIP · ' + ext.toUpperCase() + ' ' + results.length + '장', zip: true,
           meta: results.length + '장 이미지 · ' + dims + ' · ' + fmtBytes(totalBytes) + ' (ZIP ' + fmtBytes(zipBytes.length) + ')',
           list: names.slice(0, 3).concat(names.length > 3 ? ['… 외 ' + (names.length - 3) + '개 이미지'] : []),
-          note: 'ZIP을 풀면 페이지마다 이미지 파일이 나와요.'
+          note: 'ZIP을 풀면 페이지마다 이미지 파일이 나옵니다.'
         });
-        toast('✅ ' + ext.toUpperCase() + ' ' + results.length + '장을 ZIP으로 만들었어요');
+        toast('✅ ' + ext.toUpperCase() + ' ' + results.length + '장을 ZIP으로 만들었습니다');
       }
     } catch (err) {
-      p2iShowError('변환하지 못했어요: ' + (err && err.message ? err.message : '알 수 없는 오류'));
+      p2iShowError('변환하지 못했습니다: ' + (err && err.message ? err.message : '알 수 없는 오류'));
     } finally {
       p2i.busy = false;
       btn.classList.remove('is-busy');
@@ -1241,7 +1241,7 @@
   wireDropzone($('#iz'), $('#i-file'), function (files) {
     var list = Array.prototype.slice.call(files || []);
     if (!list.length) return;
-    if (list.length > 1) toast('PDF는 한 개씩 처리해요 — 첫 번째 파일만 열었어요');
+    if (list.length > 1) toast('PDF는 한 개씩 처리합니다 — 첫 번째 파일만 열었습니다');
     p2iLoadFile(list[0]);
   });
 
@@ -1355,7 +1355,7 @@
     return new Promise(function (resolve, reject) {
       var img = new Image();
       img.onload = function () { resolve({ w: img.naturalWidth || img.width, h: img.naturalHeight || img.height }); };
-      img.onerror = function () { reject(new Error('이미지를 열지 못했어요.')); };
+      img.onerror = function () { reject(new Error('이미지를 열지 못했습니다.')); };
       img.src = url;
     });
   }
@@ -1371,7 +1371,7 @@
     var sum = $('#iw-summary');
     if (sum) sum.textContent = n ? (n + '장 · ' + fmtBytes(totalBytes)) : '—';
     var hint = $('#iw-hint');
-    if (hint) hint.textContent = n ? ('이미지 ' + n + '장을 순서대로 한 개의 PDF로 묶어요.') : '';
+    if (hint) hint.textContent = n ? ('이미지 ' + n + '장을 순서대로 한 개의 PDF로 묶습니다.') : '';
     var go = $('#iw-go');
     if (go) go.disabled = n === 0 || i2p.busy;
     var nameInput = $('#iw-name');
@@ -1433,9 +1433,9 @@
     i2pShowError('');
     for (var i = 0; i < files.length; i++) {
       var file = files[i];
-      if (file.size === 0) { errs.push(file.name + ' — 빈 파일이에요.'); continue; }
+      if (file.size === 0) { errs.push(file.name + ' — 빈 파일입니다.'); continue; }
       var isImg = /^image\//.test(file.type || '') || /\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name);
-      if (!isImg) { errs.push(file.name + ' — 이미지 파일만 올릴 수 있어요.'); continue; }
+      if (!isImg) { errs.push(file.name + ' — 이미지 파일만 올릴 수 있습니다.'); continue; }
       try {
         var bytes = await readFileBytes(file);
         var kind = sniffImage(bytes);
@@ -1443,23 +1443,23 @@
         var url = URL.createObjectURL(file);
         var dims;
         try { dims = await loadImageDims(url); }
-        catch (e) { URL.revokeObjectURL(url); errs.push(file.name + ' — 이미지를 열지 못했어요.'); continue; }
+        catch (e) { URL.revokeObjectURL(url); errs.push(file.name + ' — 이미지를 열지 못했습니다.'); continue; }
         i2p.items.push({
           id: i2p.nextId++, name: file.name, size: file.size, bytes: bytes, url: url,
           w: dims.w, h: dims.h, kind: kind, orient: orient
         });
-      } catch (e) { errs.push(file.name + ' — 파일을 읽지 못했어요.'); }
+      } catch (e) { errs.push(file.name + ' — 파일을 읽지 못했습니다.'); }
     }
     if (errs.length) i2pShowError(errs.join('\n'));
     i2pRenderList();
-    if (i2p.items.length) toast('📷 이미지 ' + i2p.items.length + '장을 읽었어요');
+    if (i2p.items.length) toast('📷 이미지 ' + i2p.items.length + '장을 읽었습니다');
   }
 
   function loadImageEl(url) {
     return new Promise(function (resolve, reject) {
       var img = new Image();
       img.onload = function () { resolve(img); };
-      img.onerror = function () { reject(new Error('이미지를 열지 못했어요.')); };
+      img.onerror = function () { reject(new Error('이미지를 열지 못했습니다.')); };
       img.src = url;
     });
   }
@@ -1474,7 +1474,7 @@
     ctx.fillRect(0, 0, w, h);
     ctx.drawImage(img, 0, 0, w, h);
     var blob = await new Promise(function (res) { c.toBlob(function (b) { res(b); }, 'image/jpeg', 0.92); });
-    if (!blob) throw new Error('이미지를 변환하지 못했어요.');
+    if (!blob) throw new Error('이미지를 변환하지 못했습니다.');
     var out = new Uint8Array(await blob.arrayBuffer());
     c.width = 0; c.height = 0;
     return { bytes: out, w: w, h: h };
@@ -1535,11 +1535,11 @@
         bytes: bytes, badge: 'PDF · 사진 ' + i2p.items.length + '장',
         meta: i2p.items.length + '페이지 · ' + fmtBytes(bytes.length) + ' · ' + (i2p.sizeMode === 'fit' ? '이미지 크기 그대로' : 'A4 자동 방향'),
         list: i2p.items.slice(0, 3).map(function (x, k) { return (k + 1) + '. ' + x.name + ' (' + x.w + '×' + x.h + ')'; }).concat(i2p.items.length > 3 ? ['… 외 ' + (i2p.items.length - 3) + '장'] : []),
-        note: '다운로드 버튼을 누르면 브라우저 다운로드 폴더에 저장돼요.'
+        note: '다운로드 버튼을 누르면 브라우저 다운로드 폴더에 저장됩니다.'
       });
       toast('✅ ' + fname + ' 완성!');
     } catch (err) {
-      i2pShowError('PDF로 만들지 못했어요: ' + (err && err.message ? err.message : '알 수 없는 오류'));
+      i2pShowError('PDF로 만들지 못했습니다: ' + (err && err.message ? err.message : '알 수 없는 오류'));
     } finally {
       i2p.busy = false;
       btn.classList.remove('is-busy');
