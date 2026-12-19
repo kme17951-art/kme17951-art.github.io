@@ -3,13 +3,14 @@
  * - 응답이 정상(200, 리다이렉트 아님)일 때만 캐시에 넣어 옛·깨진 응답이 섞이지 않게 한다.
  * - 버전이 바뀌면 이전 캐시를 모두 지운다. (CACHE_VERSION 한 곳만 올리면 됨)
  */
-const CACHE_VERSION = '2026-12-19.44';
+const CACHE_VERSION = '2026-12-19.45';
 const CACHE_PREFIX = 'toolbox-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const OFFLINE_URL = '/offline.html';
 
 const PRECACHE = [
   '/',
+  '/popular.json',
   '/offline.html',
   '/assets/logo.svg',
   '/assets/favicon.svg',
@@ -110,6 +111,23 @@ async function networkFirst(request) {
   }
 }
 
+// 매시간 자동 갱신되는 인기 TOP 10 데이터(/popular.json)는 항상 네트워크 우선으로 받는다.
+// (오프라인일 때만 마지막으로 받아 둔 캐시를 보여 준다.)
+async function popularNetworkFirst(request) {
+  const cache = await caches.open(CACHE_NAME);
+  try {
+    const fresh = await fetch(request, { cache: 'no-store' });
+    if (isCacheable(request, fresh)) {
+      cache.put(request, fresh.clone()).catch(() => {});
+    }
+    return fresh;
+  } catch (err) {
+    const cached = await cache.match(request, { ignoreSearch: true });
+    if (cached) return cached;
+    return new Response('', { status: 503, statusText: 'Offline' });
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
@@ -119,6 +137,12 @@ self.addEventListener('fetch', (event) => {
 
   // Range 요청(동영상·부분 다운로드 등)은 캐시 대상에서 제외
   if (request.headers.has('range')) return;
+
+  // 인기 TOP 10 데이터는 네트워크 우선(실패 시 캐시)으로 처리
+  if (url.pathname === '/popular.json') {
+    event.respondWith(popularNetworkFirst(request));
+    return;
+  }
 
   event.respondWith(networkFirst(request));
 });

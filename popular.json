@@ -1,0 +1,128 @@
+{
+  "updated_at": "2026-12-19T10:03:54+09:00",
+  "source": "goatcounter",
+  "since": "2026-12-18",
+  "metric": "도구 페이지 조회수 기준 · 동률이면 포털 클릭수 → 포털 기본 순서",
+  "items": [
+    {
+      "rank": 1,
+      "slug": "saju-2027",
+      "href": "saju-2027/",
+      "name": "2027 정미 사주",
+      "emoji": "🔮",
+      "cls": "c-saju",
+      "gc": "portal_top10_saju",
+      "gc_title": "포털 TOP10 1위 → 2027 정미 사주",
+      "views": 3,
+      "clicks": 3
+    },
+    {
+      "rank": 2,
+      "slug": "money-calc",
+      "href": "money-calc/",
+      "name": "돈 계산기",
+      "emoji": "💰",
+      "cls": "c-money",
+      "gc": "portal_top10_moneycalc",
+      "gc_title": "포털 TOP10 2위 → 한국인 돈 계산기",
+      "views": 3,
+      "clicks": 2
+    },
+    {
+      "rank": 3,
+      "slug": "talk-helper",
+      "href": "talk-helper/",
+      "name": "카톡·문자 생성기",
+      "emoji": "💬",
+      "cls": "c-talk",
+      "gc": "portal_top10_talk",
+      "gc_title": "포털 TOP10 3위 → 카톡·문자 생성기",
+      "views": 2,
+      "clicks": 1
+    },
+    {
+      "rank": 4,
+      "slug": "holiday-2027",
+      "href": "holiday-2027/",
+      "name": "2027 황금연휴",
+      "emoji": "🏖️",
+      "cls": "c-holiday",
+      "gc": "portal_top10_holiday",
+      "gc_title": "포털 TOP10 4위 → 2027 황금연휴",
+      "views": 2,
+      "clicks": 1
+    },
+    {
+      "rank": 5,
+      "slug": "gyeongjosa",
+      "href": "gyeongjosa/",
+      "name": "경조사비 키트",
+      "emoji": "💐",
+      "cls": "c-gyeongjo",
+      "gc": "portal_top10_gyeongjosa",
+      "gc_title": "포털 TOP10 5위 → 경조사비·봉투·문자 키트",
+      "views": 2,
+      "clicks": 1
+    },
+    {
+      "rank": 6,
+      "slug": "year-end-2026",
+      "href": "year-end-2026/",
+      "name": "2026 인생 연말정산",
+      "emoji": "🎉",
+      "cls": "c-year",
+      "gc": "portal_top10_yearend",
+      "gc_title": "포털 TOP10 6위 → 2026 인생 연말정산",
+      "views": 2,
+      "clicks": 1
+    },
+    {
+      "rank": 7,
+      "slug": "salary-tax",
+      "href": "salary-tax/",
+      "name": "연봉 실수령액",
+      "emoji": "💼",
+      "cls": "c-salary",
+      "gc": "portal_top10_salarytax",
+      "gc_title": "포털 TOP10 7위 → 연봉 실수령액·3.3%·부가세 계산기",
+      "views": 1,
+      "clicks": 1
+    },
+    {
+      "rank": 8,
+      "slug": "dutch-pay",
+      "href": "dutch-pay/",
+      "name": "더치페이 정산",
+      "emoji": "🧾",
+      "cls": "c-dutchpay",
+      "gc": "portal_top10_dutchpay",
+      "gc_title": "포털 TOP10 8위 → 모임 더치페이·회비 1초 정산기",
+      "views": 1,
+      "clicks": 1
+    },
+    {
+      "rank": 9,
+      "slug": "silson",
+      "href": "silson/",
+      "name": "실손보험 청구",
+      "emoji": "🏥",
+      "cls": "c-silson",
+      "gc": "portal_top10_silson",
+      "gc_title": "포털 TOP10 9위 → 실손보험 청구 도우미",
+      "views": 1,
+      "clicks": 1
+    },
+    {
+      "rank": 10,
+      "slug": "diet-combo",
+      "href": "diet-combo/",
+      "name": "다이어트 꿀조합",
+      "emoji": "🥗",
+      "cls": "c-dietcombo",
+      "gc": "portal_top10_dietcombo",
+      "gc_title": "포털 TOP10 10위 → 다이어트 식단 꿀조합·기초대사량·BMI·물 3초 체크",
+      "views": 1,
+      "clicks": 1
+    }
+  ]
+}

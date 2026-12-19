@@ -212,32 +212,42 @@
   .fav-sub{font-size:11.5px; font-weight:700; color:#9a6a00}
   .fav-section .tool-row{background:#fffdf8}
 
-  /* 🔥 많이 찾는 TOP 10 (방문 통계 기준) */
-  .top10-section{margin:0 0 10px; padding:9px 10px 9px; border:1px solid var(--line); border-radius:16px; background:var(--paper2);
+  /* 🔥 많이 찾는 TOP 10 — 5열×2줄 한눈 배치(가로 스크롤 없음 · 순위 숫자 강조) */
+  .top10-section{margin:0 0 10px; padding:9px 10px 10px; border:1px solid var(--line); border-radius:16px; background:var(--paper2);
     box-shadow:0 1px 2px rgba(24,20,12,.03)}
   .top10-section[hidden]{display:none !important}
-  .top10-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 3px 6px}
+  .top10-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 3px 7px}
   .top10-head h2{margin:0; font-size:13.5px; font-weight:800; letter-spacing:-.01em; line-height:1.3}
   .top10-sub{flex:none; font-size:10.5px; font-weight:700; color:var(--muted); background:#f4efe4; border-radius:999px; padding:2px 8px; line-height:1.4; white-space:nowrap}
-  .top10-list{list-style:none; margin:0; padding:0 1px 2px; display:flex; gap:6px; overflow-x:auto; -webkit-overflow-scrolling:touch;
-    scrollbar-width:none; scroll-snap-type:x proximity}
-  .top10-list::-webkit-scrollbar{display:none}
-  .top10-list li{flex:0 0 auto; scroll-snap-align:start}
-  .top10-chip{display:inline-flex; align-items:center; gap:5px; padding:4px 10px 4px 5px; border:1px solid var(--line); border-radius:999px;
-    background:#fff; text-decoration:none; white-space:nowrap; line-height:1.35; transition:border-color .15s ease, box-shadow .15s ease}
-  .top10-chip:hover{border-color:#d7cdb8; box-shadow:0 8px 16px -14px rgba(24,20,12,.5)}
+  .top10-list{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:6px}
+  .top10-list li{min-width:0; display:flex}
+  .top10-chip{flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:2px;
+    padding:7px 3px 7px; border:1px solid var(--line); border-radius:12px; background:#fff; text-decoration:none;
+    text-align:center; line-height:1.2; transition:border-color .15s ease, box-shadow .15s ease, transform .12s ease}
+  .top10-chip:hover{border-color:#d7cdb8; box-shadow:0 8px 16px -14px rgba(24,20,12,.5); transform:translateY(-1px)}
   .top10-chip:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
-  .top10-rank{flex:none; display:inline-grid; place-items:center; min-width:19px; height:19px; padding:0 4px; border-radius:999px;
-    background:var(--acc-soft,#f1ebdd); color:var(--acc,#4a4438); font-size:10.5px; font-weight:800; line-height:1; font-variant-numeric:tabular-nums}
-  .top10-emoji{flex:none; font-size:13px; line-height:1}
-  .top10-name{font-size:12.5px; font-weight:800; letter-spacing:-.01em; color:var(--ink)}
-  @media (min-width:760px){ .top10-list{flex-wrap:wrap; overflow-x:visible} }
+  .top10-rank{display:block; font-size:21px; font-weight:900; line-height:1; letter-spacing:-.05em;
+    color:var(--acc,#4a4438); font-variant-numeric:tabular-nums}
+  .top10-label{display:block; font-size:10.5px; line-height:1.24; letter-spacing:-.02em; color:var(--ink); word-break:keep-all; overflow-wrap:break-word}
+  .top10-emoji{font-size:10px; line-height:1}
+  .top10-name{font-weight:800}
+  @media (min-width:760px){
+    .top10-list{gap:8px}
+    .top10-chip{padding:10px 6px 9px; gap:3px; border-radius:13px}
+    .top10-rank{font-size:23px}
+    .top10-label{font-size:12.5px}
+    .top10-emoji{font-size:12px}
+  }
   @media (max-width:560px){
-    .top10-section{padding:8px 8px 7px; margin-bottom:8px}
+    .top10-section{padding:8px 7px 8px; margin-bottom:8px}
     .top10-head{padding:0 2px 5px}
     .top10-head h2{font-size:13px}
-    .top10-chip{padding:4px 9px 4px 4px; gap:4px}
-    .top10-name{font-size:12px}
+    .top10-sub{font-size:10px; padding:2px 7px}
+    .top10-list{gap:4px}
+    .top10-chip{padding:6px 2px 6px; border-radius:10px; gap:1px}
+    .top10-rank{font-size:20px}
+    .top10-label{font-size:10px}
+    .top10-emoji{font-size:9.5px}
   }
 
 
@@ -432,19 +442,19 @@
   <section class="top10-section" id="top10-section" aria-labelledby="top10-title">
     <div class="top10-head">
       <h2 id="top10-title">🔥 많이 찾는 TOP 10</h2>
-      <span class="top10-sub">방문 통계 기준</span>
+      <span class="top10-sub">1시간마다 반영</span>
     </div>
     <ol class="top10-list">
-      <li><a class="top10-chip c-money" href="money-calc/" data-gc="portal_top10_moneycalc" data-gc-title="포털 TOP10 1위 → 한국인 돈 계산기"><span class="top10-rank">1</span><span class="top10-emoji" aria-hidden="true">💰</span><span class="top10-name">돈 계산기</span></a></li>
-      <li><a class="top10-chip c-gyeongjo" href="gyeongjosa/" data-gc="portal_top10_gyeongjosa" data-gc-title="포털 TOP10 2위 → 경조사비·봉투·문자 키트"><span class="top10-rank">2</span><span class="top10-emoji" aria-hidden="true">💐</span><span class="top10-name">경조사비 키트</span></a></li>
-      <li><a class="top10-chip c-talk" href="talk-helper/" data-gc="portal_top10_talk" data-gc-title="포털 TOP10 3위 → 카톡·문자 생성기"><span class="top10-rank">3</span><span class="top10-emoji" aria-hidden="true">💬</span><span class="top10-name">카톡·문자 생성기</span></a></li>
-      <li><a class="top10-chip c-holiday" href="holiday-2027/" data-gc="portal_top10_holiday" data-gc-title="포털 TOP10 4위 → 2027 황금연휴"><span class="top10-rank">4</span><span class="top10-emoji" aria-hidden="true">🏖️</span><span class="top10-name">2027 황금연휴</span></a></li>
-      <li><a class="top10-chip c-year" href="year-end-2026/" data-gc="portal_top10_yearend" data-gc-title="포털 TOP10 5위 → 2026 인생 연말정산"><span class="top10-rank">5</span><span class="top10-emoji" aria-hidden="true">🎉</span><span class="top10-name">2026 인생 연말정산</span></a></li>
-      <li><a class="top10-chip c-saju" href="saju-2027/" data-gc="portal_top10_saju" data-gc-title="포털 TOP10 6위 → 2027 정미 사주"><span class="top10-rank">6</span><span class="top10-emoji" aria-hidden="true">🔮</span><span class="top10-name">2027 정미 사주</span></a></li>
-      <li><a class="top10-chip c-dutchpay" href="dutch-pay/" data-gc="portal_top10_dutchpay" data-gc-title="포털 TOP10 7위 → 더치페이 정산"><span class="top10-rank">7</span><span class="top10-emoji" aria-hidden="true">🧾</span><span class="top10-name">더치페이 정산</span></a></li>
-      <li><a class="top10-chip c-dietcombo" href="diet-combo/" data-gc="portal_top10_dietcombo" data-gc-title="포털 TOP10 8위 → 다이어트 꿀조합"><span class="top10-rank">8</span><span class="top10-emoji" aria-hidden="true">🥗</span><span class="top10-name">다이어트 꿀조합</span></a></li>
-      <li><a class="top10-chip c-silson" href="silson/" data-gc="portal_top10_silson" data-gc-title="포털 TOP10 9위 → 실손보험 청구"><span class="top10-rank">9</span><span class="top10-emoji" aria-hidden="true">🏥</span><span class="top10-name">실손보험 청구</span></a></li>
-      <li><a class="top10-chip c-tax" href="tax-refund/" data-gc="portal_top10_taxrefund" data-gc-title="포털 TOP10 10위 → 진짜 연말정산 환급"><span class="top10-rank">10</span><span class="top10-emoji" aria-hidden="true">💸</span><span class="top10-name">진짜 연말정산 환급</span></a></li>
+      <li><a class="top10-chip c-saju" href="saju-2027/" data-gc="portal_top10_saju" data-gc-title="포털 TOP10 1위 → 2027 정미 사주"><span class="top10-rank">1</span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">🔮</span> <span class="top10-name">2027 정미 사주</span></span></a></li>
+      <li><a class="top10-chip c-money" href="money-calc/" data-gc="portal_top10_moneycalc" data-gc-title="포털 TOP10 2위 → 한국인 돈 계산기"><span class="top10-rank">2</span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">💰</span> <span class="top10-name">돈 계산기</span></span></a></li>
+      <li><a class="top10-chip c-talk" href="talk-helper/" data-gc="portal_top10_talk" data-gc-title="포털 TOP10 3위 → 카톡·문자 생성기"><span class="top10-rank">3</span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">💬</span> <span class="top10-name">카톡·문자 생성기</span></span></a></li>
+      <li><a class="top10-chip c-holiday" href="holiday-2027/" data-gc="portal_top10_holiday" data-gc-title="포털 TOP10 4위 → 2027 황금연휴"><span class="top10-rank">4</span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">🏖️</span> <span class="top10-name">2027 황금연휴</span></span></a></li>
+      <li><a class="top10-chip c-gyeongjo" href="gyeongjosa/" data-gc="portal_top10_gyeongjosa" data-gc-title="포털 TOP10 5위 → 경조사비·봉투·문자 키트"><span class="top10-rank">5</span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">💐</span> <span class="top10-name">경조사비 키트</span></span></a></li>
+      <li><a class="top10-chip c-year" href="year-end-2026/" data-gc="portal_top10_yearend" data-gc-title="포털 TOP10 6위 → 2026 인생 연말정산"><span class="top10-rank">6</span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">🎉</span> <span class="top10-name">2026 인생 연말정산</span></span></a></li>
+      <li><a class="top10-chip c-salary" href="salary-tax/" data-gc="portal_top10_salarytax" data-gc-title="포털 TOP10 7위 → 연봉 실수령액·3.3%·부가세 계산기"><span class="top10-rank">7</span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">💼</span> <span class="top10-name">연봉 실수령액</span></span></a></li>
+      <li><a class="top10-chip c-dutchpay" href="dutch-pay/" data-gc="portal_top10_dutchpay" data-gc-title="포털 TOP10 8위 → 모임 더치페이·회비 1초 정산기"><span class="top10-rank">8</span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">🧾</span> <span class="top10-name">더치페이 정산</span></span></a></li>
+      <li><a class="top10-chip c-silson" href="silson/" data-gc="portal_top10_silson" data-gc-title="포털 TOP10 9위 → 실손보험 청구 도우미"><span class="top10-rank">9</span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">🏥</span> <span class="top10-name">실손보험 청구</span></span></a></li>
+      <li><a class="top10-chip c-dietcombo" href="diet-combo/" data-gc="portal_top10_dietcombo" data-gc-title="포털 TOP10 10위 → 다이어트 식단 꿀조합·기초대사량·BMI·물 3초 체크"><span class="top10-rank">10</span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">🥗</span> <span class="top10-name">다이어트 꿀조합</span></span></a></li>
     </ol>
   </section>
 
@@ -1407,6 +1417,81 @@
   var initH = (location.hash || '').replace(/^#/, '').toLowerCase();
   if (initH && panels[initH]) setOpen(initH, false);
   runSearch();
+})();
+</script>
+<script>
+/* 🔥 많이 찾는 TOP 10 — 페이지 로드 시 ./popular.json(매시간 자동 갱신)을 불러와 다시 그립니다.
+   불러오기 실패·형식 오류 시에는 HTML에 내장된 기본 10개를 그대로 둡니다. */
+(function () {
+  var section = document.getElementById('top10-section');
+  var list = section ? section.querySelector('.top10-list') : null;
+  if (!list) return;
+  var fallbackHTML = list.innerHTML;
+  var RANK_CNT = 10;
+
+  function buildTop10(items) {
+    if (!Array.isArray(items) || !items.length || items.length > RANK_CNT) return null;
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i] || {};
+      var href = String(it.href || '');
+      var name = String(it.name || '');
+      var emoji = String(it.emoji || '');
+      var cls = String(it.cls || '');
+      var gc = String(it.gc || '');
+      var gcTitle = String(it.gc_title || '');
+      if (!/^[a-z0-9-]+\/$/.test(href) || !name) return null;
+      if (cls && !/^c-[a-z0-9]+$/.test(cls)) cls = '';
+      if (!/^portal_top10_[a-z0-9]+$/.test(gc)) gc = 'portal_top10_' + href.replace(/\/$/, '');
+      if (!gcTitle) gcTitle = '포털 TOP10 ' + (i + 1) + '위 → ' + name;
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.className = 'top10-chip' + (cls ? ' ' + cls : '');
+      a.setAttribute('href', href);
+      a.setAttribute('data-gc', gc);
+      a.setAttribute('data-gc-title', gcTitle);
+      var rank = document.createElement('span');
+      rank.className = 'top10-rank';
+      rank.textContent = String(i + 1);
+      var label = document.createElement('span');
+      label.className = 'top10-label';
+      if (emoji) {
+        var em = document.createElement('span');
+        em.className = 'top10-emoji';
+        em.setAttribute('aria-hidden', 'true');
+        em.textContent = emoji;
+        label.appendChild(em);
+        label.appendChild(document.createTextNode(' '));
+      }
+      var nm = document.createElement('span');
+      nm.className = 'top10-name';
+      nm.textContent = name;
+      label.appendChild(nm);
+      a.appendChild(rank);
+      a.appendChild(label);
+      li.appendChild(a);
+      frag.appendChild(li);
+    }
+    return frag;
+  }
+
+  if (typeof fetch !== 'function') return;
+  fetch('./popular.json', { cache: 'no-store' })
+    .then(function (res) {
+      if (!res || !res.ok) throw new Error('popular.json ' + (res ? res.status : ''));
+      return res.json();
+    })
+    .then(function (data) {
+      var items = data && Array.isArray(data.items) ? data.items : (Array.isArray(data) ? data : null);
+      var frag = buildTop10(items);
+      if (!frag) throw new Error('invalid popular.json');
+      list.innerHTML = '';
+      list.appendChild(frag);
+    })
+    .catch(function () {
+      // 기본 내장 10개 유지(혹시 이전에 바뀌었더라도 되돌림)
+      if (list.innerHTML !== fallbackHTML) list.innerHTML = fallbackHTML;
+    });
 })();
 </script>
 <script>
