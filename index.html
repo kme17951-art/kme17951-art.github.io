@@ -226,8 +226,12 @@
     text-align:center; line-height:1.2; transition:border-color .15s ease, box-shadow .15s ease, transform .12s ease}
   .top10-chip:hover{border-color:#d7cdb8; box-shadow:0 8px 16px -14px rgba(24,20,12,.5); transform:translateY(-1px)}
   .top10-chip:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
-  .top10-rank{display:block; font-size:21px; font-weight:900; line-height:1; letter-spacing:-.05em;
+  .top10-rank{display:inline-block; font-size:21px; font-weight:900; line-height:1; letter-spacing:-.05em; white-space:nowrap;
     color:var(--acc,#4a4438); font-variant-numeric:tabular-nums}
+  .top10-won{display:inline-block; font-size:.54em; font-weight:800; line-height:1; letter-spacing:-.03em; margin-left:1px; transform:translateY(-.06em); opacity:.9}
+  .top10-rank.is-top3{font-size:23px; padding:2px 6px 3px; border-radius:999px; background:var(--acc-soft,#f4efe4);
+    box-shadow:inset 0 0 0 1px rgba(24,20,12,.06)}
+  .top10-rank.is-top3 .top10-won{font-size:.56em; opacity:1}
   .top10-label{display:block; font-size:10.5px; line-height:1.24; letter-spacing:-.02em; color:var(--ink); word-break:keep-all; overflow-wrap:break-word}
   .top10-emoji{font-size:10px; line-height:1}
   .top10-name{font-weight:800}
@@ -235,6 +239,7 @@
     .top10-list{gap:8px}
     .top10-chip{padding:10px 6px 9px; gap:3px; border-radius:13px}
     .top10-rank{font-size:23px}
+    .top10-rank.is-top3{font-size:25px}
     .top10-label{font-size:12.5px}
     .top10-emoji{font-size:12px}
   }
@@ -246,6 +251,7 @@
     .top10-list{gap:4px}
     .top10-chip{padding:6px 2px 6px; border-radius:10px; gap:1px}
     .top10-rank{font-size:20px}
+    .top10-rank.is-top3{font-size:22px; padding:2px 5px 3px}
     .top10-label{font-size:10px}
     .top10-emoji{font-size:9.5px}
   }
@@ -445,16 +451,16 @@
       <span class="top10-sub">1시간마다 반영</span>
     </div>
     <ol class="top10-list">
-      <li><a class="top10-chip c-saju" href="saju-2027/" data-gc="portal_top10_saju" data-gc-title="포털 TOP10 1위 → 2027 정미 사주"><span class="top10-rank">1</span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">🔮</span> <span class="top10-name">2027 정미 사주</span></span></a></li>
-      <li><a class="top10-chip c-money" href="money-calc/" data-gc="portal_top10_moneycalc" data-gc-title="포털 TOP10 2위 → 한국인 돈 계산기"><span class="top10-rank">2</span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">💰</span> <span class="top10-name">돈 계산기</span></span></a></li>
-      <li><a class="top10-chip c-talk" href="talk-helper/" data-gc="portal_top10_talk" data-gc-title="포털 TOP10 3위 → 카톡·문자 생성기"><span class="top10-rank">3</span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">💬</span> <span class="top10-name">카톡·문자 생성기</span></span></a></li>
-      <li><a class="top10-chip c-holiday" href="holiday-2027/" data-gc="portal_top10_holiday" data-gc-title="포털 TOP10 4위 → 2027 황금연휴"><span class="top10-rank">4</span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">🏖️</span> <span class="top10-name">2027 황금연휴</span></span></a></li>
-      <li><a class="top10-chip c-gyeongjo" href="gyeongjosa/" data-gc="portal_top10_gyeongjosa" data-gc-title="포털 TOP10 5위 → 경조사비·봉투·문자 키트"><span class="top10-rank">5</span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">💐</span> <span class="top10-name">경조사비 키트</span></span></a></li>
-      <li><a class="top10-chip c-year" href="year-end-2026/" data-gc="portal_top10_yearend" data-gc-title="포털 TOP10 6위 → 2026 인생 연말정산"><span class="top10-rank">6</span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">🎉</span> <span class="top10-name">2026 인생 연말정산</span></span></a></li>
-      <li><a class="top10-chip c-salary" href="salary-tax/" data-gc="portal_top10_salarytax" data-gc-title="포털 TOP10 7위 → 연봉 실수령액·3.3%·부가세 계산기"><span class="top10-rank">7</span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">💼</span> <span class="top10-name">연봉 실수령액</span></span></a></li>
-      <li><a class="top10-chip c-dutchpay" href="dutch-pay/" data-gc="portal_top10_dutchpay" data-gc-title="포털 TOP10 8위 → 모임 더치페이·회비 1초 정산기"><span class="top10-rank">8</span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">🧾</span> <span class="top10-name">더치페이 정산</span></span></a></li>
-      <li><a class="top10-chip c-silson" href="silson/" data-gc="portal_top10_silson" data-gc-title="포털 TOP10 9위 → 실손보험 청구 도우미"><span class="top10-rank">9</span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">🏥</span> <span class="top10-name">실손보험 청구</span></span></a></li>
-      <li><a class="top10-chip c-dietcombo" href="diet-combo/" data-gc="portal_top10_dietcombo" data-gc-title="포털 TOP10 10위 → 다이어트 식단 꿀조합·기초대사량·BMI·물 3초 체크"><span class="top10-rank">10</span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">🥗</span> <span class="top10-name">다이어트 꿀조합</span></span></a></li>
+      <li><a class="top10-chip c-saju" href="saju-2027/" data-gc="portal_top10_saju" data-gc-title="포털 TOP10 1위 → 2027 정미 사주"><span class="top10-rank is-top3">1<span class="top10-won">위</span></span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">🔮</span> <span class="top10-name">2027 정미 사주</span></span></a></li>
+      <li><a class="top10-chip c-money" href="money-calc/" data-gc="portal_top10_moneycalc" data-gc-title="포털 TOP10 2위 → 한국인 돈 계산기"><span class="top10-rank is-top3">2<span class="top10-won">위</span></span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">💰</span> <span class="top10-name">돈 계산기</span></span></a></li>
+      <li><a class="top10-chip c-talk" href="talk-helper/" data-gc="portal_top10_talk" data-gc-title="포털 TOP10 3위 → 카톡·문자 생성기"><span class="top10-rank is-top3">3<span class="top10-won">위</span></span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">💬</span> <span class="top10-name">카톡·문자 생성기</span></span></a></li>
+      <li><a class="top10-chip c-holiday" href="holiday-2027/" data-gc="portal_top10_holiday" data-gc-title="포털 TOP10 4위 → 2027 황금연휴"><span class="top10-rank">4<span class="top10-won">위</span></span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">🏖️</span> <span class="top10-name">2027 황금연휴</span></span></a></li>
+      <li><a class="top10-chip c-gyeongjo" href="gyeongjosa/" data-gc="portal_top10_gyeongjosa" data-gc-title="포털 TOP10 5위 → 경조사비·봉투·문자 키트"><span class="top10-rank">5<span class="top10-won">위</span></span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">💐</span> <span class="top10-name">경조사비 키트</span></span></a></li>
+      <li><a class="top10-chip c-year" href="year-end-2026/" data-gc="portal_top10_yearend" data-gc-title="포털 TOP10 6위 → 2026 인생 연말정산"><span class="top10-rank">6<span class="top10-won">위</span></span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">🎉</span> <span class="top10-name">2026 인생 연말정산</span></span></a></li>
+      <li><a class="top10-chip c-salary" href="salary-tax/" data-gc="portal_top10_salarytax" data-gc-title="포털 TOP10 7위 → 연봉 실수령액·3.3%·부가세 계산기"><span class="top10-rank">7<span class="top10-won">위</span></span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">💼</span> <span class="top10-name">연봉 실수령액</span></span></a></li>
+      <li><a class="top10-chip c-dutchpay" href="dutch-pay/" data-gc="portal_top10_dutchpay" data-gc-title="포털 TOP10 8위 → 모임 더치페이·회비 1초 정산기"><span class="top10-rank">8<span class="top10-won">위</span></span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">🧾</span> <span class="top10-name">더치페이 정산</span></span></a></li>
+      <li><a class="top10-chip c-silson" href="silson/" data-gc="portal_top10_silson" data-gc-title="포털 TOP10 9위 → 실손보험 청구 도우미"><span class="top10-rank">9<span class="top10-won">위</span></span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">🏥</span> <span class="top10-name">실손보험 청구</span></span></a></li>
+      <li><a class="top10-chip c-dietcombo" href="diet-combo/" data-gc="portal_top10_dietcombo" data-gc-title="포털 TOP10 10위 → 다이어트 식단 꿀조합·기초대사량·BMI·물 3초 체크"><span class="top10-rank">10<span class="top10-won">위</span></span><span class="top10-label"><span class="top10-emoji" aria-hidden="true">🥗</span> <span class="top10-name">다이어트 꿀조합</span></span></a></li>
     </ol>
   </section>
 
@@ -1451,8 +1457,12 @@
       a.setAttribute('data-gc', gc);
       a.setAttribute('data-gc-title', gcTitle);
       var rank = document.createElement('span');
-      rank.className = 'top10-rank';
-      rank.textContent = String(i + 1);
+      rank.className = 'top10-rank' + (i < 3 ? ' is-top3' : '');
+      rank.appendChild(document.createTextNode(String(i + 1)));
+      var won = document.createElement('span');
+      won.className = 'top10-won';
+      won.textContent = '위';
+      rank.appendChild(won);
       var label = document.createElement('span');
       label.className = 'top10-label';
       if (emoji) {
