@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>근로장려금·자녀장려금 자가진단·예상액 계산기 — 2026~2027 기준 | 번제로</title>
+<meta name="description" content="가구 유형·연 소득·재산만 넣으면 2026~2027년 국세청 기준 근로장려금·자녀장려금 자격을 30초에 자가진단하고 예상 지급액을 조세특례제한법 산정식(점증·평탄·점감)으로 계산합니다. 단독 165만·홑벌이 285만·맞벌이 330만, 자녀 1인당 최대 100만, 재산 2.4억·1.7억 50% 감액, 소득 기준(단독 2,200만·홑벌이 3,200만·맞벌이 4,400만), 2027년 확대 기준(180만·310만·360만), 신청 기간(5월 정기·3·9월 반기·기한 후 95%)과 감액·제외 사유까지. 회원가입 없이 무료.">
+<meta name="keywords" content="근로장려금, 근로장려금 계산기, 근로장려금 예상액, 근로장려금 자가진단, 자녀장려금, 자녀장려금 계산기, 근로장려금 자격, 근로장려금 소득기준, 근로장려금 2026, 근로장려금 2027, 2026년 귀속, 근로장려금 신청기간, 근로장려금 5월, 근로장려금 반기신청, 기한 후 신청, 근로장려금 95%, 근로장려금 단독 165만, 홑벌이 285만, 맞벌이 330만, 자녀장려금 100만, 근로장려금 재산 2.4억, 재산 1.7억 50% 감액, 총소득기준금액, 총급여액 등, 점증구간, 평탄구간, 점감구간, 근로장려금 산정식, 자녀장려금 산정식, 부양자녀 18세 미만, 전문직 사업자, 상용근로자 500만원, 체납 충당 30%, 자녀세액공제 차감, 근로장려금 확대 2027, 단독 2600만, 홑벌이 3700만, 맞벌이 5200만, 근로장려금 180만 310만 360만, 국세청 근로장려금, 홈택스 장려금, 사업소득 조정률 90%, 인적용역">
+<meta name="author" content="번제로 (번거로움 ZERO)">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="copyright" content="© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="근로·자녀장려금">
+<link rel="canonical" href="https://kme17951-art.github.io/eitc-calc/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="번제로 (번거로움 ZERO)">
+<meta property="og:title" content="근로장려금·자녀장려금 자가진단·예상액 계산기 — 2026~2027 기준 | 번제로">
+<meta property="og:description" content="가구 유형·연 소득·재산만 넣으면 근로장려금·자녀장려금 자격과 예상 지급액이 30초에. 점증·평탄·점감 산정식, 재산 1.7억 50% 감액, 기한 후 신청 95%, 신청 기간(5월 정기·3·9월 반기)과 2027년 확대 기준까지 한눈에.">
+<meta property="og:url" content="https://kme17951-art.github.io/eitc-calc/">
+<meta property="og:image" content="https://kme17951-art.github.io/eitc-calc/assets/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="근로장려금·자녀장려금 자가진단·예상액 계산기 — 번제로">
+<meta name="twitter:description" content="가구 유형·소득·재산만 넣으면 근로장려금·자녀장려금 예상액이 30초에. 단독 165만·홑벌이 285만·맞벌이 330만, 자녀 1인당 100만. 100% 브라우저 처리.">
+<meta name="twitter:image" content="https://kme17951-art.github.io/eitc-calc/assets/og.png">
+
+<link rel="icon" type="image/png" sizes="64x64" href="assets/pwa/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/icon-192.png">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "💸 근로·자녀장려금 자가진단·예상액 계산기 — 번제로",
+  "url": "https://kme17951-art.github.io/eitc-calc/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "description": "가구 유형·부부합산 소득·재산·부양자녀 수를 넣으면 조세특례제한법 제100조의5·제100조의29 산정식(점증·평탄·점감)으로 2026~2027년 국세청 기준 근로장려금·자녀장려금 자격을 자가진단하고 예상 지급액을 계산한다. 재산 1.7억~2.4억 50% 감액, 기한 후 신청 95%, 최소지급 규칙, 2027년 귀속 확대 기준(단독 180만·홑벌이 310만·맞벌이 360만), 신청 기간과 감액·제외 사유를 함께 안내한다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "번제로 (번거로움 ZERO)" },
+  "featureList": [
+    "근로장려금 자가진단 — 단독·홑벌이·맞벌이 가구 유형, 총소득 기준, 재산 2.4억 미만, 제외 사유",
+    "근로장려금 예상액 — 조세특례제한법 제100조의5 점증·평탄·점감 산정식 (단독 165만·홑벌이 285만·맞벌이 330만)",
+    "자녀장려금 예상액 — 부양자녀 1인당 최대 100만 원, 총소득 7,000만 원 미만",
+    "재산 1.7억~2.4억 미만 50% 감액 · 기한 후 신청 95% · 최소지급(1.5만~10만·3만) 규칙 반영",
+    "2027년 귀속 확대 기준 — 단독 2,600만·180만, 홑벌이 3,700만·310만, 맞벌이 5,200만·360만",
+    "신청 기간 안내 — 정기 5월, 반기 3월·9월, 기한 후 6~12월, 지급 일정",
+    "감액·제외 사유와 괄호 용어 풀이, 사업소득 업종별 조정률 환산",
+    "모든 계산은 브라우저 안에서만 처리(서버 전송 0)"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "근로장려금은 소득이 얼마면 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 귀속(2027년 신청) 기준으로 부부합산 총소득이 단독가구 2,200만 원, 홑벌이가구 3,200만 원, 맞벌이가구 4,400만 원 미만이어야 해요. 가구원 전체 재산 합계액도 2억 4천만 원 미만이어야 하고요. 2027년 소득분부터는 단독 2,600만 원, 홑벌이 3,700만 원, 맞벌이 5,200만 원 미만으로 넓어져요." } },
+    { "@type": "Question", "name": "단독·홑벌이·맞벌이 가구는 어떻게 나누나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "단독가구는 배우자, 18세 미만 부양자녀, 70세 이상 직계존속이 모두 없는 가구예요. 배우자의 총급여액 등이 300만 원 미만이거나 배우자 없이 부양자녀·70세 이상 직계존속(연 소득 100만 원 이하, 함께 거주)이 있으면 홑벌이가구, 부부 각각의 총급여액 등이 300만 원 이상이면 맞벌이가구예요." } },
+    { "@type": "Question", "name": "재산이 1억 7천만 원에서 2억 4천만 원 사이면요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "재산 합계액이 2억 4천만 원 미만이면 대상이에요. 다만 1억 7천만 원 이상이면 산정액의 50%만 지급해요. 부채는 차감하지 않으며, 기준일은 소득이 발생한 연도의 6월 1일이에요." } },
+    { "@type": "Question", "name": "총소득과 총급여액 등은 뭐가 다른가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "총급여액 등은 근로소득(총급여) + 사업소득(총수입금액 × 업종별 조정률) + 종교인소득으로, 장려금 금액을 계산하는 기준이에요. 총소득은 여기에 이자·배당·연금·기타소득까지 더한 금액으로 신청 자격(소득 기준)을 판정하는 기준이에요. 비과세·퇴직·양도소득은 빠져요." } },
+    { "@type": "Question", "name": "점증·평탄·점감 구간은 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "소득이 늘수록 장려금이 늘어나는 점증구간, 최대 금액을 그대로 받는 평탄구간, 다시 줄어드는 점감구간이 있어요. 단독가구는 400만 원 미만이면 총급여액 등 × 165/400, 400만~900만 원은 165만 원, 900만~2,200만 원은 165만 원 − (총급여액 등 − 900만 원) × 165/1,300이에요. 홑벌이와 맞벌이도 같은 구조예요." } },
+    { "@type": "Question", "name": "자녀장려금은 얼마 받나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "부양자녀(18세 미만, 연 소득 100만 원 이하) 1명당 최대 100만 원, 최소 50만 6천 원이에요. 홑벌이가구는 총급여액 등 2,100만 원 미만, 맞벌이가구는 2,500만 원 미만이면 1인당 100만 원이고, 부부합산 총소득 7,000만 원 미만까지 받을 수 있어요. 자녀 수를 곱해 지급하며, 연말정산에서 자녀세액공제를 받았다면 그 금액만큼 차감돼요." } },
+    { "@type": "Question", "name": "2027년부터 근로장려금 기준이 바뀌나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 2026년 12월 2일 국회를 통과한 세법 개정으로 2027년 1월 1일 이후 개시하는 과세기간(2027년에 번 소득)부터 근로장려금 최대 지급액이 단독 180만 원, 홑벌이 310만 원, 맞벌이 360만 원으로 오르고 소득 기준도 단독 2,600만 원, 홑벌이 3,700만 원, 맞벌이 5,200만 원 미만으로 넓어져요. 맞벌이 최대 지급 구간은 1,800만 원까지 늘어나요. 2026년 소득분(2027년 신청)은 현행 기준 그대로예요." } },
+    { "@type": "Question", "name": "근로장려금 신청 기간은 언제인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "정기 신청은 5월 1일부터 6월 1일까지(2026년 귀속은 2027년 5월 1일~5월 31일)예요. 근로소득만 있는 가구는 반기 신청으로 3월 1일~15일(하반기분)과 9월 1일~15일(상반기분)에 나눠 신청할 수 있어요. 기한 후 신청은 정기 신청기한 다음 날부터 6개월 이내(12월 1일, 2026년 귀속은 2027년 11월 30일까지)이고 산정액의 95%를 받아요." } },
+    { "@type": "Question", "name": "기한 후 신청을 하면 얼마나 받나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "산정액의 95%만 지급돼요(5% 감액). 예를 들어 산정액이 100만 원이면 95만 원이에요. 기한 후 신청은 정기 신청기한이 지난 다음 날부터 6개월 이내이고, 신청일로부터 4개월 이내에 지급돼요." } },
+    { "@type": "Question", "name": "반기 신청은 누가, 얼마나 받나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "근로소득만 있는 거주자(배우자 포함)가 신청할 수 있어요. 상반기분은 상반기 소득을 연간으로 환산한 산정액의 35%를 12월에 먼저 지급하고, 다음 해 3월 하반기 신청으로 연간 소득 정산액과 차액을 6월에 지급해요. 상반기분이 15만 원 미만이면 정산 때 함께 받아요. 사업소득이나 종교인소득이 있으면 정기 신청만 가능해요." } },
+    { "@type": "Question", "name": "근로·자녀장려금을 받을 수 없는 경우는 어떤 게 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "가구원 재산 합계액 2억 4천만 원 이상, 소득 기준 초과, 전문직 사업자(본인·배우자), 계속 근무 상용근로자 월평균 근로소득 500만 원 이상(본인·배우자, 근로장려금만), 대한민국 국적이 아닌 사람 등이에요. 국적자와 혼인했거나 국적 부양자녀가 있으면 국적 요건은 예외예요. 가구 안에 2명 이상이 신청해도 1명에게만 지급돼요." } },
+    { "@type": "Question", "name": "국세 체납이 있으면 장려금을 못 받나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "환급할 장려금의 30%를 한도로 국세 체납액에 충당해요. 2026년 2월 27일 국세기본법 개정으로 환급받은 근로장려금 중 연 250만 원 이하는 압류할 수 없어요." } },
+    { "@type": "Question", "name": "입력한 소득·재산은 서버에 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 입력값은 서버로 전송되지 않고 이 기기 브라우저 저장소(localStorage, 키 bunzero.eitcCalc.v1)에만 저장돼요. '예시 값으로 되돌리기'나 브라우저 데이터 삭제로 언제든 지울 수 있어요." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../" aria-label="번제로 홈">
+      <img class="brand-mark" src="../assets/logo.svg" alt="" width="30" height="30">
+      <span class="brand-text">번제로<small>번거로움 ZERO</small></span>
+    </a>
+    <nav class="topbar-nav" aria-label="이동">
+      <a href="../">도구함</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">💸 근로·자녀장려금 · 2026~2027 국세청 기준</span>
+    <h1>받을 수 있을까?<br><em>얼마나 돌려받을까?</em></h1>
+    <p class="lead">가구 유형·연 소득·재산만 넣으면 <b>근로장려금·자녀장려금 자격</b>을 30초에 자가진단하고, <b>예상 지급액</b>을 조세특례제한법 산정식(점증·평탄·점감)으로 계산해요.
+      2027년 소득부터 바뀌는 <b>확대 기준</b>(단독 180만·홑벌이 310만·맞벌이 360만)까지 반영했어요. 어려운 말은 전부 괄호로 풀었어요.</p>
+    <div class="facts" aria-label="도구 요약">
+      <span class="fact">최대 <b>단독 165만 · 홑벌이 285만 · 맞벌이 330만</b></span>
+      <span class="fact">자녀장려금 <b>1인당 최대 100만</b></span>
+      <span class="fact">재산 <b>2.4억 미만</b> · 1.7억↑ <b>50%</b></span>
+      <span class="fact">신청 <b>5월 정기 · 3·9월 반기</b></span>
+      <span class="fact">로그인 <b>없음</b> · 무료</span>
+    </div>
+  </section>
+
+  <nav class="mode-tabs" role="tablist" aria-label="메뉴">
+    <button type="button" class="mode-tab" role="tab" id="tab-calc" aria-selected="true" aria-controls="panel-calc" data-tab="calc" data-gc="eitc_tab_calc" data-gc-title="탭 → 예상액 계산·자가진단">
+      💸 예상액 계산
+      <small>자가진단 30초</small>
+    </button>
+    <button type="button" class="mode-tab" role="tab" id="tab-apply" aria-selected="false" aria-controls="panel-apply" tabindex="-1" data-tab="apply" data-gc="eitc_tab_apply" data-gc-title="탭 → 신청 기간·방법">
+      📅 신청 기간·방법
+      <small>5월 정기 · 반기 · 기한 후</small>
+    </button>
+    <button type="button" class="mode-tab" role="tab" id="tab-guide" aria-selected="false" aria-controls="panel-guide" tabindex="-1" data-tab="guide" data-gc="eitc_tab_guide" data-gc-title="탭 → 기준·감액·용어">
+      📖 기준·감액·용어
+      <small>한눈에 보기</small>
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       탭 1 — 💸 자가진단 · 예상액 계산
+       ===================================================================== -->
+  <div id="panel-calc" role="tabpanel" aria-labelledby="tab-calc">
+
+    <section class="card step" aria-labelledby="s1-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="s1-title">어느 해 소득이고, 어떤 가구인가요?</h2>
+          <p class="step-sub">가구 유형에 따라 <b>총소득 기준</b>과 <b>최대 지급액</b>이 달라져요. 소득연도는 2025년 귀속과 2026년 귀속이 같은 현행 기준이에요.</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">소득연도 기준 <span>2027년 귀속은 2026.12.2 국회 통과 확대 기준</span></p>
+        <div class="seg seg-2" role="group" aria-label="소득연도 기준">
+          <button type="button" class="seg-btn" data-year="2026" aria-pressed="true" data-gc="eitc_year_2026" data-gc-title="기준연도 → 2026년 귀속(현행)">
+            <b>2026년 귀속 (2027년 신청)</b>
+            <span>현행 기준 · 2025년 귀속도 동일</span>
+          </button>
+          <button type="button" class="seg-btn" data-year="2027" aria-pressed="false" data-gc="eitc_year_2027" data-gc-title="기준연도 → 2027년 귀속(확대)">
+            <b>2027년 귀속 (2028년 신청)</b>
+            <span>확대 개정 · 단독 180만·홑벌이 310만·맞벌이 360만</span>
+          </button>
+        </div>
+        <p class="field-note" id="year-note">2026년 귀속(2027년 신청)은 지금 신청할 수 있는 <b>현행 기준</b>이에요. 2025년 귀속(2026년 신청)도 같은 기준을 썼어요.</p>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">가구 유형 <span>부양자녀가 있으면 단독가구는 될 수 없어요</span></p>
+        <div class="seg seg-3" role="group" aria-label="가구 유형">
+          <button type="button" class="seg-btn" data-hh="single" aria-pressed="false" data-gc="eitc_hh_single" data-gc-title="가구유형 → 단독가구">
+            <b>단독가구</b>
+            <span id="hh-sub-single">기준 2,200만 · 최대 165만</span>
+          </button>
+          <button type="button" class="seg-btn" data-hh="one" aria-pressed="true" data-gc="eitc_hh_one" data-gc-title="가구유형 → 홑벌이">
+            <b>홑벌이</b>
+            <span id="hh-sub-one">기준 3,200만 · 최대 285만</span>
+          </button>
+          <button type="button" class="seg-btn" data-hh="dual" aria-pressed="false" data-gc="eitc_hh_dual" data-gc-title="가구유형 → 맞벌이">
+            <b>맞벌이</b>
+            <span id="hh-sub-dual">기준 4,400만 · 최대 330만</span>
+          </button>
+        </div>
+        <p class="hint-line" id="hh-note"></p>
+
+        <details class="more-box" id="hh-finder">
+          <summary>🤔 내 가구 유형이 헷갈려요 — 2~3가지만 골라 보세요</summary>
+          <div class="more-body">
+            <div class="hh-finder-q">
+              <p class="fb-title">1) 배우자가 있나요? <span>가족관계등록부상 배우자</span></p>
+              <div class="chip-row" role="group" aria-label="배우자 유무">
+                <button type="button" class="chip" data-hhq="spouse" data-v="none">배우자 없음</button>
+                <button type="button" class="chip" data-hhq="spouse" data-v="yes">배우자 있음</button>
+              </div>
+            </div>
+            <div class="hh-finder-q" id="hhq-spouse-yes" hidden>
+              <p class="fb-title">2) 배우자의 총급여액 등이 연 300만 원 이상인가요? <span>근로·사업·종교인 소득 합계 (비과세 제외)</span></p>
+              <div class="chip-row" role="group" aria-label="배우자 소득">
+                <button type="button" class="chip" data-hhq="spouseInc" data-v="low">300만 원 미만</button>
+                <button type="button" class="chip" data-hhq="spouseInc" data-v="high">300만 원 이상</button>
+              </div>
+            </div>
+            <div class="hh-finder-q" id="hhq-spouse-none" hidden>
+              <p class="fb-title">2) 18세 미만 부양자녀 또는 70세 이상 직계존속이 있나요? <span>직계존속은 연 소득 100만 원 이하이고 함께 거주해야 해요</span></p>
+              <div class="chip-row" role="group" aria-label="부양자녀·직계존속">
+                <button type="button" class="chip" data-hhq="dep" data-v="no">없음</button>
+                <button type="button" class="chip" data-hhq="dep" data-v="yes">있음</button>
+              </div>
+            </div>
+            <p class="hint-line" id="hhq-result"></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card step" aria-labelledby="s2-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h2 id="s2-title">부부합산 연간 소득은 얼마인가요?</h2>
+          <p class="step-sub">금액은 <b>총급여액 등</b>(근로소득 총급여 + 사업소득 조정 후 + 종교인소득)으로 계산하고, 자격은 여기에 이자·배당·연금·기타소득까지 더한 <b>총소득</b>으로 판정해요.</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <div class="amount-field">
+          <label for="in-gross">총급여액 등 <span>근로소득은 원천징수영수증의 총급여(비과세 제외) · 사업소득은 총수입금액 × 업종별 조정률 · 부부합산</span></label>
+          <div class="amt-input-wrap">
+            <input type="text" id="in-gross" inputmode="numeric" autocomplete="off" placeholder="예: 20000000" maxlength="13" value="20,000,000" aria-describedby="in-gross-kr in-hint">
+            <span class="won" aria-hidden="true">원</span>
+          </div>
+          <p class="kor-amt" id="in-gross-kr">이천만 원</p>
+          <div class="chip-row" role="group" aria-label="총급여액 등 빠른 선택">
+            <button type="button" class="chip" data-set="in-gross" data-val="10000000" data-gc="eitc_gross_1000">1,000만</button>
+            <button type="button" class="chip" data-set="in-gross" data-val="20000000" data-gc="eitc_gross_2000">2,000만</button>
+            <button type="button" class="chip" data-set="in-gross" data-val="30000000" data-gc="eitc_gross_3000">3,000만</button>
+            <button type="button" class="chip" data-set="in-gross" data-val="40000000" data-gc="eitc_gross_4000">4,000만</button>
+            <button type="button" class="chip" data-set="in-gross" data-val="50000000" data-gc="eitc_gross_5000">5,000만</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <div class="amount-field">
+          <label for="in-extra">그 밖의 소득 (이자·배당·연금·기타) <span>자격 판정용 총소득에만 더해요 · 없으면 0원 · 비과세·퇴직·양도소득은 제외</span></label>
+          <div class="amt-input-wrap">
+            <input type="text" id="in-extra" inputmode="numeric" autocomplete="off" placeholder="0" maxlength="13" value="0" aria-describedby="in-extra-kr">
+            <span class="won" aria-hidden="true">원</span>
+          </div>
+          <p class="kor-amt" id="in-extra-kr"></p>
+        </div>
+      </div>
+
+      <p class="hint-line" id="in-hint"></p>
+
+      <details class="more-box" id="biz-conv">
+        <summary>🏭 사업소득이에요 — 업종별 조정률로 환산해 보기</summary>
+        <div class="more-body">
+          <div class="amt-grid">
+            <div class="amount-field">
+              <label for="conv-rate">업종 (조정률)</label>
+              <select id="conv-rate" class="sel" aria-label="업종별 조정률">
+                <option value="20">가 · 도매업 — 20%</option>
+                <option value="25">나 · 농림업·어업·소매업 — 25%</option>
+                <option value="30" selected>다 · 자동차판매업·그 밖의 업종 — 30%</option>
+                <option value="40">라 · 제조업·음식점업·부동산매매업 — 40%</option>
+                <option value="45">마 · 전기·가스·수도·건설업 — 45%</option>
+                <option value="55">바 · 숙박·운수·출판·방송통신 — 55%</option>
+                <option value="60">사 · 컴퓨터·정보·금융·보험 — 60%</option>
+                <option value="70">아 · 예술·스포츠·수리·개인서비스 — 70%</option>
+                <option value="75">자 · 전문·과학·기술·교육·보건 — 75%</option>
+                <option value="90">차 · 부동산임대·인적용역(프리랜서) — 90%</option>
+              </select>
+            </div>
+            <div class="amount-field">
+              <label for="conv-amt">연간 총수입금액 <span>필요경비·부가세 빼기 전 1년 매출</span></label>
+              <div class="amt-input-wrap">
+                <input type="text" id="conv-amt" inputmode="numeric" autocomplete="off" placeholder="예: 30000000" maxlength="13" value="30,000,000">
+                <span class="won" aria-hidden="true">원</span>
+              </div>
+            </div>
+          </div>
+          <p class="hint-line" id="conv-out"></p>
+          <p class="field-note">사업소득의 총급여액 등 = <b>총수입금액 × 조정률</b>이에요. 프리랜서·크몽·배달 같은 인적용역은 90%를 곱하고, 3.3%를 뗀 실수령액이 아니라 <b>세전 총수입금액</b>을 넣어요. 사업자등록이 없는 부업 소득은 조정률이 달라질 수 있으니 국세청 안내를 확인하세요.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="card step" aria-labelledby="s3-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">3</span>
+        <div>
+          <h2 id="s3-title">재산과 부양자녀, 신청 시기는요?</h2>
+          <p class="step-sub">재산은 <b>가구원 전체 합계</b>(부채 차감 없음)가 <b>2.4억 원 미만</b>이어야 하고, <b>1.7억 원 이상</b>이면 산정액의 <b>50%만</b> 지급해요.</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <div class="amount-field">
+          <label for="in-asset">가구원 재산 합계액 <span>소득 발생 연도의 6월 1일 기준 · 주택·토지(시가표준액)·전세금·예금·주식·승용차 등 합계 · 부채 차감 안 함</span></label>
+          <div class="amt-input-wrap">
+            <input type="text" id="in-asset" inputmode="numeric" autocomplete="off" placeholder="예: 50000000" maxlength="13" value="50,000,000" aria-describedby="in-asset-kr">
+            <span class="won" aria-hidden="true">원</span>
+          </div>
+          <p class="kor-amt" id="in-asset-kr">오천만 원</p>
+          <div class="chip-row" role="group" aria-label="재산 합계액 빠른 선택">
+            <button type="button" class="chip" data-set="in-asset" data-val="50000000" data-gc="eitc_asset_5000">5,000만</button>
+            <button type="button" class="chip" data-set="in-asset" data-val="100000000" data-gc="eitc_asset_1eok">1억</button>
+            <button type="button" class="chip" data-set="in-asset" data-val="150000000" data-gc="eitc_asset_1eok5">1.5억</button>
+            <button type="button" class="chip" data-set="in-asset" data-val="170000000" data-gc="eitc_asset_1eok7">1.7억</button>
+            <button type="button" class="chip" data-set="in-asset" data-val="200000000" data-gc="eitc_asset_2eok">2억</button>
+            <button type="button" class="chip" data-set="in-asset" data-val="240000000" data-gc="eitc_asset_2eok4">2.4억</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">18세 미만 부양자녀 수 <span>자녀장려금은 1명당 최대 100만 원 · 홑벌이·맞벌이만</span></p>
+        <div class="num-row">
+          <button type="button" class="step-btn" id="ch-dec" aria-label="부양자녀 수 줄이기">−</button>
+          <div class="amt-input-wrap">
+            <input type="text" id="in-children" class="in-ch" inputmode="numeric" autocomplete="off" value="1" maxlength="1" aria-label="부양자녀 수">
+            <span class="won" aria-hidden="true">명</span>
+          </div>
+          <button type="button" class="step-btn" id="ch-inc" aria-label="부양자녀 수 늘리기">+</button>
+          <div class="chip-row" role="group" aria-label="부양자녀 수 빠른 선택">
+            <button type="button" class="chip" data-set="in-children" data-val="0" data-gc="eitc_child_0">0명</button>
+            <button type="button" class="chip" data-set="in-children" data-val="1" data-gc="eitc_child_1">1명</button>
+            <button type="button" class="chip" data-set="in-children" data-val="2" data-gc="eitc_child_2">2명</button>
+            <button type="button" class="chip" data-set="in-children" data-val="3" data-gc="eitc_child_3">3명</button>
+          </div>
+        </div>
+        <p class="field-note">부양자녀 = 과세기간 종료일 기준 <b>18세 미만</b>이고 <b>연간 소득금액 100만 원 이하</b>인 자녀·동거입양자예요. 부양자녀가 있으면 가구 유형은 홑벌이 또는 맞벌이가 돼요.</p>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">신청 시기 <span>기한 후 신청은 95%만 받아요</span></p>
+        <div class="seg seg-3" role="group" aria-label="신청 시기">
+          <button type="button" class="seg-btn" data-timing="regular" aria-pressed="true" data-gc="eitc_timing_regular" data-gc-title="신청시기 → 정기 신청">
+            <b>정기 신청</b>
+            <span>5.1~6.1 · 100% 지급</span>
+          </button>
+          <button type="button" class="seg-btn" data-timing="semi" aria-pressed="false" data-gc="eitc_timing_semi" data-gc-title="신청시기 → 반기 신청">
+            <b>반기 신청</b>
+            <span>근로소득만 · 상반기 35% 먼저</span>
+          </button>
+          <button type="button" class="seg-btn" data-timing="late" aria-pressed="false" data-gc="eitc_timing_late" data-gc-title="신청시기 → 기한 후 신청">
+            <b>기한 후 신청</b>
+            <span>6.2~12.1 · 95% 지급</span>
+          </button>
+        </div>
+      </div>
+
+      <details class="more-box" id="ex-box">
+        <summary>🚫 받을 수 없는 경우가 아닌지 확인하기 (선택)</summary>
+        <div class="more-body">
+          <div class="switch-row">
+            <input type="checkbox" id="ex-prof" aria-describedby="ex-prof-help">
+            <label for="ex-prof">전문직 사업자예요 (본인 또는 배우자)
+              <span id="ex-prof-help">변호사·의사·회계사·세무사·건축사 등 전문직 사업은 근로·자녀장려금을 받을 수 없어요.</span>
+            </label>
+          </div>
+          <div class="switch-row">
+            <input type="checkbox" id="ex-highwage" aria-describedby="ex-highwage-help">
+            <label for="ex-highwage">계속 근무 상용근로자로 월평균 근로소득이 500만 원 이상이에요 (본인 또는 배우자)
+              <span id="ex-highwage-help">일용근로자는 해당 없음. 이 경우 <b>근로장려금만</b> 받을 수 없고, 자녀장려금은 받을 수 있어요.</span>
+            </label>
+          </div>
+          <div class="switch-row">
+            <input type="checkbox" id="ex-foreign" aria-describedby="ex-foreign-help">
+            <label for="ex-foreign">대한민국 국적이 아니에요
+              <span id="ex-foreign-help">대한민국 국적자와 혼인했거나 대한민국 국적의 부양자녀가 있으면 신청할 수 있어요.</span>
+            </label>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="card result-card" aria-labelledby="res-title" id="result">
+      <div class="res-head">
+        <h2 id="res-title">💸 자가진단 · 예상 지급액</h2>
+        <span class="rh-label rh-sub" id="res-year-badge">2026년 귀속 · 현행</span>
+      </div>
+
+      <div class="result-hero is-ok" id="res-hero">
+        <div class="res-badge-row">
+          <span class="rh-label">💸 근로·자녀장려금 자가진단</span>
+          <span class="rh-label rh-sub" id="res-badge">홑벌이 가구 · 2026년 귀속</span>
+        </div>
+        <span class="rh-title" id="res-status">받을 수 있어요 ✅</span>
+        <strong class="rh-amount"><span id="res-total">—</span><small>원</small></strong>
+        <p class="rh-korean" id="res-total-kr"></p>
+        <ul class="rh-reason" id="res-reason"></ul>
+        <p class="rh-oneline" id="res-oneline"></p>
+      </div>
+
+      <div class="cmp2" aria-live="polite">
+        <div class="cmp-card" id="card-eitc">
+          <span class="cmp-name">근로장려금<small id="eitc-sub">—</small></span>
+          <b class="cmp-pay" id="eitc-amt">—</b>
+          <em id="eitc-em">—</em>
+        </div>
+        <div class="cmp-card" id="card-ctc">
+          <span class="cmp-name">자녀장려금<small id="ctc-sub">—</small></span>
+          <b class="cmp-pay" id="ctc-amt">—</b>
+          <em id="ctc-em">—</em>
+        </div>
+      </div>
+
+      <div class="chk-list" id="chk-list" aria-label="자가진단 체크리스트"></div>
+      <div id="reason-warn"></div>
+
+      <div class="bd-list" aria-live="polite">
+        <p class="bd-title">계산 내역</p>
+        <div id="bd-rows"></div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn primary" id="res-copy" data-gc="eitc_copy" data-gc-title="근로·자녀장려금 결과 복사">📋 결과 복사</button>
+        <button type="button" class="btn" id="res-reset" data-gc="eitc_reset" data-gc-title="예시 값으로 되돌리기">예시 값으로 되돌리기</button>
+      </div>
+      <p class="res-note">이 계산은 <b>조세특례제한법 제100조의5·제100조의29 산정식</b>에 따른 <b>예상액</b>이에요. 실제 결정액은 국세청이 <b>시행령 별표 11(근로장려금산정표)·별표 11의2(자녀장려금산정표)</b>의 구간별 금액으로 정하고, 소득·재산 심사, 자녀세액공제 차감, 체납 충당(30% 한도)에 따라 달라질 수 있어요. 최종 결과는 <b>홈택스</b> 또는 국세상담센터(126)에서 확인하세요.</p>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       탭 2 — 📅 신청 기간 · 방법
+       ===================================================================== -->
+  <div id="panel-apply" role="tabpanel" aria-labelledby="tab-apply" hidden>
+
+    <section class="card step" aria-labelledby="ap1-title">
+      <h2 class="sec-h2" id="ap1-title">⏰ 지금 기준 다음 신청 기간</h2>
+      <div class="insight" id="next-window">
+        <h3>📅 다음 신청은 여기예요</h3>
+        <p id="next-window-text">—</p>
+      </div>
+      <p class="field-note">오늘(<span id="today-line">—</span>) 기준으로 계산했어요. 국세청 일정이 바뀌면 홈택스 공지를 확인하세요.</p>
+    </section>
+
+    <section class="card step" aria-labelledby="ap2-title">
+      <h2 class="sec-h2" id="ap2-title">🗓️ 2026~2027년 신청·지급 일정</h2>
+      <div class="law-table-wrap">
+        <table class="law-table">
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">신청 기간</th><th scope="col">대상 소득</th><th scope="col">지급</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2025년 귀속 정기</td><td>2026.5.1 ~ 6.1</td><td>2025년 연간 소득</td><td>2026.8.27 지급 (100%)</td></tr>
+            <tr><td>2025년 귀속 기한 후</td><td>2026.6.2 ~ 12.1</td><td>2025년 연간 소득</td><td>신청일부터 4개월 내 (95%)</td></tr>
+            <tr><td>2026년 귀속 상반기분 반기</td><td>2026.9.1 ~ 9.15</td><td>2026년 상반기 근로소득</td><td>2026.12.17 지급 (35%)</td></tr>
+            <tr class="is-on"><td>2026년 귀속 하반기분 반기</td><td>2027.3.1 ~ 3.15</td><td>2026년 하반기 근로소득</td><td>2027.6월 중 정산</td></tr>
+            <tr class="is-on"><td>2026년 귀속 정기</td><td>2027.5.1 ~ 5.31</td><td>2026년 연간 소득</td><td>2027.9월 지급 (100%)</td></tr>
+            <tr><td>2026년 귀속 기한 후</td><td>2027.6.2 ~ 11.30</td><td>2026년 연간 소득</td><td>신청일부터 4개월 내 (95%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field-note">· 정기 신청은 종합소득세 확정신고 기간(5월 1일~6월 1일)과 같아요. 2026년 귀속 정기 신청은 <b>2027년 5월 1일~5월 31일</b>이에요.<br>
+        · 기한 후 신청은 정기 신청기한 다음 날부터 6개월 이내(12월 1일, 2026년 귀속은 11월 30일)이고 산정액의 <b>95%</b>만 지급돼요.<br>
+        · <b>반기 신청</b>은 근로소득만 있는 거주자가 1년에 두 번(3월 1~15일·9월 1~15일) 신청해요. 상반기분은 상반기 소득을 연간으로 환산한 산정액의 <b>35%</b>를 12월에 먼저 지급하고, 하반기 신청(다음 해 3월) 때 연간 소득으로 정산해 차액을 6월에 지급해요. 사업·종교인 소득이 있으면 정기 신청만 가능해요.<br>
+        · 반기 신청을 놓쳤어도 하반기(3월)나 정기(5월) 신청으로 100% 받을 수 있어요. 반기 신청 시 <b>자녀장려금</b>은 상반기에 지급하지 않고 하반기 정산(다음 해 6월) 때 함께 지급돼요.</p>
+    </section>
+
+    <section class="card step" aria-labelledby="ap3-title">
+      <h2 class="sec-h2" id="ap3-title">📝 신청 방법 4가지</h2>
+      <div class="note-cards">
+        <div class="note-card"><b>📱 모바일 안내문 (가장 간단)</b><span>국민비서·카카오·네이버·문자로 온 안내문의 <b>‘신청하기’</b>를 누르면 1분 만에 끝나요. 신청할 때 자동신청에 동의하면 다음 정기분까지 별도 신청 없이 자동 신청돼요.</span></div>
+        <div class="note-card"><b>✉️ 우편 안내문 QR</b><span>우편으로 받은 안내문의 <b>QR코드</b>를 휴대폰으로 찍으면 신청 화면으로 바로 연결돼요.</span></div>
+        <div class="note-card"><b>☎️ 자동응답(ARS) 1544-9944</b><span>전화만으로 신청할 수 있어요. 안내문을 받지 못했어도 홈택스에서 신청 대상 여부를 조회할 수 있어요.</span></div>
+        <div class="note-card"><b>💻 홈택스 · 손택스 · 세무서</b><span>홈택스 → 장려금 → 근로·자녀장려금 신청. <b>국세상담센터 126</b>에서도 안내받을 수 있어요. 신청은 한 가구당 1명만 가능해요.</span></div>
+      </div>
+      <div class="tip-box">
+        <h3>📌 신청 전에 챙길 것</h3>
+        <ul>
+          <li><b>근로소득</b>: 원천징수영수증(또는 소득금액증명원)의 총급여 — 비과세(식대 등) 제외</li>
+          <li><b>사업소득</b>: 1년 총수입금액 × 업종별 조정률 (프리랜서·인적용역 90%)</li>
+          <li><b>재산</b>: 소득 발생 연도 6월 1일 기준 가구원 전체의 주택·토지·전세금·예금·주식·승용차 합계 (부채 차감 없음)</li>
+          <li><b>부양자녀</b>: 과세기간 종료일 기준 18세 미만 · 연간 소득금액 100만 원 이하</li>
+          <li>안내문을 받지 못했어도 요건이 되면 신청할 수 있어요. 가구 안에 여러 명이 신청하더라도 <b>1명에게만</b> 지급돼요.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       탭 3 — 📖 기준 · 감액 · 용어
+       ===================================================================== -->
+  <div id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+
+    <section class="card step" aria-labelledby="g1-title">
+      <h2 class="sec-h2" id="g1-title">📖 한눈에 보는 기준 (2026년 귀속 현행 · 2027년 귀속 확대)</h2>
+      <div class="law-table-wrap">
+        <table class="law-table" id="std-table">
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">2025·2026년 귀속 (현행)</th><th scope="col">2027년 귀속 (확대 · 2026.12.2 국회 통과)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>단독가구</td><td>총소득 <b>2,200만 원</b> 미만 · 최대 <b>165만 원</b></td><td>총소득 <b>2,600만 원</b> 미만 · 최대 <b>180만 원</b></td></tr>
+            <tr><td>홑벌이가구</td><td>총소득 <b>3,200만 원</b> 미만 · 최대 <b>285만 원</b></td><td>총소득 <b>3,700만 원</b> 미만 · 최대 <b>310만 원</b></td></tr>
+            <tr><td>맞벌이가구</td><td>총소득 <b>4,400만 원</b> 미만 · 최대 <b>330만 원</b></td><td>총소득 <b>5,200만 원</b> 미만 · 최대 <b>360만 원</b></td></tr>
+            <tr><td>평탄구간(최대 수급)</td><td>단독 400~900만 · 홑벌이 700~1,400만 · 맞벌이 800~1,700만</td><td>단독 400~900만 · 홑벌이 700~1,400만 · 맞벌이 800~<b>1,800만</b></td></tr>
+            <tr><td>자녀장려금</td><td colspan="2">홑벌이·맞벌이 가구, 부부합산 총소득 <b>7,000만 원</b> 미만 · 부양자녀 1인당 <b>최대 100만 원</b> (최소 50만 6천 원~)</td></tr>
+            <tr><td>재산 요건</td><td colspan="2">가구원 합계 <b>2억 4천만 원 미만</b> (소득 발생 연도 6월 1일 기준 · 부채 차감 안 함) · <b>1억 7천만 원 이상</b>이면 산정액의 <b>50%</b>만 지급</td></tr>
+            <tr><td>최소 지급 규칙</td><td colspan="2">산정액 1만 5천 원 미만 → 없음 · 점증구간 1만 5천~10만 원 → <b>10만 원</b> · 점감구간 1만 5천~3만 원 → <b>3만 원</b></td></tr>
+            <tr><td>가구원 판정일</td><td colspan="2">과세기간 종료일(<b>12월 31일</b>) 현재 · 재산은 소득 발생 연도 6월 1일 기준</td></tr>
+            <tr><td>신청 기간</td><td colspan="2">정기 <b>5월 1일~6월 1일</b>(2026년 귀속은 2027.5.1~5.31) · 반기 3월 1~15일·9월 1~15일(근로소득만) · 기한 후 정기 다음 날~6개월 이내(95%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field-note">2027년 귀속 확대는 2026년 12월 2일 국회 본회의를 통과한 조세특례제한법 개정안 기준이에요. 2027년 1월 1일 이후 개시하는 과세기간(2027년에 번 소득)부터 적용되고, 반기 신청은 2027년 9월 신청분·정기 신청은 2028년 5월 신청분이 첫 적용이에요. 세부 산정표(시행령 별표)는 개정 전이라 2027년 모드는 현행 구간 구조에 맞춘 <b>예상치</b>예요.</p>
+    </section>
+
+    <section class="card step" aria-labelledby="g2-title">
+      <h2 class="sec-h2" id="g2-title">🧮 구간별 산정식 (근로장려금)</h2>
+      <div class="law-table-wrap">
+        <table class="law-table">
+          <thead>
+            <tr><th scope="col">가구 (현행 2026년 귀속)</th><th scope="col">점증 구간</th><th scope="col">평탄 구간</th><th scope="col">점감 구간</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>단독 165만</td><td>400만 원 미만: 소득 × 165/400</td><td>400만~900만 원: 165만 원</td><td>900만~2,200만 원: 165만 − (소득 − 900만) × 165/1,300</td></tr>
+            <tr><td>홑벌이 285만</td><td>700만 원 미만: 소득 × 285/700</td><td>700만~1,400만 원: 285만 원</td><td>1,400만~3,200만 원: 285만 − (소득 − 1,400만) × 285/1,800</td></tr>
+            <tr><td>맞벌이 330만</td><td>800만 원 미만: 소득 × 330/800</td><td>800만~1,700만 원: 330만 원</td><td>1,700만~4,400만 원: 330만 − (소득 − 1,700만) × 330/2,700</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field-note">· 여기의 ‘소득’은 <b>총급여액 등</b>(근로소득 총급여 + 사업소득 × 조정률 + 종교인소득)이고, 단위는 만 원이에요. 10원 미만은 버려요.<br>
+        · <b>자녀장려금</b>(1인당): 홑벌이는 총급여액 등 2,100만 원 미만이면 100만 원, 그 이상 7,000만 원 미만이면 100만 원 − (총급여액 등 − 2,100만) × 50/4,900. 맞벌이는 2,500만 원 미만이면 100만 원, 그 이상은 100만 원 − (총급여액 등 − 2,500만) × 50/4,500. 자녀 수를 곱해요.<br>
+        · 예시: 단독·총급여액 등 1,200만 원 → 165만 − (1,200만 − 900만) × 165/1,300 = <b>1,269,230원</b>. 재산이 1.7억 원 이상이면 절반인 634,610원, 기한 후 신청이면 95%예요.<br>
+        · 실제 국세청은 시행령 별표 11·11의2의 <b>구간별 산정표</b>(10만·50만 원 단위)를 적용해 이 식과 천 원 단위 안팎 차이가 날 수 있어요.</p>
+    </section>
+
+    <section class="card step" aria-labelledby="g3-title">
+      <h2 class="sec-h2" id="g3-title">🚫 감액 · 제외 사유</h2>
+      <div class="note-cards">
+        <div class="note-card"><b>🏠 재산 1.7억~2.4억 미만 → 50%</b><span>재산 합계액이 1억 7천만 원 이상 2억 4천만 원 미만이면 산정액의 <b>50%만</b> 지급해요. 2억 4천만 원 이상이면 대상이 아니에요. 부채는 차감하지 않아요.</span></div>
+        <div class="note-card"><b>⏳ 기한 후 신청 → 95%</b><span>정기 신청기한 다음 날부터 6개월 이내에 신청하면 산정액의 <b>95%</b>(5% 감액)만 지급해요. 예: 100만 원 → 95만 원.</span></div>
+        <div class="note-card"><b>🧾 자녀세액공제 차감</b><span>연말정산이나 종합소득세 신고에서 <b>자녀세액공제</b>를 받았다면 그만큼 자녀장려금에서 차감돼요.</span></div>
+        <div class="note-card"><b>💳 국세 체납 → 30% 한도 충당</b><span>국세 체납액이 있으면 환급할 장려금의 <b>30%를 한도로</b> 체납액에 충당해요. 환급받은 근로장려금 중 <b>연 250만 원 이하</b>는 압류할 수 없어요(2026.2.27 개정).</span></div>
+        <div class="note-card"><b>📅 반기 신청 상반기분 → 35%</b><span>상반기분은 상반기 소득을 연간 환산한 산정액의 <b>35%</b>를 먼저 지급하고 하반기 정산 때 차액을 정산해요. 상반기분이 15만 원 미만이면 정산 때 함께 지급해요.</span></div>
+        <div class="note-card"><b>🚫 아예 받을 수 없는 경우</b><span>전문직 사업자(본인·배우자) · 계속 근무 상용근로자 월평균 근로소득 500만 원 이상(근로장려금만) · 대한민국 국적이 아닌 사람(혼인·국적 부양자녀는 예외) · 다른 거주자의 부양자녀 · 재산 2.4억 원 이상 · 소득 기준 초과</span></div>
+      </div>
+    </section>
+
+    <section class="card step" aria-labelledby="g4-title">
+      <h2 class="sec-h2" id="g4-title">🏭 사업소득 업종별 조정률 (국세청)</h2>
+      <div class="law-table-wrap">
+        <table class="law-table">
+          <thead><tr><th scope="col">업종 구분</th><th scope="col">조정률</th></tr></thead>
+          <tbody>
+            <tr><td>가 · 도매업</td><td>20%</td></tr>
+            <tr><td>나 · 농·임업 및 어업, 소매업</td><td>25%</td></tr>
+            <tr><td>다 · 광업, 자동차 및 부품 판매업, 그 밖의 업종</td><td>30%</td></tr>
+            <tr><td>라 · 제조업, 음식점업(고급·유흥주점업 제외), 부동산매매업</td><td>40%</td></tr>
+            <tr><td>마 · 전기·가스·증기·수도사업, 건설업</td><td>45%</td></tr>
+            <tr><td>바 · 고급·유흥주점업, 숙박업, 운수업, 하수·폐기물처리, 출판·영상·방송통신업</td><td>55%</td></tr>
+            <tr><td>사 · 상품중개업, 컴퓨터 및 정보서비스업, 보험 및 연금업, 금융 및 보험관련 서비스업</td><td>60%</td></tr>
+            <tr><td>아 · 금융업, 예술·스포츠 및 여가 관련 서비스업, 수리 및 기타 개인 서비스업(인적용역 제외)</td><td>70%</td></tr>
+            <tr><td>자 · 부동산 관련 서비스업, 전문·과학 및 기술서비스업, 사업시설관리·사업지원 서비스업, 교육서비스업, 보건업 및 사회복지서비스업</td><td>75%</td></tr>
+            <tr><td>차 · 부동산 임대업, 기타 임대업, 인적용역, 개인 가사서비스</td><td>90%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field-note">사업소득의 총급여액 등 = 총수입금액 × 조정률. 부동산임대업에서 발생하는 소득은 총급여액 등에서 제외돼요.</p>
+    </section>
+
+    <section class="card step" aria-labelledby="g5-title">
+      <h2 class="sec-h2" id="g5-title">📚 괄호로 푼 말뜻 풀이</h2>
+      <dl class="glossary-grid">
+        <div class="gl"><dt>근로장려금 (EITC)</dt><dd>일은 하지만 소득이 적은 근로자·사업자(전문직 제외)·종교인 가구에 근로를 장려하고 실질소득을 지원하는 세금 환급형 장려금이에요. 가구 유형과 <b>총급여액 등</b>으로 금액을 정해요.</dd></div>
+        <div class="gl"><dt>자녀장려금 (CTC)</dt><dd>18세 미만 부양자녀가 있는 <b>홑벌이·맞벌이</b> 가구에 자녀 1명당 최대 100만 원을 지급해요. 총소득 7,000만 원 미만이어야 하고 재산·소득 요건은 근로장려금과 같아요.</dd></div>
+        <div class="gl"><dt>총급여액 등</dt><dd>근로소득(총급여) + 사업소득(총수입금액 × 업종별 조정률) + 종교인소득. <b>금액을 계산하는 기준</b>이에요. 비과세소득·직계존비속에게 받은 급여·부동산임대소득 등은 빠져요.</dd></div>
+        <div class="gl"><dt>총소득</dt><dd>총급여액 등에 이자·배당·연금·기타소득을 더한 금액. <b>자격(소득 기준)을 판정하는 기준</b>이에요. 비과세·퇴직·양도소득은 빠져요.</dd></div>
+        <div class="gl"><dt>단독 · 홑벌이 · 맞벌이 가구</dt><dd>단독가구는 배우자·18세 미만 부양자녀·70세 이상 직계존속이 모두 없는 가구예요. 배우자 총급여액 등이 <b>300만 원 미만</b>이거나 배우자 없이 부양자녀·70세 이상 직계존속(연 소득 100만 원 이하·함께 거주)이 있으면 홑벌이, 부부 각각 <b>300만 원 이상</b>이면 맞벌이예요.</dd></div>
+        <div class="gl"><dt>부양자녀</dt><dd>과세기간 종료일 기준 <b>18세 미만</b>이고 <b>연간 소득금액 100만 원 이하</b>인 자녀·동거입양자예요. 자녀장려금 인원과 가구 유형 판정에 쓰여요.</dd></div>
+        <div class="gl"><dt>점증 · 평탄 · 점감 구간</dt><dd>소득이 늘수록 장려금이 <b>늘어나는</b> 구간(점증), 최대 금액을 <b>그대로 받는</b> 구간(평탄), 다시 <b>줄어드는</b> 구간(점감)이에요. 구간 경계는 가구 유형마다 달라요.</dd></div>
+        <div class="gl"><dt>재산 2억 4천만 원 · 1억 7천만 원</dt><dd>가구원 전체 재산 합계가 2억 4천만 원 미만이어야 하고, <b>1억 7천만 원 이상</b>이면 산정액의 50%만 지급해요. 기준일은 소득 발생 연도의 6월 1일이고 부채는 차감하지 않아요.</dd></div>
+        <div class="gl"><dt>가구원</dt><dd>과세기간 종료일 현재 거주자와 ① 배우자 ② 거주자 또는 배우자와 같은 주소·거소에 사는 직계존비속 ③ 부양자녀예요.</dd></div>
+        <div class="gl"><dt>계속 근무 상용근로자 (월 500만 원)</dt><dd>과세기간 종료일 현재 계속 근무하는 상용근로자(일용근로자 제외)로서 <b>월평균 근로소득 500만 원 이상</b>이면 근로장려금을 받을 수 없어요(본인·배우자). 자녀장려금은 받을 수 있어요.</dd></div>
+        <div class="gl"><dt>전문직 사업자</dt><dd>변호사·의사·회계사·세무사·건축사 등 전문직 사업(부가가치세법 시행령 제109조 제2항 제7호)을 하는 사람과 그 배우자는 근로·자녀장려금을 받을 수 없어요.</dd></div>
+        <div class="gl"><dt>기한 후 신청</dt><dd>정기 신청기한 다음 날부터 6개월 이내 신청하는 방법이에요. 산정액의 <b>95%</b>만 지급돼요.</dd></div>
+        <div class="gl"><dt>반기 신청</dt><dd>근로소득만 있는 가구가 3월(하반기분)·9월(상반기분)에 나눠 신청하는 방법이에요. 상반기분은 연간 환산 산정액의 <b>35%</b>를 먼저 받고, 다음 해 6월 정산으로 차액을 받아요.</dd></div>
+        <div class="gl"><dt>자녀세액공제 차감</dt><dd>연말정산에서 자녀세액공제를 받으면 받은 금액만큼 자녀장려금에서 차감해요. 이중 지원을 막기 위해서예요.</dd></div>
+        <div class="gl"><dt>체납 충당</dt><dd>국세 체납액이 있으면 환급할 장려금의 <b>30%를 한도로</b> 체납액에 충당해요.</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <!-- FAQ -->
+  <section class="faq-section" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+
+    <details class="faq">
+      <summary>근로장려금은 소득이 얼마면 받을 수 있나요?</summary>
+      <p>2026년 귀속(2027년 신청) 기준으로 부부합산 총소득이 <b>단독가구 2,200만 원, 홑벌이가구 3,200만 원, 맞벌이가구 4,400만 원 미만</b>이어야 해요. 가구원 전체 재산 합계액도 <b>2억 4천만 원 미만</b>이어야 하고요. 2027년 소득분부터는 단독 2,600만 원, 홑벌이 3,700만 원, 맞벌이 5,200만 원 미만으로 넓어져요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>단독·홑벌이·맞벌이 가구는 어떻게 나누나요?</summary>
+      <p><b>단독가구</b>는 배우자, 18세 미만 부양자녀, 70세 이상 직계존속이 모두 없는 가구예요. 배우자의 총급여액 등이 <b>300만 원 미만</b>이거나, 배우자 없이 부양자녀·70세 이상 직계존속(연 소득 100만 원 이하, 함께 거주)이 있으면 <b>홑벌이가구</b>, 부부 각각의 총급여액 등이 <b>300만 원 이상</b>이면 <b>맞벌이가구</b>예요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>재산이 1억 7천만 원에서 2억 4천만 원 사이면요?</summary>
+      <p>재산 합계액이 <b>2억 4천만 원 미만</b>이면 대상이에요. 다만 <b>1억 7천만 원 이상</b>이면 산정액의 <b>50%만</b> 지급돼요. 부채는 차감하지 않으며, 기준일은 소득이 발생한 연도의 <b>6월 1일</b>이에요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>총소득과 총급여액 등은 뭐가 다른가요?</summary>
+      <p><b>총급여액 등</b>은 근로소득(총급여) + 사업소득(총수입금액 × 업종별 조정률) + 종교인소득으로, 장려금 <b>금액을 계산하는 기준</b>이에요. <b>총소득</b>은 여기에 이자·배당·연금·기타소득까지 더한 금액으로 신청 자격(소득 기준)을 <b>판정하는 기준</b>이에요. 비과세·퇴직·양도소득은 빠져요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>점증·평탄·점감 구간은 어떻게 계산하나요?</summary>
+      <p>소득이 늘수록 장려금이 <b>늘어나는 점증구간</b>, 최대 금액을 그대로 받는 <b>평탄구간</b>, 다시 줄어드는 <b>점감구간</b>이 있어요. 단독가구는 400만 원 미만이면 총급여액 등 × 165/400, 400만~900만 원은 165만 원, 900만~2,200만 원은 165만 원 − (총급여액 등 − 900만 원) × 165/1,300이에요. 홑벌이와 맞벌이도 같은 구조예요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>자녀장려금은 얼마 받나요?</summary>
+      <p>부양자녀(18세 미만, 연 소득 100만 원 이하) <b>1명당 최대 100만 원</b>, 최소 50만 6천 원이에요. 홑벌이가구는 총급여액 등 2,100만 원 미만, 맞벌이가구는 2,500만 원 미만이면 1인당 100만 원이고, 부부합산 총소득 <b>7,000만 원 미만</b>까지 받을 수 있어요. 자녀 수를 곱해 지급하며, 연말정산에서 <b>자녀세액공제</b>를 받았다면 그 금액만큼 차감돼요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>2027년부터 근로장려금 기준이 바뀌나요?</summary>
+      <p>네. 2026년 12월 2일 국회를 통과한 세법 개정으로 <b>2027년 1월 1일 이후 개시하는 과세기간(2027년에 번 소득)</b>부터 근로장려금 최대 지급액이 <b>단독 180만 원, 홑벌이 310만 원, 맞벌이 360만 원</b>으로 오르고, 소득 기준도 단독 2,600만 원, 홑벌이 3,700만 원, 맞벌이 5,200만 원 미만으로 넓어져요. 맞벌이 최대 지급 구간은 1,800만 원까지 늘어나요. 2026년 소득분(2027년 신청)은 현행 기준 그대로예요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>근로장려금 신청 기간은 언제인가요?</summary>
+      <p>정기 신청은 <b>5월 1일~6월 1일</b>(2026년 귀속은 2027년 5월 1일~5월 31일)이에요. 근로소득만 있는 가구는 <b>반기 신청</b>으로 3월 1일~15일(하반기분)과 9월 1일~15일(상반기분)에 나눠 신청할 수 있어요. <b>기한 후 신청</b>은 정기 신청기한 다음 날부터 6개월 이내(12월 1일, 2026년 귀속은 2027년 11월 30일까지)이고 산정액의 95%를 받아요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>기한 후 신청을 하면 얼마나 받나요?</summary>
+      <p>산정액의 <b>95%</b>만 지급돼요(5% 감액). 예를 들어 산정액이 100만 원이면 95만 원이에요. 기한 후 신청은 정기 신청기한이 지난 다음 날부터 6개월 이내이고, 신청일로부터 4개월 이내에 지급돼요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>반기 신청은 누가, 얼마나 받나요?</summary>
+      <p><b>근로소득만 있는 거주자</b>(배우자 포함)가 신청할 수 있어요. 상반기분은 상반기 소득을 연간으로 환산한 산정액의 <b>35%</b>를 12월에 먼저 지급하고, 다음 해 3월 하반기 신청으로 연간 소득 정산액과 차액을 6월에 지급해요. 상반기분이 15만 원 미만이면 정산 때 함께 받아요. 사업소득이나 종교인소득이 있으면 정기 신청만 가능해요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>근로·자녀장려금을 받을 수 없는 경우는 어떤 게 있나요?</summary>
+      <p>가구원 재산 합계액 <b>2억 4천만 원 이상</b>, 소득 기준 초과, <b>전문직 사업자</b>(본인·배우자), 계속 근무 <b>상용근로자 월평균 근로소득 500만 원 이상</b>(본인·배우자, 근로장려금만), <b>대한민국 국적이 아닌</b> 사람 등이에요. 국적자와 혼인했거나 국적 부양자녀가 있으면 국적 요건은 예외예요. 가구 안에 2명 이상이 신청해도 <b>1명에게만</b> 지급돼요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>국세 체납이 있으면 장려금을 못 받나요?</summary>
+      <p>환급할 장려금의 <b>30%를 한도로</b> 국세 체납액에 충당해요. 2026년 2월 27일 국세기본법 개정으로 환급받은 근로장려금 중 <b>연 250만 원 이하</b>는 압류할 수 없어요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>입력한 소득·재산은 서버에 저장되나요?</summary>
+      <p>아니요. 입력값은 서버로 전송되지 않고 이 기기 브라우저 저장소(localStorage, 키 <code>bunzero.eitcCalc.v1</code>)에만 저장돼요. <a href="privacy.html">개인정보처리방침</a>의 ‘저장값 지우기’나 ‘예시 값으로 되돌리기’로 언제든 지울 수 있어요.</p>
+    </details>
+  </section>
+
+  <section class="about">
+    <h2>이 도구는 이렇게 계산해요</h2>
+    <p><b>① 소득 요건</b> — 부부합산 <b>총소득</b>(총급여액 등 + 이자·배당·연금·기타소득) &lt; 가구별 총소득기준금액(단독 2,200만 · 홑벌이 3,200만 · 맞벌이 4,400만 / 2027년 확대: 2,600만 · 3,700만 · 5,200만). 자녀장려금은 홑벌이·맞벌이 <b>7,000만 원 미만</b>.</p>
+    <p><b>② 재산 요건</b> — 가구원 재산 합계액 &lt; 2억 4천만 원. 1억 7천만 원 이상이면 산정액의 50%만 지급(조세특례제한법 제100조의5 ④).</p>
+    <p><b>③ 근로장려금</b> — 총급여액 등으로 점증(소득 × 최대액 ÷ 점증 상한) · 평탄(최대액) · 점감(최대액 − (소득 − 평탄 상한) × 최대액 ÷ 점감 구간 길이) 계산 후 10원 미만 절사, 재산 50%·기한 후 95% 감액, 최소지급 규칙(1.5만 원 미만 없음 · 점증 1.5만~10만 → 10만 원 · 점감 1.5만~3만 → 3만 원) 적용.</p>
+    <p><b>④ 자녀장려금</b> — 홑벌이 2,100만 원 / 맞벌이 2,500만 원 미만은 1인당 100만 원, 그 이상 7,000만 원 미만은 100만 원 − (총급여액 등 − 기준) × 50/(7,000만 − 기준). 1,000원 미만 절사·최소 506,000원, 부양자녀 수를 곱한 뒤 재산·기한 후 감액 적용.</p>
+    <p><b>⑤ 제외</b> — 전문직 사업자, 상용근로자 월평균 500만 원 이상(근로장려금만), 국적 요건은 체크박스로 반영해요.</p>
+    <p class="source">출처 — 국세청 「근로·자녀장려금 신청자격·심사 및 지급·2026년 신청기간 안내」(2026.4~11) · 조세특례제한법 제100조의3·제100조의5·제100조의6·제100조의7·제100조의8·제100조의28·제100조의29 · 같은 법 시행령 별표 11(근로장려금 산정표)·별표 11의2(자녀장려금 산정표) · 국세청 보도자료(2026.4.30 정기 신청·2026.11.2 기한 후·2026.12.17 상반기 지급 및 2027년 귀속 확대) · 2026년 세법개정안(2026.12.2 국회 본회의 통과). 기준 확인일 2026년 12월 19일.</p>
+  </section>
+
+  <section class="disclaimer">
+    <h2>참고용 안내 · 책임 한계</h2>
+    <ul>
+      <li>이 계산기는 <b>참고용 예상액</b>이에요. 국세청의 최종 결정액은 시행령 <b>산정표(구간별 금액)</b>와 소득·재산 심사 결과에 따라 이 계산과 천 원 단위 안팎 차이가 날 수 있어요.</li>
+      <li>근로장려금·자녀장려금은 한 가구에서 <b>1명만</b> 신청할 수 있고, <b>국세 체납 충당(30% 한도)·자녀세액공제 차감</b>은 계산에 넣지 않았어요.</li>
+      <li>2027년 귀속 확대 기준은 2026년 12월 2일 국회를 통과한 개정안 기준이며, 공포·시행령 개정에 따라 세부 금액·산정표가 달라질 수 있어요.</li>
+      <li>신청·지급 일정과 최종 자격은 <b>홈택스(hometax.go.kr), 국세상담센터 126</b>에서 확인하세요.</li>
+      <li>문의: <a href="mailto:nixt04@naver.com?subject=%5B%EA%B7%BC%EB%A1%9C%C2%B7%EC%9E%90%EB%85%80%EC%9E%A5%EB%A0%A4%EA%B8%88%20%EA%B3%84%EC%82%B0%EA%B8%B0%5D%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">도구함</a>
+      <a href="../privacy.html">통합 개인정보처리방침</a>
+      <a href="privacy.html">이 도구 개인정보</a>
+      <a href="../sitemap.xml">사이트맵</a>
+    </div>
+    <p class="contact"><b>광고·제휴·오류 문의</b> — <a href="mailto:nixt04@naver.com?subject=%5B%EB%AC%B4%EB%A3%8C%20%EB%8F%84%EA%B5%AC%ED%95%A8%5D%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></p>
+    <p class="copy">© 2026 번제로 (번거로움 ZERO) — 일상의 번거로움은 0, 필요한 건 전부 여기. · 계산 결과는 참고용이며, 자격·지급액의 최종 기준은 국세청입니다.<br>© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/pwa/register-sw.js"></script>
+<script src="js/app.js"></script>
+<script>window.goatcounter={path:function(p){return String(p).split('?')[0];}};</script>
+<script data-goatcounter="https://kme17951.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="/assets/analytics.js"></script>
+</body>
+</html>

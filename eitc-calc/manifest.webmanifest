@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "근로·자녀장려금 자가진단·예상액 계산기 — 번제로",
+  "short_name": "근로·자녀장려금",
+  "description": "가구 유형·연 소득·재산만 넣으면 2026~2027년 국세청 기준 근로장려금·자녀장려금 자격을 30초에 자가진단하고 예상 지급액을 계산합니다. 재산 1.7억 50% 감액, 기한 후 신청 95%, 2027년 확대 기준까지.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["finance", "utilities", "productivity"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
