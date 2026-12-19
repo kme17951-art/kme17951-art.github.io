@@ -317,7 +317,7 @@
         state.quote = sampleQuote(tpl.getAttribute('data-template'));
         fillQuoteForm(state.quote);
         renderQuote();
-        toast('샘플을 불러왔습니다. 실제 정보로 바꿔 쓰세요.');
+        toast('샘플을 불러왔습니다. 실제 정보로 바꿔 쓰시기 바랍니다.');
         return;
       }
       if (e.target.closest && e.target.closest('#reset-btn')) {
@@ -344,7 +344,7 @@
           var res = Q.downloadAllPages(state.quote);
           toast(res.pages > 1 ? res.pages + '장 PNG로 저장했습니다.' : 'PNG로 저장했습니다.');
         } catch (err) {
-          toast('이미지 저장에 실패했습니다. 인쇄 → PDF 저장을 이용해 주세요.');
+          toast('이미지 저장에 실패했습니다. 인쇄 → PDF 저장을 이용하시기 바랍니다.');
         }
       });
     });
@@ -476,9 +476,9 @@
           copyBtn.textContent = '복사됨 ✓';
           copyBtn.classList.add('is-done');
           setTimeout(function () { copyBtn.textContent = '복사'; copyBtn.classList.remove('is-done'); }, 2200);
-          toast('답글을 복사했습니다. 리뷰 답글창에 붙여넣으세요.');
+          toast('답글을 복사했습니다. 리뷰 답글창에 붙여넣으시기 바랍니다.');
         }).catch(function () {
-          toast('복사 권한이 막혀 있습니다. 글자를 길게 눌러 복사해 주세요.');
+          toast('복사 권한이 막혀 있습니다. 글자를 길게 눌러 복사하시기 바랍니다.');
         });
         return;
       }

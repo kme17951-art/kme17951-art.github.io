@@ -321,7 +321,7 @@
     sigEraserBtn.addEventListener('click', function () {
       sig.eraser = !sig.eraser;
       sigEraserBtn.setAttribute('aria-pressed', String(sig.eraser));
-      showToast(sig.eraser ? '지우개 켜짐 — 지우고 싶은 부분을 문지르세요' : '펜으로 돌아왔습니다');
+      showToast(sig.eraser ? '지우개 켜짐 — 지우고 싶은 부분을 문지르시기 바랍니다' : '펜으로 돌아왔습니다');
     });
   }
   if (sigUndoBtn) {
@@ -345,7 +345,7 @@
       sig.redo = sig.strokes.slice().reverse();
       sig.strokes = [];
       redrawSig();
-      showToast('서명을 모두 지웠습니다 — 필요하면 ‘다시 실행’을 누르세요');
+      showToast('서명을 모두 지웠습니다 — 필요하면 ‘다시 실행’을 누르시기 바랍니다');
     });
   }
   var sigCrop = $('#sig-crop');
@@ -403,7 +403,7 @@
   }
 
   function saveSig(kind) {
-    if (!sig.strokes.length) { showToast('먼저 서명을 그려 주세요'); return; }
+    if (!sig.strokes.length) { showToast('먼저 서명을 그려 주시기 바랍니다'); return; }
     var white = kind === 'white';
     var c = buildSigCanvas({ crop: sig.crop, white: white });
     var fname = '싸인_' + (white ? '흰배경' : '투명') + '_' + dateTag() + '.png';
@@ -805,7 +805,7 @@
 
   function saveStamp(kind) {
     var text = st.text.trim();
-    if (!text) { showToast('먼저 도장에 새길 이름을 입력해 주세요'); return; }
+    if (!text) { showToast('먼저 도장에 새길 이름을 입력하시기 바랍니다'); return; }
     var white = kind === 'white';
     var c = document.createElement('canvas');
     var info = renderStampCanvas(c, white);

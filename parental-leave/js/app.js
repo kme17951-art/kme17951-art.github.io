@@ -40,7 +40,7 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      toast(ok ? '계산 결과를 복사했습니다!' : '복사가 안 됐습니다. 길게 눌러 복사해 주세요.');
+      toast(ok ? '계산 결과를 복사했습니다!' : '복사가 안 됐습니다. 길게 눌러 복사하시기 바랍니다.');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { toast('계산 결과를 복사했습니다!'); }, fallback);

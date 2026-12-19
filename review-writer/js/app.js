@@ -488,7 +488,7 @@
         copyText(liveTextOf(i), function () {
           copy.classList.add('done');
           copy.textContent = '✓ 복사됨';
-          toast('복사했습니다! 리뷰창에 붙여넣기(Ctrl+V) 하세요.');
+          toast('복사했습니다! 리뷰창에 붙여넣기(Ctrl+V) 하시기 바랍니다.');
           setTimeout(function () {
             copy.classList.remove('done');
             copy.textContent = '📋 복사하기';
@@ -547,9 +547,9 @@
         var ok = document.execCommand('copy');
         document.body.removeChild(ta);
         if (ok) onDone();
-        else toast('복사가 안 됐습니다. 문장을 길게 눌러 복사해 주세요.');
+        else toast('복사가 안 됐습니다. 문장을 길게 눌러 복사하시기 바랍니다.');
       } catch (e) {
-        toast('복사가 안 됐습니다. 문장을 길게 눌러 복사해 주세요.');
+        toast('복사가 안 됐습니다. 문장을 길게 눌러 복사하시기 바랍니다.');
       }
     }
     if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {

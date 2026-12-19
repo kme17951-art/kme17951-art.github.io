@@ -62,8 +62,8 @@
   var GRADE_LABEL = ['매우 위험', '약함', '보통', '강함', '매우 강함'];
   var GRADE_SUB = ['금방 뚫립니다', '아직 약합니다', '무난하지만 부족', '충분히 강합니다', '사실상 뚫리지 않음'];
   var GRADE_NOTE = [
-    '이대로는 금방 뚫립니다. 12자 이상 새 비밀번호를 만드세요.',
-    '약합니다. 길이를 늘리고 대/소문자·숫자·특수문자를 섞어 주세요.',
+    '이대로는 금방 뚫립니다. 12자 이상 새 비밀번호를 만드시기 바랍니다.',
+    '약합니다. 길이를 늘리고 대/소문자·숫자·특수문자를 섞어 주시기 바랍니다.',
     '보통입니다. 12자 이상으로 늘리고 글자 종류를 섞으면 더 안전합니다.',
     '강합니다! 사이트마다 새로 만들어 쓰면 충분히 안전합니다.',
     '매우 강합니다! 무차별 대입으로는 사실상 뚫리지 않습니다.'
@@ -222,7 +222,7 @@
     var exactCommon = len > 0 && COMMON_EXACT[low] === true;
     if (exactCommon) {
       capped = true;
-      warnings.push({ lv: 'bad', ico: '🚨', text: '자주 쓰이는(유출된) 비밀번호 목록에 있습니다 — 반드시 다른 비밀번호로 바꾸세요' });
+      warnings.push({ lv: 'bad', ico: '🚨', text: '자주 쓰이는(유출된) 비밀번호 목록에 있습니다 — 반드시 다른 비밀번호로 바꾸시기 바랍니다' });
     }
 
     if (len > 0) {
@@ -230,7 +230,7 @@
       else if (len < 12) warnings.push({ lv: 'warn', ico: '⚠️', text: '길이가 ' + len + '자 — 12자 이상이면 훨씬 안전합니다' });
 
       if (typeCount === 1 && !exactCommon) {
-        warnings.push({ lv: 'warn', ico: '⚠️', text: (typeNames[0] || '한 종류') + '만 씁니다 — 대문자·소문자·숫자·특수문자를 섞어 주세요' });
+        warnings.push({ lv: 'warn', ico: '⚠️', text: (typeNames[0] || '한 종류') + '만 씁니다 — 대문자·소문자·숫자·특수문자를 섞어 주시기 바랍니다' });
       }
 
       if (!exactCommon) {
@@ -522,12 +522,12 @@
   }
 
   function copyGenerated() {
-    if (!gen.current) { showToast('먼저 비밀번호를 만들어 주세요'); return; }
+    if (!gen.current) { showToast('먼저 비밀번호를 만들어 주시기 바랍니다'); return; }
     var payload = gen.current;
-    var done = function () { showToast('복사했습니다 ✓ 붙여넣은 뒤 클립보드도 비워 주세요'); };
+    var done = function () { showToast('복사했습니다 ✓ 붙여넣은 뒤 클립보드도 비워 주시기 바랍니다'); };
     var fail = function () {
       if (fallbackCopy(payload)) done();
-      else showToast('복사가 막혔습니다. 비밀번호를 길게 눌러 직접 복사해 주세요');
+      else showToast('복사가 막혔습니다. 비밀번호를 길게 눌러 직접 복사하시기 바랍니다');
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(payload).then(done, fail);
@@ -541,7 +541,7 @@
     var warnList = $('warn-list');
     if (!pw) {
       gauge.setAttribute('data-grade', '-1');
-      $('grade-label').textContent = '비밀번호를 입력해 주세요';
+      $('grade-label').textContent = '비밀번호를 입력하시기 바랍니다';
       $('grade-score').innerHTML = '<b>0</b>점 / 100';
       $('gauge-note').textContent = '입력하는 즉시 예상 해킹 시간·패턴 경고·안전도 점수가 나타납니다.';
       $('chk-time').textContent = '—';

@@ -60,23 +60,23 @@
     if ((v === '' || v === undefined) && f.optional) return '';
     switch (f.kind) {
       case 'cell':
-        return XL.parseCell(v) ? '' : '칸 주소가 조금 이상합니다. A2, $A$2, 시트2!A2처럼 적어 주세요.';
+        return XL.parseCell(v) ? '' : '칸 주소가 조금 이상합니다. A2, $A$2, 시트2!A2처럼 적어 주시기 바랍니다.';
       case 'range':
-        return XL.parseRange(v) ? '' : '범위가 조금 이상합니다. A2:A100, B:C, 시트2!A:C처럼 적어 주세요. (시트 이름에 띄어쓰기가 있으면 \'시트 2\'!A:C처럼 따옴표로 감쌉니다.)';
+        return XL.parseRange(v) ? '' : '범위가 조금 이상합니다. A2:A100, B:C, 시트2!A:C처럼 적어 주시기 바랍니다. (시트 이름에 띄어쓰기가 있으면 \'시트 2\'!A:C처럼 따옴표로 감쌉니다.)';
       case 'cellOrToday':
-        return XL.parseCellOrToday(v) ? '' : '칸 주소(D2)나 TODAY()로 적어 주세요.';
+        return XL.parseCellOrToday(v) ? '' : '칸 주소(D2)나 TODAY()로 적어 주시기 바랍니다.';
       case 'num': {
         var s = String(v).trim();
-        if (!/^\d+$/.test(s)) return '숫자만 적어 주세요.';
+        if (!/^\d+$/.test(s)) return '숫자만 적어 주시기 바랍니다.';
         var n = parseInt(s, 10);
-        if (f.min != null && n < f.min) return f.min + ' 이상의 숫자를 적어 주세요.';
-        if (f.max != null && n > f.max) return '숫자가 너무 큽니다. ' + f.max + ' 이하로 적어 주세요.';
+        if (f.min != null && n < f.min) return f.min + ' 이상의 숫자를 적어 주시기 바랍니다.';
+        if (f.max != null && n > f.max) return '숫자가 너무 큽니다. ' + f.max + ' 이하로 적어 주시기 바랍니다.';
         return '';
       }
       case 'sep':
-        return String(v).length > 5 ? '구분자는 5글자 이하로 짧게 적어 주세요.' : '';
+        return String(v).length > 5 ? '구분자는 5글자 이하로 짧게 적어 주시기 바랍니다.' : '';
       case 'text':
-        if (f.max && String(v).length > f.max) return '조금 짧게 적어 주세요. (' + f.max + '자 이하)';
+        if (f.max && String(v).length > f.max) return '조금 짧게 적어 주시기 바랍니다. (' + f.max + '자 이하)';
         return '';
       case 'value':
       default:
@@ -107,9 +107,9 @@
         var ok = document.execCommand('copy');
         document.body.removeChild(ta);
         if (ok) onDone();
-        else toast('복사가 안 됐습니다. 수식을 길게 눌러 직접 복사해 주세요.');
+        else toast('복사가 안 됐습니다. 수식을 길게 눌러 직접 복사하시기 바랍니다.');
       } catch (e) {
-        toast('복사가 안 됐습니다. 수식을 길게 눌러 직접 복사해 주세요.');
+        toast('복사가 안 됐습니다. 수식을 길게 눌러 직접 복사하시기 바랍니다.');
       }
     }
     if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
@@ -209,10 +209,10 @@
       var gt = document.createElement('div');
       gt.className = 'gtoggles';
       gt.setAttribute('role', 'group');
-      gt.setAttribute('aria-label', '뽑을 부분 선택 — 필요한 것만 켜 두세요');
+      gt.setAttribute('aria-label', '뽑을 부분 선택 — 필요한 것만 켜 두시기 바랍니다');
       var gcap = document.createElement('span');
       gcap.className = 'gt-cap';
-      gcap.textContent = '필요한 것만 켜 두세요:';
+      gcap.textContent = '필요한 것만 켜 두시기 바랍니다:';
       gt.appendChild(gcap);
       sit.groups.forEach(function (g) {
         var gb = document.createElement('button');
@@ -235,7 +235,7 @@
           if (cur) {
             var others = 0;
             sit.groups.forEach(function (x) { if (x.id !== g.id && groupVisible(x.id)) others++; });
-            if (others === 0) { toast('LEFT·MID·RIGHT 중 하나는 켜 두세요'); return; }
+            if (others === 0) { toast('LEFT·MID·RIGHT 중 하나는 켜 두시기 바랍니다'); return; }
           }
           state.groupOn[g.id] = !cur;
           renderFields();
@@ -352,7 +352,7 @@
     btn.setAttribute('data-gc-title', '복사: ' + sit.short + (varName ? ' / ' + varName : '') + ' / ' + fx.label);
     btn.textContent = '수식 복사';
     btn.setAttribute('aria-label', fx.label + ' 수식 복사');
-    bindCopyButton(btn, fx.code, '수식 복사', '복사됨 ✓', '복사됨 ✓ 엑셀 수식 칸에 붙여 넣으세요');
+    bindCopyButton(btn, fx.code, '수식 복사', '복사됨 ✓', '복사됨 ✓ 엑셀 수식 칸에 붙여 넣으시기 바랍니다');
 
     card.appendChild(head);
     card.appendChild(pre);
@@ -501,7 +501,7 @@
     allBtn.setAttribute('data-gc', 'excel_copy');
     allBtn.setAttribute('data-gc-title', '복사: 단축키 전체');
     allBtn.textContent = '⌨️ 단축키 전체 복사';
-    bindCopyButton(allBtn, shortcutTextOf(groups), '⌨️ 단축키 전체 복사', '복사됨 ✓', '복사됨 ✓ 메모나 메신저에 붙여 넣으세요');
+    bindCopyButton(allBtn, shortcutTextOf(groups), '⌨️ 단축키 전체 복사', '복사됨 ✓', '복사됨 ✓ 메모나 메신저에 붙여 넣으시기 바랍니다');
     top.appendChild(allBtn);
     elOutGrid.appendChild(top);
 
@@ -603,7 +603,7 @@
       btn.setAttribute('data-gc-title', '복사: F4 적용 예시 수식');
       btn.textContent = '수식 복사';
       btn.setAttribute('aria-label', 'F4 적용 예시 수식 복사');
-      bindCopyButton(btn, sit.f4Example.after, '수식 복사', '복사됨 ✓', '복사됨 ✓ 엑셀 수식 칸에 붙여 넣으세요');
+      bindCopyButton(btn, sit.f4Example.after, '수식 복사', '복사됨 ✓', '복사됨 ✓ 엑셀 수식 칸에 붙여 넣으시기 바랍니다');
       ex.appendChild(p1);
       ex.appendChild(pre1);
       ex.appendChild(p2);
@@ -753,7 +753,7 @@
       wb.className = 'warnbox';
       wb.setAttribute('role', 'note');
       var wt = document.createElement('b');
-      wt.textContent = '⚠ 잠깐 확인해 주세요';
+      wt.textContent = '⚠ 잠깐 확인하시기 바랍니다';
       wb.appendChild(wt);
       var wl = document.createElement('ul');
       warns.forEach(function (w) {

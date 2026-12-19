@@ -197,16 +197,16 @@
     box.hidden = false;
     box.classList.remove('is-warn');
     if (age.level === 'emergency') {
-      box.innerHTML = '🚨 <b>생후 3개월 미만 · 지금 바로 진료!</b> 생후 3개월 미만 아기가 38℃ 이상 열이 나면 해열제를 먹이기 전에 <b>즉시 119 또는 응급실</b>로 가세요. 컨디션이 좋아 보여도 진료가 먼저입니다.' +
-        '<span>아래 용량은 표시하지 않습니다 — 의료진 안내를 따르세요.</span>';
+      box.innerHTML = '🚨 <b>생후 3개월 미만 · 지금 바로 진료!</b> 생후 3개월 미만 아기가 38℃ 이상 열이 나면 해열제를 먹이기 전에 <b>즉시 119 또는 응급실</b>로 가시기 바랍니다. 컨디션이 좋아 보여도 진료가 먼저입니다.' +
+        '<span>아래 용량은 표시하지 않습니다 — 의료진 안내를 따르시기 바랍니다.</span>';
     } else if (age.level === 'acet_caution') {
       box.classList.add('is-warn');
-      box.innerHTML = '⚠️ <b>생후 4개월 미만 (' + esc(age.months) + '개월)</b> — 아세트아미노펜 시럽 허가사항은 생후 4개월부터입니다. <b>의사·약사 상담 후</b> 사용하고, <b>이부프로펜·덱시부프로펜은 사용하지 마세요.</b>' +
+      box.innerHTML = '⚠️ <b>생후 4개월 미만 (' + esc(age.months) + '개월)</b> — 아세트아미노펜 시럽 허가사항은 생후 4개월부터입니다. <b>의사·약사 상담 후</b> 사용하고, <b>이부프로펜·덱시부프로펜은 사용하지 않으시기 바랍니다.</b>' +
         '<span>생후 3개월 미만에서 38℃ 이상이면 즉시 119·응급실입니다.</span>';
     } else if (age.level === 'acet_only') {
       box.classList.add('is-warn');
       box.innerHTML = '⚠️ <b>생후 6개월 미만 (' + esc(age.months) + '개월)</b> — <b>아세트아미노펜만</b> 사용할 수 있습니다. <b>이부프로펜·덱시부프로펜은 생후 6개월 미만에게 사용하지 않습니다.</b>' +
-        '<span>아세트아미노펜도 제품 설명서·의사·약사 안내를 우선하세요.</span>';
+        '<span>아세트아미노펜도 제품 설명서·의사·약사 안내를 우선하시기 바랍니다.</span>';
     } else {
       box.hidden = true;
       box.innerHTML = '';
@@ -243,7 +243,7 @@
         }
         mgEl.textContent = status === 'blocked_age'
           ? '생후 6개월 미만은 이부프로펜·덱시부프로펜을 사용하지 않습니다.'
-          : '의료진 안내를 따르세요.';
+          : '의료진 안내를 따르시기 바랍니다.';
         maxEl.textContent = d.maxPerDay + '회 · ' + d.dailyLabel;
         return;
       }
@@ -257,8 +257,8 @@
       if (!dose.ok) {
         doseEl.textContent = '--';
         mgEl.textContent = dose.reason === 'conc'
-          ? '시럽 농도를 1~200mg/mL 사이로 넣어 주세요.'
-          : '몸무게를 2.5~60kg 사이로 넣어 주세요.';
+          ? '시럽 농도를 1~200mg/mL 사이로 넣어 주시기 바랍니다.'
+          : '몸무게를 2.5~60kg 사이로 넣어 주시기 바랍니다.';
         maxEl.textContent = d.maxPerDay + '회';
         return;
       }
@@ -280,8 +280,8 @@
     if (!takenAt) {
       $('next-same-time').textContent = '--:--';
       $('cross-time').textContent = '--:--';
-      $('next-same-range').textContent = '먹인 시각을 넣어 주세요.';
-      $('cross-range').textContent = '먹인 시각을 넣어 주세요.';
+      $('next-same-range').textContent = '먹인 시각을 넣어 주시기 바랍니다.';
+      $('cross-range').textContent = '먹인 시각을 넣어 주시기 바랍니다.';
       $('next-same-countdown').textContent = '--';
       $('cross-countdown').textContent = '--';
       $('next-same-countdown').classList.remove('is-now');
@@ -419,7 +419,7 @@
     var now = new Date();
     var takenAt = C.resolveTakenAt(state.takenTime, now);
     if (!takenAt) {
-      toast('먹인 시각을 먼저 넣어 주세요.');
+      toast('먹인 시각을 먼저 넣어 주시기 바랍니다.');
       return false;
     }
     var id = state.pickedDrug;

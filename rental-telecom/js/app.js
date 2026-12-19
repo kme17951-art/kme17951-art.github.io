@@ -182,7 +182,7 @@
       labelEl.textContent = '총액 비교 · 렌탈 vs 일시불';
       diffEl.textContent = '0';
       koreanEl.textContent = '금액을 입력하면 한글로도 읽어 드립니다';
-      lineEl.textContent = '월 렌탈료와 구매가, 사용 예정 개월 수를 입력해 주세요.';
+      lineEl.textContent = '월 렌탈료와 구매가, 사용 예정 개월 수를 입력하시기 바랍니다.';
       badgeEl.hidden = true;
       detailEl.innerHTML = '';
       noteEl.textContent = '';
@@ -269,7 +269,7 @@
       labelEl.textContent = '예상 중도 해지 비용';
       totalEl.textContent = '0';
       koreanEl.textContent = '월 렌탈료를 입력하면 위약금을 계산해 드립니다';
-      reasonEl.textContent = '위 1번에서 월 렌탈료를 먼저 입력해 주세요.';
+      reasonEl.textContent = '위 1번에서 월 렌탈료를 먼저 입력하시기 바랍니다.';
       badgeEl.hidden = true;
       detailEl.innerHTML = '';
       noteEl.textContent = '';
@@ -321,7 +321,7 @@
       return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>';
     }).join('');
 
-    noteEl.textContent = '소비자분쟁해결기준(공정거래위원회 고시 제2025-14호, 2025. 12. 18. 시행) 기준 예상치입니다. 기준 원문은 일 단위(월임대료 × (의무사용일수 − 실제사용일수) ÷ 30)로 계산합니다. 실제 청구는 계약서·약관에 따라 다를 수 있으니, 업체에 위약금·등록비 반환·철거비·미납 요금을 항목별로 나눠 달라고 요청해 비교해 보세요.';
+    noteEl.textContent = '소비자분쟁해결기준(공정거래위원회 고시 제2025-14호, 2025. 12. 18. 시행) 기준 예상치입니다. 기준 원문은 일 단위(월임대료 × (의무사용일수 − 실제사용일수) ÷ 30)로 계산합니다. 실제 청구는 계약서·약관에 따라 다를 수 있으니, 업체에 위약금·등록비 반환·철거비·미납 요금을 항목별로 나눠 달라고 요청해 비교해 보시기 바랍니다.';
   }
 
   function renderRentalPresets() {
@@ -335,7 +335,7 @@
         var p = D.PRESETS.rental[Number(btn.getAttribute('data-preset'))];
         if (!p) return;
         applyRentalPreset(p);
-        showToast('예시 금액을 채웠습니다 — 내 조건으로 바꿔 보세요.');
+        showToast('예시 금액을 채웠습니다 — 내 조건으로 바꿔 보시기 바랍니다.');
       });
     });
   }
@@ -377,7 +377,7 @@
       labelEl.textContent = '36개월(3년) 총액 비교 · 지금 vs 바꾸면';
       diffEl.textContent = '0';
       koreanEl.textContent = '금액을 입력하면 한글로도 읽어 드립니다';
-      lineEl.textContent = '지금 내는 월 통신비를 입력해 주세요.';
+      lineEl.textContent = '지금 내는 월 통신비를 입력하시기 바랍니다.';
       badgeEl.hidden = true;
       detailEl.innerHTML = '';
       noteEl.textContent = '';
@@ -417,7 +417,7 @@
         : '✅ 위약금·설치비까지 넣어도 ' + recoveryText + '이면 회수 — 3년 동안 ' + fmt(absDiff) + '원 절약';
     } else if (diff < 0) {
       koreanEl.textContent = toKorean(absDiff) + ' · 3년 손해';
-      lineEl.textContent = '3년 총액이 ' + fmt(absDiff) + '원 더 비쌉니다 — 바꾸지 마세요.';
+      lineEl.textContent = '3년 총액이 ' + fmt(absDiff) + '원 더 비쌉니다 — 바꾸지 않으시기 바랍니다.';
       badgeEl.hidden = false;
       badgeEl.className = 'rb-badge is-bad';
       badgeEl.textContent = '⚠️ 3년 안에 비용이 안 돌아옵니다' + (recovery !== null && recovery > 36 ? ' (' + recoveryText + ')' : '');
@@ -426,7 +426,7 @@
       lineEl.textContent = '3년 기준 지금과 바꿨을 때 총액이 같습니다.';
       badgeEl.hidden = false;
       badgeEl.className = 'rb-badge is-warn';
-      badgeEl.textContent = '3년 총액이 같습니다 — 약정·서비스 조건을 비교해 보세요';
+      badgeEl.textContent = '3년 총액이 같습니다 — 약정·서비스 조건을 비교해 보시기 바랍니다';
     }
 
     var rows = [];
@@ -471,7 +471,7 @@
       labelEl.textContent = '예상 할인반환금 (위약금)';
       totalEl.textContent = '0';
       koreanEl.textContent = '월 약정할인액을 입력하면 계산해 드립니다';
-      reasonEl.textContent = '청구서에서 무약정 요금과 약정 요금의 차이를 입력하세요.';
+      reasonEl.textContent = '청구서에서 무약정 요금과 약정 요금의 차이를 입력하시기 바랍니다.';
       badgeEl.hidden = true;
       detailEl.innerHTML = '';
       noteEl.textContent = '';
@@ -527,7 +527,7 @@
       return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>';
     }).join('');
 
-    noteEl.textContent = '2023년 9~11월 이후 가입·약정 고객 약관을 개월 단위로 단순화한 예상치입니다(SK브로드밴드 2023. 9. 27. / KT 2023. 9. 8. / LG U+ 2023. 11. 1. 이후). 면제받은 설치비도 1년 이내 해지 시 반환될 수 있습니다. 실제 청구는 가입 시점·상품 약관과 해지 상담을 따르세요.';
+    noteEl.textContent = '2023년 9~11월 이후 가입·약정 고객 약관을 개월 단위로 단순화한 예상치입니다(SK브로드밴드 2023. 9. 27. / KT 2023. 9. 8. / LG U+ 2023. 11. 1. 이후). 면제받은 설치비도 1년 이내 해지 시 반환될 수 있습니다. 실제 청구는 가입 시점·상품 약관과 해지 상담을 따르시기 바랍니다.';
   }
 
   function instInterest(principal, annualRate, months) {
@@ -595,7 +595,7 @@
     var subTotal = carrierSub + retailSub;
     var html = '';
     if (subTotal > selDiscountTotal) {
-      html += '<b>지원금 vs 선택약정 기준선</b> — 공통·유통점 지원금 합계 <b>' + fmt(subTotal) + '원</b>이 선택약정 ' + term + '개월 할인(<b>' + fmt(selDiscountTotal) + '원</b> = 월정액 × 25% × ' + term + '개월)보다 큽니다. 지원금형이 조금 유리해 보여도 6개월 고가 요금제 유지·차액정산금 조건을 꼭 확인하세요.';
+      html += '<b>지원금 vs 선택약정 기준선</b> — 공통·유통점 지원금 합계 <b>' + fmt(subTotal) + '원</b>이 선택약정 ' + term + '개월 할인(<b>' + fmt(selDiscountTotal) + '원</b> = 월정액 × 25% × ' + term + '개월)보다 큽니다. 지원금형이 조금 유리해 보여도 6개월 고가 요금제 유지·차액정산금 조건을 꼭 확인하시기 바랍니다.';
     } else {
       html += '<b>지원금 vs 선택약정 기준선</b> — 선택약정 ' + term + '개월 할인(<b>' + fmt(selDiscountTotal) + '원</b>)이 공통·유통점 지원금 합계(<b>' + fmt(subTotal) + '원</b>)보다 큽니다. 요금제가 비쌀수록 선택약정이 유리합니다.';
     }
@@ -614,7 +614,7 @@
         var p = D.PRESETS.telecom[Number(btn.getAttribute('data-preset'))];
         if (!p) return;
         applyTelecomPreset(p);
-        showToast('예시 금액을 채웠습니다 — 내 청구서로 바꿔 보세요.');
+        showToast('예시 금액을 채웠습니다 — 내 청구서로 바꿔 보시기 바랍니다.');
       });
     });
   }

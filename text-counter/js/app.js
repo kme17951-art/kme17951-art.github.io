@@ -345,7 +345,7 @@
 
   function applyTransform(fn, label, doneMsg) {
     var before = ta.value;
-    if (!before) { showToast('먼저 글을 입력하거나 붙여넣어 주세요'); return; }
+    if (!before) { showToast('먼저 글을 입력하거나 붙여넣어 주시기 바랍니다'); return; }
     var after = fn(before);
     if (after === before) { showToast(doneMsg || '이미 깔끔합니다! 바뀐 내용이 없습니다'); return; }
     var b = compute(before), a = compute(after);
@@ -388,7 +388,7 @@
     var done = function () { showToast((sel ? '선택한 ' : '') + fmt(n) + '자 복사했습니다 ✓'); };
     var fail = function () {
       if (fallbackCopy(payload)) done();
-      else showToast('복사가 막혔습니다. 글을 길게 눌러 직접 복사해 주세요');
+      else showToast('복사가 막혔습니다. 글을 길게 눌러 직접 복사하시기 바랍니다');
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(payload).then(done, fail);

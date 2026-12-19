@@ -178,7 +178,7 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      toast(ok ? (okMsg || '복사했습니다!') : '복사가 안 됐습니다. 길게 눌러 복사해 주세요.');
+      toast(ok ? (okMsg || '복사했습니다!') : '복사가 안 됐습니다. 길게 눌러 복사하시기 바랍니다.');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { toast(okMsg || '복사했습니다!'); }, fallback);
@@ -350,7 +350,7 @@
     /* ① 무주택기간 */
     var h = r.house;
     if (!birth) {
-      h.state = 'caution'; h.detail = '생년월일을 입력하세요'; h.note = '생년월일을 입력하면 만 30세가 되는 날을 자동으로 계산합니다.';
+      h.state = 'caution'; h.detail = '생년월일을 입력하시기 바랍니다'; h.note = '생년월일을 입력하면 만 30세가 되는 날을 자동으로 계산합니다.';
     } else {
       var b30 = addYears(birth, 30);
       if (S.ownState === 'owned') {
@@ -456,7 +456,7 @@
     h += '<p class="bd-title">점수 내역</p>';
     h += '<div class="bd-row"><div class="bd-l"><b>① 무주택기간</b><em>' + (r.house.start ? dotDate(r.house.start) + ' 기산' + (r.house.months > 0 ? ' · ' + ymdShort(r.house.start, r.notice) : '') : esc(r.house.detail)) + '</em></div><b>' + r.house.score + '점 / 32</b></div>';
     h += '<div class="bd-row"><div class="bd-l"><b>② 부양가족 수</b><em>' + esc(r.fam.detail) + '</em></div><b>' + r.fam.score + '점 / 35</b></div>';
-    h += '<div class="bd-row"><div class="bd-l"><b>③ 청약통장 · 본인</b><em>' + (r.acct.credit ? (isoDot(S.acctDate) + ' 가입 · 인정 ' + ymdShort(parseISO(S.acctDate), addMonths(parseISO(S.acctDate), r.acct.ownMonths)) + (r.acct.credit.minorRaw > 0 ? ' (미성년 ' + r.acct.credit.minorCredited + '개월 인정 / ' + r.acct.credit.minorRaw + '개월)' : '')) : '가입일을 입력하세요') + '</em></div><b>' + r.acct.ownScore + '점</b></div>';
+    h += '<div class="bd-row"><div class="bd-l"><b>③ 청약통장 · 본인</b><em>' + (r.acct.credit ? (isoDot(S.acctDate) + ' 가입 · 인정 ' + ymdShort(parseISO(S.acctDate), addMonths(parseISO(S.acctDate), r.acct.ownMonths)) + (r.acct.credit.minorRaw > 0 ? ' (미성년 ' + r.acct.credit.minorCredited + '개월 인정 / ' + r.acct.credit.minorRaw + '개월)' : '')) : '가입일을 입력하시기 바랍니다') + '</em></div><b>' + r.acct.ownScore + '점</b></div>';
     h += '<div class="bd-row"><div class="bd-l"><b>③ 청약통장 · 배우자 (50%)</b><em>' + (r.acct.spouseScore ? (isoDot(S.spouseAcctDate) + ' 가입 · ' + ymdShort(parseISO(S.spouseAcctDate), r.notice) + '의 50% → 최대 3점') : (r.married ? '배우자 통장 가입일 없음 · 0점' : '미혼 · 0점')) + '</em></div><b>' + r.acct.spouseScore + '점</b></div>';
     h += '<div class="bd-row is-total"><div class="bd-l"><b>청약 가점 합계</b><em>84점 만점 · 기준일 ' + dotDate(r.notice) + '</em></div><b>' + r.total + '점</b></div>';
     h += '</div>';
@@ -465,7 +465,7 @@
     h += '<button type="button" class="btn primary" id="calc-copy" data-gc="housing_calc_copy" data-gc-title="청약가점 → 결과 복사">📋 결과 복사</button>';
     h += '<button type="button" class="btn" id="calc-reset" data-gc="housing_calc_reset" data-gc-title="청약가점 → 예시 값으로 되돌리기">↺ 예시 값으로</button>';
     h += '</div>';
-    h += '<p class="res-note">※ 점수는 「주택공급에 관한 규칙」 별표 1(2026.11.24 개정) 기준으로 입력값에서 단순 계산한 참고용입니다. 부양가족 인정(같이 거주·등재기간·해외체류·주택소유)과 무주택 여부는 청약홈 ‘청약자격확인’과 공고문에서 최종 확인하세요.</p>';
+    h += '<p class="res-note">※ 점수는 「주택공급에 관한 규칙」 별표 1(2026.11.24 개정) 기준으로 입력값에서 단순 계산한 참고용입니다. 부양가족 인정(같이 거주·등재기간·해외체류·주택소유)과 무주택 여부는 청약홈 ‘청약자격확인’과 공고문에서 최종 확인하시기 바랍니다.</p>';
 
     $('calc-result').innerHTML = h;
 
@@ -625,7 +625,7 @@
     h += '<div class="res-badge-row"><span class="rh-label">💳 DSR ' + Math.round(r.ratioLimit * 100) + '% · ' + r.lenderName + '</span><span class="rh-label rh-sub">' + r.st.label + ' · ' + r.st.stageLabel + '</span></div>';
     h += '<span class="rh-title">예상 최대 주택담보대출 한도</span>';
     if (r.income <= 0) {
-      h += '<span class="rh-amount is-word">연소득을 입력하세요</span>';
+      h += '<span class="rh-amount is-word">연소득을 입력하시기 바랍니다</span>';
       h += '<p class="rh-korean">연소득을 넣으면 DSR 기준 한도를 계산합니다</p>';
     } else if (noCap) {
       h += '<span class="rh-amount is-word">0원</span>';
@@ -701,7 +701,7 @@
       h += '<p><b>비은행권(DSR 50%)</b> 기준으로 보면 한도가 약 <b>' + eokShort(limNb) + '</b>' + (limNb !== r.dsrLimit ? ' (' + (limNb > r.dsrLimit ? '+' : '−') + eokShort(Math.abs(limNb - r.dsrLimit)) + ')' : '') + '입니다. 다만 금리가 더 높은 경우가 많습니다.</p>';
     }
     if (r.capacity > 0) {
-      h += '<p>만기를 <b>30년 → 40년</b>으로 늘리면 같은 소득으로도 DSR 한도가 커지지만, 그만큼 <b>총이자</b>가 늘어납니다. ‘DSR·대출한도’ 탭에서 만기를 바꿔 비교해 보세요.</p>';
+      h += '<p>만기를 <b>30년 → 40년</b>으로 늘리면 같은 소득으로도 DSR 한도가 커지지만, 그만큼 <b>총이자</b>가 늘어납니다. ‘DSR·대출한도’ 탭에서 만기를 바꿔 비교해 보시기 바랍니다.</p>';
     }
     h += '</div>';
 
@@ -778,7 +778,7 @@
       } else if (S.spSingle) {
         add('caution', '1인 가구', '1인 가구는 추첨제(물량 30%)로만 신청할 수 있고, 단독세대주는 전용 60㎡ 이하만 가능합니다.', '우선·일반공급(물량 50·20%)에는 넣을 수 없습니다.');
       } else {
-        add('fail', '혼인 중이거나 미혼 자녀 있음', '혼인 중이거나 자녀(태아·입양 포함)가 없습니다. 1인 가구 조건도 체크해 보세요.', '1인 가구는 추첨제로만 신청할 수 있습니다.');
+        add('fail', '혼인 중이거나 미혼 자녀 있음', '혼인 중이거나 자녀(태아·입양 포함)가 없습니다. 1인 가구 조건도 체크해 보시기 바랍니다.', '1인 가구는 추첨제로만 신청할 수 있습니다.');
       }
       add(S.spTax5 ? 'ok' : 'fail', '5년 이상 소득세 납부',
         S.spTax5 ? '근로자·자영업자로서 5년 이상 소득세를 납부했습니다.' : '근로자·자영업자로서 통산 5년 이상 소득세 납부 이력이 필요합니다.',
@@ -791,7 +791,7 @@
       add(S.spNoHouse ? 'ok' : 'fail', '무주택세대구성원',
         S.spNoHouse ? '세대원 전원이 주택을 소유하지 않았습니다.' : '세대원 중 주택을 소유한 사람이 있으면 신청할 수 없습니다.', '분양권 등도 주택으로 봅니다.');
       if (!S.spMarried) {
-        add('fail', '혼인기간 7년 이내', '신혼부부 특별공급은 혼인 중인 분만 신청할 수 있습니다.', '미혼은 생애최초·신생아 특별공급을 확인해 보세요.');
+        add('fail', '혼인기간 7년 이내', '신혼부부 특별공급은 혼인 중인 분만 신청할 수 있습니다.', '미혼은 생애최초·신생아 특별공급을 확인해 보시기 바랍니다.');
       } else {
         var mDate = parseISO(S.spMarriageDate);
         if (!mDate) add('caution', '혼인기간 7년 이내', '혼인신고일을 입력하면 7년 이내인지 계산합니다.', '');
@@ -839,7 +839,7 @@
     var r = calcSp();
     var h = '';
     var heroCls = r.status === 'ok' ? ' is-ok' : (r.status === 'fail' ? ' is-fail' : ' is-caution');
-    var label = r.status === 'ok' ? '가능성이 있습니다' : (r.status === 'fail' ? '요건이 부족합니다' : '조건을 확인하세요');
+    var label = r.status === 'ok' ? '가능성이 있습니다' : (r.status === 'fail' ? '요건이 부족합니다' : '조건을 확인하시기 바랍니다');
     var title = r.typeName + ' 특별공급 자격 체크';
 
     h += '<div class="result-hero' + heroCls + '">';
@@ -847,7 +847,7 @@
     h += '<span class="rh-title">내 조건으로 신청할 수 있을까?</span>';
     h += '<span class="rh-amount is-word">' + label + '</span>';
     h += '<p class="rh-korean">내 세대 월평균소득 ' + fmt(S.spIncome) + '원 = 기준 100%의 ' + r.pct.toFixed(1) + '% (상한 ' + r.limitPct + '%)</p>';
-    h += '<p class="rh-oneline">통과 ' + r.checks.filter(function (c) { return c.state === 'ok'; }).length + ' · 확인 ' + r.cautions + ' · 부족 ' + r.fails + ' — 아래 항목을 하나씩 확인해 보세요.</p>';
+    h += '<p class="rh-oneline">통과 ' + r.checks.filter(function (c) { return c.state === 'ok'; }).length + ' · 확인 ' + r.cautions + ' · 부족 ' + r.fails + ' — 아래 항목을 하나씩 확인해 보시기 바랍니다.</p>';
     h += '</div>';
 
     h += '<div class="chk-list">';
@@ -867,13 +867,13 @@
       h += '<tr' + (on ? ' class="is-on"' : '') + '><td>' + p + '%' + (on ? ' (상한)' : '') + '</td><td>' + fmt(amt) + '원</td><td>' + verdict + '</td></tr>';
     });
     h += '</tbody></table></div>';
-    h += '<p class="res-note">※ 2026년 적용 도시근로자 가구원수별 가구당 월평균소득(2025년도 통계) 기준 · 1·2인 가구는 분양 특공에서 3인 이하 금액을 씁니다. 6인 이상·9인 이상(8인 금액 + 1인당 579,278원) 금액과 공고문의 ‘전년도’ 표를 최종 확인하세요.</p>';
+    h += '<p class="res-note">※ 2026년 적용 도시근로자 가구원수별 가구당 월평균소득(2025년도 통계) 기준 · 1·2인 가구는 분양 특공에서 3인 이하 금액을 씁니다. 6인 이상·9인 이상(8인 금액 + 1인당 579,278원) 금액과 공고문의 ‘전년도’ 표를 최종 확인하시기 바랍니다.</p>';
 
     h += '<div class="result-actions">';
     h += '<button type="button" class="btn primary" id="sp-copy" data-gc="housing_sp_copy" data-gc-title="특공 → 결과 복사">📋 결과 복사</button>';
     h += '<button type="button" class="btn" id="sp-reset" data-gc="housing_sp_reset" data-gc-title="특공 → 예시 값으로 되돌리기">↺ 예시 값으로</button>';
     h += '</div>';
-    h += '<p class="res-note">※ <b>간단 체크</b>입니다. 최종 자격·당첨 순위는 입주자모집공고문과 청약홈 ‘청약자격확인’으로 확인하세요. 소득 기준은 2027년 공고부터 2026년도 통계로 바뀔 수 있습니다.</p>';
+    h += '<p class="res-note">※ <b>간단 체크</b>입니다. 최종 자격·당첨 순위는 입주자모집공고문과 청약홈 ‘청약자격확인’으로 확인하시기 바랍니다. 소득 기준은 2027년 공고부터 2026년도 통계로 바뀔 수 있습니다.</p>';
 
     $('sp-result').innerHTML = h;
 
@@ -881,7 +881,7 @@
       '[번제로 특별공급 자격 간단 체크]',
       r.typeName + ' 특별공급 · ' + (S.spHouseType === 'public' ? '국민주택(공공분양)' : '민영주택'),
       '가구원 ' + S.spHousehold + '명 · 세대 월평균소득 ' + fmt(S.spIncome) + '원 (100%의 ' + r.pct.toFixed(1) + '% · 상한 ' + r.limitPct + '%)',
-      '판정: ' + (r.status === 'ok' ? '가능성이 있습니다' : (r.status === 'fail' ? '요건이 부족합니다' : '조건을 확인하세요')) + ' (통과 ' + r.checks.filter(function (c) { return c.state === 'ok'; }).length + ' · 확인 ' + r.cautions + ' · 부족 ' + r.fails + ')'
+      '판정: ' + (r.status === 'ok' ? '가능성이 있습니다' : (r.status === 'fail' ? '요건이 부족합니다' : '조건을 확인하시기 바랍니다')) + ' (통과 ' + r.checks.filter(function (c) { return c.state === 'ok'; }).length + ' · 확인 ' + r.cautions + ' · 부족 ' + r.fails + ')'
     ].concat(r.checks.map(function (c) { return (c.state === 'ok' ? '✓ ' : c.state === 'fail' ? '✕ ' : '! ') + c.title; })).join('\n');
   }
 

@@ -11,9 +11,9 @@
   function $(id) { return document.getElementById(id); }
 
   var MODE_DEFAULTS = {
-    wifi: { caption: '와이파이 자동 연결 (카메라로 스캔하세요)', title: '우리 매장 와이파이', label: '매장 와이파이', empty: '와이파이 이름(SSID)을 입력하면<br>QR이 3초 만에 만들어집니다' },
+    wifi: { caption: '와이파이 자동 연결 (카메라로 스캔하시기 바랍니다)', title: '우리 매장 와이파이', label: '매장 와이파이', empty: '와이파이 이름(SSID)을 입력하면<br>QR이 3초 만에 만들어집니다' },
     link: { caption: '카메라로 스캔하면 바로 열립니다', title: 'QR 스캔하고 바로 열기', label: '웹사이트 링크', empty: '주소를 입력하면 바로<br>QR이 만들어집니다' },
-    text: { caption: '카메라로 스캔하세요', title: 'QR 스캔해 주세요', label: '스캔 안내', empty: '내용을 입력하면 바로<br>QR이 만들어집니다' }
+    text: { caption: '카메라로 스캔하시기 바랍니다', title: 'QR 스캔하시기 바랍니다', label: '스캔 안내', empty: '내용을 입력하면 바로<br>QR이 만들어집니다' }
   };
 
   var COLOR_PRESETS = ['#17150f', '#1e3a8a', '#14532d', '#5c3417', '#7f1d1d', '#4c1d95'];
@@ -83,14 +83,14 @@
       var warn = '';
       if (!ssid) return { ok: false, empty: true, msg: MODE_DEFAULTS.wifi.empty, warn: '' };
       if (sec !== 'nopass' && !pass) {
-        return { ok: false, error: true, msg: '비밀번호를 입력하거나<br>암호화 방식을 "개방(비밀번호 없음)"으로 바꿔 주세요', warn: '' };
+        return { ok: false, error: true, msg: '비밀번호를 입력하거나<br>암호화 방식을 "개방(비밀번호 없음)"으로 바꿔 주시기 바랍니다', warn: '' };
       }
       var payload = 'WIFI:T:' + sec + ';S:' + escapeWifi(ssid) + ';';
       if (sec !== 'nopass') payload += 'P:' + escapeWifi(pass) + ';';
       if (hidden) payload += 'H:true;';
       payload += ';';
-      if (sec === 'WPA' && (pass.length < 8 || pass.length > 63)) warn = 'WPA/WPA2 비밀번호는 보통 8~63자입니다. 공유기 설정에서 한 번 확인해 주세요.';
-      if (byteLen(ssid) > 32) warn = '와이파이 이름(SSID)은 보통 32바이트 이하입니다. 공유기 설정을 확인해 주세요.';
+      if (sec === 'WPA' && (pass.length < 8 || pass.length > 63)) warn = 'WPA/WPA2 비밀번호는 보통 8~63자입니다. 공유기 설정에서 한 번 확인하시기 바랍니다.';
+      if (byteLen(ssid) > 32) warn = '와이파이 이름(SSID)은 보통 32바이트 이하입니다. 공유기 설정을 확인하시기 바랍니다.';
       return { ok: true, payload: payload, warn: warn, ssid: ssid, sec: sec };
     }
     if (state.mode === 'link') {
@@ -102,7 +102,7 @@
       } else if (/^[^\s]+\.[^\s]+$/.test(raw)) {
         url = 'https://' + raw;
       } else {
-        return { ok: false, error: true, msg: '주소를 "instagram.com/아이디" 또는<br>"https://..." 형식으로 입력해 주세요', warn: '' };
+        return { ok: false, error: true, msg: '주소를 "instagram.com/아이디" 또는<br>"https://..." 형식으로 입력하시기 바랍니다', warn: '' };
       }
       var lwarn = '';
       if (/^http:\/\//i.test(url)) lwarn = 'http:// 주소입니다. 가능하면 https:// 보안 주소를 쓰는 게 좋습니다.';
@@ -114,7 +114,7 @@
     if (state.textTel) {
       var digits = text.replace(/[^\d+]/g, '');
       if (digits.replace(/\D/g, '').length < 7) {
-        return { ok: false, error: true, msg: '전화번호를 확인해 주세요.<br>숫자 7자리 이상(예: 010-1234-5678)을 입력해 주세요', warn: '' };
+        return { ok: false, error: true, msg: '전화번호를 확인하시기 바랍니다.<br>숫자 7자리 이상(예: 010-1234-5678)을 입력하시기 바랍니다', warn: '' };
       }
       return { ok: true, payload: 'tel:' + digits, warn: '', tel: digits };
     }
@@ -131,9 +131,9 @@
       return { ok: true, content: c, matrix: m, ecc: ecc, caption: caption };
     } catch (e) {
       if (e && e.code === 'TOO_LONG') {
-        return { ok: false, content: c, error: true, errorMsg: '내용이 너무 길어 QR로 만들 수 없습니다.<br>최대 ' + e.maxBytes + '바이트까지 가능합니다. 문구를 줄여 주세요.' };
+        return { ok: false, content: c, error: true, errorMsg: '내용이 너무 길어 QR로 만들 수 없습니다.<br>최대 ' + e.maxBytes + '바이트까지 가능합니다. 문구를 줄여 주시기 바랍니다.' };
       }
-      return { ok: false, content: c, error: true, errorMsg: 'QR을 만드는 중 문제가 생겼습니다. 새로고침 후 다시 시도해 주세요.' };
+      return { ok: false, content: c, error: true, errorMsg: 'QR을 만드는 중 문제가 생겼습니다. 새로고침 후 다시 시도하시기 바랍니다.' };
     }
   }
 
@@ -460,7 +460,7 @@
     var filename = 'bunzero-qr-' + state.mode + '-' + W + '.png';
     if (c.toBlob) {
       c.toBlob(function (blob) {
-        if (!blob) { toast('PNG 저장에 실패했습니다. 다시 시도해 주세요.'); return; }
+        if (!blob) { toast('PNG 저장에 실패했습니다. 다시 시도하시기 바랍니다.'); return; }
         downloadBlob(blob, filename);
         toast('고화질 PNG(' + W + 'px)를 저장했습니다 · 여백 포함');
       }, 'image/png');
@@ -647,7 +647,7 @@
     $('btn-png').addEventListener('click', exportPNG);
     $('btn-svg').addEventListener('click', exportSVG);
     $('print-btn').addEventListener('click', function () {
-      if (!current.ok) { toast('먼저 QR을 만들어 주세요'); return; }
+      if (!current.ok) { toast('먼저 QR을 만들어 주시기 바랍니다'); return; }
       window.print();
     });
 

@@ -93,9 +93,9 @@
         ta.select();
         var ok = document.execCommand('copy');
         document.body.removeChild(ta);
-        showToast(ok ? okMsg : '복사에 실패했습니다. 길게 눌러 직접 복사해 주세요.');
+        showToast(ok ? okMsg : '복사에 실패했습니다. 길게 눌러 직접 복사하시기 바랍니다.');
         return ok;
-      } catch (e) { showToast('복사에 실패했습니다. 길게 눌러 직접 복사해 주세요.'); return false; }
+      } catch (e) { showToast('복사에 실패했습니다. 길게 눌러 직접 복사하시기 바랍니다.'); return false; }
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }, fallback);
@@ -437,7 +437,7 @@
       summary = '보증금 + 선순위가 집값의 90%를 넘습니다. HUG 보증 가입이 어렵고 깡통전세 위험이 있습니다.';
     } else {
       level = '매우 위험'; cls = 'is-bad';
-      summary = '보증금 + 선순위가 집값을 넘습니다(깡통전세). 이 조건은 계약을 다시 생각해 보세요.';
+      summary = '보증금 + 선순위가 집값을 넘습니다(깡통전세). 이 조건은 계약을 다시 생각해 보시기 바랍니다.';
     }
     levelEl.textContent = level;
     levelEl.className = 'sf-level ' + cls;
@@ -499,7 +499,7 @@
         var id = btn.getAttribute('data-copy');
         var c = (D.CLAUSES || []).filter(function (x) { return x.id === id; })[0];
         if (!c) return;
-        copyText(c.text, '복사했습니다. 계약서 특약란에 붙여넣고 빈칸을 채우세요.');
+        copyText(c.text, '복사했습니다. 계약서 특약란에 붙여넣고 빈칸을 채우시기 바랍니다.');
         var card = btn.closest('.clause');
         if (card) { card.classList.add('is-copied'); setTimeout(function () { card.classList.remove('is-copied'); }, 1800); }
       });
@@ -508,7 +508,7 @@
     if (all) {
       all.addEventListener('click', function () {
         var txt = (D.CLAUSES || []).map(function (c, i) { return '[' + (i + 1) + '. ' + c.title + ']\n' + c.text; }).join('\n\n');
-        copyText(txt, '특약 8종을 모두 복사했습니다. 필요한 것만 골라 쓰세요.');
+        copyText(txt, '특약 8종을 모두 복사했습니다. 필요한 것만 골라 쓰시기 바랍니다.');
       });
     }
   }

@@ -587,7 +587,7 @@
       document.body.appendChild(ta);
       ta.select();
       try { document.execCommand('copy'); toast(okMsg); }
-      catch (e) { toast('복사가 안 됐습니다. 길게 눌러 복사해 주세요.'); }
+      catch (e) { toast('복사가 안 됐습니다. 길게 눌러 복사하시기 바랍니다.'); }
       document.body.removeChild(ta);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {

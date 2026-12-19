@@ -294,8 +294,8 @@
     var note = $('#ck-progress-note');
     if (note) {
       note.textContent = p.done === 0
-        ? '체크한 내용은 이 브라우저에 자동 저장됩니다. 필수 배지 항목부터 챙겨 보세요.'
-        : (p.done === p.total ? '🎉 준비물을 모두 챙겼습니다! 즐거운 여행 되세요.' : '체크한 내용은 이 브라우저에 자동 저장됩니다 · ' + (p.total - p.done) + '개 남았습니다');
+        ? '체크한 내용은 이 브라우저에 자동 저장됩니다. 필수 배지 항목부터 챙겨 보시기 바랍니다.'
+        : (p.done === p.total ? '🎉 준비물을 모두 챙겼습니다! 즐거운 여행 되시기 바랍니다.' : '체크한 내용은 이 브라우저에 자동 저장됩니다 · ' + (p.total - p.done) + '개 남았습니다');
     }
   }
 
@@ -396,7 +396,7 @@
       resultsEl.innerHTML = '';
       resultsEl.setAttribute('hidden', '');
       if (emptyEl) {
-        emptyEl.innerHTML = '🔍 <b>“' + esc(q) + '”</b> 검색 결과가 없습니다.<br>다른 이름으로 검색하거나 아래 <b>전체 품목</b>에서 찾아보세요.<br><span style="color:var(--muted)">예: 보조배터리, 전자담배, 면도기, 고데기, 김치, 고추장, 화장품, 삼각대</span>';
+        emptyEl.innerHTML = '🔍 <b>“' + esc(q) + '”</b> 검색 결과가 없습니다.<br>다른 이름으로 검색하거나 아래 <b>전체 품목</b>에서 찾아보시기 바랍니다.<br><span style="color:var(--muted)">예: 보조배터리, 전자담배, 면도기, 고데기, 김치, 고추장, 화장품, 삼각대</span>';
         emptyEl.removeAttribute('hidden');
       }
       return;

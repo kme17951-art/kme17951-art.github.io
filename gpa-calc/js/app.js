@@ -49,7 +49,7 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      toast(ok ? '결과를 복사했습니다!' : '복사가 안 됐습니다. 길게 눌러 복사해 주세요.');
+      toast(ok ? '결과를 복사했습니다!' : '복사가 안 됐습니다. 길게 눌러 복사하시기 바랍니다.');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { toast('결과를 복사했습니다!'); }, fallback);
@@ -289,7 +289,7 @@
       fw.hidden = false;
       fw.className = 'warn-box';
       if (state.includeF) {
-        fw.innerHTML = 'F <b>' + fmtNum(r.fCredits) + '학점</b>이 0점으로 평점에 포함됐습니다. F가 없을 때와 비교하려면 <b>F 제외</b>를 눌러 보세요.';
+        fw.innerHTML = 'F <b>' + fmtNum(r.fCredits) + '학점</b>이 0점으로 평점에 포함됐습니다. F가 없을 때와 비교하려면 <b>F 제외</b>를 눌러 보시기 바랍니다.';
       } else {
         fw.innerHTML = 'F <b>' + fmtNum(r.fCredits) + '학점</b>을 평점 계산에서 뺐습니다(제외). 이때 F 학점은 이수학점에도 들어가지 않습니다.';
       }
@@ -331,24 +331,24 @@
       box.classList.add('is-impossible');
       $('goal-status-label').textContent = '목표 확인 필요';
       $('goal-big').innerHTML = '—<small id="goal-max">/ ' + state.scale + '</small>';
-      $('goal-oneline').textContent = '목표 학점은 0보다 크고 ' + state.scale + ' 이하로 넣어 주세요.';
+      $('goal-oneline').textContent = '목표 학점은 0보다 크고 ' + state.scale + ' 이하로 넣어 주시기 바랍니다.';
       $('goal-detail').textContent = '예: ' + (state.scale === '4.5' ? '4.0' : '3.8');
       $('goal-tile-pct').textContent = '—';
       warn.hidden = false;
       warn.classList.add('bad');
-      warn.innerHTML = '목표 학점은 <b>0 초과 ~ ' + state.scale + ' 이하</b>로 넣어 주세요.';
+      warn.innerHTML = '목표 학점은 <b>0 초과 ~ ' + state.scale + ' 이하</b>로 넣어 주시기 바랍니다.';
       return;
     }
 
     if (!(rem > 0)) {
       $('goal-status-label').textContent = '목표 ' + C.fmt(t, 2);
       $('goal-big').innerHTML = '—<small id="goal-max">/ ' + state.scale + '</small>';
-      $('goal-oneline').textContent = '남은 학점을 1학점 이상 입력해 주세요.';
+      $('goal-oneline').textContent = '남은 학점을 1학점 이상 입력하시기 바랍니다.';
       $('goal-detail').textContent = '남은 학점이 0이면 필요한 평균을 계산할 수 없습니다.';
       $('goal-tile-pct').textContent = '—';
       warn.hidden = false;
       warn.classList.add('bad');
-      warn.innerHTML = '남은 학점(또는 남은 학기 × 학기당 학점)을 <b>1 이상</b>으로 넣어 주세요.';
+      warn.innerHTML = '남은 학점(또는 남은 학기 × 학기당 학점)을 <b>1 이상</b>으로 넣어 주시기 바랍니다.';
       return;
     }
 
@@ -367,7 +367,7 @@
       var maxFinal = need.totalCredits > 0 ? (need.currentGpSum + max * rem) / need.totalCredits : max;
       warn.hidden = false;
       warn.classList.add('bad');
-      warn.innerHTML = '남은 ' + fmtNum(rem) + '학점을 모두 <b>만점(' + state.scale + ')</b>으로 받아도 최종 평점은 최대 <b>' + C.fmt(maxFinal, 2) + '</b>입니다. 목표를 낮추거나 남은 학점을 늘려 보세요.';
+      warn.innerHTML = '남은 ' + fmtNum(rem) + '학점을 모두 <b>만점(' + state.scale + ')</b>으로 받아도 최종 평점은 최대 <b>' + C.fmt(maxFinal, 2) + '</b>입니다. 목표를 낮추거나 남은 학점을 늘려 보시기 바랍니다.';
     } else if (need.already) {
       box.classList.add('is-done');
       $('goal-status-label').textContent = '목표 ' + C.fmt(t, 2) + ' · 이미 달성';
@@ -427,15 +427,15 @@
 
     if (total <= 0) {
       $('abs-big').innerHTML = '—<small>번</small>';
-      $('abs-oneline').textContent = '총 수업일수를 1일 이상 넣어 주세요.';
+      $('abs-oneline').textContent = '총 수업일수를 1일 이상 넣어 주시기 바랍니다.';
       $('abs-detail').textContent = '총 수업일수가 0이면 결석 허용 횟수를 계산할 수 없습니다.';
       $('abs-tile-fat').textContent = '—';
       $('abs-tile-late').textContent = '—';
       $('abs-tile-remain').textContent = '—';
-      $('lates-note').textContent = '총 수업일수를 먼저 넣어 주세요.';
+      $('lates-note').textContent = '총 수업일수를 먼저 넣어 주시기 바랍니다.';
       warn.hidden = false;
       warn.classList.add('bad');
-      warn.innerHTML = '총 수업일수를 <b>1일 이상</b>으로 넣어 주세요.';
+      warn.innerHTML = '총 수업일수를 <b>1일 이상</b>으로 넣어 주시기 바랍니다.';
       return;
     }
 
@@ -501,7 +501,7 @@
     var warn = $('conv-warn');
     if (over) {
       warn.hidden = false;
-      warn.innerHTML = '학점은 <b>0 ~ ' + max + '</b> 사이로 넣어 주세요. ' + max + '을 넘는 값은 ' + max + '으로 계산했습니다.';
+      warn.innerHTML = '학점은 <b>0 ~ ' + max + '</b> 사이로 넣어 주시기 바랍니다. ' + max + '을 넘는 값은 ' + max + '으로 계산했습니다.';
     } else {
       warn.hidden = true;
     }
@@ -574,7 +574,7 @@
       var rows = $$('#course-list .course-row');
       var last = rows[rows.length - 1];
       if (last) { var inp = last.querySelector('.c-name'); if (inp) inp.focus(); }
-      toast('과목을 추가했습니다. 학점·등급을 골라 주세요.');
+      toast('과목을 추가했습니다. 학점·등급을 골라 주시기 바랍니다.');
     });
 
     $('fill-example').addEventListener('click', function () {

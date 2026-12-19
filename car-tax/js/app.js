@@ -73,7 +73,7 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      toast(ok ? (okMsg || '복사했습니다!') : '복사가 안 됐습니다. 길게 눌러 복사해 주세요.');
+      toast(ok ? (okMsg || '복사했습니다!') : '복사가 안 됐습니다. 길게 눌러 복사하시기 바랍니다.');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { toast(okMsg || '복사했습니다!'); }, fallback);
@@ -94,7 +94,7 @@
     gasoline: { name: '휘발유', price: 1819, eff: 15, unit: 'km/L', priceUnit: '원/L', effChips: [12, 15, 18, 22], src: '2026.12.18 오피넷 전국 평균' },
     diesel:   { name: '경유',   price: 1811, eff: 18, unit: 'km/L', priceUnit: '원/L', effChips: [14, 18, 22, 26], src: '2026.12.18 오피넷 전국 평균' },
     lpg:      { name: 'LPG',    price: 1178, eff: 11, unit: 'km/L', priceUnit: '원/L', effChips: [9, 11, 14], src: '2026.12.18 오피넷 전국 평균' },
-    ev:       { name: '전기',   price: 350,  eff: 6.5, unit: 'km/kWh', priceUnit: '원/kWh', effChips: [5.5, 6.5, 7.5, 8.5], src: '완속 충전 기본값(350원/kWh) — 내 요금으로 바꾸세요' }
+    ev:       { name: '전기',   price: 350,  eff: 6.5, unit: 'km/kWh', priceUnit: '원/kWh', effChips: [5.5, 6.5, 7.5, 8.5], src: '완속 충전 기본값(350원/kWh) — 내 요금으로 바꾸시기 바랍니다' }
   };
 
   var DEFAULTS = { vtype: 'ice', cc: 1999, regYear: 2022, half: 'h1', month: 1 };

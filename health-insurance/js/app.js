@@ -122,7 +122,7 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      toast(ok ? (okMsg || '복사했습니다!') : '복사가 안 됐습니다. 길게 눌러 복사해 주세요.');
+      toast(ok ? (okMsg || '복사했습니다!') : '복사가 안 됐습니다. 길게 눌러 복사하시기 바랍니다.');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { toast(okMsg || '복사했습니다!'); }, fallback);
@@ -355,7 +355,7 @@
         });
       }
       if (!c.siblingOk) {
-        var msgSibOk = '형제·자매 부양요건(미혼, 만 30세 미만·65세 이상·장애인 등) 해당 여부를 확인해 주세요';
+        var msgSibOk = '형제·자매 부양요건(미혼, 만 30세 미만·65세 이상·장애인 등) 해당 여부를 확인하시기 바랍니다';
         items.push({ level: 'caution', title: '부양요건 · 확인 필요', text: msgSibOk });
         cautions.push(msgSibOk);
       }
@@ -418,12 +418,12 @@
       hero.classList.add('is-fail');
       main.textContent = '탈락 위험 ⚠️';
       reasonEl.innerHTML = fails.map(function (f) { return '<li>' + f + '</li>'; }).join('');
-      oneline.innerHTML = '지역가입자로 전환되면 <b>월 건보료가 새로 생깁니다</b>. 아래 버튼으로 예상 금액을 계산해 보세요.';
+      oneline.innerHTML = '지역가입자로 전환되면 <b>월 건보료가 새로 생깁니다</b>. 아래 버튼으로 예상 금액을 계산해 보시기 바랍니다.';
     } else if (cautions.length) {
       hero.classList.add('is-caution');
       main.textContent = '확인 필요 ⚠️';
       reasonEl.innerHTML = cautions.map(function (f) { return '<li>' + f + '</li>'; }).join('');
-      oneline.innerHTML = '대부분 기준을 충족하지만 <b>공단 확인이 필요한 항목</b>이 있습니다. 최종 판정은 국민건강보험공단(1577-1000)에 확인해 주세요.';
+      oneline.innerHTML = '대부분 기준을 충족하지만 <b>공단 확인이 필요한 항목</b>이 있습니다. 최종 판정은 국민건강보험공단(1577-1000)에 확인하시기 바랍니다.';
     } else {
       hero.classList.add('is-ok');
       main.textContent = '유지 가능 ✅';

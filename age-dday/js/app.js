@@ -217,14 +217,14 @@
     var ok = false;
     try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
     document.body.removeChild(ta);
-    if (ok) toast('📋 복사했습니다! 카톡·메모에 붙여넣어 보세요.');
-    else toast('복사가 막혀 있습니다. 화면의 내용을 길게 눌러 복사해 주세요.');
+    if (ok) toast('📋 복사했습니다! 카톡·메모에 붙여넣어 보시기 바랍니다.');
+    else toast('복사가 막혀 있습니다. 화면의 내용을 길게 눌러 복사하시기 바랍니다.');
   }
   function copyText(text) {
     if (!text) return;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
-        toast('📋 복사했습니다! 카톡·메모에 붙여넣어 보세요.');
+        toast('📋 복사했습니다! 카톡·메모에 붙여넣어 보시기 바랍니다.');
       }, function () { fallbackCopy(text); });
     } else fallbackCopy(text);
   }
@@ -253,7 +253,7 @@
     warnEl.hidden = true;
     if (b > TODAY) {
       resEl.hidden = true; emptyEl.hidden = false;
-      emptyEl.textContent = '생일이 오늘보다 미래입니다. 생년월일을 다시 확인해 주세요.';
+      emptyEl.textContent = '생일이 오늘보다 미래입니다. 생년월일을 다시 확인하시기 바랍니다.';
       lifeGrid.hidden = true; lifeEmpty.hidden = false;
       lastAgeText = '';
       return;
@@ -408,7 +408,7 @@
     // 경고: 기준일이 목표일보다 늦음
     if (hasStart && hasTarget && start > target) {
       warnEl.hidden = false;
-      warnEl.innerHTML = '⚠️ <b>기준일이 목표일보다 늦습니다.</b> 날짜를 한 번 더 확인해 주세요. (그래도 두 날짜 각각은 아래에 계산했습니다)';
+      warnEl.innerHTML = '⚠️ <b>기준일이 목표일보다 늦습니다.</b> 날짜를 한 번 더 확인하시기 바랍니다. (그래도 두 날짜 각각은 아래에 계산했습니다)';
     } else {
       warnEl.hidden = true;
     }
@@ -537,7 +537,7 @@
   }
 
   function downloadIcs() {
-    if (!lastDdayIcs) { toast('먼저 기준일이나 목표일을 넣어 주세요.'); return; }
+    if (!lastDdayIcs) { toast('먼저 기준일이나 목표일을 넣어 주시기 바랍니다.'); return; }
     try {
       var blob = new Blob([lastDdayIcs.text], { type: 'text/calendar;charset=utf-8' });
       var url = URL.createObjectURL(blob);
@@ -547,7 +547,7 @@
       setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1200);
       toast('📅 캘린더 파일(.ics)을 저장했습니다. 파일을 열면 캘린더 앱에 추가할 수 있습니다.');
     } catch (e) {
-      toast('캘린더 파일을 만들지 못했습니다. 브라우저를 다시 열어 시도해 주세요.');
+      toast('캘린더 파일을 만들지 못했습니다. 브라우저를 다시 열어 시도하시기 바랍니다.');
     }
   }
 
@@ -759,16 +759,16 @@
 
     // 복사·저장 버튼
     $('age-copy').addEventListener('click', function () {
-      if (!lastAgeText) { toast('생년월일을 먼저 넣어 주세요.'); return; }
+      if (!lastAgeText) { toast('생년월일을 먼저 넣어 주시기 바랍니다.'); return; }
       copyText(lastAgeText);
     });
     $('dday-copy').addEventListener('click', function () {
-      if (!lastDdayText) { toast('기준일이나 목표일을 먼저 넣어 주세요.'); return; }
+      if (!lastDdayText) { toast('기준일이나 목표일을 먼저 넣어 주시기 바랍니다.'); return; }
       copyText(lastDdayText);
     });
     $('dday-ics').addEventListener('click', downloadIcs);
     $('wd-copy').addEventListener('click', function () {
-      if (!lastWdText) { toast('시작일과 종료일을 먼저 넣어 주세요.'); return; }
+      if (!lastWdText) { toast('시작일과 종료일을 먼저 넣어 주시기 바랍니다.'); return; }
       copyText(lastWdText);
     });
 

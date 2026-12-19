@@ -285,7 +285,7 @@
     var jdn;
     var lunarInfo = null;
 
-    if (!y || !m || !d) throw new Error('생년월일을 입력해 주세요.');
+    if (!y || !m || !d) throw new Error('생년월일을 입력하시기 바랍니다.');
     if (cal === 'lunar') {
       jdn = lunarToJDN(y, m, d, !!input.leap);
       lunarInfo = { year: y, month: m, day: d, leap: !!input.leap };
@@ -298,7 +298,7 @@
     }
 
     if (hourKnown) {
-      if (hour < 0 || hour > 23) throw new Error('태어난 시각을 확인해 주세요.');
+      if (hour < 0 || hour > 23) throw new Error('태어난 시각을 확인하시기 바랍니다.');
       if (minute < 0 || minute > 59) minute = 0;
     }
     var minuteOfDay = hour * 60 + minute;

@@ -137,7 +137,7 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      toast(ok ? (okMsg || '복사했습니다!') : '복사가 안 됐습니다. 길게 눌러 복사해 주세요.');
+      toast(ok ? (okMsg || '복사했습니다!') : '복사가 안 됐습니다. 길게 눌러 복사하시기 바랍니다.');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { toast(okMsg || '복사했습니다!'); }, fallback);
@@ -347,9 +347,9 @@
     if (r.exempt) {
       var remaining = r.limit - r.goodsUSD;
       if (remaining <= r.limit * 0.12) {
-        insights.push('<b>한도까지 $' + fmtForeign(remaining) + ' 남았습니다.</b> 현지 세금·현지 배송비가 더 붙거나 플랫폼이 합포장하면 한도를 넘길 수 있으니 주의하세요.');
+        insights.push('<b>한도까지 $' + fmtForeign(remaining) + ' 남았습니다.</b> 현지 세금·현지 배송비가 더 붙거나 플랫폼이 합포장하면 한도를 넘길 수 있으니 주의하시기 바랍니다.');
       } else {
-        insights.push('<b>면세 한도 안입니다.</b> 다만 한도를 넘는 순간 초과분이 아니라 <b>물품가격 전체 + 국제 배송비</b>에 세금이 붙으니, 추가 주문은 같은 판매자·같은 날짜를 피하세요.');
+        insights.push('<b>면세 한도 안입니다.</b> 다만 한도를 넘는 순간 초과분이 아니라 <b>물품가격 전체 + 국제 배송비</b>에 세금이 붙으니, 추가 주문은 같은 판매자·같은 날짜를 피하시기 바랍니다.');
       }
     } else {
       insights.push('<b>한도를 넘으면 전체 금액에 세금이 붙습니다.</b> 151달러짜리 물건도 151달러 전부(+국제 배송비)가 과세 대상입니다. 물품가격의 약 <b>' + (r.taxableValue > 0 ? (Math.round(r.payable / Math.round(r.goodsKRW) * 1000) / 10) : 0) + '%</b>가 세금입니다.');
@@ -359,7 +359,7 @@
     }
     if (r.item.excise && !r.exempt) {
       if (r.exciseHit) {
-        insights.push('<b>고급품 개별소비세가 붙었습니다.</b> (과세가격 + 관세)가 1개당 기준 ' + fmt(r.exciseThreshold) + '원을 넘는 부분에만 20%가 붙고, 그 30%가 교육세입니다. 기준은 <b>1개당 가격</b>이라 여러 개를 샀다면 1개 가격으로 다시 계산해 보세요.');
+        insights.push('<b>고급품 개별소비세가 붙었습니다.</b> (과세가격 + 관세)가 1개당 기준 ' + fmt(r.exciseThreshold) + '원을 넘는 부분에만 20%가 붙고, 그 30%가 교육세입니다. 기준은 <b>1개당 가격</b>이라 여러 개를 샀다면 1개 가격으로 다시 계산해 보시기 바랍니다.');
       } else if (r.exciseThreshold) {
         insights.push('<b>개별소비세는 0원입니다.</b> 과세가격 + 관세(' + fmt(r.taxableValue + r.duty) + '원)가 1개당 기준 ' + fmt(r.exciseThreshold) + '원을 넘지 않습니다.');
       }
@@ -392,7 +392,7 @@
     html += '<li><b>합산과세</b>: 같은 날 입항만으로 합산하던 규정은 2022.11.17 폐지됐지만, <b>같은 판매자·같은 날 구매</b> 후 나눠 받거나 <b>하나의 운송장(B/L·AWB)</b> 분할, 플랫폼·배대지 <b>합포장</b>은 합산됩니다.</li>';
     html += '<li><b>과세환율</b>: 관세청 주간 고시(수입신고일이 속한 주 전주 평균)를 씁니다. 위 기본 환율은 2026.12.18 한국수출입은행 매매기준율(참고용)입니다.</li>';
     html += '<li><b>개인통관고유부호</b>: 받는 사람의 성명·전화번호가 등록 정보와 맞아야 합니다. 2026년부터 유효기간 1년·배송지 우편번호 대조가 적용됩니다.</li>';
-    html += '<li>실제 세액은 세관의 품목 분류(HS 코드)·과세가격 심사에 따라 달라질 수 있습니다. 관세청 예상세액 조회나 고객지원센터 <b>125</b>로 확인하세요.</li>';
+    html += '<li>실제 세액은 세관의 품목 분류(HS 코드)·과세가격 심사에 따라 달라질 수 있습니다. 관세청 예상세액 조회나 고객지원센터 <b>125</b>로 확인하시기 바랍니다.</li>';
     html += '</ul></div>';
 
     /* ---------- 버튼 ---------- */

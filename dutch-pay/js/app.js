@@ -144,8 +144,8 @@
       document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
       var ok = document.execCommand('copy');
       document.body.removeChild(ta);
-      if (ok) done(); else toast('복사가 안 되면 미리보기 문구를 직접 복사해 주세요');
-    } catch (e) { toast('복사가 안 되면 미리보기 문구를 직접 복사해 주세요'); }
+      if (ok) done(); else toast('복사가 안 되면 미리보기 문구를 직접 복사하시기 바랍니다');
+    } catch (e) { toast('복사가 안 되면 미리보기 문구를 직접 복사하시기 바랍니다'); }
   }
 
   // ─────────── 탭 ───────────
@@ -329,7 +329,7 @@
     var acc = accountLine();
     if (acc) { L.push(''); L.push('💳 입금 계좌: ' + acc); }
     L.push('');
-    L.push('각자 금액 확인 후 보내 주세요 🙏');
+    L.push('각자 금액 확인 후 보내 주시기 바랍니다 🙏');
     return L.join('\n');
   }
 
@@ -761,7 +761,7 @@
       if (w) {
         if (r.amt > 0 && r.k === 0) {
           w.hidden = false;
-          w.textContent = '⚠ 나눠 낼 사람을 1명 이상 선택해 주세요. 이 항목은 계산에서 빠져 있습니다.';
+          w.textContent = '⚠ 나눠 낼 사람을 1명 이상 선택하시기 바랍니다. 이 항목은 계산에서 빠져 있습니다.';
         } else {
           w.hidden = true; w.textContent = '';
         }
@@ -775,7 +775,7 @@
   function addParticipants() {
     var input = $('p-input');
     var names = parseNames(input.value);
-    if (!names.length) { toast('참석자 이름을 입력해 주세요'); return; }
+    if (!names.length) { toast('참석자 이름을 입력하시기 바랍니다'); return; }
 
     var added = [], dup = [], over = [];
     names.forEach(function (raw) {
@@ -797,11 +797,11 @@
       if (dup.length) toast("'" + added.join(', ') + "' 추가 · 중복 " + dup.length + '명은 건너뜀');
       else toast("'" + added.join(', ') + "' 참석자를 추가했습니다");
     } else if (dup.length) {
-      toast("이미 있는 이름입니다 — 같은 이름은 구분(예: " + dup[0] + "2)을 붙여 주세요");
+      toast("이미 있는 이름입니다 — 같은 이름은 구분(예: " + dup[0] + "2)을 붙여 주시기 바랍니다");
     } else if (over.length) {
       toast('참석자는 최대 20명까지 추가할 수 있습니다');
     } else {
-      toast('참석자 이름을 입력해 주세요');
+      toast('참석자 이름을 입력하시기 바랍니다');
     }
   }
 
@@ -818,7 +818,7 @@
   }
 
   function addItem() {
-    if (!state.participants.length) { toast('먼저 참석자를 추가해 주세요'); return; }
+    if (!state.participants.length) { toast('먼저 참석자를 추가하시기 바랍니다'); return; }
     if (state.items.length >= 30) { toast('항목은 최대 30개까지 추가할 수 있습니다'); return; }
     var it = {
       id: nextItemId(), name: '', amount: '',
@@ -830,7 +830,7 @@
     renderItems(); renderSplitResult();
     var inp = document.getElementById(it.id + '-name');
     if (inp) inp.focus();
-    toast('항목을 추가했습니다 — 이름과 금액을 적어 주세요');
+    toast('항목을 추가했습니다 — 이름과 금액을 적어 주시기 바랍니다');
   }
 
   function bindSplit() {

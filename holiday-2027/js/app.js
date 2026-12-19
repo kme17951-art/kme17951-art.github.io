@@ -208,8 +208,8 @@
         ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
         document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
         var ok = document.execCommand('copy'); document.body.removeChild(ta);
-        if (ok) onDone(); else toast('복사가 안 됐습니다. 주소창의 링크를 길게 눌러 복사해 주세요.');
-      } catch (e) { toast('복사가 안 됐습니다. 주소창의 링크를 길게 눌러 복사해 주세요.'); }
+        if (ok) onDone(); else toast('복사가 안 됐습니다. 주소창의 링크를 길게 눌러 복사하시기 바랍니다.');
+      } catch (e) { toast('복사가 안 됐습니다. 주소창의 링크를 길게 눌러 복사하시기 바랍니다.'); }
     }
     if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(onDone, fallback);
@@ -358,7 +358,7 @@
     var calc = calcRange(state.selStart, state.selEnd);
     if (!calc) {
       var p = document.createElement('p'); p.className = 'rr-err';
-      p.textContent = '2027년 1월 1일 ~ 2027년 12월 31일 사이의 날짜를 골라 주세요.';
+      p.textContent = '2027년 1월 1일 ~ 2027년 12월 31일 사이의 날짜를 골라 주시기 바랍니다.';
       box.appendChild(p);
       return;
     }
@@ -813,12 +813,12 @@
   /* ── 공유 버튼 ────────────────────────────────────────────────────────── */
   $('btn-img').addEventListener('click', function () {
     var calc = calcRange(state.selStart, state.selEnd);
-    if (!calc) { toast('날짜를 먼저 골라 주세요.'); return; }
+    if (!calc) { toast('날짜를 먼저 골라 주시기 바랍니다.'); return; }
     var canvas = state.canvas || drawShareCard(calc);
     state.canvas = canvas;
     try {
       canvas.toBlob(function (blob) {
-        if (!blob) { toast('이미지를 만들지 못했습니다. 다시 시도해 주세요.'); return; }
+        if (!blob) { toast('이미지를 만들지 못했습니다. 다시 시도하시기 바랍니다.'); return; }
         var url = URL.createObjectURL(blob);
         var a = document.createElement('a');
         a.href = url; a.download = imageFileName();
@@ -827,13 +827,13 @@
         toast('결과 이미지 저장을 시작했습니다 🖼️');
       }, 'image/png');
     } catch (e) {
-      toast('이미지를 저장하지 못했습니다. 길게 눌러 저장해 주세요.');
+      toast('이미지를 저장하지 못했습니다. 길게 눌러 저장하시기 바랍니다.');
     }
   });
 
   $('btn-link').addEventListener('click', function () {
     var url = shareUrl();
-    copyText(url, function () { toast('링크 복사됨 ✓ 단톡방에 붙여 넣으세요'); });
+    copyText(url, function () { toast('링크 복사됨 ✓ 단톡방에 붙여 넣으시기 바랍니다'); });
   });
 
   $('btn-prev').addEventListener('click', function () {

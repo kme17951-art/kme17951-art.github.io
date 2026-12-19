@@ -126,7 +126,7 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      toast(ok ? (okMsg || '복사했습니다!') : '복사가 안 됐습니다. 길게 눌러 복사해 주세요.');
+      toast(ok ? (okMsg || '복사했습니다!') : '복사가 안 됐습니다. 길게 눌러 복사하시기 바랍니다.');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { toast(okMsg || '복사했습니다!'); }, fallback);
@@ -522,7 +522,7 @@
       if (!R.incomePass && R.ctcIncomePass) onelineTxt = '근로장려금 소득 기준을 넘었습니다. 자녀장려금은 총소득 7,000만 원 미만이면 따로 받을 수 있습니다.';
       else if (R.assetFail) onelineTxt = '재산 기준(2억 4천만 원 미만)을 넘어 두 장려금 모두 받을 수 없습니다.';
       else if (!R.ctcIncomePass) onelineTxt = '총소득이 7,000만 원 이상이라 근로장려금·자녀장려금 모두 대상이 아닙니다.';
-      else onelineTxt = '입력한 조건에서는 예상 지급액이 0원입니다. 아래 체크리스트와 계산 내역을 확인해 주세요.';
+      else onelineTxt = '입력한 조건에서는 예상 지급액이 0원입니다. 아래 체크리스트와 계산 내역을 확인하시기 바랍니다.';
     }
     oneline.innerHTML = onelineTxt;
 
@@ -549,8 +549,8 @@
     }
     // 3) 가구·부양자녀
     if (hh === 'single' && R.children > 0) {
-      items.push({ level: 'caution', title: '가구 유형을 확인해 주세요',
-        text: '단독가구는 배우자·부양자녀·70세 이상 직계존속이 모두 없는 가구입니다. 부양자녀가 있으면 <b>홑벌이 가구</b>를 골라 주세요. (지금은 단독가구로 계산)' });
+      items.push({ level: 'caution', title: '가구 유형을 확인하시기 바랍니다',
+        text: '단독가구는 배우자·부양자녀·70세 이상 직계존속이 모두 없는 가구입니다. 부양자녀가 있으면 <b>홑벌이 가구</b>를 골라 주시기 바랍니다. (지금은 단독가구로 계산)' });
     } else if (hh === 'single') {
       items.push({ level: 'off', title: '단독가구 — 근로장려금만 대상',
         text: '자녀장려금은 부양자녀(18세 미만)가 있는 <b>홑벌이·맞벌이</b> 가구만 받을 수 있습니다' });
@@ -581,7 +581,7 @@
       items.push({ level: 'ok', title: '다음 신청 기간',
         text: win.upcoming.slice(0, 2).map(function (w) { return '<b>' + shortRange(w) + '</b> ' + w.label; }).join(' · ') });
     } else {
-      items.push({ level: 'off', title: '신청 일정 안내', text: '홈택스에서 다음 신청 기간을 확인해 주세요.' });
+      items.push({ level: 'off', title: '신청 일정 안내', text: '홈택스에서 다음 신청 기간을 확인하시기 바랍니다.' });
     }
     var listEl = $('chk-list');
     listEl.innerHTML = items.map(function (it) {
@@ -686,7 +686,7 @@
         return '<b>' + w.label + '</b> (' + shortRange(w) + ') — ' + w.note;
       }).join(' / ') + ' 순서입니다.');
     }
-    if (!lines.length) lines.push('홈택스에서 다음 신청 기간을 확인해 주세요. 국세상담센터 126.');
+    if (!lines.length) lines.push('홈택스에서 다음 신청 기간을 확인하시기 바랍니다. 국세상담센터 126.');
     out.innerHTML = lines.join('<br>');
   }
 

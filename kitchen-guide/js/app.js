@@ -255,7 +255,7 @@
       empty.hidden = shown > 0;
       if (shown === 0) {
         var msg = '<p><b>이 탭에는 맞는 식품이 없습니다.</b></p>';
-        if (state.query.trim()) msg += '<p class="empty-q">‘' + esc(state.query.trim()) + '’ 검색 결과가 없습니다. 검색어를 지우거나 다른 탭의 1초 정답을 확인해 보세요.</p>';
+        if (state.query.trim()) msg += '<p class="empty-q">‘' + esc(state.query.trim()) + '’ 검색 결과가 없습니다. 검색어를 지우거나 다른 탭의 1초 정답을 확인해 보시기 바랍니다.</p>';
         msg += '<div class="empty-btns"><button type="button" class="mini-btn" data-clear-q="1">검색어 지우기</button>' +
           (state.query.trim() ? '<button type="button" class="mini-btn mini-go" data-goto-answer="1">1초 정답 보기 ↑</button>' : '') + '</div>';
         empty.innerHTML = msg;
@@ -312,7 +312,7 @@
       empty.hidden = shown > 0;
       if (shown === 0) {
         var msg = '<p><b>이 탭에는 맞는 꿀팁이 없습니다.</b></p>';
-        if (state.query.trim()) msg += '<p class="empty-q">‘' + esc(state.query.trim()) + '’ 검색 결과가 없습니다. 검색어를 지우거나 다른 탭의 1초 정답을 확인해 보세요.</p>';
+        if (state.query.trim()) msg += '<p class="empty-q">‘' + esc(state.query.trim()) + '’ 검색 결과가 없습니다. 검색어를 지우거나 다른 탭의 1초 정답을 확인해 보시기 바랍니다.</p>';
         msg += '<div class="empty-btns"><button type="button" class="mini-btn" data-clear-q="1">검색어 지우기</button>' +
           (state.query.trim() ? '<button type="button" class="mini-btn mini-go" data-goto-answer="1">1초 정답 보기 ↑</button>' : '') + '</div>';
         empty.innerHTML = msg;
@@ -467,7 +467,7 @@
       } else {
         title = '⚖️ g(그램) 무게 기준';
         line = '1g은 무게 단위입니다. 물 1g = 1mL, 밀가루 1g ≈ 1.8mL(약 1/3티스푼)입니다.';
-        tip = '정확한 베이킹은 저울이 최고! 저울이 없으면 종이컵·밥숟가락 환산을 참고하세요.';
+        tip = '정확한 베이킹은 저울이 최고! 저울이 없으면 종이컵·밥숟가락 환산을 참고하시기 바랍니다.';
       }
       return {
         type: 'convert',
@@ -485,7 +485,7 @@
     var c = computeConv(ing, unit, amt);
     var line2 = convLine(c);
     var tip2 = ing.tip;
-    if (!cand.unit) tip2 = '종이컵 기준입니다. 계량컵(200mL)으로 바꾸려면 위 변환기에서 단위를 눌러 보세요. ' + ing.tip;
+    if (!cand.unit) tip2 = '종이컵 기준입니다. 계량컵(200mL)으로 바꾸려면 위 변환기에서 단위를 눌러 보시기 바랍니다. ' + ing.tip;
     return {
       type: 'convert',
       badge: '🥄 요리 계량',
@@ -611,8 +611,8 @@
       if (body) {
         body.innerHTML =
           '<div class="ans-top"><span class="ans-badge">🤔 검색 결과 없음</span><span class="ans-kicker">1초 정답</span></div>' +
-          '<p class="ans-line">‘' + esc(q.trim()) + '’에 딱 맞는 답을 못 찾았습니다. <b>종이컵</b>, <b>달걀</b>, <b>찌개</b>처럼 짧게 검색해 보세요.</p>' +
-          '<div class="ans-sugs"><span>이렇게 검색해 보세요</span>' +
+          '<p class="ans-line">‘' + esc(q.trim()) + '’에 딱 맞는 답을 못 찾았습니다. <b>종이컵</b>, <b>달걀</b>, <b>찌개</b>처럼 짧게 검색해 보시기 바랍니다.</p>' +
+          '<div class="ans-sugs"><span>이렇게 검색해 보시기 바랍니다</span>' +
           '<button type="button" class="mini-btn" data-suggest="종이컵 몇 mL">종이컵 몇 mL</button>' +
           '<button type="button" class="mini-btn" data-suggest="달걀 소비기한">달걀 소비기한</button>' +
           '<button type="button" class="mini-btn" data-suggest="찌개 짤 때">찌개 짤 때</button>' +

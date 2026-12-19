@@ -114,7 +114,7 @@
       $('sum-dday-num').textContent = '완료';
       $('sum-dday-unit').textContent = '';
       $('sum-next-title').textContent = '표준 일정을 모두 체크했습니다';
-      $('sum-next-when').textContent = '아이가 자라면서 새 일정이 생기면 다시 확인해 주세요.';
+      $('sum-next-when').textContent = '아이가 자라면서 새 일정이 생기면 다시 확인하시기 바랍니다.';
     }
 
     var live = p.vaccines.concat(p.checkups, p.dental).filter(function (i) { return i.id !== 'flu'; });
@@ -141,7 +141,7 @@
     }
     if (age.months >= 6) lines.push('독감(인플루엔자)은 <b>매년</b> 맞습니다. 2026-27절기는 생후 6개월~14세 무료입니다.');
     if (!lines.length && p.doneCount === 0) lines.push('생년월일을 넣으면 <b>다음 접종·검진</b>을 여기서 알려 드립니다.');
-    tip.innerHTML = lines.length ? lines.join('<br>') : '지금 기간에 해당하는 일정이 없습니다. 아래 일정표에서 다음 일정을 확인하세요.';
+    tip.innerHTML = lines.length ? lines.join('<br>') : '지금 기간에 해당하는 일정이 없습니다. 아래 일정표에서 다음 일정을 확인하시기 바랍니다.';
     tip.hidden = false;
 
     $('s2-sub').textContent = '오늘(' + C.fmtDateW(p.today) + ') 기준 · ' + age.main;
@@ -354,7 +354,7 @@
   }
 
   function copyText(text) {
-    if (!text) { toast('먼저 생년월일을 넣어 주세요.'); return; }
+    if (!text) { toast('먼저 생년월일을 넣어 주시기 바랍니다.'); return; }
     function fallback() {
       var ta = document.createElement('textarea');
       ta.value = text;
@@ -365,10 +365,10 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      toast(ok ? '일정을 복사했습니다! 카톡에 붙여 넣으세요.' : '복사가 안 됐습니다. 길게 눌러 복사해 주세요.');
+      toast(ok ? '일정을 복사했습니다! 카톡에 붙여 넣으시기 바랍니다.' : '복사가 안 됐습니다. 길게 눌러 복사하시기 바랍니다.');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast('일정을 복사했습니다! 카톡에 붙여 넣으세요.'); }, fallback);
+      navigator.clipboard.writeText(text).then(function () { toast('일정을 복사했습니다! 카톡에 붙여 넣으시기 바랍니다.'); }, fallback);
     } else fallback();
   }
 
@@ -381,7 +381,7 @@
 
   function downloadICS() {
     var p = lastPlan;
-    if (!p) { toast('먼저 생년월일을 넣어 주세요.'); return; }
+    if (!p) { toast('먼저 생년월일을 넣어 주시기 바랍니다.'); return; }
     var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
     var out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Bunzero//Baby Checkup//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
     var all = p.vaccines.concat(p.checkups, p.dental);
@@ -419,7 +419,7 @@
       a.click();
       document.body.removeChild(a);
       setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-      toast('캘린더 파일을 만들었습니다. 열어서 가져오세요.');
+      toast('캘린더 파일을 만들었습니다. 열어서 가져오시기 바랍니다.');
     } catch (e) {
       toast('캘린더 파일을 만들지 못했습니다.');
     }

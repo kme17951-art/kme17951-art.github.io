@@ -45,7 +45,7 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      toast(ok ? '계산 결과를 복사했습니다!' : '복사가 안 됐습니다. 길게 눌러 복사해 주세요.');
+      toast(ok ? '계산 결과를 복사했습니다!' : '복사가 안 됐습니다. 길게 눌러 복사하시기 바랍니다.');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { toast('계산 결과를 복사했습니다!'); }, fallback);
@@ -96,7 +96,7 @@
     $('quit-wrap').hidden = mode !== 'quit';
     var note = $('basis-note');
     if (mode === 'today') {
-      note.innerHTML = '<b>오늘(' + TODAY_ISO + ')</b> 기준으로 계산합니다. 연말 정산은 <b>연말 12/31</b>, 퇴사 정산은 <b>퇴사 예정일</b>을 골라 보세요.';
+      note.innerHTML = '<b>오늘(' + TODAY_ISO + ')</b> 기준으로 계산합니다. 연말 정산은 <b>연말 12/31</b>, 퇴사 정산은 <b>퇴사 예정일</b>을 골라 보시기 바랍니다.';
     } else if (mode === 'yearend') {
       note.innerHTML = '<b>올해 12월 31일(' + T.getFullYear() + '-12-31)</b> 기준으로 연말 정산을 미리 계산합니다. 회계연도 기준이면 12/31이 연차 사용기한의 마지막 날입니다.';
     } else {
@@ -136,13 +136,13 @@
     box.hidden = false;
     if (kind === 'basis_before_hire') {
       var h = $('hire-date').value, b = getBasisDate() ? C.iso(getBasisDate()) : '';
-      box.innerHTML = '입사일(' + esc(h) + ')이 기준일(' + esc(b) + ')보다 늦습니다. <b>기준일을 입사일 이후</b>로 바꿔 주세요.';
+      box.innerHTML = '입사일(' + esc(h) + ')이 기준일(' + esc(b) + ')보다 늦습니다. <b>기준일을 입사일 이후</b>로 바꿔 주시기 바랍니다.';
     } else if (kind === 'invalid_hire') {
-      box.innerHTML = '<b>입사일</b>을 먼저 선택해 주세요.';
+      box.innerHTML = '<b>입사일</b>을 먼저 선택하시기 바랍니다.';
     } else if (kind === 'invalid_basis') {
-      box.innerHTML = '<b>퇴사 예정일</b>을 선택해 주세요.';
+      box.innerHTML = '<b>퇴사 예정일</b>을 선택하시기 바랍니다.';
     } else {
-      box.innerHTML = '입력값을 다시 확인해 주세요.';
+      box.innerHTML = '입력값을 다시 확인하시기 바랍니다.';
     }
     $('res-body').hidden = true;
     $('pay-body').hidden = true;
@@ -150,8 +150,8 @@
     $('pay-empty').innerHTML = '기준일을 올바르게 입력하면 <b>1일 통상임금</b>과 <b>미사용 연차수당</b>을 계산해 드립니다.';
     $('cmp-date-label').textContent = '—';
     ['cmp-hire-days', 'cmp-fiscal-days'].forEach(function (id) { $(id).textContent = '—'; });
-    $('cmp-hire-desc').textContent = '입사일과 기준일을 올바르게 입력해 주세요.';
-    $('cmp-fiscal-desc').textContent = '입사일과 기준일을 올바르게 입력해 주세요.';
+    $('cmp-hire-desc').textContent = '입사일과 기준일을 올바르게 입력하시기 바랍니다.';
+    $('cmp-fiscal-desc').textContent = '입사일과 기준일을 올바르게 입력하시기 바랍니다.';
     $('cmp-diff').textContent = '';
     $('s2-sub').textContent = (state.method === 'fiscal' ? '회계연도(1/1) 기준' : '입사일 기준') + ' · 기준일 확인 필요';
   }
@@ -212,7 +212,7 @@
     var over = $('res-overwarn');
     if (c.overUsed) {
       over.hidden = false;
-      over.innerHTML = '이미 쓴 연차(' + C.fmtDays(c.used) + '일)가 발생 연차(' + C.fmtDays(c.granted) + '일)보다 <b>' + C.fmtDays(c.overBy) + '일</b> 많습니다. 남은 연차는 0일로 계산했습니다. 초과 사용분은 회사 인사팀에 확인해 보세요.';
+      over.innerHTML = '이미 쓴 연차(' + C.fmtDays(c.used) + '일)가 발생 연차(' + C.fmtDays(c.granted) + '일)보다 <b>' + C.fmtDays(c.overBy) + '일</b> 많습니다. 남은 연차는 0일로 계산했습니다. 초과 사용분은 회사 인사팀에 확인해 보시기 바랍니다.';
     } else {
       over.hidden = true;
     }
@@ -275,7 +275,7 @@
     var mw = $('pay-minwarn');
     if (c.belowMinWage) {
       mw.hidden = false;
-      mw.innerHTML = '내 월 통상임금(' + C.won(p.wage) + ')이 <b>' + c.minWageYear + '년 최저임금 월 환산액(' + C.won(c.minWage.monthly) + ')</b>보다 낮습니다. 주 40시간 근무라면 최저임금법 위반일 수 있으니 인사팀에 확인해 보세요.';
+      mw.innerHTML = '내 월 통상임금(' + C.won(p.wage) + ')이 <b>' + c.minWageYear + '년 최저임금 월 환산액(' + C.won(c.minWage.monthly) + ')</b>보다 낮습니다. 주 40시간 근무라면 최저임금법 위반일 수 있으니 인사팀에 확인해 보시기 바랍니다.';
     } else {
       mw.hidden = true;
     }

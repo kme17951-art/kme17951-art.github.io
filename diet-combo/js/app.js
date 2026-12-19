@@ -270,7 +270,7 @@
     if (high < bmr) {
       goalText = fmt(bmr) + '~' + fmt(Math.round(bmr * 1.08));
       warnCls = 'warn-box';
-      warnHtml = '<b>⚠️ 절식 경고</b> — 활동량이 적어 감량 여지가 거의 없습니다. TDEE−300(' + fmt(high) + 'kcal)도 기초대사량(' + fmt(bmr) + 'kcal)보다 낮습니다. 먼저 활동량을 늘리거나, 유지 칼로리(' + fmt(tdee) + 'kcal)부터 지켜 보세요.';
+      warnHtml = '<b>⚠️ 절식 경고</b> — 활동량이 적어 감량 여지가 거의 없습니다. TDEE−300(' + fmt(high) + 'kcal)도 기초대사량(' + fmt(bmr) + 'kcal)보다 낮습니다. 먼저 활동량을 늘리거나, 유지 칼로리(' + fmt(tdee) + 'kcal)부터 지켜 보시기 바랍니다.';
       goalNote.textContent = '기초대사량 미만은 먹지 않도록 잡았습니다.';
     } else if (low < bmr) {
       goalText = fmt(bmr) + '~' + fmt(high);
@@ -298,7 +298,7 @@
         : '활동량을 늘려 소비를 키우는 것이 먼저입니다.';
     }
     if (age < 18) {
-      pace.innerHTML += '<br>18세 미만은 성인용 공식이라 참고만 하고, 성장기에는 전문가와 상의하세요.';
+      pace.innerHTML += '<br>18세 미만은 성인용 공식이라 참고만 하고, 성장기에는 전문가와 상의하시기 바랍니다.';
     }
 
     var bmi = w / Math.pow(h / 100, 2);
@@ -359,7 +359,7 @@
       document.body.appendChild(ta); ta.select();
       document.execCommand('copy'); document.body.removeChild(ta);
       done();
-    } catch (e) { toast('복사가 안 되면 화면의 숫자를 직접 적어 주세요'); }
+    } catch (e) { toast('복사가 안 되면 화면의 숫자를 직접 적어 주시기 바랍니다'); }
   }
 
   var toastTimer = null;

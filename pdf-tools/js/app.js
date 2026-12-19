@@ -108,9 +108,9 @@
       .replace(/[~～〜–—−]/g, '-')
       .replace(/[、，;；|]/g, ',');
     s = s.trim();
-    if (!s) return { ok: false, error: '페이지 번호를 입력해 주세요. 예: 1-3, 5, 8-10' };
+    if (!s) return { ok: false, error: '페이지 번호를 입력하시기 바랍니다. 예: 1-3, 5, 8-10' };
     var parts = s.split(',').map(function (x) { return x.trim(); }).filter(function (x) { return x.length > 0; });
-    if (!parts.length) return { ok: false, error: '페이지 번호를 입력해 주세요. 예: 1-3, 5, 8-10' };
+    if (!parts.length) return { ok: false, error: '페이지 번호를 입력하시기 바랍니다. 예: 1-3, 5, 8-10' };
     var out = [], seen = {};
     for (var i = 0; i < parts.length; i++) {
       var part = parts[i];
@@ -158,7 +158,7 @@
       var name = err && err.name ? String(err.name) : '';
       var msg = err && err.message ? String(err.message) : '';
       if (/encrypt/i.test(name) || /encrypt|password/i.test(msg)) {
-        return { ok: false, error: '비밀번호(암호화)가 걸린 PDF는 열 수 없습니다. 비밀번호를 푼 뒤 다시 올려 주세요.' };
+        return { ok: false, error: '비밀번호(암호화)가 걸린 PDF는 열 수 없습니다. 비밀번호를 푼 뒤 다시 올려 주시기 바랍니다.' };
       }
       return { ok: false, error: 'PDF를 읽지 못했습니다. 파일이 손상되었거나 PDF가 아닐 수 있습니다.' };
     }
@@ -333,7 +333,7 @@
     var hint = $('#m-hint');
     if (hint) {
       if (!n) hint.textContent = '';
-      else hint.textContent = '총 ' + totalPages + '페이지를 1개 PDF로 묶습니다. 결과 파일 이름을 확인한 뒤 [하나로 합치기]를 누르세요.';
+      else hint.textContent = '총 ' + totalPages + '페이지를 1개 PDF로 묶습니다. 결과 파일 이름을 확인한 뒤 [하나로 합치기]를 누르시기 바랍니다.';
     }
     var go = $('#m-go');
     if (go) go.disabled = n === 0 || merge.busy;
@@ -453,7 +453,7 @@
 
   async function mergeRun() {
     if (merge.busy) return;
-    if (!merge.items.length) { mergeShowError('합칠 PDF를 먼저 올려 주세요.'); return; }
+    if (!merge.items.length) { mergeShowError('합칠 PDF를 먼저 올려 주시기 바랍니다.'); return; }
     var btn = $('#m-go');
     var orig = btn.textContent;
     merge.busy = true;
@@ -639,14 +639,14 @@
     if (mode === 'extract') {
       modeNote = '선택한 페이지 ' + selCount + '장을 입력한 순서대로 하나의 PDF로 만듭니다.';
       if (!parsed.ok) { ok = false; hintText = parsed.error; hintCls = 'hint-line is-bad'; }
-      else if (selCount === 0) { ok = false; hintText = '뽑을 페이지를 하나 이상 선택하세요.'; hintCls = 'hint-line is-bad'; }
+      else if (selCount === 0) { ok = false; hintText = '뽑을 페이지를 하나 이상 선택하시기 바랍니다.'; hintCls = 'hint-line is-bad'; }
       else hintText = selCount + '페이지를 하나의 PDF로 뽑습니다: ' + compactRange(split.sel);
       btnLabel = '✂️ 선택 페이지 추출하기';
     } else if (mode === 'delete') {
       var remain = split.pageCount - selCount;
       modeNote = '선택한 페이지 ' + selCount + '장을 빼고 나머지 ' + Math.max(0, remain) + '장만 하나의 PDF로 만듭니다.';
       if (!parsed.ok) { ok = false; hintText = parsed.error; hintCls = 'hint-line is-bad'; }
-      else if (remain <= 0) { ok = false; hintText = '모든 페이지가 선택되어 삭제하면 남는 페이지가 없습니다. 선택을 줄여 주세요.'; hintCls = 'hint-line is-bad'; }
+      else if (remain <= 0) { ok = false; hintText = '모든 페이지가 선택되어 삭제하면 남는 페이지가 없습니다. 선택을 줄여 주시기 바랍니다.'; hintCls = 'hint-line is-bad'; }
       else hintText = '선택한 ' + selCount + '페이지를 빼고 ' + remain + '페이지를 저장합니다.';
       btnLabel = '🗑️ 선택 페이지 삭제한 PDF 만들기';
     } else if (mode === 'single') {
@@ -656,7 +656,7 @@
       ok = split.pageCount > 0;
     } else if (mode === 'rotate') {
       modeNote = '페이지 회전(' + rotCount + '페이지 변경됨)만 반영해 전체 ' + split.pageCount + '페이지를 하나의 PDF로 저장합니다.';
-      if (!rotCount) { ok = false; hintText = '회전을 바꾼 페이지가 없습니다. 페이지 카드의 ↺ ↻ 버튼으로 회전하세요.'; hintCls = 'hint-line is-warn'; }
+      if (!rotCount) { ok = false; hintText = '회전을 바꾼 페이지가 없습니다. 페이지 카드의 ↺ ↻ 버튼으로 회전하시기 바랍니다.'; hintCls = 'hint-line is-warn'; }
       else hintText = rotCount + '페이지의 회전을 반영해 저장합니다.';
       btnLabel = '🔄 회전 적용해 저장하기';
     }
@@ -1482,7 +1482,7 @@
 
   async function i2pRun() {
     if (i2p.busy) return;
-    if (!i2p.items.length) { i2pShowError('PDF로 묶을 이미지를 먼저 올려 주세요.'); return; }
+    if (!i2p.items.length) { i2pShowError('PDF로 묶을 이미지를 먼저 올려 주시기 바랍니다.'); return; }
     var btn = $('#iw-go');
     var orig = btn.textContent;
     i2p.busy = true;

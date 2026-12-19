@@ -219,7 +219,7 @@
     var isImage = (file.type && file.type.indexOf('image/') === 0) ||
       /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(file.name || '');
     if (!isImage) { toast('사진 파일만 올릴 수 있습니다 (JPG · PNG · WEBP)'); return; }
-    if (file.size > MAX_BYTES) { toast('사진이 너무 큽니다 (60MB 이하 사진을 올려 주세요)'); return; }
+    if (file.size > MAX_BYTES) { toast('사진이 너무 큽니다 (60MB 이하 사진을 올려 주시기 바랍니다)'); return; }
 
     if (uploadCard) uploadCard.classList.add('is-busy');
     file.arrayBuffer().then(function (buf) {
@@ -273,7 +273,7 @@
       tc('photoblur_loaded', '사진 불러오기');
     }).catch(function (err) {
       console.warn('[photo-blur] load failed', err);
-      toast('이 사진은 열 수 없습니다. JPG · PNG · WEBP로 다시 시도해 주세요. (아이폰 HEIC는 사진 앱에서 JPG로 변환하거나 Safari에서 열어 주세요)');
+      toast('이 사진은 열 수 없습니다. JPG · PNG · WEBP로 다시 시도하시기 바랍니다. (아이폰 HEIC는 사진 앱에서 JPG로 변환하거나 Safari에서 열어 주시기 바랍니다)');
     }).then(function () {
       if (uploadCard) uploadCard.classList.remove('is-busy');
     });
@@ -633,7 +633,7 @@
         c.toBlob(function (blob) {
           dlPng.disabled = false; dlJpg.disabled = false;
           dlPng.textContent = label0; dlJpg.textContent = label1;
-          if (!blob) { toast('저장에 실패했습니다. 다시 시도해 주세요.'); return; }
+          if (!blob) { toast('저장에 실패했습니다. 다시 시도하시기 바랍니다.'); return; }
           var url = URL.createObjectURL(blob);
           var a = document.createElement('a');
           a.href = url;
@@ -650,7 +650,7 @@
         console.warn('[photo-blur] export failed', err);
         dlPng.disabled = false; dlJpg.disabled = false;
         dlPng.textContent = label0; dlJpg.textContent = label1;
-        toast('저장에 실패했습니다. 다시 시도해 주세요.');
+        toast('저장에 실패했습니다. 다시 시도하시기 바랍니다.');
       }
     }, 30);
   }
@@ -761,7 +761,7 @@
     x.fillText('면허번호  11-22-334455-66', 380, 405);
     x.fillText('발급일  2026.12.18', 380, 455);
     x.fillStyle = '#1c3f7c'; x.font = '700 22px "Noto Sans KR","Malgun Gothic",sans-serif';
-    x.fillText('이 사진을 문질러 개인정보를 가려 보세요!', 130, 525);
+    x.fillText('이 사진을 문질러 개인정보를 가려 보시기 바랍니다!', 130, 525);
     return new Promise(function (resolve) {
       c.toBlob(function (blob) {
         var f = new File([blob], '샘플_신분증.jpg', { type: 'image/jpeg' });

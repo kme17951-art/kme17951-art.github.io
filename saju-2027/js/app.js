@@ -107,7 +107,7 @@
       }
       m = Number(mRaw);
       if (!isFinite(m) || m < 0 || m > 59) {
-        echo.textContent = '분은 0부터 59 사이 숫자로 적어 주세요.';
+        echo.textContent = '분은 0부터 59 사이 숫자로 적어 주시기 바랍니다.';
         return;
       }
     } else {
@@ -123,7 +123,7 @@
     if (!hSel || hSel.value === '') return { hour: null, minute: 0 };
     var h = Number(hSel.value);
     if (!isFinite(h) || h < 0 || h > 23) {
-      throw new Error('태어난 시각의 시는 목록에서 00시부터 23시 사이로 골라 주세요.');
+      throw new Error('태어난 시각의 시는 목록에서 00시부터 23시 사이로 골라 주시기 바랍니다.');
     }
     if (!mSel) return { hour: h, minute: 0 };
     if (mSel.value === CUSTOM_TIME) {
@@ -131,7 +131,7 @@
       if (mRaw === '') return { hour: h, minute: 0 };
       var m = Number(mRaw);
       if (!isFinite(m) || m < 0 || m > 59) {
-        throw new Error('태어난 시각의 분은 0부터 59 사이 숫자로 적어 주세요. 5분 단위로 충분하면 분 목록에서 바로 고르세요.');
+        throw new Error('태어난 시각의 분은 0부터 59 사이 숫자로 적어 주시기 바랍니다. 5분 단위로 충분하면 분 목록에서 바로 고르시기 바랍니다.');
       }
       return { hour: Math.floor(h), minute: Math.floor(m) };
     }
@@ -638,7 +638,7 @@
         } else if (navigator.share) {
           navigator.share({ title: '2027 정미년 내 사주', url: location.href }).catch(function () { });
         } else {
-          alert('이 브라우저에서는 공유를 지원하지 않습니다. 이미지 저장을 이용해 주세요.');
+          alert('이 브라우저에서는 공유를 지원하지 않습니다. 이미지 저장을 이용하시기 바랍니다.');
         }
       }, 'image/png');
     });
@@ -708,8 +708,8 @@
     }).join('');
     return '<section class="card rise theme-card" id="themes" aria-labelledby="themes-title">' +
       '<div class="section-label">고민별 전문 풀이 <em>(점집에서 하나씩 콕 집어 묻는 주제별 깊은 풀이)</em></div>' +
-      '<h3 class="card-title" id="themes-title" style="font-size:19px">무엇이 궁금하세요?</h3>' +
-      '<p class="card-sub">연애·결혼·금전·직장·건강·대인·궁합·개운 — 내 사주 여덟 글자와 2027 정미년 세운을 실제로 계산해 주제마다 따로 깊게 풀어 드립니다. 궁금한 탭을 하나 골라 보세요.</p>' +
+      '<h3 class="card-title" id="themes-title" style="font-size:19px">무엇이 궁금하십니까?</h3>' +
+      '<p class="card-sub">연애·결혼·금전·직장·건강·대인·궁합·개운 — 내 사주 여덟 글자와 2027 정미년 세운을 실제로 계산해 주제마다 따로 깊게 풀어 드립니다. 궁금한 탭을 하나 골라 보시기 바랍니다.</p>' +
       '<div class="theme-tabs" id="theme-tabs" role="tablist" aria-label="전문 테마 선택">' + tabs + '</div>' +
       '<div id="theme-panel" class="theme-panel" role="tabpanel" aria-live="polite"></div>' +
       '</section>';
@@ -778,7 +778,7 @@
     var D = themeState.data;
     var html = '';
     if (!D) {
-      html = '<div class="th-box"><p>테마별 풀이 모듈을 불러오지 못했습니다. 새로고침해 주세요.</p></div>';
+      html = '<div class="th-box"><p>테마별 풀이 모듈을 불러오지 못했습니다. 새로고침하시기 바랍니다.</p></div>';
     } else {
       switch (themeState.key) {
         case 'love': html = panelLove(D.love); break;
@@ -1014,7 +1014,7 @@
     for (var mi = 0; mi < 60; mi += 5) mins += '<option value="' + mi + '"' + (mi === Number(f.minute) ? ' selected' : '') + '>' + pad2(mi) + '분</option>';
     return '<div class="compat-form">' +
       '<div class="section-label">두 사람 궁합 <em>(상대의 생년월일을 넣으면 바로 계산됩니다 · 입력값은 서버로 보내지 않습니다)</em></div>' +
-      '<h4 class="th-headline" style="margin-bottom:8px">상대방 생년월일을 넣어 보세요</h4>' +
+      '<h4 class="th-headline" style="margin-bottom:8px">상대방 생년월일을 넣어 보시기 바랍니다</h4>' +
       '<p class="th-sub" style="margin-top:0">일간(천간합)·일지(육합·삼합·충·형)·오행 보완·서로 보는 십성을 계산해 연애·결혼·속궁합·사업 궁합 점수와 조언을 드립니다.</p>' +
       '<form id="compat-form" novalidate>' +
         '<div class="field"><span class="field-label">양력 / 음력</span>' +
@@ -1028,7 +1028,7 @@
             '<div class="field" style="margin:0"><label class="sr-only" for="pt-month">상대 출생 월</label><select id="pt-month" name="ptMonth">' + months + '</select></div>' +
             '<div class="field" style="margin:0"><label class="sr-only" for="pt-day">상대 출생 일</label><select id="pt-day" name="ptDay">' + partnerDaysHtml(Number(f.year), Number(f.month), f.calendar, Number(f.day)) + '</select></div>' +
           '</div></div>' +
-        '<div class="field"><span class="field-label">태어난 시각 <span class="hint">(모르면 그대로 두세요)</span></span>' +
+        '<div class="field"><span class="field-label">태어난 시각 <span class="hint">(모르면 그대로 두시기 바랍니다)</span></span>' +
           '<div class="field-row">' +
             '<div class="field" style="margin:0"><label class="sr-only" for="pt-hour">상대 출생 시</label><select id="pt-hour" name="ptHour">' + hours + '</select></div>' +
             '<div class="field" style="margin:0"><label class="sr-only" for="pt-minute">상대 출생 분</label><select id="pt-minute" name="ptMinute">' + mins + '</select></div>' +
@@ -1110,7 +1110,7 @@
       themeState.partnerResult = null;
       var res2 = $('#compat-result'); if (res2) res2.innerHTML = '';
       var box = $('#pt-error');
-      if (box) { box.textContent = (err && err.message) ? err.message : '상대 생년월일을 확인해 주세요.'; box.classList.add('show'); }
+      if (box) { box.textContent = (err && err.message) ? err.message : '상대 생년월일을 확인하시기 바랍니다.'; box.classList.add('show'); }
     }
   }
 
@@ -1218,7 +1218,7 @@
     try {
       input = readForm();
     } catch (err) {
-      showError(err && err.message ? err.message : '태어난 시각을 확인해 주세요.');
+      showError(err && err.message ? err.message : '태어난 시각을 확인하시기 바랍니다.');
       return;
     }
     var pk = $('input[name="theme"]:checked');
@@ -1231,7 +1231,7 @@
         var r = E.analyze(input);
         render(r);
       } catch (err) {
-        showError(err && err.message ? err.message : '계산 중 문제가 생겼습니다. 입력값을 확인해 주세요.');
+        showError(err && err.message ? err.message : '계산 중 문제가 생겼습니다. 입력값을 확인하시기 바랍니다.');
       } finally {
         btn.disabled = false;
         btn.textContent = '내 사주 · 2027 운세 보기';
@@ -1299,7 +1299,7 @@
     if (!window.SajuEngine || !window.JIEQI_DATA) {
       var box = $('#result');
       box.classList.remove('hidden');
-      box.innerHTML = '<div class="card"><p>계산 모듈을 불러오지 못했습니다. 새로고침해 주세요.</p></div>';
+      box.innerHTML = '<div class="card"><p>계산 모듈을 불러오지 못했습니다. 새로고침하시기 바랍니다.</p></div>';
       return;
     }
     initSelects();

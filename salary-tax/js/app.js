@@ -70,7 +70,7 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      toast(ok ? (okMsg || '복사했습니다!') : '복사가 안 됐습니다. 길게 눌러 복사해 주세요.');
+      toast(ok ? (okMsg || '복사했습니다!') : '복사가 안 됐습니다. 길게 눌러 복사하시기 바랍니다.');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { toast(okMsg || '복사했습니다!'); }, fallback);
@@ -445,7 +445,7 @@
     });
   });
   $('#s-copy').addEventListener('click', function () {
-    if (!state.salary.amount) { toast('금액을 먼저 넣어 주세요.'); return; }
+    if (!state.salary.amount) { toast('금액을 먼저 넣어 주시기 바랍니다.'); return; }
     var s = state.salary, r = calcSalary(s.year, s), r26 = calcSalary(2026, s), r27 = calcSalary(2027, s);
     var lines = [
       '[' + s.year + '년 월 실수령액 · 번제로]',
@@ -507,7 +507,7 @@
       $('#f-togross-base').textContent = '실수령 ' + won(f.amount) + ' 기준';
       $('#f-gross2').innerHTML = fmt(g.gross) + '<small>원</small>';
       $('#f-gross2-word').textContent = toKoreanAmount(g.gross);
-      $('#f-togross-oneline').innerHTML = '통장에 <b>' + won(f.amount) + '</b>을 받으려면 <b>' + won(g.gross) + '</b>을 청구하세요. 소득세·지방소득세 <b>' + won(g.withheld) + '</b>이 빠지고 <b>' + won(g.net) + '</b>이 들어옵니다.';
+      $('#f-togross-oneline').innerHTML = '통장에 <b>' + won(f.amount) + '</b>을 받으려면 <b>' + won(g.gross) + '</b>을 청구하시기 바랍니다. 소득세·지방소득세 <b>' + won(g.withheld) + '</b>이 빠지고 <b>' + won(g.net) + '</b>이 들어옵니다.';
       $('#f-target').textContent = won(f.amount);
       $('#f-tax2').textContent = minusWon(g.incomeTax);
       $('#f-local2').textContent = minusWon(g.localTax);
@@ -535,7 +535,7 @@
   });
   $('#f-copy').addEventListener('click', function () {
     var f = state.free;
-    if (!f.amount) { toast('금액을 먼저 넣어 주세요.'); return; }
+    if (!f.amount) { toast('금액을 먼저 넣어 주시기 바랍니다.'); return; }
     var lines;
     if (f.dir === 'toNet') {
       var r = calcFreeToNet(f.amount);
@@ -605,7 +605,7 @@
       note.innerHTML = '<b>연 공급대가 4,800만 원 미만 → 납부의무 면제 (납부세액 0원).</b> 다만 확정신고는 다음 해 1월 25일까지 해야 합니다.';
     } else if (r.over) {
       note.classList.add('is-warn');
-      note.innerHTML = '<b>연 공급대가 1억 400만 원 이상 → 다음 해 7월 1일부터 일반과세자로 전환됩니다.</b> 일반과세(매출세액 − 매입세액)와 비교해 보세요.';
+      note.innerHTML = '<b>연 공급대가 1억 400만 원 이상 → 다음 해 7월 1일부터 일반과세자로 전환됩니다.</b> 일반과세(매출세액 − 매입세액)와 비교해 보시기 바랍니다.';
     } else {
       note.innerHTML = '예상 납부세액은 <b>' + won(r.payable) + '</b>입니다. 세금계산서·카드 매입 공제(0.5%)만 반영했고, 신용카드·현금영수증 발행세액공제(2027년 1%·연 500만 원 한도) 등은 넣지 않았습니다.';
     }

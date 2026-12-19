@@ -127,11 +127,11 @@
     };
 
     if (!start || !end) {
-      result.reason = '입사일과 퇴사일을 모두 입력해 주세요.';
+      result.reason = '입사일과 퇴사일을 모두 입력하시기 바랍니다.';
       return result;
     }
     if (end < start) {
-      result.reason = '퇴사일이 입사일보다 빠릅니다. 날짜를 확인해 주세요.';
+      result.reason = '퇴사일이 입사일보다 빠릅니다. 날짜를 확인하시기 바랍니다.';
       return result;
     }
 

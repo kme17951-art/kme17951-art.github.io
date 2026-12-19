@@ -247,7 +247,7 @@
     var warn = $('#env-warn');
     if (state.sit === 'funeral') {
       warn.hidden = false;
-      warn.textContent = '🕯️ 장례식 봉투는 흰 봉투에 검은 글씨로 쓰고 붉은색 펜은 피합니다. 축하용 봉투(祝結婚 등)를 가져가지 않도록 문구를 꼭 확인하세요.';
+      warn.textContent = '🕯️ 장례식 봉투는 흰 봉투에 검은 글씨로 쓰고 붉은색 펜은 피합니다. 축하용 봉투(祝結婚 등)를 가져가지 않도록 문구를 꼭 확인하시기 바랍니다.';
     } else {
       warn.hidden = true;
     }
@@ -388,7 +388,7 @@
   function saveEnvelopePNG() {
     var name = state.name.trim();
     if (!name) {
-      showToast('보내는 사람 이름을 먼저 입력해 주세요.');
+      showToast('보내는 사람 이름을 먼저 입력하시기 바랍니다.');
       var el = $('#sender-name');
       if (el) el.focus();
       return;
@@ -422,12 +422,12 @@
     ctx.font = '600 15px ' + SANS_STACK;
     ctx.fillText('번제로 (번거로움 ZERO) · 경조사비·봉투·문자 키트', W / 2, 726);
     ctx.font = '500 13px ' + SANS_STACK;
-    ctx.fillText('일반 봉투(9×18cm)에 맞춰 인쇄한 뒤 봉투 밑에 대고 따라 쓰세요.', W / 2, 748);
+    ctx.fillText('일반 봉투(9×18cm)에 맞춰 인쇄한 뒤 봉투 밑에 대고 따라 쓰시기 바랍니다.', W / 2, 748);
 
     var sitName = SITS[state.sit].name;
     c.toBlob(function (blob) {
       if (!blob) {
-        showToast('PNG를 만들지 못했습니다. 다시 시도해 주세요.');
+        showToast('PNG를 만들지 못했습니다. 다시 시도하시기 바랍니다.');
         return;
       }
       var url = URL.createObjectURL(blob);
@@ -564,7 +564,7 @@
       copyText(text).then(function () {
         showToast('추천 금액과 이유를 복사했습니다.');
       }).catch(function () {
-        showToast('복사하지 못했습니다. 화면의 금액을 길게 눌러 복사해 주세요.');
+        showToast('복사하지 못했습니다. 화면의 금액을 길게 눌러 복사하시기 바랍니다.');
       });
     });
 
@@ -631,9 +631,9 @@
       if (!base[idx]) return;
       var txt = personalize(base[idx]);
       copyText(txt).then(function () {
-        showToast('문자를 복사했습니다. 카톡·문자에 붙여 넣으세요.');
+        showToast('문자를 복사했습니다. 카톡·문자에 붙여 넣으시기 바랍니다.');
       }).catch(function () {
-        showToast('복사하지 못했습니다. 문장을 길게 눌러 복사해 주세요.');
+        showToast('복사하지 못했습니다. 문장을 길게 눌러 복사하시기 바랍니다.');
       });
     });
   }

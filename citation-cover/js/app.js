@@ -48,7 +48,7 @@
     if (!text) { toast('복사할 내용이 없습니다', true); return; }
     function done(ok) {
       if (ok) toast(okMsg || '클립보드에 복사했습니다');
-      else toast('복사에 실패했습니다. 길게 눌러 직접 복사해 주세요', true);
+      else toast('복사에 실패했습니다. 길게 눌러 직접 복사하시기 바랍니다', true);
     }
     if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
@@ -451,7 +451,7 @@
         var el = $(type + '-' + k);
         if (el) el.classList.add('invalid');
       });
-      showWarn('필수 항목을 채워 주세요: ' + miss.map(function (k) { return labelFor(type, k); }).join(', '));
+      showWarn('필수 항목을 채워 주시기 바랍니다: ' + miss.map(function (k) { return labelFor(type, k); }).join(', '));
       var first = $(type + '-' + miss[0]);
       if (first) first.focus();
       return;
@@ -541,7 +541,7 @@
     if (type === 'web' && !$('web-accessed').value) $('web-accessed').value = todayISO();
     hideWarn();
     updateCite();
-    toast('예시를 채웠습니다 — 숫자와 이름을 내 자료로 바꿔 보세요');
+    toast('예시를 채웠습니다 — 숫자와 이름을 내 자료로 바꿔 보시기 바랍니다');
   }
 
   function clearCiteFields() {
@@ -668,9 +668,9 @@
     return {
       school: d.school || '○○대학교',
       dept: d.dept || '○○학과',
-      course: d.course || '과목명을 입력하세요',
+      course: d.course || '과목명을 입력하시기 바랍니다',
       prof: prof,
-      title: d.title || '레포트 제목을 입력하세요',
+      title: d.title || '레포트 제목을 입력하시기 바랍니다',
       subtitle: d.subtitle || '',
       sid: d.sid || '202600000',
       name: d.name || '홍길동',
@@ -1041,7 +1041,7 @@
     var canvas = $('cover-canvas');
     var name = coverFileName('png');
     function saveBlob(blob) {
-      if (!blob) { toast('PNG를 만들지 못했습니다. 다시 시도해 주세요', true); return; }
+      if (!blob) { toast('PNG를 만들지 못했습니다. 다시 시도하시기 바랍니다', true); return; }
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url;
@@ -1074,7 +1074,7 @@
     img.src = canvas.toDataURL('image/png');
     var go = function () {
       setTimeout(function () {
-        try { window.print(); } catch (e) { toast('인쇄 창을 열 수 없습니다. PNG 저장을 이용해 주세요', true); }
+        try { window.print(); } catch (e) { toast('인쇄 창을 열 수 없습니다. PNG 저장을 이용하시기 바랍니다', true); }
       }, 80);
     };
     if (img.decode) img.decode().then(go, go);
@@ -1098,7 +1098,7 @@
     });
     $('cv-date').value = todayISO();
     drawCover();
-    toast('예시 표지를 채웠습니다 — 내 정보로 바꿔 보세요');
+    toast('예시 표지를 채웠습니다 — 내 정보로 바꿔 보시기 바랍니다');
   }
   function clearCover() {
     Object.keys(COVER_EXAMPLE).forEach(function (id) {
@@ -1161,7 +1161,7 @@
         var style = b.getAttribute('data-copy');
         var el = $('cite-' + style);
         if (!el || el.classList.contains('is-empty')) {
-          toast('먼저 자료 정보를 입력해 주세요', true);
+          toast('먼저 자료 정보를 입력하시기 바랍니다', true);
           return;
         }
         var f = readFields(state.type);

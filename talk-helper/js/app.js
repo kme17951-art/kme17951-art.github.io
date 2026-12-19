@@ -61,9 +61,9 @@
         var ok = document.execCommand('copy');
         document.body.removeChild(ta);
         if (ok) onDone();
-        else toast('복사가 안 됐습니다. 문장을 길게 눌러 복사해 주세요.');
+        else toast('복사가 안 됐습니다. 문장을 길게 눌러 복사하시기 바랍니다.');
       } catch (e) {
-        toast('복사가 안 됐습니다. 문장을 길게 눌러 복사해 주세요.');
+        toast('복사가 안 됐습니다. 문장을 길게 눌러 복사하시기 바랍니다.');
       }
     }
     if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
@@ -220,7 +220,7 @@
         copyText(text, function () {
           btn.classList.add('done');
           btn.textContent = '복사됨';
-          toast('복사됨 ✓ 카톡·문자에 붙여 넣으세요');
+          toast('복사됨 ✓ 카톡·문자에 붙여 넣으시기 바랍니다');
           clearTimeout(doneTimer);
           doneTimer = setTimeout(function () {
             btn.classList.remove('done');

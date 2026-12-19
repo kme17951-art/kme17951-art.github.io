@@ -66,14 +66,14 @@
       title: '1세대 실손 (2009년 9월 이전 가입)',
       summary: '2009년 10월 표준화 이전에 팔린 <b>구 실손</b>입니다. 상품마다 조건이 달라서 증권의 ‘자기부담금’을 확인해야 합니다. 보통 손해보험사 상품은 자기부담(실손보험에서 내가 내는 몫)이 없고, 생명보험사 상품은 20%를 냅니다. 통원(병원에 다녀오는 진료)은 1회 5,000~10,000원을 먼저 뺍니다.',
       chips: ['손보 자기부담 0%', '생보 자기부담 20%', '통원 1회 5천~1만 원 공제', '재가입 없음'],
-      warn: '1세대는 표준약관 이전 상품이라 회사·상품마다 조건이 다릅니다. 정확한 자기부담률·공제금액은 보험증권과 약관을 확인해 주세요.'
+      warn: '1세대는 표준약관 이전 상품이라 회사·상품마다 조건이 다릅니다. 정확한 자기부담률·공제금액은 보험증권과 약관을 확인하시기 바랍니다.'
     },
     2: {
       name: '2세대',
       title: '2세대 실손 (2009년 10월 ~ 2017년 3월 가입)',
       summary: '2009년 10월 표준화 이후의 실손입니다. 급여(건강보험이 일부 내주는 진료비)와 비급여(건강보험이 안 내주는 진료비)를 합쳐 자기부담률을 적용하고, 통원(외래)은 1회 최소 공제금액(의원 1만 · 병원·종합 1만 5천 · 상급 2만 원, 약국 8천 원)을 뺍니다.',
       chips: ['급여·비급여 합산', '자기부담 10% 또는 20%', '통원 정액 공제', '입원 자기부담 연 200만 원 상한'],
-      warn: '같은 2세대라도 가입 시기·상품에 따라 자기부담률과 통원 공제 방식이 다릅니다. 증권의 자기부담률을 확인해 아래 유형을 골라 주세요.'
+      warn: '같은 2세대라도 가입 시기·상품에 따라 자기부담률과 통원 공제 방식이 다릅니다. 증권의 자기부담률을 확인해 아래 유형을 골라 주시기 바랍니다.'
     },
     3: {
       name: '3세대',
@@ -125,7 +125,7 @@
   function renderGenDetail() {
     var box = $('#gen-detail');
     if (!state.gen) {
-      box.innerHTML = '<p class="gd-placeholder">👆 위에서 <b>내 실손보험 세대</b>를 골라 주세요. 세대를 모르면 <b>가입 연월</b>을 넣으면 자동으로 찾아드립니다.</p>';
+      box.innerHTML = '<p class="gd-placeholder">👆 위에서 <b>내 실손보험 세대</b>를 골라 주시기 바랍니다. 세대를 모르면 <b>가입 연월</b>을 넣으면 자동으로 찾아드립니다.</p>';
       return;
     }
     var m = GEN_META[state.gen];
@@ -219,7 +219,7 @@
         return '<button type="button" class="seg-btn" data-hospital="' + o.id + '" aria-pressed="' + (o.id === state.hospital) + '" data-gc="silson_hospital" data-gc-title="병원 규모: ' + o.label + '"><b>' + o.label + '</b><small>' + o.small + '</small></button>';
       }).join('');
       note.textContent = state.visit === 'pharmacy'
-        ? '4·5세대는 같은 날 같은 병원의 외래와 약국을 합쳐 통원 1회로 계산합니다. 처방전을 받은 병원 종류를 골라 주세요.'
+        ? '4·5세대는 같은 날 같은 병원의 외래와 약국을 합쳐 통원 1회로 계산합니다. 처방전을 받은 병원 종류를 골라 주시기 바랍니다.'
         : (state.gen === 2 || state.gen === 3
           ? '2·3세대는 의원 1만 원, 병원·종합병원 1만 5천 원, 상급종합병원 2만 원을 최소 공제금액으로 뺍니다.'
           : '4·5세대는 병원 규모에 따라 최소 공제금액이 1만 원(병·의원) 또는 2만 원(종합·상급종합병원)입니다.');
@@ -227,7 +227,7 @@
       block.hidden = true;
       vnote.hidden = false;
       if (state.gen === 1) {
-        vnote.textContent = '1세대는 병원 규모와 상관없이 약관에 정한 1회 공제금액을 뺍니다. (위에서 공제금액을 골라 주세요)';
+        vnote.textContent = '1세대는 병원 규모와 상관없이 약관에 정한 1회 공제금액을 뺍니다. (위에서 공제금액을 골라 주시기 바랍니다)';
       } else if (state.visit === 'inpatient') {
         vnote.textContent = '입원(병원에 묵으며 받은 치료)은 최소 공제금액 없이 자기부담률만 적용합니다.';
       } else if (state.visit === 'pharmacy') {
@@ -716,7 +716,7 @@
       if (state.nonBenefit > 0) items.push({ key: 'pharm-detail', title: '약제비 세부산정내역', desc: '비급여 약제가 있을 때 항목을 확인하는 서류입니다.', tag: '비급여', tagClass: 'is-opt' });
     } else if (state.visit === 'inpatient') {
       items.push({ key: 'receipt', title: '진료비 계산서·영수증', desc: '퇴원할 때 원무과에서 발급받습니다. 최초 1회 무료입니다.', tag: '필수', tagClass: '' });
-      items.push({ key: 'detail', title: '진료비 세부내역서', desc: '급여·비급여 항목별 금액을 확인하는 서류입니다. 최초 1회 무료, 원무과에 요청하세요.', tag: '필수', tagClass: '' });
+      items.push({ key: 'detail', title: '진료비 세부내역서', desc: '급여·비급여 항목별 금액을 확인하는 서류입니다. 최초 1회 무료, 원무과에 요청하시기 바랍니다.', tag: '필수', tagClass: '' });
       if (total > 500000) {
         items.push({ key: 'dx', title: '진단서 (또는 입퇴원확인서)', desc: '진단명·입원기간이 적힌 서류입니다. 50만 원이 넘는 입원은 진단서가 원칙이고, 보험사가 추가 서류를 요청할 수 있습니다.', tag: '50만 원 초과', tagClass: 'is-warn' });
       } else {
@@ -733,7 +733,7 @@
         });
       }
       if (total > 100000) {
-        items.push({ key: 'dx', title: '진단명·질병코드가 적힌 서류', desc: '10만 원 초과 통원에 필요합니다. 진단서·소견서·진료확인서·처방전 등이 해당됩니다. 비싼 진단서(상한 2만 원)보다 질병분류기호가 적힌 처방전(무료)이나 진료확인서(상한 3,000원)로 되는지 보험사에 먼저 확인하세요.', tag: '10만 원 초과', tagClass: 'is-warn' });
+        items.push({ key: 'dx', title: '진단명·질병코드가 적힌 서류', desc: '10만 원 초과 통원에 필요합니다. 진단서·소견서·진료확인서·처방전 등이 해당됩니다. 비싼 진단서(상한 2만 원)보다 질병분류기호가 적힌 처방전(무료)이나 진료확인서(상한 3,000원)로 되는지 보험사에 먼저 확인하시기 바랍니다.', tag: '10만 원 초과', tagClass: 'is-warn' });
       } else if (total > 30000) {
         items.push({ key: 'dx', title: '질병분류기호(KCD)가 적힌 처방전', desc: '3만 원 초과~10만 원 이하 통원은 질병분류기호가 적힌 처방전으로 진단명을 대신할 수 있습니다. (피부과·산부인과·비뇨기과·항문외과 등은 별도 확인)', tag: '3만 원 초과', tagClass: '' });
       }
@@ -742,7 +742,7 @@
       }
     }
 
-    items.push({ key: 'silson24', title: '실손24 참여 병원·약국인지 확인', desc: '참여 기관이면 종이 서류 없이 전자 전송됩니다. 네이버 지도에서 ‘실손24’를 검색하거나 필터로 확인하세요. (2026년 9월 말 연계율 약 47.7%)', tag: '있으면 편리', tagClass: 'is-opt' });
+    items.push({ key: 'silson24', title: '실손24 참여 병원·약국인지 확인', desc: '참여 기관이면 종이 서류 없이 전자 전송됩니다. 네이버 지도에서 ‘실손24’를 검색하거나 필터로 확인하시기 바랍니다. (2026년 9월 말 연계율 약 47.7%)', tag: '있으면 편리', tagClass: 'is-opt' });
     return items;
   }
 
@@ -751,14 +751,14 @@
     if (total <= 0) return '';
     var out = '';
     if (state.visit === 'pharmacy') {
-      out = '약국(처방조제)은 <b>약제비 계산서·영수증</b>과 <b>처방전</b>을 챙기세요. 실손24 참여 약국이면 전자 전송도 됩니다.';
+      out = '약국(처방조제)은 <b>약제비 계산서·영수증</b>과 <b>처방전</b>을 챙기시기 바랍니다. 실손24 참여 약국이면 전자 전송도 됩니다.';
     } else if (state.visit === 'inpatient') {
       out = '입원은 <b>진료비 계산서·영수증</b>, <b>세부내역서</b>, <b>입퇴원확인서(또는 진단서)</b>가 기본입니다. 진료비 계산서·영수증과 세부내역서는 최초 1회 무료입니다.';
     } else {
       if (total <= 30000) out = '통원 3만 원 이하는 <b>영수증만으로 청구</b>할 수 있는 경우가 많습니다. 다만 비급여가 있거나 보험사가 요청하면 세부내역서가 필요합니다.';
       else if (total <= 100000) out = '3만 원 초과~10만 원 이하 통원은 <b>질병분류기호가 적힌 처방전</b>으로 진단명을 대신할 수 있습니다. 처방전을 2부 받아 두면 편합니다.';
-      else out = '10만 원이 넘는 통원은 <b>진단명·질병코드가 적힌 서류</b>가 필요합니다. 비싼 진단서를 떼기 전에 처방전·진료확인서로 되는지 보험사에 먼저 확인하세요.';
-      if (state.nonBenefit > 0) out += ' 비급여가 있으면 <b>진료비 세부내역서</b>를 꼭 챙기세요.';
+      else out = '10만 원이 넘는 통원은 <b>진단명·질병코드가 적힌 서류</b>가 필요합니다. 비싼 진단서를 떼기 전에 처방전·진료확인서로 되는지 보험사에 먼저 확인하시기 바랍니다.';
+      if (state.nonBenefit > 0) out += ' 비급여가 있으면 <b>진료비 세부내역서</b>를 꼭 챙기시기 바랍니다.';
     }
     return out;
   }
@@ -838,10 +838,10 @@
     var days = Math.round((due - today) / 86400000);
     if (days < 0) {
       out.classList.add('is-over');
-      out.textContent = '⏰ ' + fmtDateK(due) + '에 3년이 지났습니다 — 청구권이 이미 사라졌을 수 있습니다. 그래도 보험사에 예외 여부를 문의해 보세요.';
+      out.textContent = '⏰ ' + fmtDateK(due) + '에 3년이 지났습니다 — 청구권이 이미 사라졌을 수 있습니다. 그래도 보험사에 예외 여부를 문의해 보시기 바랍니다.';
     } else if (days === 0) {
       out.classList.remove('is-over');
-      out.textContent = '⏳ 청구 마감일이 바로 오늘(' + fmtDateK(due) + ')입니다 — 오늘 안에 청구하세요!';
+      out.textContent = '⏳ 청구 마감일이 바로 오늘(' + fmtDateK(due) + ')입니다 — 오늘 안에 청구하시기 바랍니다!';
     } else {
       out.classList.remove('is-over');
       out.textContent = '⏳ 청구 마감일은 ' + fmtDateK(due) + ' — 오늘 기준 ' + fmt(days) + '일 남았습니다.';
@@ -1018,7 +1018,7 @@
       var label = Number(p[0]) + '년 ' + Number(p[1]) + '월';
       if (v === '2026-05') {
         hint.className = 'ym-hint is-warn';
-        hint.textContent = label + '은 5월 5일까지 4세대, 5월 6일부터 5세대입니다. 지금은 4세대로 골랐습니다 — 증권의 정확한 계약일을 확인해 주세요.';
+        hint.textContent = label + '은 5월 5일까지 4세대, 5월 6일부터 5세대입니다. 지금은 4세대로 골랐습니다 — 증권의 정확한 계약일을 확인하시기 바랍니다.';
       } else if (Number(p[0]) < 2005) {
         hint.className = 'ym-hint is-hit';
         hint.textContent = label + ' 가입 → 1세대입니다. (1세대는 상품마다 조건이 다릅니다)';
@@ -1125,7 +1125,7 @@
       copyText(text).then(function () {
         showToast('예상 결과를 복사했습니다.');
       }).catch(function () {
-        showToast('복사하지 못했습니다. 화면의 금액을 길게 눌러 복사해 주세요.');
+        showToast('복사하지 못했습니다. 화면의 금액을 길게 눌러 복사하시기 바랍니다.');
       });
     });
 

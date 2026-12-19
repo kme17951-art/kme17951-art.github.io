@@ -615,9 +615,9 @@
 
     var notes = [];
     if (c.withheldEst) {
-      if (c.withheldInfo && c.withheldInfo.noTable) notes.push('간이세액표를 불러오지 못해 기납부세액을 0원으로 계산했습니다. 직접 입력해 주세요.');
+      if (c.withheldInfo && c.withheldInfo.noTable) notes.push('간이세액표를 불러오지 못해 기납부세액을 0원으로 계산했습니다. 직접 입력하시기 바랍니다.');
       else if (c.withheldInfo && c.withheldInfo.capped) notes.push('총급여가 1억 2,000만 원을 넘어 간이세액표 한도(월 1,000만 원)로 추정했습니다. 원천징수영수증의 기납부세액을 직접 입력하면 더 정확합니다.');
-      else notes.push('기납부세액은 2026년 근로소득 간이세액표로 추정했습니다 (총급여 ÷ 12 · 공제대상가족 ' + (c.withheldInfo ? c.withheldInfo.family : 1) + '명 · 자녀 ' + state.kids9 + '명 반영). 상여금·중도입사·원천징수 비율을 바꿨다면 원천징수영수증의 기납부세액을 직접 넣어 주세요.');
+      else notes.push('기납부세액은 2026년 근로소득 간이세액표로 추정했습니다 (총급여 ÷ 12 · 공제대상가족 ' + (c.withheldInfo ? c.withheldInfo.family : 1) + '명 · 자녀 ' + state.kids9 + '명 반영). 상여금·중도입사·원천징수 비율을 바꿨다면 원천징수영수증의 기납부세액을 직접 넣어 주시기 바랍니다.');
     } else {
       notes.push('기납부세액은 직접 입력한 값을 사용했습니다 (지방소득세 10% 자동 합산).');
     }
@@ -675,7 +675,7 @@
     var html = '';
     if (c.determined <= 0) {
       el.innerHTML = '<p class="tip-warn">이미 결정세액이 0원이라, 공제를 더 늘려도 환급은 늘지 않습니다. 1년 동안 미리 낸 세금 ' + won(c.withheldTotal) + '을 전부 돌려받습니다.</p>' +
-        '<p>대신 <b>내년(2027년 귀속)</b>을 위해 지금부터 <b>25% 문턱까지는 신용카드, 넘는 금액은 체크카드·현금영수증(30%)</b>, 연금저축·IRP 900만 원 한도를 기억해 두세요.</p>';
+        '<p>대신 <b>내년(2027년 귀속)</b>을 위해 지금부터 <b>25% 문턱까지는 신용카드, 넘는 금액은 체크카드·현금영수증(30%)</b>, 연금저축·IRP 900만 원 한도를 기억해 두시기 바랍니다.</p>';
       return;
     }
     var toTh = Math.max(0, card.threshold - card.total);
@@ -745,8 +745,8 @@
 
     var activeCount = ITEM_KEYS.filter(function (k) { return active[k]; }).length;
     var desc;
-    if (!cur) desc = '총급여를 먼저 넣어 주세요. 총급여를 넣으면 체크한 공제의 추가 환급액을 계산해 드립니다.';
-    else if (activeCount === 0) desc = '아직 체크한 공제가 없습니다. 하나씩 체크해 보세요.';
+    if (!cur) desc = '총급여를 먼저 넣어 주시기 바랍니다. 총급여를 넣으면 체크한 공제의 추가 환급액을 계산해 드립니다.';
+    else if (activeCount === 0) desc = '아직 체크한 공제가 없습니다. 하나씩 체크해 보시기 바랍니다.';
     else desc = activeCount + '개 항목을 체크했습니다. 1분 계산기의 기본 입력(총급여·가족·카드·병원비) 위에 더한 금액입니다.';
     $('#c-total-desc').textContent = desc;
 
@@ -794,7 +794,7 @@
 
   function copyResult() {
     var c = calc(effective());
-    if (!c) { toast('총급여를 먼저 넣어 주세요'); return; }
+    if (!c) { toast('총급여를 먼저 넣어 주시기 바랍니다'); return; }
     var lines = [];
     lines.push('🧾 진짜 연말정산 환급 계산기 (2026년 귀속 · 참고용 모의 계산)');
     lines.push('총급여: ' + won(c.gross));

@@ -167,7 +167,7 @@
       if (searching && counts.stain === 0 && counts.recycle === 0) {
         emptyBox.hidden = false;
         if (emptyText) {
-          emptyText.innerHTML = '<b>‘' + escapeHtml(raw.trim()) + '’</b>에 맞는 항목을 찾지 못했습니다.<br>짧은 단어로 다시 검색해 보세요. (예: 김치, 피, 기름 / 아이스팩, 약병, 유리)';
+          emptyText.innerHTML = '<b>‘' + escapeHtml(raw.trim()) + '’</b>에 맞는 항목을 찾지 못했습니다.<br>짧은 단어로 다시 검색해 보시기 바랍니다. (예: 김치, 피, 기름 / 아이스팩, 약병, 유리)';
         }
       } else {
         emptyBox.hidden = true;
