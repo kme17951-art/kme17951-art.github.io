@@ -7,6 +7,8 @@
   var CFG = window.SAJU_CONFIG || {};
   var E = window.SajuEngine;
   var C = window.SAJU_CONTENT;
+  var TC = window.SAJU_THEME_CONTENT || {};
+  var T = window.SajuThemes || null;
   var SITE = CFG.site || {};
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
@@ -179,8 +181,9 @@
 
   /* ---------------------------------------------------------------- 용어 풀이 */
   function glossaryHtml() {
-    if (!C.glossary || !C.glossary.length) return '';
-    return '<dl class="gloss-list">' + C.glossary.map(function (g) {
+    var list = (C.glossary || []).concat(TC.glossaryExtra || []);
+    if (!list.length) return '';
+    return '<dl class="gloss-list">' + list.map(function (g) {
       return '<div class="gi"><dt>' + esc(g.term) + '</dt><dd>' + esc(g.desc) + '</dd></div>';
     }).join('') + '</dl>';
   }
@@ -266,6 +269,9 @@
     }
 
     html += adHtml('top');
+
+    /* --- 테마별 전문 풀이 (점집에서 하나씩 물어보는 주제별 깊은 풀이) */
+    html += themeShellHtml();
 
     /* --- 원국 */
     html += '<section class="card rise">' +
@@ -465,6 +471,9 @@
       try { history.replaceState(null, '', '?' + buildQuery(r.input)); } catch (e) { /* file:// 등 */ }
     }
 
+    // 테마별 전문 풀이 탭 초기화 (주소 저장 뒤에 실행해 t= 파라미터를 얹는다)
+    initThemes(r);
+
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -661,6 +670,495 @@
     setTimeout(function () { node.textContent = old; }, 1600);
   }
 
+  /* ================================================================ 테마별 전문 풀이 */
+  var THEMES = [
+    { key: 'love', emoji: '💕', label: '연애·이성운', short: '연애운' },
+    { key: 'marriage', emoji: '💍', label: '결혼·배우자운', short: '결혼운' },
+    { key: 'money', emoji: '💰', label: '금전·재물운', short: '금전운' },
+    { key: 'work', emoji: '💼', label: '직장·이직·사업운', short: '직장운' },
+    { key: 'health', emoji: '🏥', label: '건강·체질운', short: '건강운' },
+    { key: 'people', emoji: '🤝', label: '대인·귀인·구설운', short: '대인운' },
+    { key: 'compat', emoji: '💑', label: '두 사람 궁합', short: '궁합' },
+    { key: 'luck', emoji: '🧭', label: '개운 처방', short: '개운' }
+  ];
+
+  var themeState = { key: 'love', r: null, data: null, partnerResult: null, form: null };
+  var pendingTheme = null;
+
+  function themeDef(key) {
+    for (var i = 0; i < THEMES.length; i++) if (THEMES[i].key === key) return THEMES[i];
+    return THEMES[0];
+  }
+  function readThemeQuery() {
+    try { return new URLSearchParams(location.search).get('t'); } catch (e) { return null; }
+  }
+  function updateThemeQuery(key) {
+    try {
+      var p = new URLSearchParams(location.search);
+      if (!p.get('y')) return;
+      p.set('t', key);
+      history.replaceState(null, '', '?' + p.toString());
+    } catch (e) { /* file:// 등 */ }
+  }
+
+  function themeShellHtml() {
+    var tabs = THEMES.map(function (t) {
+      return '<button type="button" class="theme-tab" role="tab" id="ttab-' + t.key + '" aria-controls="theme-panel" aria-selected="false" data-theme="' + t.key + '">' +
+        '<span class="tt-emoji" aria-hidden="true">' + t.emoji + '</span><span class="tt-label">' + esc(t.label) + '</span></button>';
+    }).join('');
+    return '<section class="card rise theme-card" id="themes" aria-labelledby="themes-title">' +
+      '<div class="section-label">고민별 전문 풀이 <em>(점집에서 하나씩 콕 집어 묻는 주제별 깊은 풀이)</em></div>' +
+      '<h3 class="card-title" id="themes-title" style="font-size:19px">무엇이 궁금하세요?</h3>' +
+      '<p class="card-sub">연애·결혼·금전·직장·건강·대인·궁합·개운 — 내 사주 여덟 글자와 2027 정미년 세운을 실제로 계산해 주제마다 따로 깊게 풀어 드립니다. 궁금한 탭을 하나 골라 보세요.</p>' +
+      '<div class="theme-tabs" id="theme-tabs" role="tablist" aria-label="전문 테마 선택">' + tabs + '</div>' +
+      '<div id="theme-panel" class="theme-panel" role="tabpanel" aria-live="polite"></div>' +
+      '</section>';
+  }
+
+  function initThemes(r) {
+    themeState.r = r;
+    themeState.partnerResult = null;
+    themeState.form = null;
+    try {
+      themeState.data = (T && TC.love) ? T.compute(r) : null;
+    } catch (e) {
+      console.warn('테마 계산 실패', e);
+      themeState.data = null;
+    }
+    var key = pendingTheme;
+    pendingTheme = null;
+    var picker = $('input[name="theme"]:checked');
+    if (!key && picker && picker.value) key = picker.value;
+    if (!key || !THEMES.some(function (t) { return t.key === key; })) key = 'love';
+    bindThemeTabs();
+    setTheme(key, true);
+  }
+
+  function setTheme(key, updateUrl) {
+    if (themeState.key === 'compat' && $('#pt-year')) capturePartnerForm();
+    themeState.key = key;
+    var pick = $('input[name="theme"][value="' + key + '"]');
+    if (pick) pick.checked = true;
+    $$('#theme-tabs .theme-tab').forEach(function (b) {
+      var on = b.getAttribute('data-theme') === key;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.setAttribute('tabindex', on ? '0' : '-1');
+    });
+    renderThemePanel();
+    if (updateUrl) updateThemeQuery(key);
+  }
+
+  function bindThemeTabs() {
+    var nav = $('#theme-tabs');
+    if (!nav || nav.getAttribute('data-bound') === '1') return;
+    nav.setAttribute('data-bound', '1');
+    nav.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.theme-tab') : null;
+      if (!btn) return;
+      var key = btn.getAttribute('data-theme');
+      if (key && key !== themeState.key) setTheme(key, true);
+    });
+    nav.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var idx = 0;
+      THEMES.forEach(function (t, i) { if (t.key === themeState.key) idx = i; });
+      idx = (idx + (e.key === 'ArrowRight' ? 1 : THEMES.length - 1)) % THEMES.length;
+      var next = THEMES[idx].key;
+      setTheme(next, true);
+      var b = document.getElementById('ttab-' + next);
+      if (b) b.focus();
+      e.preventDefault();
+    });
+  }
+
+  function renderThemePanel() {
+    var box = $('#theme-panel');
+    if (!box) return;
+    var D = themeState.data;
+    var html = '';
+    if (!D) {
+      html = '<div class="th-box"><p>테마별 풀이 모듈을 불러오지 못했습니다. 새로고침해 주세요.</p></div>';
+    } else {
+      switch (themeState.key) {
+        case 'love': html = panelLove(D.love); break;
+        case 'marriage': html = panelMarriage(D.marriage); break;
+        case 'money': html = panelMoney(D.money); break;
+        case 'work': html = panelWork(D.work); break;
+        case 'health': html = panelHealth(D.health); break;
+        case 'people': html = panelPeople(D.people); break;
+        case 'compat': html = panelCompat(themeState.r); break;
+        case 'luck': html = panelLuck(D.luck); break;
+        default: html = panelLove(D.love);
+      }
+    }
+    box.innerHTML = html;
+    requestAnimationFrame(function () {
+      $$('[data-w]', box).forEach(function (s) {
+        if (s.classList.contains('oh-bar') || s.tagName === 'SPAN') s.style.width = s.getAttribute('data-w') + '%';
+      });
+    });
+    if (themeState.key === 'compat') bindCompatForm();
+  }
+
+  /* ---------------------------------------------------------------- 공통 조각 */
+  function thHead(key, score, headline, summary, scoreLabel) {
+    var t = themeDef(key);
+    return '<div class="th-head">' +
+      '<div class="th-title-wrap"><span class="th-emoji" aria-hidden="true">' + t.emoji + '</span>' +
+      '<div><div class="th-kicker">' + esc(t.label) + '</div><h4 class="th-headline">' + esc(headline) + '</h4></div></div>' +
+      (score != null ? '<div class="th-score"><div class="th-score-num">' + score + '<small>점</small></div><div class="th-score-k">' + esc(scoreLabel || '2027 지수') + '</div><div class="bar"><span data-w="' + score + '"></span></div></div>' : '') +
+      '</div>' +
+      '<p class="th-summary">' + esc(summary) + '</p>';
+  }
+  function thSection(title, body, sub) {
+    return '<div class="th-section"><h5 class="th-h">' + esc(title) + '</h5>' + (sub ? '<p class="th-sub">' + esc(sub) + '</p>' : '') + body + '</div>';
+  }
+  function thP(text) { return '<p class="th-p">' + esc(text) + '</p>'; }
+  function thList(arr) { return '<ul class="th-ul">' + (arr || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
+  function thBox(title, text, cls) {
+    return '<div class="th-box' + (cls ? ' ' + cls : '') + '">' + (title ? '<div class="th-box-t">' + esc(title) + '</div>' : '') + '<p>' + esc(text) + '</p></div>';
+  }
+  function thMonths(items) {
+    if (!items || !items.length) return '';
+    return '<div class="th-months">' + items.map(function (x) {
+      return '<div class="th-month ' + (x.kind || 'good') + '">' +
+        '<div class="th-month-when">' + esc(x.when) + '</div>' +
+        '<div class="th-month-why">' + esc(x.why) + '</div></div>';
+    }).join('') + '</div>';
+  }
+  function thActions(arr) {
+    if (!arr || !arr.length) return '';
+    return thSection('실천 플랜', '<ol class="th-ol">' + arr.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>');
+  }
+  function thGlossary() {
+    var extra = TC.glossaryExtra || [];
+    if (!extra.length) return '';
+    return '<details class="glossary th-gloss"><summary>이 테마에 나온 명리 용어 풀이 보기</summary><dl class="gloss-list">' +
+      extra.map(function (g) { return '<div class="gi"><dt>' + esc(g.term) + '</dt><dd>' + esc(g.desc) + '</dd></div>'; }).join('') + '</dl></details>';
+  }
+  function thSinsal(list) {
+    if (!list || !list.length) return '';
+    return '<div class="th-sins">' + list.map(function (s) {
+      return '<div class="th-sin"><div class="th-sin-top"><b>' + esc(s.name) + '</b><span class="th-sin-easy">' + esc(s.easy) + '</span><span class="th-sin-where">' + esc(s.where) + '</span></div><p>' + esc(s.desc) + '</p></div>';
+    }).join('') + '</div>';
+  }
+  function thYears(years) {
+    return '<div class="th-years">' + years.map(function (y) {
+      var tag = y.kind === 'best' ? '최고' : (y.kind === 'good' ? '좋음' : (y.kind === 'warn' ? '주의' : '무난'));
+      return '<div class="th-year ' + y.kind + '"><div class="th-year-top"><b>' + esc(y.label) + (y.tag ? ' · ' + esc(y.tag) : '') + '</b><span class="th-year-tag">' + tag + '</span></div><p>' + esc(y.text) + '</p></div>';
+    }).join('') + '</div>';
+  }
+
+  /* ---------------------------------------------------------------- 1. 연애·이성운 */
+  function panelLove(d) {
+    var h = thHead('love', d.score, d.headline, d.summary);
+    h += thSection('연애 스타일', '<p class="th-p">' + esc(d.style.text) + '</p>');
+    h += thSection('이성의 별(배우자성) — 원국에 ' + (d.star.count ? d.star.count + '개' : '없음'),
+      thBox(d.partner.starTitle, d.partner.starDesc) +
+      thBox(d.partner.elemTitle, d.partner.elemDesc) +
+      (d.star.occ.length ? '<div class="tags" style="margin-top:10px">' + d.star.occ.map(function (o) { return '<span class="tag gold">' + esc(o) + '</span>'; }).join('') + '</div>' : ''));
+    h += thSection('연애 신살(매력의 별)',
+      d.sinsal.length ? thSinsal(d.sinsal) : thP('연애를 직접 자극하는 도화·홍염 같은 신살(神煞 · 특별한 작용을 하는 별)은 두드러지지 않습니다. 대신 이성의 별과 운(세운·월운)에서 인연이 들어오는 때를 봅니다.'));
+    h += thSection('2027년 인연 들어오는 시기 (월별)', thMonths(d.timing), '절기 기준 12달 중 이성의 별·도화·합이 들어오는 달을 골랐습니다. 기간은 2027년 기준입니다.');
+    h += thSection('2026~2028 흐름', thYears(d.years));
+    h += thSection('조심할 이성 패턴', thList(d.cautions));
+    h += thSection('연애 조언', thList(d.advice));
+    h += thActions(d.actions);
+    h += thGlossary();
+    return h;
+  }
+
+  /* ---------------------------------------------------------------- 2. 결혼·배우자운 */
+  function panelMarriage(d) {
+    var h = thHead('marriage', d.score, d.headline, d.summary);
+    var p = d.palace;
+    h += thSection('배우자궁(일지) — ' + p.char + ' · ' + p.animal + ' · ' + p.elem,
+      '<div class="palace-grid">' +
+        '<div class="pg-item"><span>일지 십성</span><b>' + esc(p.sipsin) + '</b><p>' + esc(p.sipsinText) + '</p></div>' +
+        '<div class="pg-item"><span>외모·인상</span><b>' + esc(p.looks) + '</b></div>' +
+        '<div class="pg-item"><span>성향</span><b>' + esc(p.character) + '</b></div>' +
+        '<div class="pg-item"><span>직업 기질</span><b>' + esc(p.job) + '</b></div>' +
+        '<div class="pg-item"><span>가정에서의 모습</span><b>' + esc(p.life) + '</b></div>' +
+      '</div>');
+    h += thSection('결혼 적기', thP(d.bestTiming) +
+      (d.windows.length ? '<div class="tags">' + d.windows.map(function (w) { return '<span class="tag gold">' + w.ageFrom + '~' + w.ageTo + '세 · ' + esc(w.ganzhi) + ' 대운(' + w.yearFrom + '~' + w.yearTo + ')</span>'; }).join('') + '</div>' : ''),
+      '대운(大運 · 10년마다 바뀌는 큰 운)의 흐름과 세운(歲運 · 한 해의 운)으로 봅니다.');
+    h += thSection('올해·내년 결혼운', thYears(d.years));
+    h += thSection('부부 갈등 포인트와 처방', thList(d.conflicts) + thBox('처방', d.fix));
+    h += thSection('배우자운 조언', thList(d.advice));
+    h += thActions(d.actions);
+    h += thGlossary();
+    return h;
+  }
+
+  /* ---------------------------------------------------------------- 3. 금전·재물운 */
+  function panelMoney(d) {
+    var h = thHead('money', d.score, d.headline, d.summary);
+    h += thSection('재물 구조 — ' + d.type.title,
+      thP(d.type.desc) +
+      '<div class="tags">' +
+      '<span class="tag gold">정재(정기 재물) ' + d.star.jeong + '개</span>' +
+      '<span class="tag gold">편재(기회 재물) ' + d.star.pyeon + '개</span>' +
+      '<span class="tag">재성 오행 ' + esc(d.star.elem) + '(' + d.star.elemHanja + ')</span>' +
+      (d.jaego.length ? '<span class="tag">재고 ' + esc(d.jaego.join('·')) + '</span>' : '') +
+      (d.geumyeo.length ? '<span class="tag">금여 ' + esc(d.geumyeo.join(', ')) + '</span>' : '') +
+      '</div>');
+    h += thSection('돈이 모이는 방식', thBox('수입의 통로', d.flow.income) + thBox('새는 돈', d.flow.leak) + thBox('모으는 법', d.flow.keep));
+    h += thSection('내 기운과 재물 그릇', thP(d.strengthText + (d.jaeDaSinYak ? ' 특히 재다신약(財多身弱 · 돈은 많으나 감당하기 벅찬 구조)이니, 수입의 30%는 자동 저축으로 분리하세요.' : '')));
+    h += thSection('2027년 재물 상승 월', thMonths(d.goodMonths));
+    h += thSection('2027년 손재·지출 주의 월', thMonths(d.warnMonths));
+    h += thSection('보증·투자·동업 주의', thList(d.cautions));
+    h += thActions(d.actions);
+    h += thGlossary();
+    return h;
+  }
+
+  /* ---------------------------------------------------------------- 4. 직장·이직·사업운 */
+  function panelWork(d) {
+    var h = thHead('work', d.score, d.headline, d.summary);
+    h += thSection('직장인 vs 사업가 적성 — ' + d.fit.title,
+      '<div class="dual">' +
+        '<div class="dual-row"><div class="dual-k"><span>직장인 적성</span><b>' + d.fit.empPct + '%</b></div><div class="dual-bar"><span data-w="' + d.fit.empPct + '" style="background:var(--water)"></span></div></div>' +
+        '<div class="dual-row"><div class="dual-k"><span>사업가 적성</span><b>' + d.fit.bizPct + '%</b></div><div class="dual-bar"><span data-w="' + d.fit.bizPct + '" style="background:var(--seal)"></span></div></div>' +
+      '</div>' +
+      '<p class="th-p" style="margin-top:12px">' + esc(d.fit.desc) + '</p>',
+      '관성·인성(조직·자격)과 식상·재성·비겁(창업·독립)의 비중을 간이 계산한 적성 비율입니다.');
+    h += thSection('강한 십성(十星 · 나와 다른 글자의 관계를 열 가지로 나눈 것)', d.groups.map(function (g) { return thBox(g.group + ' ' + g.count + '개', g.text); }).join(''));
+    h += thSection('추천 적성 분야', '<div class="tags">' + d.fields.map(function (f) { return '<span class="tag gold">' + esc(f) + '</span>'; }).join('') + '</div>');
+    h += thSection('상사·동료 관계', thBox(d.relations.boss.title, d.relations.boss.text) + thBox(d.relations.peer.title, d.relations.peer.text));
+    h += thSection('2027년 승진·평가에 유리한 달', thMonths(d.promoteMonths));
+    h += thSection('2027년 이직·사업 변화에 유리한 달', thMonths(d.changeMonths));
+    h += thSection('2027년 직장 변동 주의 월', thMonths(d.warnMonths));
+    h += thActions(d.actions);
+    h += thGlossary();
+    return h;
+  }
+
+  /* ---------------------------------------------------------------- 5. 건강·체질운 */
+  function panelHealth(d) {
+    var h = thHead('health', d.score, d.headline, d.summary);
+    h += thSection('체질', thP(d.constitution));
+    var exHtml = d.excess.map(function (x) {
+      return '<div class="th-box warn"><div class="th-box-t">' + esc(x.elem) + '(' + x.hanja + ') 과다 · ' + pct1(x.percent) + '% — ' + esc(x.organ) + '</div><p>' + esc(x.text) + '</p><p class="th-box-care">관리: ' + esc(x.care) + '</p></div>';
+    }).join('');
+    var dfHtml = d.deficient.map(function (x) {
+      return '<div class="th-box"><div class="th-box-t">' + esc(x.elem) + '(' + x.hanja + ') 부족 · ' + pct1(x.percent) + '% — ' + esc(x.organ) + '</div><p>' + esc(x.text) + '</p><p class="th-box-care">관리: ' + esc(x.care) + '</p></div>';
+    }).join('');
+    h += thSection('오행 과다 — 먼저 식혀야 할 곳', exHtml);
+    h += thSection('오행 부족 — 먼저 보해야 할 곳', dfHtml);
+    h += thSection('2027년 계절별 컨디션 주의', thMonths(d.seasonalWarn));
+    if (d.seasonalGood.length) h += thSection('2027년 회복에 좋은 달', thMonths(d.seasonalGood));
+    h += thSection('스트레스 해소법', thP(d.stress) + (d.avoid ? thP('피하면 좋은 것: ' + d.avoid) : ''));
+    h += thSection('체질에 맞는 음식·생활', thBox('추천 음식', d.foods) + thList(d.habits));
+    h += thActions(d.actions);
+    h += thGlossary();
+    return h;
+  }
+
+  /* ---------------------------------------------------------------- 6. 대인·귀인·구설운 */
+  function panelPeople(d) {
+    var h = thHead('people', d.score, d.headline, d.summary);
+    h += thSection('나를 돕는 귀인 — ' + d.cheoneul.animals.join(' · '),
+      thBox('천을귀인(天乙貴人 · 최고의 귀인 별)',
+        (d.cheoneul.hits.length ? '내 원국 ' + d.cheoneul.hits.join(', ') + '에 천을귀인이 있습니다. ' : '내 원국에는 천을귀인이 직접 보이지 않지만, 귀인 띠가 들어오는 해·달에 만나게 됩니다. ') + d.cheoneul.trait) +
+      (d.nobleHits.length ? thSinsal(d.nobleHits.map(function (n) { return { name: n.name, easy: n.easy, where: n.where, desc: n.desc }; })) : ''));
+    h += thSection('인간관계 성향 (많은 십성 순)', d.relations.map(function (r) { return thBox(r.star + ' ' + r.count + '개', r.text); }).join(''), '십성(十星 · 나와 다른 글자의 관계를 열 가지로 나눈 것)이 많은 순서입니다.');
+    h += thSection('2027년 구설·관재 주의 시기', thMonths(d.warnMonths));
+    h += thSection('구설·관재 처방', thP(d.guanJae));
+    h += thSection('2027년 좋은 인연의 달', thMonths(d.goodMonths));
+    h += thSection('인간관계 조언', thList(d.advice));
+    h += thActions(d.actions);
+    h += thGlossary();
+    return h;
+  }
+
+  /* ---------------------------------------------------------------- 8. 개운 처방 */
+  function panelLuck(d) {
+    var h = thHead('luck', d.score, d.headline, d.summary, d.scoreLabel || '오행 균형 지수');
+    h += thSection('내 용신(用神) — ' + d.yong.elem + '(' + d.yong.hanja + ') ' + d.yong.percent + '%',
+      thP(d.yong.nature + ' ' + (d.yong.percent < 15 ? '부족하니 일상에서 자주 채워 주세요.' : '이미 기운은 있지만 과하지 않게 다스리면 좋습니다.')));
+    h += '<div class="luck-grid">' +
+      luckCard('행운의 색', d.yong.color.join(' · '), d.yong.elem + ' 기운의 색 — 옷·소품·방에 활용') +
+      luckCard('행운의 숫자', d.yong.numbers.join(' · '), '비밀번호·좌석·금액 끝자리에') +
+      luckCard('행운의 방향', d.yong.direction, '책상·침대 머리·자주 가는 방향') +
+      luckCard('행운의 시간', d.time, '중요한 일정·미팅을 잡기 좋은 때') +
+      luckCard('행운의 소품', d.yong.item, '가방·책상·차 안에 두면 좋아요') +
+      luckCard('행운의 계절', d.yong.season, '이 계절에 새 시작·계약을') +
+      '</div>';
+    h += thSection('용신을 돕는 희신(喜神) — ' + d.helper.elem + '(' + d.helper.hanja + ') ' + d.helper.percent + '%',
+      thP('희신은 용신을 도와주는 기운입니다. ' + d.helper.elem + '의 색(' + d.helper.color.join('·') + ')과 방향(' + d.helper.direction + '), 소품(' + d.helper.item + ')을 함께 쓰면 더 좋습니다.'));
+    h += thSection('지나쳐 균형을 깨는 기신(忌神) — ' + d.avoid.elem + '(' + d.avoid.hanja + ') ' + d.avoid.percent + '%',
+      thP(d.avoid.elem + ' 기운이 과합니다. ' + d.avoid.elem + ' 계열 생활을 줄이세요: ' + d.avoid.text));
+    h += thSection('개운 생활 습관 5가지', thList(d.habits));
+    h += thSection('개운 음식', thBox('추천 음식', d.foods));
+    h += thSection('2027 정미년 개운 플랜', thList(d.plan2027));
+    h += thGlossary();
+    return h;
+  }
+  function luckCard(k, v, sub) {
+    return '<div class="luck-card"><div class="lk-k">' + esc(k) + '</div><div class="lk-v">' + esc(v) + '</div><div class="lk-sub">' + esc(sub) + '</div></div>';
+  }
+  function pct1(v) { return Math.round(v * 10) / 10; }
+
+  /* ---------------------------------------------------------------- 7. 두 사람 궁합 */
+  function compatFormHtml(r) {
+    var f = themeState.form || { calendar: 'solar', year: 1992, month: 1, day: 1, hour: '', minute: 0, gender: (r.input.gender === 'f' ? 'm' : 'f') };
+    var years = '';
+    for (var y = 1950; y <= 2015; y++) years += '<option value="' + y + '"' + (y === Number(f.year) ? ' selected' : '') + '>' + y + '년</option>';
+    var months = '';
+    for (var m = 1; m <= 12; m++) months += '<option value="' + m + '"' + (m === Number(f.month) ? ' selected' : '') + '>' + m + '월</option>';
+    var hours = '<option value="">시간 모름</option>';
+    for (var hh = 0; hh < 24; hh++) hours += '<option value="' + hh + '"' + (String(hh) === String(f.hour) ? ' selected' : '') + '>' + pad2(hh) + '시</option>';
+    var mins = '';
+    for (var mi = 0; mi < 60; mi += 5) mins += '<option value="' + mi + '"' + (mi === Number(f.minute) ? ' selected' : '') + '>' + pad2(mi) + '분</option>';
+    return '<div class="compat-form">' +
+      '<div class="section-label">두 사람 궁합 <em>(상대의 생년월일을 넣으면 바로 계산됩니다 · 입력값은 서버로 보내지 않습니다)</em></div>' +
+      '<h4 class="th-headline" style="margin-bottom:8px">상대방 생년월일을 넣어 보세요</h4>' +
+      '<p class="th-sub" style="margin-top:0">일간(천간합)·일지(육합·삼합·충·형)·오행 보완·서로 보는 십성을 계산해 연애·결혼·속궁합·사업 궁합 점수와 조언을 드립니다.</p>' +
+      '<form id="compat-form" novalidate>' +
+        '<div class="field"><span class="field-label">양력 / 음력</span>' +
+          '<div class="segmented" role="radiogroup" aria-label="상대 달력 종류">' +
+            '<label><input type="radio" name="pcal" value="solar"' + (f.calendar === 'solar' ? ' checked' : '') + '><span>양력</span></label>' +
+            '<label><input type="radio" name="pcal" value="lunar"' + (f.calendar === 'lunar' ? ' checked' : '') + '><span>음력</span></label>' +
+          '</div></div>' +
+        '<div class="field"><span class="field-label">상대 생년월일</span>' +
+          '<div class="field-row date">' +
+            '<div class="field" style="margin:0"><label class="sr-only" for="pt-year">상대 출생 연도</label><select id="pt-year" name="ptYear">' + years + '</select></div>' +
+            '<div class="field" style="margin:0"><label class="sr-only" for="pt-month">상대 출생 월</label><select id="pt-month" name="ptMonth">' + months + '</select></div>' +
+            '<div class="field" style="margin:0"><label class="sr-only" for="pt-day">상대 출생 일</label><select id="pt-day" name="ptDay">' + partnerDaysHtml(Number(f.year), Number(f.month), f.calendar, Number(f.day)) + '</select></div>' +
+          '</div></div>' +
+        '<div class="field"><span class="field-label">태어난 시각 <span class="hint">(모르면 그대로 두세요)</span></span>' +
+          '<div class="field-row">' +
+            '<div class="field" style="margin:0"><label class="sr-only" for="pt-hour">상대 출생 시</label><select id="pt-hour" name="ptHour">' + hours + '</select></div>' +
+            '<div class="field" style="margin:0"><label class="sr-only" for="pt-minute">상대 출생 분</label><select id="pt-minute" name="ptMinute">' + mins + '</select></div>' +
+          '</div></div>' +
+        '<div class="field"><span class="field-label">상대 성별</span>' +
+          '<div class="segmented" role="radiogroup" aria-label="상대 성별">' +
+            '<label><input type="radio" name="pgender" value="m"' + (f.gender === 'm' ? ' checked' : '') + '><span>남성</span></label>' +
+            '<label><input type="radio" name="pgender" value="f"' + (f.gender === 'f' ? ' checked' : '') + '><span>여성</span></label>' +
+          '</div></div>' +
+        '<p class="error-msg" id="pt-error" role="alert"></p>' +
+        '<button type="submit" class="btn btn-gold" id="pt-submit" style="margin-top:6px">두 사람 궁합 보기</button>' +
+      '</form>' +
+      '<div id="compat-result"></div>' +
+      '</div>';
+  }
+
+  function partnerDaysHtml(y, m, cal, selected) {
+    var days = cal === 'lunar' ? 30 : new Date(y, m, 0).getDate();
+    var out = '';
+    for (var d = 1; d <= days; d++) out += '<option value="' + d + '"' + (d === Number(selected) ? ' selected' : '') + '>' + d + '일</option>';
+    return out;
+  }
+
+  function panelCompat(r) {
+    return compatFormHtml(r) + thGlossary();
+  }
+
+  function bindCompatForm() {
+    var form = $('#compat-form');
+    if (!form) return;
+    function refreshDays() {
+      var y = Number($('#pt-year').value), m = Number($('#pt-month').value);
+      var cal = ($('input[name="pcal"]:checked') || {}).value || 'solar';
+      var dSel = $('#pt-day');
+      var keep = Number(dSel.value) || 1;
+      dSel.innerHTML = partnerDaysHtml(y, m, cal, keep);
+      dSel.value = String(Math.min(keep, dSel.options.length));
+    }
+    $('#pt-year').addEventListener('change', refreshDays);
+    $('#pt-month').addEventListener('change', refreshDays);
+    $$('input[name="pcal"]').forEach(function (x) { x.addEventListener('change', refreshDays); });
+    form.addEventListener('submit', submitCompat);
+    if (themeState.partnerResult) renderCompatResult();
+  }
+
+  function readPartnerForm() {
+    var cal = ($('input[name="pcal"]:checked') || {}).value || 'solar';
+    var g = ($('input[name="pgender"]:checked') || {}).value || 'f';
+    var hv = $('#pt-hour').value;
+    return {
+      calendar: cal === 'lunar' ? 'lunar' : 'solar',
+      year: Number($('#pt-year').value), month: Number($('#pt-month').value), day: Number($('#pt-day').value),
+      hour: hv === '' ? null : Number(hv), minute: Number($('#pt-minute').value) || 0, gender: g
+    };
+  }
+  function capturePartnerForm() {
+    try { if ($('#pt-year')) themeState.form = readPartnerForm(); } catch (e) { /* 무시 */ }
+  }
+
+  function submitCompat(e) {
+    if (e) e.preventDefault();
+    var errBox = $('#pt-error');
+    if (errBox) { errBox.textContent = ''; errBox.classList.remove('show'); }
+    try {
+      var f = readPartnerForm();
+      themeState.form = f;
+      var input = {
+        calendar: f.calendar, leap: false, year: f.year, month: f.month, day: f.day,
+        hour: f.hour, minute: f.minute, gender: f.gender,
+        dayBoundary: 'ja', trueSolar: false, longitude: null, name: ''
+      };
+      var rB = E.analyze(input);
+      var cmp = T.compat(themeState.r, rB);
+      themeState.partnerResult = { cmp: cmp, rB: rB };
+      renderCompatResult();
+      var res = $('#compat-result');
+      if (res && res.scrollIntoView) res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (err) {
+      themeState.partnerResult = null;
+      var res2 = $('#compat-result'); if (res2) res2.innerHTML = '';
+      var box = $('#pt-error');
+      if (box) { box.textContent = (err && err.message) ? err.message : '상대 생년월일을 확인해 주세요.'; box.classList.add('show'); }
+    }
+  }
+
+  function personBox(p) {
+    return '<div class="cp-person">' +
+      '<div class="cp-name">' + esc(p.label) + '</div>' +
+      '<div class="cp-dm">' + esc(p.dayStem) + '·' + esc(p.dayBranch) + ' <small>' + esc(p.dayElem) + ' · ' + esc(p.animal) + '띠 · ' + esc(p.yinYang) + '</small></div>' +
+      '<div class="cp-meta">일간 ' + esc(p.dayStem) + '(' + esc(p.dayElem) + ') · 용신 ' + esc(p.yong) + ' · ' + esc(p.strength) + '</div>' +
+      '</div>';
+  }
+
+  function renderCompatResult() {
+    var box = $('#compat-result');
+    if (!box) return;
+    var pr = themeState.partnerResult;
+    if (!pr) { box.innerHTML = ''; return; }
+    var c = pr.cmp;
+    var h = '';
+    h += '<div class="compat-hero">' +
+      '<div class="compat-score"><div class="cs-num">' + c.overall + '<small>점</small></div><div class="cs-k">종합 궁합</div></div>' +
+      '<div class="compat-grade">' + esc(c.grade) + '</div>' +
+      '</div>';
+    h += '<div class="score-grid compat-scores">' +
+      scoreBox('연애 궁합', c.scores.love) + scoreBox('결혼 궁합', c.scores.marriage) +
+      scoreBox('속궁합', c.scores.intimacy) + scoreBox('사업 궁합', c.scores.business) +
+      '</div>';
+    h += '<div class="compat-people">' + personBox(c.people.a) + '<div class="cp-vs">VS</div>' + personBox(c.people.b) + '</div>';
+    h += thSection('일간 궁합 — ' + c.stem.pair, thBox(c.stem.title, c.stem.desc));
+    h += thSection('일지 궁합 — ' + c.branch.pair,
+      (c.branch.chips.length ? '<div class="rel-chips">' + c.branch.chips.map(function (x) { var good = /합/.test(x); var bad = /충|형|파|해/.test(x); return '<span class="chip ' + (good ? 'good' : (bad ? 'warn' : '')) + '">' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
+      thBox(c.branch.title, c.branch.desc));
+    h += thSection('오행 보완', thP(c.ohaeng.text || '두 사주의 오행을 비교했습니다.'));
+    h += thSection('서로를 보는 십성',
+      thBox('A → B · ' + c.cross.aSeesB.star + '(' + c.cross.aSeesB.group + ')', c.cross.aSeesB.text) +
+      thBox('B → A · ' + c.cross.bSeesA.star + '(' + c.cross.bSeesA.group + ')', c.cross.bSeesA.text));
+    h += thSection('주제별 궁합 풀이',
+      '<div class="cp-theme"><div class="cp-theme-score"><span>연애</span><b>' + c.themes.love.score + '</b></div><p>' + esc(c.themes.love.text) + '</p></div>' +
+      '<div class="cp-theme"><div class="cp-theme-score"><span>결혼</span><b>' + c.themes.marriage.score + '</b></div><p>' + esc(c.themes.marriage.text) + '</p></div>' +
+      '<div class="cp-theme"><div class="cp-theme-score"><span>속궁합</span><b>' + c.themes.intimacy.score + '</b></div><p>' + esc(c.themes.intimacy.text) + '</p></div>' +
+      '<div class="cp-theme"><div class="cp-theme-score"><span>사업</span><b>' + c.themes.business.score + '</b></div><p>' + esc(c.themes.business.text) + '</p></div>');
+    h += thSection('주의할 점', thList(c.cautions));
+    h += thSection('궁합 조언', thList(c.advice));
+    box.innerHTML = h;
+    requestAnimationFrame(function () {
+      $$('[data-w]', box).forEach(function (s) { s.style.width = s.getAttribute('data-w') + '%'; });
+    });
+  }
+
   /* ---------------------------------------------------------------- 주소 파라미터 */
   function buildQuery(input) {
     var q = [];
@@ -723,6 +1221,8 @@
       showError(err && err.message ? err.message : '태어난 시각을 확인해 주세요.');
       return;
     }
+    var pk = $('input[name="theme"]:checked');
+    pendingTheme = pk ? pk.value : null;
     var btn = $('#submit-btn');
     btn.disabled = true;
     btn.textContent = '만세력 계산 중…';
@@ -814,6 +1314,11 @@
 
     var q = readQuery();
     if (q && applyQuery(q)) {
+      var tq = readThemeQuery();
+      if (tq && THEMES.some(function (t) { return t.key === tq; })) {
+        var tr = $('input[name="theme"][value="' + tq + '"]');
+        if (tr) tr.checked = true;
+      }
       setTimeout(submit, 30);
     }
 
