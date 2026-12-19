@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T04:09:41+09:00",
+  "updated_at": "2026-12-20T08:09:26+09:00",
   "source": "goatcounter",
   "since": "2026-12-18",
   "metric": "도구 페이지 조회수 기준 · 동률이면 포털 클릭수 → 포털 기본 순서",
@@ -13,7 +13,7 @@
       "cls": "c-money",
       "gc": "portal_top10_moneycalc",
       "gc_title": "포털 TOP10 1위 → 한국인 돈 계산기",
-      "views": 4,
+      "views": 5,
       "clicks": 3
     },
     {
@@ -90,37 +90,37 @@
     },
     {
       "rank": 8,
+      "slug": "tax-refund",
+      "href": "tax-refund/",
+      "name": "진짜 연말정산 환급",
+      "emoji": "💸",
+      "cls": "c-tax",
+      "gc": "portal_top10_taxrefund",
+      "gc_title": "포털 TOP10 8위 → 진짜 연말정산 환급 계산기",
+      "views": 1,
+      "clicks": 1
+    },
+    {
+      "rank": 9,
       "slug": "dutch-pay",
       "href": "dutch-pay/",
       "name": "더치페이 정산",
       "emoji": "🧾",
       "cls": "c-dutchpay",
       "gc": "portal_top10_dutchpay",
-      "gc_title": "포털 TOP10 8위 → 모임 더치페이·회비 1초 정산기",
+      "gc_title": "포털 TOP10 9위 → 모임 더치페이·회비 1초 정산기",
       "views": 1,
       "clicks": 1
     },
     {
-      "rank": 9,
+      "rank": 10,
       "slug": "silson",
       "href": "silson/",
       "name": "실손보험 청구",
       "emoji": "🏥",
       "cls": "c-silson",
       "gc": "portal_top10_silson",
-      "gc_title": "포털 TOP10 9위 → 실손보험 청구 도우미",
-      "views": 1,
-      "clicks": 1
-    },
-    {
-      "rank": 10,
-      "slug": "diet-combo",
-      "href": "diet-combo/",
-      "name": "다이어트 꿀조합",
-      "emoji": "🥗",
-      "cls": "c-dietcombo",
-      "gc": "portal_top10_dietcombo",
-      "gc_title": "포털 TOP10 10위 → 다이어트 식단 꿀조합·기초대사량·BMI·물 3초 체크",
+      "gc_title": "포털 TOP10 10위 → 실손보험 청구 도우미",
       "views": 1,
       "clicks": 1
     }
