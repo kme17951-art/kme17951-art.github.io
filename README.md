@@ -2,7 +2,7 @@
 
 > **저작권 보호 고지** — © 2026 번제로 (번거로움 ZERO) · 미니멀페이퍼. All Rights Reserved. 본 사이트의 디자인·소스코드·콘텐츠·문구의 무단 복제, 재배포, 미러링 및 상업적 도용을 금지합니다. ([COPYRIGHT.txt](COPYRIGHT.txt)) 
 
-로그인·설치 없이 브라우저에서 바로 쓰는 한국형 생활 도구 41종. 모든 계산·생성은 이용자 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.
+로그인·설치 없이 브라우저에서 바로 쓰는 한국형 생활 도구 42종. 모든 계산·생성은 이용자 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.
 
 **사이트:** https://kme17951-art.github.io/  
 **브랜드:** 번제로 (번거로움 ZERO) — 일상의 번거로움은 0, 필요한 건 전부 여기. (짧은 표기: 번제로)
@@ -55,6 +55,7 @@
 | 💸 근로·자녀장려금 자가진단·예상액 계산기 | https://kme17951-art.github.io/eitc-calc/ | 가구 유형·총급여액 등·재산·부양자녀 수로 2026~2027년 국세청 기준 근로장려금(단독 165만·홑벌이 285만·맞벌이 330만)·자녀장려금(1인당 최대 100만) 자격 자가진단과 예상액 계산(점증·평탄·점감 산정식). 재산 2.4억 미만·1.7억 이상 50% 감액, 기한 후 95%, 최소지급 규칙, 2027년 확대 기준(180·310·360만), 신청 기간(5월 정기·3·9월 반기), 감액·제외 사유, 업종별 조정률. 입력값은 브라우저 localStorage(키 bunzero.eitcCalc.v1)에만 저장. |
 | 📄 PDF 합치기·나누기·페이지 추출 | https://kme17951-art.github.io/pdf-tools/ | PDF 합치기(여러 PDF 순서 변경 후 하나로), 나누기·페이지 추출(1-3, 5, 8-10), 모든 페이지 낱장 분리 ZIP, 페이지 삭제·회전, PDF→JPG/PNG(1x·2x·3x, 품질 조절), 이미지(JPG·PNG·WebP)→PDF, 페이지 수·용량·종이 크기 미리보기, 결과 파일명 지정. 파일은 서버로 전송되지 않고 100% 브라우저에서만 처리(pdf-lib·PDF.js·fflate 로컬 번들). |
 | 🏠 청약 가점 84점 + DSR·대출한도 계산기 | https://kme17951-art.github.io/housing-loan/ | 청약 가점 84점(무주택기간 32·부양가족 35·청약통장 17, 미성년 통장 5년 인정·배우자 통장 최대 3점) 계산, 스트레스 DSR 3단계(수도권·규제지역 3.0%·지방 0.75%p, 은행 40%·비은행 50%) 반영 최대 주담대 한도·월 상환액·총이자, 원리금균등·원금균등·체증식 비교, LTV·주택가격별 한도(6억·4억·2억), 생애최초·신혼부부·신생아 특별공급 자격 체크, 도시근로자 월평균소득 기준표. 100% 브라우저 로컬 계산. |
+| ✈️ 해외직구 관부가세·총액 계산기 | https://kme17951-art.github.io/customs-tax/ | 목록통관·일반통관 자동 판정과 면세 한도(미국 목록통관 $200·그 외 $150), 주요 품목별 관세율(의류·신발 13%, 가방·시계·가전·캠핑 8%, 화장품 6.5%, 향수 8%, 영양제 8%, 전자제품 0%, 도서 0%·부가세 면제), 개별소비세(고급 가방·시계 200만원 초과분 20%)·교육세 30%·부가세 10%, USD·JPY·EUR·CNY·GBP 환율 반영 원화 총 결제액, 합산과세 주의, FTA, 개인통관고유부호 2026 기준. 100% 브라우저 로컬 계산. |
 
 ## 특징
 
@@ -70,7 +71,7 @@
 
 ## PWA (홈 화면 앱 설치)
 
-포털(`/`)과 각 도구(`/saju-2027/`, `/money-calc/`, `/year-end-2026/`, `/biz-tools/`, `/talk-helper/`, `/holiday-2027/`, `/excel-helper/`, `/silson/`, `/tax-refund/`, `/gyeongjosa/`, `/jeonse-check/`, `/salary-tax/`, `/rental-telecom/`, `/car-tax/`, `/transit-pass/`, `/moving-day/`, `/health-insurance/`, `/sign-maker/`, `/photo-blur/`, `/emergency-numbers/`, `/image-resize/`, `/annual-leave/`, `/qr-maker/`, `/baby-checkup/`, `/baby-fever/`, `/kitchen-guide/`, `/stain-recycle/`, `/baby-food/`, `/gpa-calc/`, `/diet-combo/`, `/travel-pick/`, `/dutch-pay/`, `/pw-gen/`, `/review-writer/`, `/age-dday/`, `/eitc-calc/`, `/pdf-tools/`, `/housing-loan/`)는 PWA로 설치할 수 있습니다. 앱스토어 결제나 별도 빌드는 필요 없습니다.
+포털(`/`)과 각 도구(`/saju-2027/`, `/money-calc/`, `/year-end-2026/`, `/biz-tools/`, `/talk-helper/`, `/holiday-2027/`, `/excel-helper/`, `/silson/`, `/tax-refund/`, `/gyeongjosa/`, `/jeonse-check/`, `/salary-tax/`, `/rental-telecom/`, `/car-tax/`, `/transit-pass/`, `/moving-day/`, `/health-insurance/`, `/sign-maker/`, `/photo-blur/`, `/emergency-numbers/`, `/image-resize/`, `/annual-leave/`, `/qr-maker/`, `/baby-checkup/`, `/baby-fever/`, `/kitchen-guide/`, `/stain-recycle/`, `/baby-food/`, `/gpa-calc/`, `/diet-combo/`, `/travel-pick/`, `/dutch-pay/`, `/pw-gen/`, `/review-writer/`, `/age-dday/`, `/eitc-calc/`, `/pdf-tools/`, `/housing-loan/`, `/customs-tax/`)는 PWA로 설치할 수 있습니다. 앱스토어 결제나 별도 빌드는 필요 없습니다.
 
 - 매니페스트: 루트 `/manifest.webmanifest`, 각 도구 폴더의 `manifest.webmanifest`(앱별 이름·아이콘·`start_url`)
 - 서비스 워커: 루트 `/sw.js` (네트워크 우선 + 오프라인 캐시 폴백, 버전 변경 시 이전 캐시 자동 삭제)

@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "해외직구 관부가세·총액 계산기 — 번제로",
+  "short_name": "관부가세 계산",
+  "description": "해외직구 물품가격·발송 국가·품목으로 목록통관 vs 일반통관을 자동 판정하고, 면세 한도(미국 목록통관 $200·그 외 $150) 초과 시 관세·부가가치세 10%·개별소비세·교육세와 환율 반영 원화 총 결제액을 계산합니다. 합산과세 주의·개인통관고유부호 2026 기준 포함.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["finance", "shopping", "utilities"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
