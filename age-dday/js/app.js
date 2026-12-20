@@ -247,6 +247,7 @@
     var emptyEl = $('age-empty'), resEl = $('age-result'), lifeEmpty = $('life-empty'), lifeGrid = $('life-grid'), warnEl = $('age-warn');
     if (!b) {
       resEl.hidden = true; emptyEl.hidden = false; lifeGrid.hidden = true; lifeEmpty.hidden = false;
+      emptyEl.textContent = '생년월일을 입력하면 만 나이·띠·별자리·다음 생일 D-day가 바로 나옵니다.';
       lastAgeText = '';
       return;
     }
