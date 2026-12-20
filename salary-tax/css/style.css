@@ -110,12 +110,26 @@ main{padding-bottom:8px}
   .seg-btn.seg-sm b{font-size:13px}
 }
 
+/* 고용보험 1.0% 인상안 선택 칸 */
+.emp-toggle{margin-top:8px; display:flex; align-items:flex-start; gap:9px; padding:10px 12px; border-radius:14px;
+  border:1.5px solid var(--line); background:var(--paper3); cursor:pointer; transition:border-color .15s, background .15s}
+.emp-toggle:hover{border-color:#cfc4ab}
+.emp-toggle.is-on{border-color:var(--acc); background:var(--acc-soft)}
+.emp-toggle input{flex:0 0 auto; width:20px; height:20px; margin:1px 0 0; accent-color:var(--acc); cursor:pointer}
+.emp-toggle input:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+.emp-toggle-text{display:flex; flex-direction:column; gap:2px; min-width:0}
+.emp-toggle-text b{font-size:13.5px; font-weight:800; color:var(--ink); line-height:1.35}
+.emp-toggle-text small{font-size:11.5px; font-weight:600; color:var(--muted); line-height:1.5}
+.emp-toggle.is-on .emp-toggle-text small{color:var(--ink2)}
+
 /* fields */
 .field-block{margin-top:16px}
 .fb-title{margin:0 0 7px; font-size:14px; font-weight:800; letter-spacing:-.02em}
 .fb-title span{font-size:11.5px; font-weight:600; color:var(--muted)}
 .field-note{margin:7px 0 0; font-size:11.5px; color:var(--muted); line-height:1.55}
 .field-note b{color:var(--ink2)}
+.field-note.total-note{margin:8px 0 0; padding:7px 10px; border-radius:10px; background:var(--acc-soft); border:1px solid var(--acc-line); color:var(--ink2); font-size:12px}
+.field-note.total-note b{color:var(--ink)}
 .amount-grid{display:grid; grid-template-columns:1fr; gap:12px; margin-top:12px}
 @media (min-width:720px){ .amount-grid{grid-template-columns:1fr 1fr; gap:14px} }
 .amount-field{min-width:0; background:var(--paper3); border:1px solid var(--line2); border-radius:16px; padding:12px 12px 11px}

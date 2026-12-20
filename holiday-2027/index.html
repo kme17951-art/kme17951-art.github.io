@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2027 연차 뽑뽑이 — 황금연휴 조합기·공휴일 달력 | 번제로</title>
-<meta name="description" content="2027년 공휴일·대체공휴일을 정확히 반영한 황금연휴 계산기. 쓸 수 있는 연차 일수(1~5일)를 고르면 '연차 N일 쓰면 총 M일 연휴!' 추천 코스를 효율순으로 보여주고, 직접 날짜를 찍어 총 연휴 일수와 필요한 연차를 계산해 결과 이미지 저장·링크 복사까지 해 줍니다. 회원가입 없이 무료.">
+<meta name="description" content="2027년 공휴일·대체공휴일을 정확히 반영한 황금연휴 계산기. 쓸 수 있는 연차 일수(1~25일)를 고르면 '연차 N일 쓰면 총 M일 연휴!' 추천 코스와 연휴별 배분을 보여주고, 직접 날짜를 찍어 총 연휴 일수와 필요한 연차를 계산해 결과 이미지 저장·링크 복사까지 해 줍니다. 회원가입 없이 무료.">
 <meta name="keywords" content="2027 공휴일, 2027 달력, 2027 대체공휴일, 황금연휴, 연차 계산기, 연차 뽑뽑이, 2027 설날, 2027 추석, 연차 조합, 징검다리 연휴">
 <meta name="author" content="미니멀페이퍼">
 <meta name="theme-color" content="#f7f4ed">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="번제로 (번거로움 ZERO)">
 <meta property="og:title" content="2027 연차 뽑뽑이 — 황금연휴 조합기">
-<meta property="og:description" content="2027년 공휴일·대체공휴일 정확 반영. 연차 1~5일을 어디에 쓸지 효율순으로 추천하고, 직접 날짜를 찍어 총 연휴 일수를 계산해 이미지로 저장·공유하시기 바랍니다.">
+<meta property="og:description" content="2027년 공휴일·대체공휴일 정확 반영. 연차 1~25일을 어디에 어떻게 나눠 쓸지 효율순으로 추천하고, 직접 날짜를 찍어 총 연휴 일수를 계산해 이미지로 저장·공유하시기 바랍니다.">
 <meta property="og:url" content="https://kme17951-art.github.io/holiday-2027/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
@@ -78,7 +78,7 @@
 
   <section class="hero">
     <span class="eyebrow">🗓️ 2027 황금연휴 조합기</span>
-    <h1>2027 연차 <em>뽕뽑기</em>,<br>어디에 쓸지 3초 계산</h1>
+    <h1>2027 연차 <em>뽑뽑이</em>,<br>어디에 쓸지 3초 계산</h1>
     <p class="lead">2027년 공휴일·대체공휴일을 반영해 <b>“연차 N일 쓰면 총 M일 연휴!”</b> 코스를 효율순으로 알려드립니다.<br>
       직접 날짜를 찍어 계산하고 <b>이미지로 저장·링크 복사</b>해 단톡방에 공유하시기 바랍니다.</p>
     <div class="facts" aria-label="2027년 요약">
@@ -95,15 +95,29 @@
       <span class="step-num" aria-hidden="true">1</span>
       <div>
         <h2 id="s1-title">내가 쓸 수 있는 연차가 며칠입니까?</h2>
-        <p class="step-sub">1일~5일 중 고르면, 그 안에서 가장 좋은 황금연휴 코스를 찾아드립니다.</p>
+        <p class="step-sub">1~5일은 버튼으로, 6~25일은 프리셋이나 직접 입력으로 고르시면 가장 좋은 황금연휴 코스와 연휴별 배분을 찾아드립니다.</p>
       </div>
     </div>
-    <div class="leave-btns" id="leave-btns" role="group" aria-label="연차 일수 선택"></div>
+    <div class="leave-btns" id="leave-btns" role="group" aria-label="연차 일수 선택 1~5일"></div>
+
+    <div class="leave-more">
+      <p class="leave-more-title">연차가 6일 이상이면 프리셋을 누르거나 직접 입력하시기 바랍니다 <span>(6~25일)</span></p>
+      <div class="leave-presets" id="leave-presets" role="group" aria-label="연차 일수 프리셋"></div>
+      <div class="leave-custom">
+        <label for="leave-n-input">직접 입력</label>
+        <div class="leave-custom-row">
+          <input type="number" id="leave-n-input" inputmode="numeric" min="6" max="25" step="1" placeholder="6~25" aria-describedby="leave-n-help">
+          <span class="leave-unit">일</span>
+          <button type="button" class="leave-apply" id="leave-n-apply">적용</button>
+        </div>
+      </div>
+      <p class="leave-help" id="leave-n-help">6일부터 25일 사이의 숫자를 넣고 적용을 누르시면, 그 연차를 어느 연휴에 얼마씩 나눠 쓸지 추천합니다.</p>
+    </div>
 
     <div class="longest" id="longest-box" aria-live="polite"></div>
 
     <div class="rank-head">
-      <h3>연차 <span id="rank-n">1</span>일을 다 쓰는 추천 코스 <span class="rank-sub">(효율순 = 총 연휴가 긴 순서)</span></h3>
+      <h3><span id="rank-lead">연차 <span id="rank-n">1</span>일을 다 쓰는 추천 코스</span> <span class="rank-sub" id="rank-sub">(효율순 = 총 연휴가 긴 순서)</span></h3>
     </div>
     <div class="rank-list" id="rank-list"></div>
     <p class="more-note">연차를 덜 쓰고도 길게 쉬는 코스가 궁금하면 위에서 연차 일수를 줄여 보시기 바랍니다. (예: 1일로 6일 연휴)</p>
@@ -212,7 +226,7 @@
 
   <section class="about">
     <h2>이 도구는?</h2>
-    <p>「2027 연차 뽑뽑이 — 황금연휴 조합기」는 2027년 대한민국 공휴일 24일(대체공휴일 7일 포함)을 반영해, 남은 연차 1~5일을 어디에 쓸 때 가장 길게 쉴 수 있는지 계산해 주는 무료 도구입니다. 연차 0일로 쉴 수 있는 3일 이상 연휴 10번도 함께 보여주고, 직접 고른 날짜의 총 연휴 일수·필요 연차 일수를 계산해 공유용 이미지와 링크로 만들어 줍니다.</p>
+    <p>「2027 연차 뽑뽑이 — 황금연휴 조합기」는 2027년 대한민국 공휴일 24일(대체공휴일 7일 포함)을 반영해, 남은 연차 1~25일을 어디에 어떻게 나눠 쓸 때 가장 길게 쉴 수 있는지 계산해 주는 무료 도구입니다. 연차가 6일 이상이면 여러 황금연휴에 나눠 쓰는 배분 추천을 보여주고, 연차 0일로 쉴 수 있는 3일 이상 연휴 10번도 함께 보여줍니다. 직접 고른 날짜의 총 연휴 일수·필요 연차 일수를 계산해 공유용 이미지와 링크로 만들어 줍니다.</p>
     <p>모든 계산은 브라우저 안에서만 이루어지며 입력한 내용은 서버로 전송되지 않습니다. 실제 휴무는 회사 취업규칙과 정부의 임시공휴일 지정에 따라 달라질 수 있습니다.</p>
   </section>
 

@@ -151,9 +151,12 @@
     var mealExcess = Math.max(0, s.meal - MEAL_CAP);
     var taxable = Math.max(0, monthlyGross - nonTaxable);
     var R = RATES[year];
+    var employProposed = !!(s.employProposed && year === 2027);
+    var employRate = employProposed ? EMPLOY_2027_PROPOSED : R.employ;
     var res = {
       year: year, monthlyGross: monthlyGross, nonTaxable: nonTaxable, mealExcess: mealExcess, taxable: taxable,
-      npsBase: 0, nps: 0, health: 0, ltc: 0, employ: 0, taxBase: 0, child: 0, tax: 0, local: 0,
+      npsBase: 0, nps: 0, health: 0, ltc: 0, employ: 0, employRate: employRate, employProposed: employProposed,
+      taxBase: 0, child: 0, tax: 0, local: 0,
       totalDed: 0, net: 0, netYear: 0, netClamped: false, rawNet: 0, highTax: false, npsCapped: 'none', R: R
     };
     if (taxable <= 0) { res.net = monthlyGross; res.netYear = monthlyGross * 12; return res; }
@@ -163,7 +166,7 @@
     res.nps = floor10(res.npsBase * R.nps);
     res.health = floor10(taxable * R.health);
     res.ltc = floor10(res.health * R.ltcOfHealth);
-    res.employ = floor10(taxable * R.employ);
+    res.employ = floor10(taxable * employRate);
 
     var ti = monthlyIncomeTax(taxable, s.family, s.children);
     res.taxBase = ti.base; res.child = ti.child; res.tax = ti.tax; res.highTax = ti.high;
@@ -228,7 +231,7 @@
   /* ---------------- 상태 ---------------- */
   var state = {
     tab: 'salary',
-    salary: { year: 2027, inmode: 'annual', amount: 50000000, meal: 200000, family: 1, children: 0 },
+    salary: { year: 2027, inmode: 'annual', amount: 50000000, meal: 200000, family: 1, children: 0, employProposed: false },
     free: { dir: 'toNet', amount: 3000000 },
     vat: { mode: 'excl', amount: 3000000, biz: '15', sales: 60000000, buy: 0 }
   };
@@ -262,7 +265,7 @@
   /* ======================================================================
      탭 1 — 연봉·월급 실수령액
      ====================================================================== */
-  var elAmount = $('#s-amount'), elMeal = $('#s-meal');
+  var elAmount = $('#s-amount'), elMeal = $('#s-meal'), elEmployChk = $('#chk-employ-proposed');
 
   function syncAmountMode() {
     var annual = state.salary.inmode === 'annual';
@@ -270,8 +273,8 @@
       ? '연봉 (세전) <span>1년 동안 받는 계약 연봉 · 12개월로 나눠 월급을 계산합니다</span>'
       : '월급 (세전) <span>한 달 동안 받는 계약 급여 · ×12개월로 연봉을 계산합니다</span>';
     $('#s-inmode-note').textContent = annual
-      ? '연봉을 넣으면 12로 나눠 월급여로 계산합니다. 상여금·성과급이 따로 있으면 빼고 입력하는 게 더 정확합니다.'
-      : '월급을 넣으면 ×12개월로 연봉을 환산합니다. 상여금·성과급이 따로 있으면 빼고 입력하는 게 더 정확합니다.';
+      ? '연봉을 넣으면 12로 나눠 월급여로 계산합니다. 상여금·성과급이 따로 있으면 빼고 입력하시는 편이 더 정확합니다.'
+      : '월급을 넣으면 ×12개월로 연봉을 환산합니다. 상여금·성과급이 따로 있으면 빼고 입력하시는 편이 더 정확합니다.';
     $$('.inmode-btn').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-inmode') === state.salary.inmode ? 'true' : 'false');
     });
@@ -293,6 +296,11 @@
     $$('.year-btn').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-year') === String(s.year) ? 'true' : 'false');
     });
+    if (elEmployChk) {
+      elEmployChk.checked = !!s.employProposed;
+      var empLabel = elEmployChk.closest ? elEmployChk.closest('.emp-toggle') : null;
+      if (empLabel) empLabel.classList.toggle('is-on', !!s.employProposed);
+    }
     $$('.step-btn[data-step="family"]').forEach(function (b) {
       var dir = Number(b.getAttribute('data-dir'));
       b.disabled = (dir < 0 && s.family <= 1) || (dir > 0 && s.family >= 11);
@@ -358,7 +366,11 @@
     $('#bd-ltc-note').textContent = '건강보험료 × ' + fmtPct(R.ltcOfHealth)
       + (s.year === 2027 ? ' (2026년 13.14%)' : ' (2026년 기준)');
     $('#bd-employ').textContent = minusWon(r.employ);
-    $('#bd-employ-note').textContent = '과세 월급여 × 0.9% (실업급여 1.8%의 절반)';
+    $('#bd-employ-note').textContent = r.employProposed
+      ? '과세 월급여 × 1.0% (2027년 인상안 적용)'
+      : (s.employProposed && s.year === 2026
+        ? '과세 월급여 × 0.9% (2026년 현행 · 인상안은 2027년에 적용)'
+        : '과세 월급여 × 0.9% (실업급여 1.8%의 절반)');
     $('#bd-tax').textContent = minusWon(r.tax);
     $('#bd-tax-note').textContent = '근로소득 간이세액표 · 공제대상가족 ' + s.family + '명'
       + (s.children > 0 ? ' · 8~20세 자녀 ' + s.children + '명 차감 −' + won(r.child) : '')
@@ -382,8 +394,12 @@
       cd.innerHTML = '2027년에는 같은 급여로 2026년보다 월 <span class="is-up">' + won(diff) + '</span> 더 받습니다 (연 ' + won(diff * 12) + ').';
     }
     var extraEmploy = floor10(r27.taxable * EMPLOY_2027_PROPOSED) - r27.employ;
-    $('#cmp-emp-note').innerHTML = '2027년 차이는 <b>국민연금 4.75% → 5.0%</b>, <b>장기요양 13.14% → 13.9%</b>에서 나옵니다(건강보험 7.19% 동결). '
-      + '고용보험은 현행 0.9% 기준이고, 1.0% 인상안(입법예고)이 확정되면 2027년엔 월 <b>' + won(Math.max(0, extraEmploy)) + '</b>이 더 빠집니다.';
+    if (s.employProposed) {
+      $('#cmp-emp-note').innerHTML = '고용보험 <b>1.0% 인상안</b>을 2027년에 적용해 계산했습니다(2026년은 현행 0.9%). 2027년 차이는 <b>국민연금 4.75% → 5.0%</b>, <b>장기요양 13.14% → 13.9%</b>, <b>고용보험 0.9% → 1.0%</b>에서 나옵니다(건강보험 7.19% 동결).';
+    } else {
+      $('#cmp-emp-note').innerHTML = '2027년 차이는 <b>국민연금 4.75% → 5.0%</b>, <b>장기요양 13.14% → 13.9%</b>에서 나옵니다(건강보험 7.19% 동결). '
+        + '고용보험은 현행 0.9% 기준이고, 1.0% 인상안(입법예고)이 확정되면 2027년엔 월 <b>' + won(Math.max(0, extraEmploy)) + '</b>이 더 빠집니다. 위의 <b>고용보험 1.0% 적용(인상안)</b>을 체크하면 바로 반영됩니다.';
+    }
   }
 
   /* 입력 이벤트 */
@@ -405,6 +421,12 @@
       renderSalary();
     });
   });
+  if (elEmployChk) {
+    elEmployChk.addEventListener('change', function () {
+      state.salary.employProposed = elEmployChk.checked;
+      renderSalary();
+    });
+  }
   $$('.inmode-btn').forEach(function (b) {
     b.addEventListener('click', function () {
       var next = b.getAttribute('data-inmode');
@@ -455,7 +477,7 @@
       '국민연금: ' + won(r.nps) + ' (' + fmtPct(r.R.nps) + ')',
       '건강보험: ' + won(r.health) + ' (3.595%)',
       '장기요양보험: ' + won(r.ltc) + ' (건강보험료의 ' + fmtPct(r.R.ltcOfHealth) + ')',
-      '고용보험: ' + won(r.employ) + ' (0.9%)',
+      '고용보험: ' + won(r.employ) + ' (' + (r.employProposed ? '1.0% 인상안 적용' : '0.9%') + ')',
       '소득세: ' + won(r.tax) + ' (간이세액표 · 공제대상가족 ' + s.family + '명)',
       '지방소득세: ' + won(r.local) + ' (소득세의 10%)',
       '공제 합계: ' + won(r.totalDed),

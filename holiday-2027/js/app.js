@@ -217,6 +217,26 @@
   }
 
   /* ── 1. 연차 선택 + 최장/랭킹 ─────────────────────────────────────────── */
+  var MIN_LEAVE = 1, MAX_LEAVE = 25, CUSTOM_MIN = 6;
+  var LEAVE_PRESETS = [10, 15, 20];
+
+  function applyLeaveN(n) {
+    n = Math.round(Number(n));
+    if (!(n >= MIN_LEAVE && n <= MAX_LEAVE)) {
+      toast('연차는 1일부터 ' + MAX_LEAVE + '일 사이로 넣어 주시기 바랍니다.');
+      return;
+    }
+    if (state.N === n) { renderLeaveBtns(); return; }
+    state.N = n;
+    renderLeaveBtns();
+    renderLongest();
+    renderRank();
+    if (!state.customTouched) {
+      var lc = longestCourse(n);
+      if (lc) setRange(days[lc.start].key, days[lc.end].key, false);
+    }
+  }
+
   function renderLeaveBtns() {
     var box = $('leave-btns');
     box.innerHTML = '';
@@ -231,20 +251,31 @@
         var bb = document.createElement('b'); bb.textContent = n + '일';
         var sp = document.createElement('span'); sp.textContent = '연차';
         b.appendChild(bb); b.appendChild(sp);
-        b.addEventListener('click', function () {
-          if (state.N === n) return;
-          state.N = n;
-          renderLeaveBtns();
-          renderLongest();
-          renderRank();
-          if (!state.customTouched) {
-            var lc = longestCourse(n);
-            if (lc) setRange(days[lc.start].key, days[lc.end].key, false);
-          }
-        });
+        b.addEventListener('click', function () { applyLeaveN(n); });
         box.appendChild(b);
       })(n);
     }
+
+    var presets = $('leave-presets');
+    if (presets) {
+      presets.innerHTML = '';
+      LEAVE_PRESETS.forEach(function (n) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'leave-btn';
+        b.setAttribute('aria-pressed', n === state.N ? 'true' : 'false');
+        b.setAttribute('data-gc', 'holiday_leave_preset');
+        b.setAttribute('data-gc-title', '연차 ' + n + '일 프리셋');
+        var bb = document.createElement('b'); bb.textContent = n + '일';
+        var sp = document.createElement('span'); sp.textContent = '프리셋';
+        b.appendChild(bb); b.appendChild(sp);
+        b.addEventListener('click', function () { applyLeaveN(n); });
+        presets.appendChild(b);
+      });
+    }
+
+    var inp = $('leave-n-input');
+    if (inp) inp.value = state.N > 5 ? String(state.N) : '';
   }
 
   function chipsFor(info) {
@@ -265,6 +296,7 @@
   function renderLongest() {
     var box = $('longest-box');
     box.innerHTML = '';
+    if (state.N > 5) { renderPlan(box); return; }
     var lc = longestCourse(state.N);
     if (!lc) { box.hidden = true; return; }
     box.hidden = false;
@@ -293,10 +325,114 @@
     box.appendChild(tag); box.appendChild(title); box.appendChild(dates); box.appendChild(chips); box.appendChild(btn);
   }
 
+  /* ── 연차 6일 이상: 여러 황금연휴에 나눠 쓰는 배분 추천 (구간 가중치 DP) ── */
+  function planCourses(N) {
+    var n = days.length;
+    var cands = findCourses(N);
+    var endAt = {};
+    for (var c = 0; c < cands.length; c++) {
+      var cd = cands[c];
+      (endAt[cd.end] = endAt[cd.end] || []).push(cd);
+    }
+    /* dp[i][b] = { v: 총 연휴 일수 최대, u: 쓴 연차 일수 } — days[0..i-1]에서 연차 b일 이하 사용 */
+    var dp = [], take = [], i, b;
+    for (i = 0; i <= n; i++) {
+      dp.push(new Array(N + 1)); take.push(new Array(N + 1));
+      for (b = 0; b <= N; b++) { dp[i][b] = { v: 0, u: 0 }; take[i][b] = null; }
+    }
+    for (i = 1; i <= n; i++) {
+      var ends = endAt[i - 1];
+      for (b = 0; b <= N; b++) {
+        var best = dp[i - 1][b], ch = null;
+        if (ends) {
+          for (var j = 0; j < ends.length; j++) {
+            var co = ends[j];
+            if (co.k > b) continue;
+            var prev = dp[co.start][b - co.k];
+            var v = prev.v + co.len, u = prev.u + co.k;
+            if (v > best.v || (v === best.v && u < best.u)) { best = { v: v, u: u }; ch = co; }
+          }
+        }
+        dp[i][b] = best;
+        take[i][b] = ch ? { s: ch.start, k: ch.k, len: ch.len } : null;
+      }
+    }
+    var bestB = 0;
+    for (b = 1; b <= N; b++) {
+      if (dp[n][b].v > dp[n][bestB].v || (dp[n][b].v === dp[n][bestB].v && dp[n][b].u < dp[n][bestB].u)) bestB = b;
+    }
+    var items = [], pos = n, left = bestB;
+    while (pos > 0) {
+      var tk = take[pos][left];
+      if (!tk) { pos--; continue; }
+      items.push({ start: tk.s, end: pos - 1, k: tk.k, len: tk.len });
+      left -= tk.k; pos = tk.s;
+    }
+    items.reverse();
+    return { items: items, used: dp[n][bestB].u, total: dp[n][bestB].v };
+  }
+
+  function renderPlan(box) {
+    var plan = planCourses(state.N);
+    if (!plan.items.length) { box.hidden = true; return; }
+    box.hidden = false;
+
+    var tag = document.createElement('span'); tag.className = 'lg-tag';
+    tag.textContent = '🏆 연차 ' + state.N + '일 배분 추천';
+    var title = document.createElement('p'); title.className = 'lg-title';
+    title.innerHTML = '연차 <b>' + plan.used + '일</b>을 <b>' + plan.items.length + '곳</b> 황금연휴에 나눠 쓰면 <b>총 ' + plan.total + '일</b> 연휴!';
+    var sub = document.createElement('p'); sub.className = 'lg-dates';
+    sub.textContent = '연차 1일당 평균 ' + (Math.round((plan.total / plan.used) * 10) / 10) + '일을 쉬는 배분입니다. 위에서부터 순서대로 쓰시면 됩니다.';
+
+    var ul = document.createElement('ul'); ul.className = 'lg-plan';
+    var top = plan.items[0];
+    plan.items.forEach(function (c) {
+      var a = days[c.start], e = days[c.end];
+      var li = document.createElement('li');
+      var d = document.createElement('span'); d.className = 'lp-dates';
+      d.textContent = fmtRangeShort(a, e);
+      var m = document.createElement('span'); m.className = 'lp-meta';
+      m.innerHTML = '<b>연차 ' + c.k + '일</b> · <span class="lp-total">총 ' + c.len + '일</span>';
+      li.appendChild(d); li.appendChild(m);
+      ul.appendChild(li);
+      if (c.len > top.len) top = c;
+    });
+
+    box.appendChild(tag); box.appendChild(title); box.appendChild(sub); box.appendChild(ul);
+    if (plan.used < state.N) {
+      var rem = document.createElement('p'); rem.className = 'lg-foot';
+      rem.textContent = '남은 연차 ' + (state.N - plan.used) + '일은 2027년 공휴일에 붙여 쓸 곳이 없어 배분에 넣지 않았습니다.';
+      box.appendChild(rem);
+    } else {
+      var foot = document.createElement('p'); foot.className = 'lg-foot';
+      foot.textContent = '연차 ' + plan.used + '일을 모두 써서 총 ' + plan.total + '일을 쉬는 조합입니다.';
+      box.appendChild(foot);
+    }
+
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'lg-btn';
+    btn.setAttribute('data-gc', 'holiday_use_plan');
+    btn.textContent = '이 배분에서 가장 긴 코스로 결과 이미지·링크 만들기 ↓';
+    btn.addEventListener('click', function () {
+      useRange(days[top.start].key, days[top.end].key);
+    });
+    box.appendChild(btn);
+  }
+
   function renderRank() {
     var box = $('rank-list');
     box.innerHTML = '';
     $('rank-n').textContent = String(state.N);
+    var lead = $('rank-lead'), sub = $('rank-sub');
+    if (lead && sub) {
+      if (state.N > 5) {
+        lead.innerHTML = '연차 <span id="rank-n">' + state.N + '</span>일을 한 번에 붙여 쓰는 최장 코스';
+        sub.textContent = '(한 구간에 몰아서 쓸 때 · 총 연휴가 긴 순서)';
+      } else {
+        lead.innerHTML = '연차 <span id="rank-n">' + state.N + '</span>일을 다 쓰는 추천 코스';
+        sub.textContent = '(효율순 = 총 연휴가 긴 순서)';
+      }
+    }
     var list = rankCourses(state.N).slice(0, 6);
     list.forEach(function (c, idx) {
       var info = courseInfo(c);
@@ -810,6 +946,23 @@
   elStart.addEventListener('change', onDateInput);
   elEnd.addEventListener('change', onDateInput);
 
+  /* ── 연차 6~25일 직접 입력 ───────────────────────────────────────────── */
+  var elLeaveN = $('leave-n-input'), elLeaveApply = $('leave-n-apply');
+  function applyLeaveInput() {
+    var raw = String(elLeaveN.value || '').replace(/[^\d]/g, '');
+    var n = parseInt(raw, 10);
+    if (!(n >= CUSTOM_MIN && n <= MAX_LEAVE)) {
+      toast('연차는 ' + CUSTOM_MIN + '일부터 ' + MAX_LEAVE + '일 사이로 넣어 주시기 바랍니다.');
+      return;
+    }
+    applyLeaveN(n);
+    elLeaveN.value = String(state.N);
+  }
+  if (elLeaveApply) elLeaveApply.addEventListener('click', applyLeaveInput);
+  if (elLeaveN) elLeaveN.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); applyLeaveInput(); }
+  });
+
   /* ── 공유 버튼 ────────────────────────────────────────────────────────── */
   $('btn-img').addEventListener('click', function () {
     var calc = calcRange(state.selStart, state.selEnd);
@@ -849,7 +1002,7 @@
   (function init() {
     var qs = new URLSearchParams(location.search);
     var nParam = parseInt(qs.get('n'), 10);
-    if (nParam >= 1 && nParam <= 5) state.N = nParam;
+    if (nParam >= MIN_LEAVE && nParam <= MAX_LEAVE) state.N = nParam;
 
     var sParam = qs.get('s'), eParam = qs.get('e');
     if (sParam && eParam && IDX.hasOwnProperty(sParam) && IDX.hasOwnProperty(eParam) && IDX[sParam] <= LAST_2027 && IDX[eParam] <= LAST_2027) {

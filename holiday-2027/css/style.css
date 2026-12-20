@@ -73,6 +73,35 @@ main{padding-bottom:8px}
 .leave-btn[aria-pressed="true"] span{color:var(--acc-ink)}
 .leave-btn:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
 
+/* 6~25일 프리셋 · 직접 입력 */
+.leave-more{margin-top:10px; border:1.5px dashed var(--line); border-radius:14px; padding:10px 10px 11px; background:var(--paper3)}
+.leave-more-title{margin:0 0 8px; font-size:12.5px; font-weight:700; color:var(--ink2); line-height:1.45}
+.leave-more-title span{color:var(--muted); font-weight:600}
+.leave-presets{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:7px}
+.leave-custom{display:flex; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap}
+.leave-custom > label{flex:0 0 auto; font-size:12.5px; font-weight:700; color:var(--ink2)}
+.leave-custom-row{display:flex; align-items:center; gap:6px; flex:1 1 auto; min-width:0}
+.leave-custom input{width:88px; min-height:44px; padding:8px 8px; border-radius:12px; border:1.5px solid var(--line);
+  background:#fff; font-size:15px; font-weight:800; color:var(--ink); outline:none; text-align:center}
+.leave-custom input:focus{border-color:var(--acc); box-shadow:0 0 0 3px rgba(190,24,93,.14)}
+.leave-unit{font-size:13px; font-weight:700; color:var(--ink2)}
+.leave-apply{appearance:none; cursor:pointer; min-height:44px; padding:0 16px; border-radius:12px; border:0;
+  background:var(--ink); color:#fdfbf4; font-size:13.5px; font-weight:800}
+.leave-apply:hover{background:var(--acc)}
+.leave-apply:active{transform:scale(.98)}
+.leave-apply:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+.leave-help{margin:8px 0 0; font-size:11.5px; color:var(--muted); line-height:1.5}
+
+/* 배분 추천 목록 */
+.longest .lg-plan{margin:10px 0 0; padding:0; list-style:none; display:grid; gap:6px}
+.longest .lg-plan li{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+  background:rgba(255,255,255,.78); border:1px solid #f3c4dc; border-radius:11px; padding:7px 10px}
+.longest .lg-plan .lp-dates{font-size:13px; font-weight:800; color:var(--ink); line-height:1.35}
+.longest .lg-plan .lp-meta{font-size:12px; font-weight:700; color:var(--ink2); white-space:nowrap}
+.longest .lg-plan .lp-meta b{color:var(--leave)}
+.longest .lg-plan .lp-meta .lp-total{color:var(--acc-ink); font-weight:800}
+.longest .lg-foot{margin:9px 0 0; font-size:12px; color:var(--muted); line-height:1.5}
+
 /* 최장 코스 배너 */
 .longest{margin-top:14px; border-radius:18px; padding:15px 14px; background:linear-gradient(135deg,#fff5fa 0%, #fdeaf3 100%);
   border:1.5px solid #f0b9d3; position:relative}
