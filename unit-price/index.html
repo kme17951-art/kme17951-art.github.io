@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>평수 계산기 ㎡↔평 · 마트 가성비 단가·할인율 1초 계산 | 번제로</title>
+<meta name="description" content="평수(㎡↔평) 변환과 마트·쿠팡 단가 비교(100g·100mL·1개·1매·1m당), 할인율·중복 쿠폰 최종가를 한 화면에서 1초에 계산합니다. 1평 = 3.305785㎡, 18·33·59·84·114㎡ 국민평형 프리셋, 전용면적 vs 공급면적 차이, 상품 3개 단가 비교로 가장 저렴한 상품과 절약율, 정가+기본 할인+추가 쿠폰+적립·카드 청구할인까지 단계별 계산. 회원가입 없이 무료, 100% 브라우저 로컬 계산.">
+<meta name="keywords" content="평수 계산기, 평수 계산, ㎡ 평 변환, 평 변환, 제곱미터 평, 평수 변환기, 평 계산, 1평 3.3058, 59㎡ 몇평, 84㎡ 몇평, 84제곱미터, 114㎡, 국민평형, 국평, 전용면적, 공급면적, 계약면적, 전용률, 아파트 평수, 원룸 평수, 오피스텔 평수, 헤베, 단가 계산기, 단위가격, 100g당 가격, 100ml당 가격, 1개당 가격, 단가 비교, 마트 가성비, 쿠팡 가성비, 생수 단가, 세제 단가, 두루마리 휴지 단가, 매당 가격, 단위가격 표시제, 할인율 계산기, 할인율 계산, 중복 할인, 중복 쿠폰, 쿠폰 계산기, 최종 결제금액, 실질 할인율, 카드 청구할인, 포인트 적립, 할인 가격 계산, 1초 계산기">
+<meta name="author" content="번제로 (번거로움 ZERO)">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="copyright" content="© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="평수·단가">
+<link rel="canonical" href="https://kme17951-art.github.io/unit-price/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="번제로 (번거로움 ZERO)">
+<meta property="og:title" content="평수 계산기 ㎡↔평 · 마트 가성비 단가·할인율 1초 계산 | 번제로">
+<meta property="og:description" content="84㎡가 몇 평인지, 2L 생수가 100mL당 얼마인지, 20% 할인에 10% 쿠폰을 겹치면 얼마인지 1초에. ㎡↔평 변환 프리셋(18·33·59·84·114㎡), 상품 3개 단가 비교(100g·100mL·1개·1매당, 가장 저렴·절약율 배지), 중복 할인 최종 결제금액·실질 할인율까지. 100% 브라우저 로컬 계산.">
+<meta property="og:url" content="https://kme17951-art.github.io/unit-price/">
+<meta property="og:image" content="https://kme17951-art.github.io/unit-price/assets/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="평수 계산기 ㎡↔평 · 마트 가성비 단가·할인율 1초 계산 | 번제로">
+<meta name="twitter:description" content="84㎡ = 25.41평, 2L 생수 100mL당 단가, 20%+10% 중복 쿠폰 최종 결제금액까지 1초에. 상품 3개 단가 비교로 가장 저렴한 상품과 절약율을 보여 줍니다.">
+<meta name="twitter:image" content="https://kme17951-art.github.io/unit-price/assets/og.png">
+
+<link rel="icon" type="image/png" sizes="64x64" href="assets/pwa/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/icon-192.png">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "📐 평수·마트 가성비 1초 계산기 — 번제로",
+  "url": "https://kme17951-art.github.io/unit-price/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "description": "부동산 면적(㎡↔평) 변환, 마트·쿠팡 상품 단가 비교, 할인율·중복 쿠폰 최종가를 한 화면에서 계산하는 무료 도구다. 1평 = 3.305785㎡(정확히 400/121㎡) 기준으로 ㎡→평과 평→㎡를 양방향으로 실시간 변환하고, 18㎡(원룸)·33㎡(10평)·59㎡(구 24~25평)·84㎡(국민평형·구 33~34평)·114㎡(구 43~45평) 프리셋과 전용면적·공급면적·계약면적·전용률 용어 풀이를 제공한다. 상품 A·B·C 최대 3개의 가격과 용량/수량, 단위(g·kg·mL·L·개·매·m)를 입력하면 100g당·100mL당·1개당·1매당·1m당 단가를 계산하고 가장 저렴한 상품에 절약율 배지를 표시한다. 정가와 기본 할인(%)·추가 쿠폰 할인(%)·적립/카드 청구할인(%)을 넣으면 단계별 최종 결제금액·총 절약액·실질 할인율(%)을 계산한다. 모든 계산은 브라우저 안에서만 처리한다(서버 전송 0).",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "번제로 (번거로움 ZERO)" },
+  "featureList": [
+    "㎡ ↔ 평 양방향 실시간 변환 — 1평 = 3.305785㎡, 1㎡ = 0.3025평",
+    "국민평형 원클릭 프리셋 — 18㎡(원룸), 33㎡(10평), 59㎡(구 24~25평), 84㎡(국평·구 33~34평), 114㎡(구 43~45평)",
+    "전용면적·공급면적·계약면적·전용률 용어 풀이와 면적 변환표",
+    "마트·쿠팡 단가 비교 — 상품 3개까지, g·kg·mL·L·개·매·m 입력 시 100g당·100mL당·1개당·1매당·1m당 단가 자동 계산",
+    "가장 저렴한 상품 1등 배지와 최고가 대비 절약율(%) 표시",
+    "생수·세제·두루마리 휴지 빠른 예시 버튼",
+    "할인율·중복 쿠폰 최종가 계산 — 정가, 기본 할인(%), 추가 쿠폰(%), 적립·카드 청구할인(%)",
+    "단계별 할인 금액·최종 결제금액·총 절약액·실질 할인율(%) 즉시 산출",
+    "모든 계산은 브라우저 안에서만 처리(서버 전송 0), 로그인·회원가입 없음"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "평수는 어떻게 계산합니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "㎡를 평으로 바꿀 때는 ㎡ ÷ 3.305785, 평을 ㎡로 바꿀 때는 평 × 3.305785를 계산합니다. 예를 들어 84㎡는 84 ÷ 3.305785 = 25.41평이고, 25평은 25 × 3.305785 = 82.64㎡입니다. 1㎡는 0.3025평(정확히 121/400평)이며, 어림셈으로는 ㎡ ÷ 3.3을 쓰기도 합니다." } },
+    { "@type": "Question", "name": "59㎡는 왜 25평형이라고 부릅니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "59㎡는 전용면적으로 17.85평이고, 계단·복도·엘리베이터 같은 주거공용면적을 더한 공급면적이 74~80㎡(22~25평) 안팎입니다. 예전에는 공급면적을 기준으로 25평형이라고 불렀기 때문에 59㎡를 구 24~25평형이라고 합니다. 84㎡도 전용 25.41평이지만 공급면적이 105~113㎡로 구 33~34평형(국민평형)이라고 부릅니다." } },
+    { "@type": "Question", "name": "전용면적과 공급면적의 차이는 무엇입니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "전용면적은 현관문 안쪽의 실제 거주 공간이고, 공급면적은 전용면적에 주거공용면적(계단·복도·엘리베이터 등)을 더한 면적입니다. 계약면적은 공급면적에 지하주차장·관리사무소 같은 기타공용면적까지 더한 면적입니다. 아파트 광고·청약의 59㎡·84㎡는 보통 전용면적이고, 흔히 말하는 평형은 공급면적 기준입니다." } },
+    { "@type": "Question", "name": "84㎡(국민평형)는 몇 평입니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "84㎡는 전용면적 기준 25.41평입니다. 공급면적 기준으로는 33~34평형에 해당합니다." } },
+    { "@type": "Question", "name": "단가 비교에서 단위가 다르면 어떻게 됩니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "무게(g·kg)·부피(mL·L)·개수(개·매)·길이(m)처럼 같은 종류의 단위끼리만 단가를 나란히 비교합니다. 서로 다른 종류의 단위(예: 100g당과 1개당)가 섞이면 어느 쪽이 더 저렴한지 표시하지 않고 비교에서 제외합니다. 같은 종류의 단위로 맞춰 다시 입력하시기 바랍니다." } },
+    { "@type": "Question", "name": "묶음 상품·두루마리 휴지는 어떻게 입력합니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "전체 수량을 하나로 합쳐 입력하시기 바랍니다. 예를 들어 30롤 × 100매 두루마리 휴지는 수량에 3000, 단위에 매를 선택하시면 1매당 단가로 계산합니다. 500mL × 6병 생수는 수량 3000, 단위 mL로 입력하시면 100mL당 단가로 비교합니다." } },
+    { "@type": "Question", "name": "중복 할인은 더하기입니까, 곱하기입니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "보통 앞 단계 할인을 적용한 금액에 다음 할인을 다시 적용하므로 곱으로 계산합니다. 기본 할인 20% 후 추가 쿠폰 10%를 쓰면 0.8 × 0.9 = 0.72, 즉 28% 할인입니다(단순 합 30%가 아님). 이 계산기도 같은 방식으로 단계별 금액을 차례로 계산합니다." } },
+    { "@type": "Question", "name": "적립과 카드 청구할인은 어떻게 다릅니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "카드 청구할인은 결제 금액 일부를 카드사가 청구서에서 깎아 주는 할인이고, 포인트 적립은 결제 후 포인트로 돌려받는 혜택입니다. 이 계산기는 둘 다 최종 실부담에서 빼서 계산하며, 카드 할인과 포인트 적립이 함께 제공되는 경우에는 실제 약관을 확인하시기 바랍니다." } },
+    { "@type": "Question", "name": "계산 결과는 실제 결제 금액과 같습니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 계산 결과는 입력한 정가·할인율·쿠폰율을 바탕으로 한 참고용 금액입니다. 실제 결제 금액은 판매처의 할인 적용 순서(쿠폰 적용 기준 금액), 최소 결제 금액·쿠폰 사용 조건, 배송비, 옵션 추가금, 카드 할인 한도·전월 실적에 따라 달라질 수 있습니다. 결제 전 주문서의 최종 금액을 확인하시기 바랍니다." } },
+    { "@type": "Question", "name": "입력한 값은 서버로 전송됩니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 입력값은 서버로 전송되지 않고 이 기기 브라우저 저장소(localStorage, 키 bunzero.unitPrice.v1)에만 저장됩니다. 개인정보처리방침의 저장값 지우기나 각 탭의 예시로 되돌리기로 언제든 지울 수 있습니다." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../" aria-label="번제로 홈">
+      <img class="brand-mark" src="../assets/logo.svg" alt="" width="30" height="30">
+      <span class="brand-text">번제로<small>번거로움 ZERO</small></span>
+    </a>
+    <nav class="topbar-nav" aria-label="이동">
+      <a href="../">도구함</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">📐 평수 변환 · 마트 단가 · 할인율 1초 계산</span>
+    <h1>평수도, 마트 가성비도,<br><em>1초면 끝.</em></h1>
+    <p class="lead">84㎡가 몇 평인지, 2L 생수가 100mL당 얼마인지, 20% 할인에 10% 쿠폰을 겹치면 얼마인지 —
+      숫자만 넣으면 <b>바로</b> 나옵니다. 어려운 부동산·쇼핑 용어는 전부 괄호로 풀었습니다.</p>
+    <div class="facts" aria-label="도구 요약">
+      <span class="fact">1평 = <b>3.305785㎡</b></span>
+      <span class="fact">84㎡ = <b>25.41평</b></span>
+      <span class="fact">상품 <b>3개</b> 단가 비교</span>
+      <span class="fact">중복 할인 <b>OK</b></span>
+      <span class="fact">로그인 <b>없음</b> · 무료</span>
+    </div>
+  </section>
+
+  <nav class="mode-tabs" role="tablist" aria-label="메뉴">
+    <button type="button" class="mode-tab" role="tab" id="tab-area" aria-selected="true" aria-controls="panel-area" data-tab="area" data-gc="up_tab_area" data-gc-title="탭 → 평수 변환">
+      📐 평수 변환
+      <small>㎡ ↔ 평 · 국민평형 프리셋</small>
+    </button>
+    <button type="button" class="mode-tab" role="tab" id="tab-unit" aria-selected="false" aria-controls="panel-unit" tabindex="-1" data-tab="unit" data-gc="up_tab_unit" data-gc-title="탭 → 단가 비교">
+      🛒 단가 비교
+      <small>100g·100mL·1개당 · 최대 3개</small>
+    </button>
+    <button type="button" class="mode-tab" role="tab" id="tab-discount" aria-selected="false" aria-controls="panel-discount" tabindex="-1" data-tab="discount" data-gc="up_tab_discount" data-gc-title="탭 → 할인율·쿠폰">
+      🏷️ 할인율·쿠폰
+      <small>중복 할인 · 최종가·절약액</small>
+    </button>
+    <button type="button" class="mode-tab" role="tab" id="tab-guide" aria-selected="false" aria-controls="panel-guide" tabindex="-1" data-tab="guide" data-gc="up_tab_guide" data-gc-title="탭 → 기준·용어">
+      📖 기준·용어
+      <small>용어 풀이 · 공식 · 표</small>
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       탭 1 — 📐 평수 ↔ ㎡ 변환
+       ===================================================================== -->
+  <div id="panel-area" role="tabpanel" aria-labelledby="tab-area">
+
+    <section class="card step" aria-labelledby="a1-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="a1-title">㎡와 평을 1초에 바꿉니다</h2>
+          <p class="step-sub"><b>1평 = 3.305785㎡</b>(정확히 400/121㎡), <b>1㎡ = 0.3025평</b>(정확히 121/400평)입니다.
+            방향을 고르고 숫자만 넣으면 아래 결과가 바로 바뀝니다.</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <div class="seg seg-2" role="group" aria-label="변환 방향">
+          <button type="button" class="seg-btn" data-area-dir="m2" aria-pressed="true" data-gc="up_area_dir_m2" data-gc-title="평수 → ㎡를 평으로">
+            <b>㎡ → 평</b>
+            <span>제곱미터를 평으로 바꿉니다</span>
+          </button>
+          <button type="button" class="seg-btn" data-area-dir="pyeong" aria-pressed="false" data-gc="up_area_dir_py" data-gc-title="평수 → 평을 ㎡로">
+            <b>평 → ㎡</b>
+            <span>평을 제곱미터로 바꿉니다</span>
+          </button>
+        </div>
+
+        <div class="amount-field">
+          <label for="in-area">면적 <span id="area-hint">제곱미터(㎡)를 입력하시면 평으로 바로 바꿉니다</span></label>
+          <div class="amt-input-wrap">
+            <input type="text" id="in-area" inputmode="decimal" autocomplete="off" value="84" aria-label="면적 (제곱미터)" data-gc="up_area_input" data-gc-title="평수 → 면적 입력">
+            <span class="won" id="area-unit">㎡</span>
+          </div>
+        </div>
+
+        <div class="chip-row" role="group" aria-label="자주 찾는 국민평형 프리셋">
+          <button type="button" class="chip" data-area-preset="18" aria-pressed="false" data-gc="up_area_preset_18" data-gc-title="평수 프리셋 → 18㎡ 원룸">18㎡ · 원룸</button>
+          <button type="button" class="chip" data-area-preset="33" aria-pressed="false" data-gc="up_area_preset_33" data-gc-title="평수 프리셋 → 33㎡ 10평">33㎡ · 10평</button>
+          <button type="button" class="chip" data-area-preset="59" aria-pressed="false" data-gc="up_area_preset_59" data-gc-title="평수 프리셋 → 59㎡ 구 24~25평">59㎡ · 구 24~25평</button>
+          <button type="button" class="chip" data-area-preset="84" aria-pressed="true" data-gc="up_area_preset_84" data-gc-title="평수 프리셋 → 84㎡ 국민평형">84㎡ · 국평(구 33~34평)</button>
+          <button type="button" class="chip" data-area-preset="114" aria-pressed="false" data-gc="up_area_preset_114" data-gc-title="평수 프리셋 → 114㎡ 구 43~45평">114㎡ · 구 43~45평</button>
+        </div>
+        <p class="field-note">프리셋은 <b>전용면적 기준</b>입니다. 아파트 광고에서 흔히 말하는 평형(공급면적 기준)과는 차이가 있으며, 같은 84㎡라도 단지·평형에 따라 공급면적이 조금씩 다릅니다.</p>
+      </div>
+    </section>
+
+    <section class="card result-card" aria-label="평수 변환 결과">
+      <div class="result-hero" id="area-hero">
+        <div class="res-badge-row">
+          <span class="rh-label" id="area-res-label">84㎡를 평으로</span>
+          <span class="rh-label rh-sub">㎡ → 평</span>
+        </div>
+        <span class="rh-title" id="area-res-title">제곱미터(㎡)를 평으로 바꾼 결과입니다</span>
+        <strong class="rh-amount" id="area-res-amount">25.41<small>평</small></strong>
+        <p class="rh-korean" id="area-res-sub">84㎡ = 25.4100평</p>
+        <p class="rh-oneline" id="area-res-line">계산식: 84.00㎡ ÷ 3.305785 = 25.4100평 · 1㎡ = 0.3025평</p>
+      </div>
+      <div class="result-actions">
+        <button type="button" class="btn" id="area-copy" data-gc="up_area_copy" data-gc-title="평수 → 결과 복사">결과 복사</button>
+        <button type="button" class="btn" id="area-reset" data-gc="up_area_reset" data-gc-title="평수 → 예시로 되돌리기">예시로 되돌리기</button>
+      </div>
+      <p class="res-note">결과는 소수 둘째 자리까지 반올림해 보여 주며, 계산에는 1평 = 3.305785㎡(400/121㎡)를 사용합니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="area-table-title">
+      <h2 class="sec-h2" id="area-table-title">전용면적·공급면적 한눈에 보기</h2>
+      <p class="step-sub">아파트 광고의 59㎡·84㎡는 보통 <b>전용면적</b>이고, 흔히 말하는 “25평형·34평형”은 <b>공급면적</b> 기준입니다. 공급면적은 전용률(전용면적 ÷ 공급면적)에 따라 달라지므로 아래 값은 어림입니다.</p>
+      <div class="law-table-wrap">
+        <table class="law-table is-compact">
+          <thead>
+            <tr><th>표시 면적 (전용)</th><th>전용 평수</th><th>공급면적 어림</th><th>흔히 부르는 평형</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>18㎡</td><td>5.44평</td><td>원룸·오피스텔</td><td>원룸 (전용 기준 표시)</td></tr>
+            <tr><td>33㎡</td><td>9.98평</td><td>약 43~45㎡ (13~14평)</td><td>전용 10평 소형</td></tr>
+            <tr><td>44㎡</td><td>13.31평</td><td>약 57~60㎡ (17~18평)</td><td>전용 13평 소형</td></tr>
+            <tr><td>59㎡</td><td>17.85평</td><td>약 74~80㎡ (22~25평)</td><td>구 24~25평형</td></tr>
+            <tr><td>74㎡</td><td>22.38평</td><td>약 93~100㎡ (28~30평)</td><td>구 30평형</td></tr>
+            <tr class="is-on"><td>84㎡</td><td>25.41평</td><td>약 105~113㎡ (32~34평)</td><td>국민평형 (구 33~34평형)</td></tr>
+            <tr><td>99㎡</td><td>29.95평</td><td>약 124~134㎡ (37~40평)</td><td>구 38~39평형</td></tr>
+            <tr><td>114㎡</td><td>34.49평</td><td>약 143~154㎡ (43~47평)</td><td>구 43~45평형</td></tr>
+            <tr><td>135㎡</td><td>40.83평</td><td>약 169~182㎡ (51~55평)</td><td>구 50평 안팎</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field-note">전용률은 아파트 70~80%, 오피스텔·주상복합은 이보다 낮은 경우가 많습니다. 정확한 면적은 계약서·등기사항전부증명서·건축물대장에서 확인하시기 바랍니다.</p>
+
+      <div class="tip-box">
+        <h3>🏠 전용면적 · 공급면적 · 계약면적, 이렇게 다릅니다</h3>
+        <ul>
+          <li><b>전용면적</b> — 현관문 안쪽, 실제로 거주하는 면적(방·거실·주방·화장실 등). 청약·아파트 광고의 59㎡·84㎡가 보통 이 값입니다.</li>
+          <li><b>공급면적</b> — 전용면적 + 주거공용면적(계단·복도·엘리베이터 홀 등). 흔히 말하는 “34평형”의 기준입니다.</li>
+          <li><b>계약면적</b> — 공급면적 + 기타공용면적(지하주차장·관리사무소·경비실 등). 상가·오피스텔 분양 계약에 자주 씁니다.</li>
+          <li><b>전용률</b> — 전용면적 ÷ 공급면적 × 100(%). 숫자가 높을수록 같은 공급면적에서 실제로 쓸 수 있는 공간이 넓습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="area-conv-title">
+      <h2 class="sec-h2" id="area-conv-title">자주 찾는 ㎡ ↔ 평 변환표</h2>
+      <div class="law-table-wrap">
+        <table class="law-table is-compact">
+          <thead>
+            <tr><th>㎡</th><th>평</th><th>㎡</th><th>평</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>10㎡</td><td>3.03평</td><td>100㎡</td><td>30.25평</td></tr>
+            <tr><td>20㎡</td><td>6.05평</td><td>120㎡</td><td>36.30평</td></tr>
+            <tr><td>30㎡</td><td>9.07평</td><td>150㎡</td><td>45.37평</td></tr>
+            <tr><td>40㎡</td><td>12.10평</td><td>180㎡</td><td>54.44평</td></tr>
+            <tr><td>50㎡</td><td>15.13평</td><td>200㎡</td><td>60.50평</td></tr>
+            <tr><td>60㎡</td><td>18.15평</td><td>250㎡</td><td>75.63평</td></tr>
+            <tr><td>70㎡</td><td>21.17평</td><td>300㎡</td><td>90.75평</td></tr>
+            <tr><td>80㎡</td><td>24.20평</td><td>400㎡</td><td>120.99평</td></tr>
+            <tr><td>90㎡</td><td>27.22평</td><td>500㎡</td><td>151.24평</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field-note">평은 ㎡ ÷ 3.305785로, ㎡는 평 × 3.305785로 계산합니다. 빠른 어림셈이 필요하면 ㎡ ÷ 3.3을 쓰시기 바랍니다. 2007년부터 부동산 면적 표시는 ㎡를 원칙으로 하며, 평은 보조 단위로만 씁니다.</p>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       탭 2 — 🛒 마트·쿠팡 단가 비교
+       ===================================================================== -->
+  <div id="panel-unit" role="tabpanel" aria-labelledby="tab-unit" hidden>
+
+    <section class="card step" aria-labelledby="u1-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="u1-title">가격과 용량을 넣고 3개까지 나란히 비교</h2>
+          <p class="step-sub">가격과 용량(수량)을 넣으면 <b>100g당 · 100mL당 · 1개당 · 1매당 · 1m당</b> 단가로 자동 환산합니다.
+            가장 저렴한 상품에 <b>“가장 저렴 (○% 절약)”</b> 1등 배지가 붙습니다. 빈 칸으로 두면 그 상품은 비교에서 빠집니다.</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">빠른 예시 <span>버튼 한 번으로 바로 비교해 봅니다</span></p>
+        <div class="chip-row" role="group" aria-label="빠른 예시">
+          <button type="button" class="chip" data-unit-example="water" data-gc="up_unit_ex_water" data-gc-title="단가 → 생수 예시">💧 생수 비교</button>
+          <button type="button" class="chip" data-unit-example="detergent" data-gc="up_unit_ex_detergent" data-gc-title="단가 → 세제 예시">🧴 세제 비교</button>
+          <button type="button" class="chip" data-unit-example="tissue" data-gc="up_unit_ex_tissue" data-gc-title="단가 → 두루마리 휴지 예시">🧻 두루마리 휴지</button>
+        </div>
+
+        <div class="up-grid" id="unit-products"></div>
+
+        <p class="field-note"><b>단위 환산</b> — 1kg = 1,000g, 1L = 1,000mL로 바꿔 계산합니다. 묶음 상품은 총량으로 입력하시기 바랍니다(예: 30롤 × 100매 = 3,000매 → 수량 3000, 단위 매). 무게·부피·개수·길이처럼 <b>같은 종류의 단위끼리만</b> 단가를 비교합니다.</p>
+      </div>
+    </section>
+
+    <section class="card result-card" aria-label="단가 비교 결과">
+      <div class="result-hero" id="unit-hero">
+        <div class="res-badge-row">
+          <span class="rh-label" id="unit-res-label">단가 비교 결과 · 100mL당</span>
+          <span class="rh-label rh-sub">상품 3개 비교</span>
+        </div>
+        <span class="rh-title" id="unit-res-title">가장 저렴한 상품은 C입니다</span>
+        <strong class="rh-amount" id="unit-res-amount">49원<small>/ 100mL</small></strong>
+        <p class="rh-korean" id="unit-res-sub">상품 C · 최고가(상품 A) 대비 53% 절약</p>
+        <p class="rh-oneline" id="unit-res-line">A 105원 · B 64.5원 · C 49원 (100mL당) · 총 L 기준으로 환산한 단가입니다</p>
+      </div>
+      <div class="bd-list" id="unit-ranks" aria-live="polite"></div>
+      <div class="result-actions">
+        <button type="button" class="btn" id="unit-copy" data-gc="up_unit_copy" data-gc-title="단가 → 결과 복사">결과 복사</button>
+        <button type="button" class="btn" id="unit-reset" data-gc="up_unit_reset" data-gc-title="단가 → 예시로 되돌리기">예시로 되돌리기</button>
+      </div>
+      <p class="res-note">단가는 <b>가격 ÷ 기준 단위 수량</b>으로 계산합니다(예: 100mL당 = 가격 ÷ (mL ÷ 100)). 배송비·쿠폰을 반영한 실제 결제액을 넣으면 더 정확합니다.</p>
+
+      <div class="tip-box">
+        <h3>🛒 마트·쿠팡 단가 비교 팁</h3>
+        <ul>
+          <li><b>묶음 상품</b>은 총량으로 입력합니다. 500mL × 6병은 3000mL, 30롤 × 100매는 3000매입니다.</li>
+          <li><b>배송비·쿠폰</b>까지 반영한 결제 금액을 넣으면 실제 체감 단가가 나옵니다. 단가만 보면 배송비가 큰 소량 주문을 놓치기 쉽습니다.</li>
+          <li><b>100g당·100mL당 단위가격</b>은 대형마트 가격표와 쿠팡 상품 페이지에도 표시되므로 나란히 확인하시기 바랍니다.</li>
+          <li>증정·덤·리필 포함 수량은 <b>실제 받는 총량</b>으로 합쳐 입력하시기 바랍니다.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       탭 3 — 🏷️ 할인율·중복쿠폰 최종가
+       ===================================================================== -->
+  <div id="panel-discount" role="tabpanel" aria-labelledby="tab-discount" hidden>
+
+    <section class="card step" aria-labelledby="d1-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="d1-title">정가와 할인율을 넣으면 최종가가 바로 나옵니다</h2>
+          <p class="step-sub">기본 할인 → 추가 쿠폰 → 적립·카드 청구할인 순서로 <b>앞 단계 금액에 차례로</b> 적용합니다.
+            예를 들어 20% 할인 후 10% 쿠폰은 30%가 아니라 <b>28% 할인</b>(0.8 × 0.9 = 0.72)입니다.</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">빠른 예시 <span>버튼 한 번으로 값을 채웁니다</span></p>
+        <div class="chip-row" role="group" aria-label="할인 예시">
+          <button type="button" class="chip" data-disc-example="default" data-gc="up_disc_ex_default" data-gc-title="할인 → 59,000원 20%+10%+5%">59,000원 · 20% + 10% + 5%</button>
+          <button type="button" class="chip" data-disc-example="big" data-gc="up_disc_ex_big" data-gc-title="할인 → 99,000원 30%+5%">99,000원 · 30% + 5%</button>
+          <button type="button" class="chip" data-disc-example="half" data-gc="up_disc_ex_half" data-gc-title="할인 → 32,000원 50%+10%">32,000원 · 50% + 10%</button>
+        </div>
+
+        <div class="amt-grid">
+          <div class="amount-field">
+            <label for="in-price">정가 (할인 전 가격) <span>쿠폰·할인을 적용하기 전 판매가격</span></label>
+            <div class="amt-input-wrap">
+              <input type="text" id="in-price" inputmode="decimal" autocomplete="off" value="59,000" aria-label="정가 (원)" data-gc="up_disc_price" data-gc-title="할인 → 정가 입력">
+              <span class="won">원</span>
+            </div>
+          </div>
+          <div class="amount-field">
+            <label for="in-basic">기본 할인 (%) <span>상품 페이지의 즉시 할인율</span></label>
+            <div class="amt-input-wrap">
+              <input type="text" id="in-basic" inputmode="decimal" autocomplete="off" value="20" aria-label="기본 할인율 (퍼센트)" data-gc="up_disc_basic" data-gc-title="할인 → 기본 할인 입력">
+              <span class="won">%</span>
+            </div>
+          </div>
+          <div class="amount-field">
+            <label for="in-coupon">추가 쿠폰 할인 (%) <span>다운로드·장바구니 쿠폰 등 추가 할인율</span></label>
+            <div class="amt-input-wrap">
+              <input type="text" id="in-coupon" inputmode="decimal" autocomplete="off" value="10" aria-label="추가 쿠폰 할인율 (퍼센트)" data-gc="up_disc_coupon" data-gc-title="할인 → 추가 쿠폰 입력">
+              <span class="won">%</span>
+            </div>
+          </div>
+          <div class="amount-field">
+            <label for="in-extra">적립 · 카드 청구할인 (%) <span>포인트 적립 또는 카드 즉시·청구 할인율</span></label>
+            <div class="amt-input-wrap">
+              <input type="text" id="in-extra" inputmode="decimal" autocomplete="off" value="5" aria-label="적립 또는 카드 청구할인율 (퍼센트)" data-gc="up_disc_extra" data-gc-title="할인 → 적립·카드 할인 입력">
+              <span class="won">%</span>
+            </div>
+          </div>
+        </div>
+        <p class="field-note">할인율은 0~100%까지 입력할 수 있으며, 100%를 넘는 값은 100%로 계산합니다. <b>적립·카드 청구할인</b>은 결제 후 돌려받는 포인트와 청구서에서 깎이는 카드 할인을 모두 “최종 실부담”에서 뺀 값입니다. 포인트 적립은 실제 결제 금액이 줄어드는 것이 아니므로, 결제 예정 금액은 아래 단계별 계산의 <b>쿠폰 적용 후 결제 예정 금액</b>을 확인하시기 바랍니다.</p>
+      </div>
+    </section>
+
+    <section class="card result-card" aria-label="할인 계산 결과">
+      <div class="result-hero" id="disc-hero">
+        <div class="res-badge-row">
+          <span class="rh-label" id="disc-res-label">할인 적용 결과 · 실질 할인율 31.6%</span>
+          <span class="rh-label rh-sub">중복 할인 반영</span>
+        </div>
+        <span class="rh-title" id="disc-res-title">적립·카드 청구할인까지 반영한 최종 결제금액입니다</span>
+        <strong class="rh-amount" id="disc-res-amount">40,356<small>원</small></strong>
+        <p class="rh-korean" id="disc-res-sub">정가 59,000원 → 최종 40,356원 · 총 18,644원 절약 (실질 할인율 31.6%)</p>
+        <p class="rh-oneline" id="disc-res-line">기본 할인 20% → 추가 쿠폰 10% → 적립·카드 청구할인 5% 순서로 적용했습니다. 쿠폰까지 적용한 결제 예정 금액은 42,480원입니다.</p>
+      </div>
+      <div class="bd-list" id="disc-bd" aria-live="polite"></div>
+      <div class="result-actions">
+        <button type="button" class="btn" id="disc-copy" data-gc="up_disc_copy" data-gc-title="할인 → 결과 복사">결과 복사</button>
+        <button type="button" class="btn" id="disc-reset" data-gc="up_disc_reset" data-gc-title="할인 → 예시로 되돌리기">예시로 되돌리기</button>
+      </div>
+      <p class="res-note">실질 할인율 = (정가 − 최종 결제금액) ÷ 정가 × 100. 실제 결제 금액은 판매처의 할인 적용 순서, 최소 결제 금액·쿠폰 조건, 배송비, 카드 할인 한도·전월 실적에 따라 달라질 수 있습니다.</p>
+
+      <div class="insight">
+        <h3>💡 예시로 보는 중복 할인</h3>
+        <p>정가 <b>59,000원</b> 상품에 기본 할인 <b>20%</b>, 추가 쿠폰 <b>10%</b>, 카드 청구할인 <b>5%</b>를 차례로 적용하면 59,000 → 47,200 → 42,480 → <b>40,356원</b>입니다. 할인율을 단순히 더한 35%와 실제 실질 할인율 <b>31.6%</b>가 다른 이유는, 두 번째 할인이 줄어든 금액에 적용되기 때문입니다.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       탭 4 — 📖 기준·용어
+       ===================================================================== -->
+  <div id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+    <section class="card">
+      <h2 class="sec-h2" style="margin-bottom:6px">📖 괄호로 푼 용어</h2>
+      <p class="step-sub">부동산 면적과 쇼핑 단가·할인에서 자주 나오는 용어를 쉬운 말로 정리했습니다.</p>
+      <dl class="glossary-grid">
+        <div class="gl"><dt>평</dt><dd>한 변이 6척인 정사각형의 넓이로, <b>1평 = 3.305785㎡</b>(정확히 400/121㎡)입니다. 1㎡는 0.3025평(121/400평)입니다.</dd></div>
+        <div class="gl"><dt>제곱미터(㎡)</dt><dd>가로·세로 1m인 정사각형의 넓이입니다. 아파트·오피스텔·토지 면적의 법정 표시 단위입니다.</dd></div>
+        <div class="gl"><dt>전용면적</dt><dd>현관문 안쪽, 입주자가 실제로 쓰는 면적(방·거실·주방·화장실 등)입니다. 아파트 광고의 <b>59㎡·84㎡</b>는 보통 전용면적입니다.</dd></div>
+        <div class="gl"><dt>공급면적</dt><dd>전용면적 + 주거공용면적(계단·복도·엘리베이터 홀 등)의 합입니다. 흔히 말하는 <b>“25평형·34평형”</b>의 기준입니다.</dd></div>
+        <div class="gl"><dt>계약면적</dt><dd>공급면적 + 기타공용면적(지하주차장·관리사무소·경비실 등)의 합입니다. 상가·오피스텔 분양 계약에 자주 쓰입니다.</dd></div>
+        <div class="gl"><dt>분양면적</dt><dd>분양 계약서에 적히는 면적으로, 보통 공급면적과 같은 뜻으로 씁니다.</dd></div>
+        <div class="gl"><dt>전용률</dt><dd>전용면적 ÷ 공급면적 × 100(%). 아파트는 보통 <b>70~80%</b> 수준이며 단지·평형마다 다릅니다.</dd></div>
+        <div class="gl"><dt>국민평형(국평)</dt><dd>전용면적 <b>84㎡</b>를 가리키는 시장 용어입니다. 전용 25.41평, 공급면적 33~34평형에 해당합니다.</dd></div>
+        <div class="gl"><dt>기준 단위</dt><dd>단가를 비교하기 위해 환산하는 공통 단위입니다. 무게는 <b>100g</b>, 부피는 <b>100mL</b>, 개수는 <b>1개·1매</b>, 길이는 <b>1m</b>를 씁니다.</dd></div>
+        <div class="gl"><dt>단위가격</dt><dd>상품 가격을 기준 단위로 나눈 값입니다. 100g당 가격 = 가격 ÷ (용량g ÷ 100)으로 계산합니다.</dd></div>
+        <div class="gl"><dt>단위가격 표시제</dt><dd>대형마트·기업형 슈퍼마켓 등에서 100g당·100mL당 <b>단위가격</b>을 함께 표시하는 제도입니다. 포장 크기가 달라도 단위가격으로 비교할 수 있습니다.</dd></div>
+        <div class="gl"><dt>정가(판매가)</dt><dd>할인을 적용하기 전 기준 가격입니다. 이 계산기에서는 쿠폰·카드 할인을 얹기 전 금액입니다.</dd></div>
+        <div class="gl"><dt>중복 할인</dt><dd>여러 할인을 겹쳐 받는 것입니다. 보통 앞 단계 할인 후 금액에 다음 할인을 적용하므로 <b>20% + 10% = 28% 할인</b>(0.8 × 0.9 = 0.72)입니다.</dd></div>
+        <div class="gl"><dt>실질 할인율</dt><dd>정가에서 실제로 아낀 금액의 비율입니다. (정가 − 최종 결제금액) ÷ 정가 × 100으로 계산합니다.</dd></div>
+        <div class="gl"><dt>카드 청구할인</dt><dd>카드사가 결제 금액의 일부를 청구서에서 깎아 주는 할인입니다. 실제 부담이 바로 줄어듭니다.</dd></div>
+        <div class="gl"><dt>포인트 적립</dt><dd>결제 후 포인트로 돌려받는 혜택입니다. 이 계산기는 적립도 “나중에 돌려받는 금액”으로 보고 최종 실부담에서 뺍니다.</dd></div>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2 class="sec-h2">🧮 계산 공식과 환산 기준</h2>
+      <div class="bd-list">
+        <div class="bd-row"><div class="bd-l"><b>㎡ → 평</b><em>면적(㎡) ÷ 3.305785</em></div><b>예: 84 ÷ 3.305785 = 25.41평</b></div>
+        <div class="bd-row"><div class="bd-l"><b>평 → ㎡</b><em>면적(평) × 3.305785</em></div><b>예: 25 × 3.305785 = 82.64㎡</b></div>
+        <div class="bd-row"><div class="bd-l"><b>100g당 단가</b><em>가격 ÷ (용량g ÷ 100)</em></div><b>1kg = 1,000g</b></div>
+        <div class="bd-row"><div class="bd-l"><b>100mL당 단가</b><em>가격 ÷ (용량mL ÷ 100)</em></div><b>1L = 1,000mL</b></div>
+        <div class="bd-row"><div class="bd-l"><b>1개·1매·1m당 단가</b><em>가격 ÷ 수량</em></div><b>개·매·m</b></div>
+        <div class="bd-row"><div class="bd-l"><b>단계별 할인</b><em>앞 단계 금액 × (1 − 할인율)</em></div><b>예: 20% → 10% = 28% 할인</b></div>
+        <div class="bd-row"><div class="bd-l"><b>실질 할인율</b><em>(정가 − 최종 결제금액) ÷ 정가 × 100</em></div><b>%</b></div>
+      </div>
+      <p class="source">기준 확인일 2026-12-20 · 1평 = 3.305785㎡(400/121㎡) · 2007년부터 부동산 면적 표시는 ㎡를 원칙으로 하며 평은 보조 단위로만 사용합니다. 면적·단가·할인 계산 결과는 참고용이며, 실제 계약서·가격표·주문서의 표시를 우선하시기 바랍니다.</p>
+
+      <div class="disclaimer">
+        <h2>안내</h2>
+        <ul>
+          <li>이 도구는 <b>참고용 계산기</b>입니다. 아파트 공급면적·전용률은 단지·평형마다 달라, 같은 전용면적이라도 공급면적이 다를 수 있습니다.</li>
+          <li>실제 결제 금액은 판매처의 할인 적용 순서, 최소 결제 금액·쿠폰 사용 조건, 배송비, 옵션 추가금, 카드 할인 한도·전월 실적에 따라 달라질 수 있습니다.</li>
+          <li>입력한 값은 서버로 전송되지 않으며 이 기기의 브라우저 저장소에만 저장됩니다. <a href="privacy.html">이 도구 개인정보처리방침</a>에서 확인하실 수 있습니다.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       FAQ (탭과 무관하게 아래에 항상 표시)
+       ===================================================================== -->
+  <section class="faq-section" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문 (FAQ)</h2>
+
+    <details class="faq">
+      <summary>평수는 어떻게 계산합니까?</summary>
+      <p>㎡를 평으로 바꿀 때는 <b>㎡ ÷ 3.305785</b>, 평을 ㎡로 바꿀 때는 <b>평 × 3.305785</b>를 계산합니다. 예를 들어 84㎡는 84 ÷ 3.305785 = <b>25.41평</b>이고, 25평은 25 × 3.305785 = <b>82.64㎡</b>입니다. 1㎡는 0.3025평(정확히 121/400평)이며, 어림셈으로는 ㎡ ÷ 3.3을 쓰기도 합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>59㎡는 왜 25평형이라고 부릅니까?</summary>
+      <p>59㎡는 전용면적으로 <b>17.85평</b>이고, 계단·복도·엘리베이터 같은 주거공용면적을 더한 공급면적이 74~80㎡(22~25평) 안팎입니다. 예전에는 공급면적을 기준으로 “25평형”이라고 불렀기 때문에 59㎡를 <b>구 24~25평형</b>이라고 합니다. 84㎡도 전용 25.41평이지만 공급면적이 105~113㎡로 <b>구 33~34평형(국민평형)</b>이라고 부릅니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>전용면적과 공급면적의 차이는 무엇입니까?</summary>
+      <p><b>전용면적</b>은 현관문 안쪽의 실제 거주 공간이고, <b>공급면적</b>은 전용면적에 주거공용면적(계단·복도·엘리베이터 등)을 더한 면적입니다. <b>계약면적</b>은 공급면적에 지하주차장·관리사무소 같은 기타공용면적까지 더한 면적입니다. 아파트 광고·청약의 59㎡·84㎡는 보통 전용면적이고, 흔히 말하는 평형은 공급면적 기준입니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>84㎡(국민평형)는 몇 평입니까?</summary>
+      <p>84㎡는 전용면적 기준 <b>25.41평</b>입니다. 공급면적 기준으로는 <b>33~34평형</b>에 해당합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>단가 비교에서 단위가 다르면 어떻게 됩니까?</summary>
+      <p>무게(g·kg)·부피(mL·L)·개수(개·매)·길이(m)처럼 <b>같은 종류의 단위끼리만</b> 단가를 나란히 비교합니다. 서로 다른 종류의 단위(예: 100g당과 1개당)가 섞이면 어느 쪽이 더 저렴한지 표시하지 않고 비교에서 제외합니다. 같은 종류의 단위로 맞춰 다시 입력하시기 바랍니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>묶음 상품·두루마리 휴지는 어떻게 입력합니까?</summary>
+      <p>전체 수량을 하나로 합쳐 입력하시기 바랍니다. 예를 들어 <b>30롤 × 100매</b> 두루마리 휴지는 수량에 <b>3000</b>, 단위에 <b>매</b>를 선택하시면 1매당 단가로 계산합니다. <b>500mL × 6병</b> 생수는 수량 <b>3000</b>, 단위 <b>mL</b>로 입력하시면 100mL당 단가로 비교합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>중복 할인은 더하기입니까, 곱하기입니까?</summary>
+      <p>보통 앞 단계 할인을 적용한 금액에 다음 할인을 다시 적용하므로 <b>곱</b>으로 계산합니다. 기본 할인 20% 후 추가 쿠폰 10%를 쓰면 0.8 × 0.9 = 0.72, 즉 <b>28% 할인</b>입니다(단순 합 30%가 아님). 이 계산기도 같은 방식으로 단계별 금액을 차례로 계산합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>적립과 카드 청구할인은 어떻게 다릅니까?</summary>
+      <p><b>카드 청구할인</b>은 결제 금액 일부를 카드사가 청구서에서 깎아 주는 할인이고, <b>포인트 적립</b>은 결제 후 포인트로 돌려받는 혜택입니다. 이 계산기는 둘 다 최종 실부담에서 빼서 계산하며, 카드 할인과 포인트 적립이 함께 제공되는 경우에는 실제 약관을 확인하시기 바랍니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>계산 결과는 실제 결제 금액과 같습니까?</summary>
+      <p>아닙니다. 계산 결과는 입력한 정가·할인율·쿠폰율을 바탕으로 한 <b>참고용 금액</b>입니다. 실제 결제 금액은 판매처의 할인 적용 순서(쿠폰 적용 기준 금액), 최소 결제 금액·쿠폰 사용 조건, 배송비, 옵션 추가금, 카드 할인 한도·전월 실적에 따라 달라질 수 있습니다. 결제 전 주문서의 최종 금액을 확인하시기 바랍니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>입력한 값은 서버로 전송됩니까?</summary>
+      <p>아닙니다. 입력값은 서버로 전송되지 않고 이 기기 브라우저 저장소(localStorage, 키 <code>bunzero.unitPrice.v1</code>)에만 저장됩니다. <a href="privacy.html">개인정보처리방침</a>의 ‘저장값 지우기’나 각 탭의 ‘예시로 되돌리기’로 언제든 지울 수 있습니다.</p>
+    </details>
+  </section>
+
+  <section class="about">
+    <h2>이 도구에 대하여</h2>
+    <p><b>평수·마트 가성비 1초 계산기</b>는 부동산 면적(㎡↔평) 변환, 마트·쿠팡 상품의 단위당 단가 비교, 할인·중복 쿠폰이 적용된 최종 결제금액 계산을 한 페이지에서 해결하는 무료 도구입니다. 84㎡(국민평형)가 몇 평인지 헷갈릴 때, 용량이 다른 두 상품 중 어느 쪽이 더 저렴한지 빠르게 따질 때, 여러 할인을 겹쳤을 때의 실제 결제 금액이 궁금할 때 바로 사용할 수 있습니다.</p>
+    <p>모든 계산은 이용자의 브라우저 안에서만 처리되며(서버 전송 0), 입력한 값은 이 기기의 저장소에만 남습니다. 회원가입·로그인·설치가 없고 100% 무료입니다.</p>
+    <p class="source">기준 확인일 2026-12-20 · 1평 = 3.305785㎡(정확히 400/121㎡) · 1㎡ = 0.3025평(121/400평) · 1kg = 1,000g · 1L = 1,000mL. 부동산 면적 표시는 2007년부터 ㎡를 원칙으로 하며, 평은 보조 단위로만 사용합니다. 면적·단가·할인 계산 결과는 참고용이며, 실제 계약서·가격표·주문서의 표시를 우선하시기 바랍니다.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">도구함</a>
+      <a href="../privacy.html">통합 개인정보처리방침</a>
+      <a href="privacy.html">이 도구 개인정보</a>
+      <a href="../sitemap.xml">사이트맵</a>
+      <a href="https://dreamboat.kr/discover/bunzero-holiday-annual-leave-calculator-tools" target="_blank" rel="noopener noreferrer" aria-label="드림보트 소개 (새 창)">드림보트 소개<span aria-hidden="true"> ↗</span></a>
+      <a href="../COPYRIGHT.txt">저작권 고지</a>
+    </div>
+    <p class="contact"><b>광고·제휴·오류 문의</b> — <a href="mailto:nixt04@naver.com?subject=%5B%EB%AC%B4%EB%A3%8C%20%EB%8F%84%EA%B5%AC%ED%95%A8%5D%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></p>
+    <p class="copy">© 2026 번제로 (번거로움 ZERO) — 일상의 번거로움은 0, 필요한 건 전부 여기. · 계산 결과는 참고용이며, 실제 계약서·가격표·주문서의 표시를 우선하시기 바랍니다.<br>© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지 · All Rights Reserved</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/pwa/register-sw.js"></script>
+<script src="js/app.js"></script>
+<script>window.goatcounter={path:function(p){return String(p).split('?')[0];}};</script>
+<script data-goatcounter="https://kme17951.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="/assets/analytics.js"></script>
+</body>
+</html>
