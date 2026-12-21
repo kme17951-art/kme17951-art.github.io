@@ -157,8 +157,10 @@
 
   function buildLadder(people, resultsIn, rows) {
     var n = people.length;
-    var res = resultsIn.slice(0, n);
-    while (res.length < n) res.push('꽝');
+    var given = resultsIn.slice(0, n);
+    var res = given.slice();
+    var filled = 0;
+    while (res.length < n) { res.push('꽝'); filled++; }
     var bottom = shuffle(res.slice());
     var bars = [];
     for (var r = 0; r < rows; r++) {
@@ -187,7 +189,7 @@
     }
     var mapping = [];
     for (var p = 0; p < n; p++) mapping.push(bottom[endCol[p]]);
-    return { n: n, people: people.slice(), results: res, bottom: bottom, rows: rows, bars: bars, endCol: endCol, paths: paths, mapping: mapping };
+    return { n: n, people: people.slice(), results: res, given: given, filled: filled, bottom: bottom, rows: rows, bars: bars, endCol: endCol, paths: paths, mapping: mapping };
   }
 
   function truncateLabel(s, maxChars) {
@@ -260,13 +262,13 @@
       out.push('<rect class="lad-name-bg" x="' + (tx - boxW / 2) + '" y="' + g.topY + '" width="' + boxW + '" height="' + g.boxH + '" rx="12"/>');
       out.push('<text x="' + tx + '" y="' + (g.topY + g.boxH / 2 + g.fs * 0.36) + '" text-anchor="middle" font-size="' + g.fs + '">' + escHtml(truncateLabel(data.people[a], maxChars)) + '</text>');
       // 시작 점
-      out.push('<circle class="lad-dot" cx="' + tx + '" cy="' + g.y0 + '" r="6" fill="#6d28d9"/>');
+      out.push('<circle class="lad-dot lad-start-dot" data-startdot="' + a + '" cx="' + tx + '" cy="' + g.y0 + '" r="6" fill="' + PALETTE[a % PALETTE.length] + '"/>');
       // 아래쪽 결과
       var win = isWinResult(data.bottom[a]);
       var by = g.y1 + 12;
       out.push('<rect class="lad-res-bg' + (win && reveal ? ' is-win' : '') + '" data-rescol="' + a + '" x="' + (tx - boxW / 2) + '" y="' + by + '" width="' + boxW + '" height="' + g.boxH + '" rx="12"/>');
       out.push('<text data-restext="' + a + '" x="' + tx + '" y="' + (by + g.boxH / 2 + g.fs * 0.36) + '" text-anchor="middle" font-size="' + g.fs + '">' + escHtml(truncateLabel(data.bottom[a], maxChars)) + '</text>');
-      out.push('<circle class="lad-dot" cx="' + tx + '" cy="' + g.y1 + '" r="6" fill="#9a8f7c"/>');
+      out.push('<circle class="lad-dot lad-end-dot" data-enddot="' + a + '" cx="' + tx + '" cy="' + g.y1 + '" r="6" fill="#9a8f7c"/>');
     }
 
     // 경로 그룹
@@ -361,10 +363,12 @@
   }
 
   function colorEndDots(data) {
-    var dots = $$('#ladder-svg circle.lad-dot');
     for (var i = 0; i < data.n; i++) {
-      var idx = data.n + data.endCol[i]; // 앞의 n개는 시작 점, 뒤의 n개는 도착 점
-      if (dots[idx]) dots[idx].setAttribute('fill', PALETTE[i % PALETTE.length]);
+      var col = PALETTE[i % PALETTE.length];
+      var startDot = document.querySelector('#ladder-svg [data-startdot="' + i + '"]');
+      if (startDot) startDot.setAttribute('fill', col);
+      var endDot = document.querySelector('#ladder-svg [data-enddot="' + data.endCol[i] + '"]');
+      if (endDot) endDot.setAttribute('fill', col);
     }
   }
 
@@ -409,7 +413,9 @@
     $('lad-res-title').textContent = '참가자 ' + data.n + '명의 결과가 자동으로 매칭되었습니다';
     $('lad-res-amount').textContent = first;
     $('lad-res-sub2') && ($('lad-res-sub2').textContent = '');
-    $('lad-res-line').innerHTML = '참가자 <b>' + data.n + '명</b> · 사다리 <b>' + data.rows + '줄</b> · 결과 항목 <b>' + data.results.length + '개</b> · 전체 결과는 아래 표에서 한눈에 확인하실 수 있습니다.';
+    $('lad-res-line').innerHTML = '참가자 <b>' + data.n + '명</b> · 사다리 <b>' + data.rows + '줄</b> · 결과 항목 <b>' + data.given.length + '개</b>'
+      + (data.filled > 0 ? ' (꽝 <b>' + data.filled + '개</b> 자동 채움)' : '')
+      + ' · 전체 결과는 아래 표에서 한눈에 확인하실 수 있습니다.';
 
     var rowsHtml = '';
     for (var i = 0; i < data.n; i++) {
@@ -446,10 +452,10 @@
         (p.peopleAll.length > MAX_PEOPLE ? ' · 앞의 ' + MAX_PEOPLE + '명만 사용합니다' : (p.peopleAll.length < 2 ? ' · 2명 이상 필요합니다' : ''));
     }
     if (rc) {
-      var warnR = p.resultsAll.length > MAX_RESULTS || p.resultsAll.length < 2;
+      var warnR = p.resultsAll.length > MAX_RESULTS || p.resultsAll.length < 1;
       var note = '';
       if (p.resultsAll.length > MAX_RESULTS) note = ' · 앞의 ' + MAX_RESULTS + '개만 사용합니다';
-      else if (p.resultsAll.length < 2) note = ' · 2개 이상 필요합니다';
+      else if (p.resultsAll.length < 1) note = ' · 1개 이상 필요합니다';
       else if (p.resultsAll.length < p.people.length) note = ' · 남는 자리는 ‘꽝’으로 자동으로 채워집니다';
       else if (p.resultsAll.length > p.people.length) note = ' · 참가자 수만큼 앞에서 사용합니다';
       rc.className = 'ta-count' + (warnR ? ' is-warn' : '');
@@ -472,7 +478,7 @@
     }
     var data = buildLadder(p.people, p.results, S.ladder.rows);
     drawLadder(data, false, false);
-    hideLadderResult('참가자 ' + data.n + '명 · 결과 ' + data.n + '개 · 사다리 ' + data.rows + '줄 — \'🪜 사다리타기 시작\'을 누르시기 바랍니다');
+    hideLadderResult('참가자 ' + data.n + '명 · 결과 ' + data.given.length + '개' + (data.filled > 0 ? ' (꽝 ' + data.filled + '개 자동)' : '') + ' · 사다리 ' + data.rows + '줄 — \'🪜 사다리타기 시작\'을 누르시기 바랍니다');
   }
 
   function runLadder() {
