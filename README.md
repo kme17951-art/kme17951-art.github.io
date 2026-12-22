@@ -2,7 +2,7 @@
 
 > **저작권 보호 고지** — © 2026 번제로 (번거로움 ZERO) · 미니멀페이퍼. All Rights Reserved. 본 사이트의 디자인·소스코드·콘텐츠·문구의 무단 복제, 재배포, 미러링 및 상업적 도용을 금지합니다. ([COPYRIGHT.txt](COPYRIGHT.txt)) 
 
-로그인·설치 없이 브라우저에서 바로 쓰는 한국형 생활 도구 45종. 모든 계산·생성은 이용자 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.
+로그인·설치 없이 브라우저에서 바로 쓰는 한국형 생활 도구 48종. 모든 계산·생성은 이용자 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.
 
 **사이트:** https://kme17951-art.github.io/  
 **브랜드:** 번제로 (번거로움 ZERO) — 일상의 번거로움은 0, 필요한 건 전부 여기. (짧은 표기: 번제로)
@@ -59,6 +59,9 @@
 | 📐 평수·마트 가성비 1초 계산기 | https://kme17951-art.github.io/unit-price/ | ㎡↔평 변환(1평 = 3.305785㎡)과 국민평형 프리셋(18·33·59·84·114㎡), 전용면적·공급면적·계약면적 용어 풀이, 마트·쿠팡 상품 3개 단가 비교(100g·100mL·개·매·m당, 가장 저렴·절약율 배지), 정가+기본 할인+추가 쿠폰+적립·카드 청구할인 최종 결제금액·총 절약액·실질 할인율 계산. 100% 브라우저 로컬 계산. |
 | 🎡 사다리타기·룰렛 1초 뽑기 | https://kme17951-art.github.io/ladder-roulette/ | 사다리타기(참가자 2~10명·결과 자동 매칭·경로 단계별 애니메이션·전체 결과표·꽝 자동 채움·5·7·9줄)와 원판 룰렛(선택지 2~12개·4~6바퀴 감속 회전·당첨 강조), 점심·저녁 메뉴·커피 내기·회식 당번 프리셋, 결과 복사. crypto.getRandomValues 무작위 생성, 100% 브라우저 로컬 처리. |
 | 💼 2027 실업급여(구직급여) 계산기 | https://kme17951-art.github.io/unemployment-2027/ | 2027년 최저임금 10,700원 기준 하한 1일 68,480원·2026년 66,048원, 현행 상한 68,100원 역전과 입법예고 개편안 70,534원 비교, 나이·피보험기간별 소정급여일수 120~270일(고용보험법 별표 1), 월평균 급여·1일 소정근로시간(4~8시간) 입력으로 1일 구직급여·총 예상 수령액·2026 대비 차액을 계산, 수급자격 자가진단·신청 절차·FAQ. 100% 브라우저 로컬 처리. |
+| 💰 2027 청년미래적금 기여금·만기액 계산기 | https://kme17951-art.github.io/youth-savings-2027/ | 2027년 개편안 일반형 6%·우대형 15%·비수도권 중소기업 25%와 2026년 현행 우대형 12% 비교, 월 납입액(1,000원~50만 원)·본인 금리(기본 5%+우대 3%p) 입력으로 36개월 만기 수령액(본인 납입금+단리 이자+정부 기여금+기여금 이자)·비과세 절세액·일반 과세 환산 금리를 계산, 가입 유형 간이 진단·3차 모집·소급·중도해지 체크리스트·FAQ. 100% 브라우저 로컬 처리. |
+| 👶 2027 아이맞이지원금·아동기본수당 계산기 | https://kme17951-art.github.io/baby-benefit-2027/ | 2027년 1월 1일 이후 출생아부터 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 이상 1,500만 원, 우대지역 +500만 원)·아동기본수당(월 20만·우대 30만 원, 현금·상품권 절반씩)·0~1세 가정보육 가산금(월 30만 원)을 출생예정일·자녀 순위·지역·어린이집 시작월로 계산, 12개월·24개월 누적액·2026 기존 제도(첫만남이용권+부모급여+아동수당) 대비 증감·1~6월생 차액 정산·FAQ. 100% 브라우저 로컬 처리. |
+| 🏠 2027 청년월세 특별지원·월세 세액공제 계산기 | https://kme17951-art.github.io/youth-rent-2027/ | 청년월세 특별지원 소득요건 중위소득 100% 이하(1인 가구 월 154만 → 274만 원)·월 최대 20만 원 × 24개월 자격 6문항 간이 진단, 월세 세액공제 한도 1,000만 → 1,400만 원·총급여 5,500만 원 이하 17%·8,000만 원 이하 15%·청년 15~34세 17% 우대로 2026 vs 2027 세액공제액·절세 증가액 비교, 신청 서류·주의사항·FAQ. 100% 브라우저 로컬 처리. |
 
 ## 특징
 
@@ -74,7 +77,7 @@
 
 ## PWA (홈 화면 앱 설치)
 
-포털(`/`)과 각 도구(`/saju-2027/`, `/money-calc/`, `/year-end-2026/`, `/biz-tools/`, `/talk-helper/`, `/holiday-2027/`, `/excel-helper/`, `/silson/`, `/tax-refund/`, `/gyeongjosa/`, `/jeonse-check/`, `/salary-tax/`, `/rental-telecom/`, `/car-tax/`, `/transit-pass/`, `/moving-day/`, `/health-insurance/`, `/sign-maker/`, `/photo-blur/`, `/emergency-numbers/`, `/image-resize/`, `/annual-leave/`, `/qr-maker/`, `/baby-checkup/`, `/baby-fever/`, `/kitchen-guide/`, `/stain-recycle/`, `/baby-food/`, `/gpa-calc/`, `/diet-combo/`, `/travel-pick/`, `/dutch-pay/`, `/pw-gen/`, `/review-writer/`, `/age-dday/`, `/eitc-calc/`, `/pdf-tools/`, `/housing-loan/`, `/customs-tax/`, `/unit-price/`, `/ladder-roulette/`, `/unemployment-2027/`)는 PWA로 설치할 수 있습니다. 앱스토어 결제나 별도 빌드는 필요 없습니다.
+포털(`/`)과 각 도구(`/saju-2027/`, `/money-calc/`, `/year-end-2026/`, `/biz-tools/`, `/talk-helper/`, `/holiday-2027/`, `/excel-helper/`, `/silson/`, `/tax-refund/`, `/gyeongjosa/`, `/jeonse-check/`, `/salary-tax/`, `/rental-telecom/`, `/car-tax/`, `/transit-pass/`, `/moving-day/`, `/health-insurance/`, `/sign-maker/`, `/photo-blur/`, `/emergency-numbers/`, `/image-resize/`, `/annual-leave/`, `/qr-maker/`, `/baby-checkup/`, `/baby-fever/`, `/kitchen-guide/`, `/stain-recycle/`, `/baby-food/`, `/gpa-calc/`, `/diet-combo/`, `/travel-pick/`, `/dutch-pay/`, `/pw-gen/`, `/review-writer/`, `/age-dday/`, `/eitc-calc/`, `/pdf-tools/`, `/housing-loan/`, `/customs-tax/`, `/unit-price/`, `/ladder-roulette/`, `/unemployment-2027/`, `/youth-savings-2027/`, `/baby-benefit-2027/`, `/youth-rent-2027/`)는 PWA로 설치할 수 있습니다. 앱스토어 결제나 별도 빌드는 필요 없습니다.
 
 - 매니페스트: 루트 `/manifest.webmanifest`, 각 도구 폴더의 `manifest.webmanifest`(앱별 이름·아이콘·`start_url`)
 - 서비스 워커: 루트 `/sw.js` (네트워크 우선 + 오프라인 캐시 폴백, 버전 변경 시 이전 캐시 자동 삭제)

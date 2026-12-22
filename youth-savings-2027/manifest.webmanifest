@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "2027 청년미래적금 기여금·만기액 계산기 — 번제로",
+  "short_name": "청년미래적금 2027",
+  "description": "2027년 청년미래적금 개편안(일반형 6%·우대형 15%·비수도권 중소기업 25%)과 2026년 현행(우대형 12%)을 비교하고, 월 납입액에 따른 36개월 만기 수령액·정부 기여금·비과세 절세액을 계산합니다. 가입 유형 간이 진단과 소급·중도해지 체크리스트 포함.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["finance", "productivity", "utilities"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

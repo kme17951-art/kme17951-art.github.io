@@ -229,11 +229,11 @@
         var diffTxt = (it.key === '2026') ? '기준' : (diff > 0 ? '+' + won(diff) : (diff < 0 ? '−' + won(Math.abs(diff)) : '0원'));
         var diffCls = (it.key === '2026' || diff === 0) ? 'diff-zero' : 'diff-up';
         html += '<tr' + (it.key === selKey ? ' class="is-pick"' : '') + '>' +
-          '<td>' + it.label + '<small>' + it.sub + '</small></td>' +
-          '<td class="num">' + won(it.r.day) + '</td>' +
-          '<td class="num">' + won(it.r.month30) + '</td>' +
-          '<td class="num">' + won(it.r.total) + '<small>(' + it.r.days + '일)</small></td>' +
-          '<td class="num ' + diffCls + '">' + diffTxt + '</td>' +
+          '<td class="ct-title">' + it.label + '<small>' + it.sub + '</small></td>' +
+          '<td class="num" data-label="1일">' + won(it.r.day) + '</td>' +
+          '<td class="num" data-label="월 30일">' + won(it.r.month30) + '</td>' +
+          '<td class="num" data-label="총액">' + won(it.r.total) + '<small>(' + it.r.days + '일)</small></td>' +
+          '<td class="num ' + diffCls + '" data-label="2026 대비">' + diffTxt + '</td>' +
           '</tr>';
       });
       body.innerHTML = html;

@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "2027 아이맞이지원금·아동기본수당 계산기 — 번제로",
+  "short_name": "아이맞이 2027",
+  "description": "2027년 1월 이후 출생아부터 적용되는 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 이상 1,500만 원, 우대지역 +500만 원)과 아동기본수당(월 20만/30만 원), 0~1세 가정보육 가산금(월 30만 원)을 12개월·24개월 누적액으로 계산하고 2026년 기존 제도와 비교합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["finance", "utilities", "lifestyle"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

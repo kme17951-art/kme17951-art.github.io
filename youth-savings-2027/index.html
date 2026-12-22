@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 청년미래적금 계산기 — 기여금 6%·15%·25%·만기액 3초 계산 | 번제로</title>
+<meta name="description" content="2027 청년미래적금 기여금·만기액 계산기. 월 납입액(최대 50만 원)과 가입 유형을 넣으면 36개월 만기 수령액(본인 납입금+이자+정부 기여금+기여금 이자)이 바로 계산됩니다. 2027년 개편안 일반형 6%·우대형 15%·비수도권 중소기업 25%와 2026년 현행 우대형 12%를 나란히 비교하고, 이자소득 비과세(15.4%) 절세액과 일반 과세 환산 금리까지 보여 드립니다. 가입 유형 간이 진단·소급·중도해지 체크리스트 포함. 회원가입 없이 100% 브라우저 로컬 처리.">
+<meta name="keywords" content="2027 청년미래적금, 청년미래적금 계산기, 청년미래적금 기여금, 청년미래적금 만기, 청년미래적금 15%, 청년미래적금 25%, 청년미래적금 12%, 비수도권 중소기업 25%, 정부기여금, 기여율, 36개월, 월 50만 원, 비과세, 이자소득 비과세, 조세특례제한법, 소득요건 폐지, 금융소득종합과세, 3차 모집, 2027년 1분기, 우대형, 일반형, 소상공인, 중소기업 재직, 기존 가입자 소급, 특별중도해지, 만기 수령액, 적금 계산기, 2027년 경제정책방향, 청년 적금">
+<meta name="author" content="번제로 (번거로움 ZERO)">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="copyright" content="© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="청년미래적금 2027">
+<link rel="canonical" href="https://kme17951-art.github.io/youth-savings-2027/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="번제로 (번거로움 ZERO)">
+<meta property="og:title" content="2027 청년미래적금 계산기 — 기여금 6%·15%·25%·만기액 3초 계산 | 번제로">
+<meta property="og:description" content="월 50만 원 × 36개월이면 얼마가 될까? 2027년 개편안 일반형 6%·우대형 15%·비수도권 중소기업 25%와 2026년 우대형 12%를 나란히 비교하고, 만기 수령액과 비과세 절세액을 바로 계산합니다. 가입 유형 진단·소급·중도해지 체크리스트 포함, 100% 브라우저 로컬 처리.">
+<meta property="og:url" content="https://kme17951-art.github.io/youth-savings-2027/">
+<meta property="og:image" content="https://kme17951-art.github.io/youth-savings-2027/assets/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 청년미래적금 계산기 — 기여금 6%·15%·25%·만기액 3초 계산 | 번제로">
+<meta name="twitter:description" content="2027년 개편안 일반형 6%·우대형 15%·비수도권 중소기업 25%, 2026년 우대형 12%. 월 납입액만 넣으면 3년 만기 수령액과 비과세 절세액을 3초에 계산합니다.">
+<meta name="twitter:image" content="https://kme17951-art.github.io/youth-savings-2027/assets/og.png">
+
+<link rel="icon" type="image/png" sizes="64x64" href="assets/pwa/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/icon-192.png">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "💰 2027 청년미래적금 기여금·만기액 계산기 — 번제로",
+  "url": "https://kme17951-art.github.io/youth-savings-2027/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "description": "2027년 청년미래적금 개편안(2026-12-22 「2027년 경제정책방향」·2026-12-02 국회 확정 예산 1.4조 원)을 반영해 월 납입액(1,000원~50만 원)·가입 유형(일반형 6%·우대형 15%·비수도권 중소기업 25%)·적용 금리(기본 5%+우대 최대 3%p)를 입력하면 36개월 만기 수령액을 단리로 계산하는 무료 도구다. 본인 납입금·본인 이자·정부 기여금·기여금 이자를 나눠 보여 주고, 2026년 현행(일반형 6%·우대형 12%)과 2027년 개편안을 나란히 비교한다. 이자소득 비과세(15.4%) 절세액과 일반 과세 적금 환산 금리, 가입 유형 간이 진단, 소급·중도해지·특별중도해지 체크리스트, FAQ를 포함하며 모든 계산은 브라우저 안에서만 처리한다(서버 전송 0).",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "번제로 (번거로움 ZERO)" },
+  "featureList": [
+    "월 납입액(1,000원~50만 원) 실시간 입력·슬라이더·프리셋",
+    "가입 유형: 일반형 6% · 우대형 15% · 비수도권 중소기업 25% (2027 개편안)",
+    "2026 현행(일반형 6%·우대형 12%)과 2027 개편안 비교표",
+    "본인 납입금 금리 5%(기본)~8%(우대 3%p) 선택, 기여금은 기본금리 5% 단리",
+    "만기 수령액 = 본인 납입금 + 본인 이자 + 정부 기여금 + 기여금 이자",
+    "이자소득 비과세(15.4%) 절세액과 일반 과세 적금 환산 금리",
+    "가입 유형 간이 진단(나이·재직 형태·금융소득종합과세·우대형 소득요건)",
+    "3차 모집(2027년 1분기 예정)·기존 가입자 소급·중도해지·특별중도해지 체크리스트",
+    "월 납입액별 정부 기여금 표, 2026 vs 2027 제도 비교표, FAQ",
+    "결과 복사, 100% 브라우저 로컬 처리, 로그인·회원가입 없음"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "2027년 청년미래적금 정부 기여금은 유형별로 얼마입니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2027년 개편안 기준으로 일반형 6%(월 최대 3만 원·36개월 108만 원), 우대형 15%(월 최대 7만 5,000원·36개월 270만 원), 비수도권 중소기업 재직 우대트랙 25%(월 최대 12만 5,000원·36개월 450만 원)입니다. 2026년까지 우대형은 12%(월 최대 6만 원·36개월 216만 원)였습니다. 15%와 25%는 합산되지 않고 하나만 적용됩니다." } },
+    { "@type": "Question", "name": "월 50만 원씩 36개월 납입하면 만기에 얼마를 받습니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "본인 납입금 금리를 8%로 가정하면 일반형(6%)은 21,383,250원, 우대형(15%)은 23,128,125원, 비수도권 중소기업(25%)은 25,066,875원입니다. 본인 납입금 1,800만 원에 본인 이자 2,220,000원, 정부 기여금과 기여금 이자(기본금리 5%)가 더해진 금액입니다. 실제 금리는 은행별 우대금리 조건에 따라 달라집니다." } },
+    { "@type": "Question", "name": "2027년 청년미래적금의 일반형 소득요건은 사라지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 2026년 12월 22일 국무회의 「2027년 경제정책방향」에서 일반형의 개인·가구 소득요건을 폐지하기로 발표했습니다. 다만 직전 3개 과세기간 중 한 번이라도 금융소득종합과세 대상이었던 사람은 가입할 수 없습니다. 이 사항은 예산 확정 이후 시행령·3차 모집 공고를 거쳐 확정됩니다." } },
+    { "@type": "Question", "name": "우대형 15%와 비수도권 중소기업 25%는 누가 받습니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "우대형은 중소기업 신규 취업자·재직자, 소상공인 등 기존 우대형 소득요건을 유지하며 지급률이 12%에서 15%로 오릅니다. 비수도권 중소기업 재직자는 25% 트랙이 신설됩니다. 25% 트랙의 구체적 지역 범위와 본사·사업장·실근무지 판정 기준은 3차 모집 공고에서 정해집니다." } },
+    { "@type": "Question", "name": "3차 모집은 언제 시작합니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "금융위원회는 3차 모집을 2027년 1분기 중에 진행할 예정이라고 밝혔습니다. 가입심사 체계와 전산 시스템, 조세특례제한법 시행령 개정 등 제도 정비를 마친 뒤 공고되며, 접수 시작일·마감일은 아직 공개되지 않았습니다." } },
+    { "@type": "Question", "name": "이미 가입한 사람도 오른 기여금을 받을 수 있습니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "금융위원회는 기존 1·2차 가입자에게도 상향된 우대형 기여금(12% → 15%)을 2027년 1분기 중 소급 지급할 계획이라고 밝혔습니다. 소급 대상 납입월, 지급일, 신청 필요 여부, 25% 트랙의 기존 가입자 적용 여부는 아직 공개되지 않았습니다." } },
+    { "@type": "Question", "name": "청년미래적금 이자소득 비과세는 끝까지 유지됩니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "만기까지 유지하면 납입 원금과 정부기여금에 발생한 이자소득 전부가 비과세됩니다. 다만 일반 중도해지하면 중도해지금리가 적용되고 정부기여금은 지급되지 않으며 이자소득에 세금이 부과됩니다. 사망·해외이주·퇴직·폐업·3개월 이상 입원이 필요한 질병 등 특별중도해지 사유에 해당하면 만기해지와 동일하게 기여금과 비과세 혜택이 유지됩니다." } },
+    { "@type": "Question", "name": "월 납입 한도는 얼마입니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "매월 최소 1,000원에서 최대 50만 원까지 자유롭게 납입할 수 있으며 연 납입 한도는 600만 원, 계약 기간은 3년(36개월)입니다. 3년 고정금리로 기본금리 5%에 기관별 우대금리 최대 2~3%p가 더해져 최대 7~8% 수준의 금리가 적용됩니다." } },
+    { "@type": "Question", "name": "정부 기여금에도 이자가 붙습니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 정부 기여금에도 기본금리(5%) 기준 단리 이자가 계산되어 만기에 함께 지급됩니다. 이 계산기는 매월 같은 금액을 납입하고 36개월을 유지하는 조건으로 단리 계산하며, 월 50만 원·금리 8% 기준 일반형 기여금 이자는 83,250원, 우대형 15%는 208,125원, 25%는 346,875원입니다." } },
+    { "@type": "Question", "name": "이 계산기 결과만 믿고 가입해도 됩니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 공개된 발표 자료와 예산 확정 내용을 바탕으로 한 참고용 계산 결과이며, 실제 금리·기여금·가입 요건은 은행별 상품설명서와 3차 모집 공고에 따라 달라질 수 있습니다. 2027년 개편 내용 중 일부는 시행령 개정과 공고가 남아 있습니다." } },
+    { "@type": "Question", "name": "입력한 납입액은 서버로 전송됩니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 입력한 납입액·가입 유형·금리·진단 응답은 서버로 전송되지 않고 이 기기의 브라우저 저장소(localStorage, 키 bunzero.youthsavings2027.v1)에만 저장됩니다. 개인정보처리방침의 ‘저장값 지우기’로 언제든 삭제할 수 있습니다." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../" aria-label="번제로 홈">
+      <img class="brand-mark" src="../assets/logo.svg" alt="" width="30" height="30">
+      <span class="brand-text">번제로<small>번거로움 ZERO</small></span>
+    </a>
+    <nav class="topbar-nav" aria-label="이동">
+      <a href="../">도구함</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">💰 2027 청년미래적금 기여금·만기액 계산기</span>
+    <h1>2027년 청년미래적금,<br><em>만기 액수</em>부터 계산합니다.</h1>
+    <p class="lead">월 납입액과 가입 유형만 고르면 <b>본인 납입금</b>, <b>본인 이자</b>, <b>정부 기여금</b>, <b>기여금 이자</b>를 합친 <b>3년 만기 수령액</b>이 바로 계산됩니다.
+      2027년 개편안(일반형 <b>6%</b>·우대형 <b>15%</b>·비수도권 중소기업 <b>25%</b>)과 2026년 현행(우대형 <b>12%</b>)을 나란히 비교하고, 일반 과세 적금(15.4%) 대비 <b>비과세 절세액</b>까지 보여 드립니다.</p>
+    <div class="facts" aria-label="도구 요약">
+      <span class="fact">월 납입 <b>1,000원~50만 원</b></span>
+      <span class="fact">만기 <b>3년(36개월)</b></span>
+      <span class="fact">일반형 <b>6%</b> · 우대형 <b>15%</b></span>
+      <span class="fact">비수도권 중소기업 <b>25%</b></span>
+      <span class="fact">비과세 절세 <b>15.4%</b></span>
+      <span class="fact">로그인 <b>없음</b> · 무료</span>
+    </div>
+  </section>
+
+  <section class="status-strip" aria-label="2027년 기준 확정·발표 상태">
+    <div class="status-item is-fixed">
+      <span class="st-tag">확정</span>
+      <p><b>2027년 청년미래적금 예산 1조 4,000억 원</b> — 2026년 12월 2일 국회 본회의 의결(2027년 1분기 3차 모집 예정). 기본금리 <b>5%</b> + 기관별 우대 최대 2~3%p, 만기 3년 고정금리·월 1,000원~50만 원 자유 납입.</p>
+    </div>
+    <div class="status-item is-fixed">
+      <span class="st-tag">국회 가결</span>
+      <p><b>이자소득 비과세 근거</b> — 조세특례제한법 개정안(의안 2223419) 2026년 12월 2일 국회 본회의 가결(시행일 2027년 1월 1일 예정). 공포와 시행령 개정 절차가 남아 있습니다.</p>
+    </div>
+    <div class="status-item is-draft">
+      <span class="st-tag">발표 · 공고 전</span>
+      <p><b>2027년 개편 내용</b>(2026년 12월 22일 국무회의 「2027년 경제정책방향」) — 일반형 소득요건 폐지, 우대형 기여금 12% → <b>15%</b>, 비수도권 중소기업 <b>25%</b> 트랙 신설. 3차 모집은 <b>2027년 1분기 예정</b>이며 세부 요건·지역 범위·시행령은 3차 공고 전입니다.</p>
+    </div>
+  </section>
+
+  <nav class="mode-tabs" role="tablist" aria-label="메뉴">
+    <button type="button" class="mode-tab" role="tab" id="tab-calc" aria-selected="true" aria-controls="panel-calc" data-tab="calc" data-gc="ys_tab_calc" data-gc-title="탭 → 만기액 계산">
+      💰 만기액 계산
+      <small>2026 vs 2027 · 실시간 계산</small>
+    </button>
+    <button type="button" class="mode-tab" role="tab" id="tab-check" aria-selected="false" aria-controls="panel-check" tabindex="-1" data-tab="check" data-gc="ys_tab_check" data-gc-title="탭 → 유형·체크리스트">
+      ✅ 유형·체크리스트
+      <small>가입 유형 진단 · 소급·중도해지</small>
+    </button>
+    <button type="button" class="mode-tab" role="tab" id="tab-guide" aria-selected="false" aria-controls="panel-guide" tabindex="-1" data-tab="guide" data-gc="ys_tab_guide" data-gc-title="탭 → 제도 안내·FAQ">
+      📋 제도 안내·FAQ
+      <small>기여금 표 · 3차 모집 · FAQ</small>
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       탭 1 — 💰 만기액 계산
+       ===================================================================== -->
+  <div id="panel-calc" role="tabpanel" aria-labelledby="tab-calc">
+
+    <section class="card step" aria-labelledby="c1-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="c1-title">월 납입액과 가입 유형을 고르면 만기 수령액이 바로 계산됩니다</h2>
+          <p class="step-sub">월 납입액(1,000원~50만 원)과 가입 유형, 본인 납입금 적용 금리를 고릅니다.
+            모든 값은 이 기기 브라우저에서만 처리되며 서버로 전송되지 않습니다.</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">월 납입액 <span>최소 1,000원 ~ 최대 50만 원(연 600만 원) · 36개월 자유적립식입니다</span></p>
+        <div class="amount-field">
+          <label class="sr-only" for="in-monthly">월 납입액(원)</label>
+          <div class="amt-row">
+            <div class="amt-input-wrap">
+              <input id="in-monthly" type="text" inputmode="numeric" autocomplete="off" value="500,000" aria-label="월 납입액(원)" data-gc="ys_monthly_input" data-gc-title="계산 → 월 납입액 입력">
+              <span>원</span>
+            </div>
+          </div>
+          <input type="range" class="range" id="in-monthly-range" min="10000" max="500000" step="10000" value="500000" aria-label="월 납입액 슬라이더" data-gc="ys_monthly_range" data-gc-title="계산 → 월 납입액 슬라이더">
+          <div class="range-scale" aria-hidden="true"><span>1만 원</span><span>25만 원</span><span>50만 원</span></div>
+          <div class="chip-row" role="group" aria-label="월 납입액 빠른 선택">
+            <button type="button" class="chip" data-monthly-preset="100000" aria-pressed="false" data-gc="ys_preset_10" data-gc-title="계산 → 월 10만">10만 원</button>
+            <button type="button" class="chip" data-monthly-preset="200000" aria-pressed="false" data-gc="ys_preset_20" data-gc-title="계산 → 월 20만">20만 원</button>
+            <button type="button" class="chip" data-monthly-preset="300000" aria-pressed="false" data-gc="ys_preset_30" data-gc-title="계산 → 월 30만">30만 원</button>
+            <button type="button" class="chip" data-monthly-preset="400000" aria-pressed="false" data-gc="ys_preset_40" data-gc-title="계산 → 월 40만">40만 원</button>
+            <button type="button" class="chip" data-monthly-preset="500000" aria-pressed="true" data-gc="ys_preset_50" data-gc-title="계산 → 월 50만">50만 원</button>
+          </div>
+          <p class="field-note">매월 같은 금액을 36개월 납입하는 조건으로 <b>단리</b> 계산합니다. 중간에 납입액을 바꾸거나 일부를 덜 넣으면 실제 만기액은 달라질 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">가입 유형 (2027년 개편안 기준) <span>유형별 정부 기여금 지급률이 다릅니다 · 15%와 25%는 합산되지 않습니다</span></p>
+        <div class="seg seg-3" role="group" aria-label="가입 유형">
+          <button type="button" class="seg-btn" data-stype="general" aria-pressed="false" data-gc="ys_type_general" data-gc-title="계산 → 일반형 6%">
+            <b>일반형 6%</b>
+            <span>소득요건 폐지 · 월 최대 3만 원</span>
+          </button>
+          <button type="button" class="seg-btn" data-stype="prefer" aria-pressed="true" data-gc="ys_type_prefer" data-gc-title="계산 → 우대형 15%">
+            <b>우대형 15%</b>
+            <span>중소기업·소상공인 · 월 최대 7.5만 원</span>
+          </button>
+          <button type="button" class="seg-btn" data-stype="local" aria-pressed="false" data-gc="ys_type_local" data-gc-title="계산 → 비수도권 중소기업 25%">
+            <b>비수도권 중소기업 25%</b>
+            <span>지방 중소기업 재직 · 월 최대 12.5만 원</span>
+          </button>
+        </div>
+        <p class="field-note" id="type-note">우대형은 기존 소득요건(중소기업 재직자 총급여 3,600만 원·가구 중위소득 150% 이하 등)이 유지될 예정이며, 세부 기준과 비수도권 중소기업 25%의 지역 범위는 3차 공고에서 확정됩니다.</p>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">본인 납입금 적용 금리 <span>기본금리 5% + 기관별 우대금리 최대 2~3%p → 최대 7~8% 수준</span></p>
+        <div class="seg seg-4" role="group" aria-label="본인 납입금 적용 금리" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+          <button type="button" class="seg-btn" data-rate="5" aria-pressed="false" data-gc="ys_rate_5" data-gc-title="계산 → 금리 5%"><b>5%</b><span>기본금리</span></button>
+          <button type="button" class="seg-btn" data-rate="6" aria-pressed="false" data-gc="ys_rate_6" data-gc-title="계산 → 금리 6%"><b>6%</b><span>우대 +1%p</span></button>
+          <button type="button" class="seg-btn" data-rate="7" aria-pressed="false" data-gc="ys_rate_7" data-gc-title="계산 → 금리 7%"><b>7%</b><span>우대 +2%p</span></button>
+          <button type="button" class="seg-btn" data-rate="8" aria-pressed="true" data-gc="ys_rate_8" data-gc-title="계산 → 금리 8%"><b>8%</b><span>우대 +3%p</span></button>
+        </div>
+        <p class="field-note">3년 고정금리입니다. 은행별 우대금리는 급여이체·카드 이용·자동이체 실적 등에 따라 달라지며, 총급여 3,600만 원 이하 0.5%p·‘청년 모두를 위한 재무상담’ 이수 0.2%p는 취급기관 공통 우대금리입니다. <b>정부 기여금 이자는 기본금리 5%</b>로 계산합니다.</p>
+      </div>
+    </section>
+
+    <section class="card result-card" aria-label="계산 결과">
+      <div class="result-hero" id="calc-hero">
+        <div class="res-badge-row">
+          <span class="rh-label">💰 3년 만기 수령액 (예상)</span>
+          <span class="rh-label rh-sub" id="res-badge">2027 개편안 · 우대형 15%</span>
+        </div>
+        <span class="rh-title" id="res-title">월 500,000원 × 36개월 · 본인 금리 8% · 정부 기여금 15%</span>
+        <strong class="rh-amount" id="res-total-big">23,128,125<small>원</small></strong>
+        <p class="rh-oneline" id="res-line">본인 납입 <b>18,000,000원</b> · 본인 이자 <b>2,220,000원</b> · 정부 기여금 <b>2,700,000원</b> · 기여금 이자 <b>208,125원</b></p>
+      </div>
+
+      <div class="sum-grid" aria-label="핵심 결과 요약">
+        <div class="sum-tile">
+          <span>정부 기여금 (36개월)</span>
+          <b id="res-gov">2,700,000원</b>
+        </div>
+        <div class="sum-tile">
+          <span>비과세 절세액 (15.4%)</span>
+          <b id="res-tax">373,931원</b>
+        </div>
+        <div class="sum-tile is-main">
+          <span>일반 과세 환산 금리</span>
+          <b id="res-eq">21.84%</b>
+        </div>
+      </div>
+
+      <div class="bd-list" id="res-breakdown" aria-label="계산식 상세"></div>
+
+      <h3 class="sec-h2" style="margin-top:18px; font-size:15px;">📊 2026 현행 vs 2027 개편 비교표</h3>
+      <p class="step-sub">같은 월 납입액·본인 금리(단리) 조건에서 가입 유형과 연도 기준만 바꾼 결과입니다. 현재 선택한 유형이 강조됩니다.</p>
+      <div class="law-table-wrap is-cards">
+        <table class="law-table compare-table table-cards">
+          <thead>
+            <tr>
+              <th>구분 · 기여율</th>
+              <th class="num">정부 기여금</th>
+              <th class="num">만기 수령액</th>
+              <th class="num">2026 일반형 대비</th>
+            </tr>
+          </thead>
+          <tbody id="compare-body"></tbody>
+        </table>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn accent" id="copy-result" data-gc="ys_copy" data-gc-title="계산 → 결과 복사">결과 복사</button>
+      </div>
+      <p class="res-note" id="res-year-note">2027년 개편안 기준입니다. 일반형 소득요건 폐지와 우대형 15%·비수도권 중소기업 25%는 2026년 12월 22일 「2027년 경제정책방향」 발표 내용이며, 3차 모집 공고와 시행령 개정 전에는 확정된 내용이 아닙니다.</p>
+      <p class="res-note">계산 기준: 월 납입액 × 36개월 + 단리 이자(월 납입액 × 금리 ÷ 12 × 666) + 정부 기여금(월 납입액 × 기여율, 36개월) + 기여금 이자(월 기여금 × 5% ÷ 12 × 666). 2026년 현행은 일반형 6%·우대형 12%입니다.</p>
+
+      <div class="tip-box">
+        <h3>⚠️ 2027년 개편, 무엇이 확정이고 무엇이 남았나요?</h3>
+        <ul>
+          <li><b>확정</b> — 2027년 청년미래적금 사업 예산 1조 4,000억 원(2026.12.2. 국회 의결), 이자소득 비과세 근거 조세특례제한법 개정안 국회 본회의 가결(시행일 2027.1.1. 예정).</li>
+          <li><b>발표·공고 전</b> — 일반형 소득요건 폐지(직전 3개 과세기간 금융소득종합과세 대상자 제외), 우대형 12% → <b>15%</b>, 비수도권 중소기업 <b>25%</b> 트랙 신설. 「2027년 경제정책방향」(2026.12.22.)에서 발표됐으며 시행령·3차 모집 공고가 남아 있습니다.</li>
+          <li><b>3차 모집</b> — 2027년 1분기 예정, 접수일·우대형 세부 요건·비수도권 지역 범위는 미공고입니다.</li>
+          <li><b>기존 가입자</b> — 1·2차 가입자에게 상향된 우대형 기여금을 2027년 1분기 중 소급 지급할 계획이 발표됐습니다(지급일·대상 범위 미공지).</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       탭 2 — ✅ 유형·체크리스트
+       ===================================================================== -->
+  <div id="panel-check" role="tabpanel" aria-labelledby="tab-check" hidden>
+
+    <section class="card step" aria-labelledby="k1-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="k1-title">네 가지만 고르면 2027년 가입 유형을 진단합니다</h2>
+          <p class="step-sub">2027년 개편안(일반형 6%·우대형 15%·비수도권 중소기업 25%) 기준의 간이 진단입니다.
+            결과는 참고용이며 최종 가입 유형과 자격은 3차 모집 공고와 은행 심사에 따릅니다.</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">1. 만 나이 <span>가입일 현재 만 19~34세 · 병역 이행 기간은 최대 6년 차감합니다</span></p>
+        <div class="amt-row">
+          <div class="amt-input-wrap">
+            <input id="in-age" type="text" inputmode="numeric" autocomplete="off" value="29" aria-label="만 나이" data-gc="ys_age_input" data-gc-title="진단 → 만 나이 입력">
+            <span>세</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">2. 재직 형태 <span>가장 가까운 항목 한 가지를 고르십시오</span></p>
+        <div class="opt-list" role="group" aria-label="재직 형태">
+          <button type="button" class="opt" data-work="office" aria-pressed="true" data-gc="ys_work_office" data-gc-title="진단 → 일반 직장인·프리랜서">
+            일반 직장인 · 프리랜서 · 기타
+            <span>소득과 무관하게 일반형 6% 대상입니다</span>
+          </button>
+          <button type="button" class="opt" data-work="sme" aria-pressed="false" data-gc="ys_work_sme" data-gc-title="진단 → 중소기업 재직·신규 취업">
+            중소기업 재직자 · 중소기업 신규 취업자 · 소상공인
+            <span>우대형 15% 대상(소득요건 충족 시)</span>
+          </button>
+          <button type="button" class="opt" data-work="local" aria-pressed="false" data-gc="ys_work_local" data-gc-title="진단 → 비수도권 중소기업 재직">
+            비수도권(지방) 중소기업 재직자
+            <span>25% 우대트랙 대상(지역 범위는 공고 전)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">3. 직전 3개 과세기간 중 금융소득종합과세 대상자였습니까? <span>2027년 일반형 가입 제외 사유입니다</span></p>
+        <div class="seg seg-3" role="group" aria-label="금융소득종합과세 여부">
+          <button type="button" class="seg-btn" data-fin="no" aria-pressed="true" data-gc="ys_fin_no" data-gc-title="진단 → 금융소득종합과세 아님"><b>아니오</b><span>대상이 아닙니다</span></button>
+          <button type="button" class="seg-btn" data-fin="yes" aria-pressed="false" data-gc="ys_fin_yes" data-gc-title="진단 → 금융소득종합과세 대상"><b>예</b><span>대상이었습니다</span></button>
+          <button type="button" class="seg-btn" data-fin="unknown" aria-pressed="false" data-gc="ys_fin_unknown" data-gc-title="진단 → 금융소득종합과세 모르겠음"><b>모르겠음</b><span>확인이 필요합니다</span></button>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">4. 우대형 소득요건에 해당합니까? <span>중소기업 재직자 총급여 3,600만 원·가구 중위소득 150% 이하, 소상공인 연매출 1억 원 이하 등</span></p>
+        <div class="seg seg-3" role="group" aria-label="우대형 소득요건">
+          <button type="button" class="seg-btn" data-inc="yes" aria-pressed="false" data-gc="ys_inc_yes" data-gc-title="진단 → 우대형 소득요건 예"><b>예</b><span>충족합니다</span></button>
+          <button type="button" class="seg-btn" data-inc="no" aria-pressed="false" data-gc="ys_inc_no" data-gc-title="진단 → 우대형 소득요건 아니오"><b>아니오</b><span>초과합니다</span></button>
+          <button type="button" class="seg-btn" data-inc="unknown" aria-pressed="true" data-gc="ys_inc_unknown" data-gc-title="진단 → 우대형 소득요건 모르겠음"><b>모르겠음</b><span>확인이 필요합니다</span></button>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <h3>📌 3차 모집 · 소급 · 중도해지 체크리스트</h3>
+        <ul>
+          <li><b>3차 모집은 2027년 1분기 예정</b>이며 접수 시작일·마감일·신청 방법은 아직 공고되지 않았습니다. 가입심사 체계와 조세특례제한법 시행령 개정 뒤 공고됩니다.</li>
+          <li><b>비수도권 중소기업 25%의 지역 범위</b>, 본사·사업장·실근무지 판정 방식, 증빙 서류는 3차 공고에서 정해집니다.</li>
+          <li><b>우대형 15%의 소득·가구·근속 요건</b>은 3차 공고에서 확정됩니다. 우대형은 만기 한 달 전까지 중소기업 근무 29개월 이상(이직 2회까지) 요건이 있습니다.</li>
+          <li><b>기존 1·2차 가입자 소급</b> — 상향된 우대형 기여금(12% → 15%)이 2027년 1분기 중 소급 지급될 예정입니다. 지급일·대상 납입월·별도 신청 필요 여부는 후속 공지가 필요합니다.</li>
+          <li><b>일반 중도해지</b> — 중도해지금리가 적용되고 정부 기여금은 지급되지 않으며 이자소득에도 세금이 부과됩니다.</li>
+          <li><b>특별중도해지</b> — 사망·해외이주, 해지 전 6개월 이내의 천재지변·퇴직·사업장 폐업·3개월 이상 입원치료가 필요한 상해·질병 등에 해당하면 만기와 똑같이 기본금리·정부 기여금·비과세 혜택이 유지됩니다.</li>
+          <li><b>청년도약계좌와 중복 가입 불가</b>. 중도해지 후에는 해지일이 포함된 달을 기준으로 2개월 뒤 재신청할 수 있고, 재가입 시에는 정부 기여금 지급률에 조정비율이 적용됩니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card result-card" aria-label="유형 진단 결과">
+      <div class="result-hero" id="check-hero">
+        <div class="res-badge-row">
+          <span class="rh-label" id="check-badge">진단 전</span>
+          <span class="rh-label rh-sub" id="check-sub">4문항 응답 대기</span>
+        </div>
+        <span class="rh-title" id="check-title">네 문항에 모두 답하면 추천 유형이 나옵니다</span>
+        <p class="rh-oneline" id="check-line">위 문항은 이 기기에서만 계산되며 서버로 전송되지 않습니다. 답을 고르면 추천 유형과 예상 기여금이 바로 표시됩니다.</p>
+      </div>
+      <ul class="next-list" id="check-next" hidden></ul>
+      <p class="res-note" id="check-ref">참고: 계산 탭의 현재 조건 기준 정부 기여금과 만기 수령액이 여기에 표시됩니다.</p>
+      <p class="res-note">이 진단은 「2027년 경제정책방향」(2026.12.22.) 발표 내용을 간단히 정리한 참고용 자가진단입니다. 실제 가입 자격은 3차 모집 공고와 은행·서민금융진흥원 심사에 따라 정해집니다.</p>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       탭 3 — 📋 제도 안내·FAQ
+       ===================================================================== -->
+  <div id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+
+    <section class="card" aria-labelledby="g1-title">
+      <h2 class="sec-h2" id="g1-title">📋 2차까지 vs 3차부터(2027 개편안) 한눈에</h2>
+      <p class="step-sub">2026년 12월 3일 금융위원회 2차 운영 결과·2026년 12월 22일 「2027년 경제정책방향」·2026년 12월 2일 국회 확정 예산 기준입니다.</p>
+      <div class="law-table-wrap is-cards">
+        <table class="law-table table-cards">
+          <thead>
+            <tr><th>항목</th><th>2차까지 (2026년)</th><th>3차부터 (2027년 개편안)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="ct-title">가입 소득요건</td>
+              <td data-label="2026년">총급여 7,500만 원·종합소득 6,300만 원 이하 + 가구 중위소득 200% 이하(맞벌이 250%)</td>
+              <td data-label="2027 개편안">일반형 폐지(직전 3개 과세기간 금융소득종합과세 대상자 제외) · 우대형은 소득요건 유지</td>
+            </tr>
+            <tr class="is-pick">
+              <td class="ct-title">일반형 기여금</td>
+              <td data-label="2026년">6% (월 최대 3만 원)</td>
+              <td data-label="2027 개편안">6% (월 최대 3만 원, 소득요건 없음)</td>
+            </tr>
+            <tr>
+              <td class="ct-title">우대형 기여금</td>
+              <td data-label="2026년">12% (월 최대 6만 원)</td>
+              <td data-label="2027 개편안">15% (월 최대 7만 5,000원)</td>
+            </tr>
+            <tr>
+              <td class="ct-title">비수도권 중소기업</td>
+              <td data-label="2026년">해당 트랙 없음</td>
+              <td data-label="2027 개편안">25% (월 최대 12만 5,000원) 신설</td>
+            </tr>
+            <tr>
+              <td class="ct-title">이자소득 비과세</td>
+              <td data-label="2026년">적용(가입 소득요건 있음)</td>
+              <td data-label="2027 개편안">적용(일반형 소득요건 폐지 · 조세특례제한법 개정)</td>
+            </tr>
+            <tr>
+              <td class="ct-title">납입·만기</td>
+              <td data-label="2026년">월 1,000원~50만 원, 연 600만 원, 36개월 고정금리</td>
+              <td data-label="2027 개편안">동일(기본금리 5% + 우대 최대 2~3%p)</td>
+            </tr>
+            <tr>
+              <td class="ct-title">모집 일정</td>
+              <td data-label="2026년">2차 2026.10.7.~10.16.</td>
+              <td data-label="2027 개편안">3차 2027년 1분기 예정(일정 미공고)</td>
+            </tr>
+            <tr>
+              <td class="ct-title">기존 가입자</td>
+              <td data-label="2026년">—</td>
+              <td data-label="2027 개편안">1·2차 가입자 상향 기여금 2027년 1분기 중 소급 계획</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field-note">2027년 칸은 예산 확정과 정책 발표를 바탕으로 한 개편안입니다. 시행령 개정과 3차 모집 공고에서 세부 내용이 달라질 수 있습니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="g2-title">
+      <h2 class="sec-h2" id="g2-title">💰 월 납입액별 정부 기여금 (36개월 합계 · 이자 별도)</h2>
+      <p class="step-sub">2027년 개편안 지급률 기준이며, 36개월 동안 매달 같은 금액을 넣고 만기 지급요건을 충족했다고 가정한 단순 합계입니다.</p>
+      <div class="law-table-wrap is-cards">
+        <table class="law-table table-cards">
+          <thead>
+            <tr><th>월 납입액</th><th class="num">일반형 6%</th><th class="num">우대형 15%</th><th class="num">비수도권 중소기업 25%</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="ct-title">월 10만 원</td><td class="num" data-label="일반형 6%">216,000원</td><td class="num" data-label="우대형 15%">540,000원</td><td class="num" data-label="비수도권 중소기업 25%">900,000원</td></tr>
+            <tr><td class="ct-title">월 30만 원</td><td class="num" data-label="일반형 6%">648,000원</td><td class="num" data-label="우대형 15%">1,620,000원</td><td class="num" data-label="비수도권 중소기업 25%">2,700,000원</td></tr>
+            <tr class="is-pick"><td class="ct-title">월 50만 원</td><td class="num" data-label="일반형 6%">1,080,000원</td><td class="num" data-label="우대형 15%">2,700,000원</td><td class="num" data-label="비수도권 중소기업 25%">4,500,000원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field-note">2026년까지 우대형은 12%로 월 50만 원 기준 36개월 2,160,000원이었습니다. 15%와 25%는 합산되지 않고 높은 한 가지 비율만 적용됩니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="g3-title">
+      <h2 class="sec-h2" id="g3-title">🧭 3차 가입 → 만기까지 타임라인</h2>
+      <p class="step-sub">2027년 1분기 3차 모집을 기준으로 정리한 순서입니다. 기관·개인에 따라 세부 절차는 달라질 수 있습니다.</p>
+      <ol class="timeline">
+        <li class="tl-item is-key"><b>3차 모집 공고·신청 (2027년 1분기 예정)</b><span>서민금융진흥원 공지와 금융위원회 보도자료에서 접수 기간·출생일 범위·취급 기관을 확인합니다. 신청 기간은 아직 공고 전입니다.</span></li>
+        <li class="tl-item"><b>가입 심사·계좌 개설</b><span>소득확인증명서 등 서류를 제출하고 은행 심사를 거쳐 계좌를 만듭니다. 우대형은 중소기업 재직·신규 취업·소상공인 요건을 확인합니다.</span></li>
+        <li class="tl-item"><b>자유 납입 (매월 1,000원~50만 원)</b><span>연 600만 원 한도 안에서 매달 자유롭게 넣습니다. 3년 고정금리(기본 5% + 우대 2~3%p)가 적용됩니다.</span></li>
+        <li class="tl-item"><b>만기 전월 해지심사 (우대형)</b><span>가입일부터 만기 한 달 전까지 중소기업 근무 29개월 이상(이직 2회까지) 요건을 확인합니다. 충족하지 못하면 전체 기간 기여금 지급률이 6%로 바뀝니다.</span></li>
+        <li class="tl-item is-key"><b>만기 (36개월)</b><span>본인 납입금 + 본인 이자 + 정부 기여금 + 기여금 이자를 함께 받습니다. 이자소득은 비과세입니다.</span></li>
+        <li class="tl-item"><b>(해당 시) 특별중도해지</b><span>사망·해외이주, 해지 전 6개월 이내의 천재지변·퇴직·폐업·3개월 이상 입원치료가 필요한 상해·질병 등이 있으면 특별해지사유신고서와 증빙서류를 내고 기여금·비과세 혜택을 유지합니다.</span></li>
+      </ol>
+
+      <div class="insight">
+        <h3>🧾 가입 전 준비물 체크</h3>
+        <ul>
+          <li><b>소득확인증명서</b> — 세무서에서 발급받아 은행에 제출합니다(일반형 소득요건이 폐지되면 금융소득종합과세 여부 확인으로 대체될 수 있습니다).</li>
+          <li><b>병적증명서</b> — 가입일 현재 만 35세 이상이면서 병역 이행 기간을 차감받으려는 경우에 필요합니다.</li>
+          <li><b>우대형 증빙</b> — 중소기업 확인서·재직 증명·소상공인 매출 증빙 등은 3차 공고 기준을 따릅니다.</li>
+          <li><b>취급 기관 비교</b> — 기본금리 5%는 같고 기관별 우대금리(2~3%p)와 조건이 다르므로 은행연합회 소비자포털 금리 공시를 비교합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="g4-title">
+      <h2 class="sec-h2" id="g4-title">📖 괄호로 푼 용어</h2>
+      <p class="step-sub">청년미래적금에서 자주 나오는 말을 쉬운 말로 정리했습니다.</p>
+      <dl class="glossary-grid">
+        <div class="gl"><dt>청년미래적금</dt><dd>만 19~34세 청년이 3년 동안 매달 최대 50만 원을 자유롭게 넣으면 정부가 기여금을 더해 주고 이자소득에 세금을 매기지 않는 정책 적금입니다.</dd></div>
+        <div class="gl"><dt>정부 기여금</dt><dd>본인 납입액에 정해진 비율을 곱해 정부가 추가로 넣어 주는 돈입니다. 만기 지급요건을 충족하면 기여금에도 기본금리 이자가 붙습니다.</dd></div>
+        <div class="gl"><dt>기여율 (일반형 6%·우대형 15%·지방 25%)</dt><dd>본인 납입액에 곱하는 비율입니다. 월 50만 원을 넣으면 일반형 3만 원, 우대형 7만 5,000원, 비수도권 중소기업 12만 5,000원이 매달 더해집니다.</dd></div>
+        <div class="gl"><dt>일반형</dt><dd>2027년부터 개인·가구 소득요건이 폐지되는 유형입니다. 직전 3개 과세기간 중 금융소득종합과세 대상자였던 사람은 가입할 수 없습니다.</dd></div>
+        <div class="gl"><dt>우대형</dt><dd>중소기업 신규 취업자·재직자, 소상공인 등 소득요건을 충족한 사람이 받는 유형입니다. 2027년부터 지급률이 12%에서 15%로 오릅니다.</dd></div>
+        <div class="gl"><dt>비수도권 중소기업 우대트랙 (25%)</dt><dd>2027년에 새로 생기는 트랙입니다. 비수도권 중소기업에 다니는 청년에게 납입액의 25%를 기여금으로 주며, 지역 범위는 3차 공고에서 정해집니다.</dd></div>
+        <div class="gl"><dt>금융소득종합과세</dt><dd>이자·배당 등 금융소득이 일정 금액을 넘어 다른 소득과 합쳐 과세되는 제도입니다. 2027년 일반형은 직전 3개 과세기간 중 한 번이라도 해당되면 가입할 수 없습니다.</dd></div>
+        <div class="gl"><dt>단리</dt><dd>원금에만 이자를 붙이는 계산 방식입니다. 이 계산기는 매월 같은 금액을 넣는 적금식 단리(첫 달 36개월분, 마지막 달 1개월분)로 계산합니다.</dd></div>
+        <div class="gl"><dt>비과세 (이자소득 15.4%)</dt><dd>일반 과세 적금은 이자의 15.4%(소득세 14% + 지방소득세 1.4%)를 세금으로 냅니다. 청년미래적금은 만기까지 유지하면 이 세금이 전액 면제됩니다.</dd></div>
+        <div class="gl"><dt>일반 과세 환산 금리</dt><dd>같은 세후 수익을 일반 과세 적금에서 얻으려면 필요한 명목 금리입니다. 기여금과 비과세 혜택을 모두 반영한 실질 가입효과를 보여 줍니다.</dd></div>
+        <div class="gl"><dt>특별중도해지</dt><dd>사망·해외이주, 퇴직, 폐업, 천재지변, 3개월 이상 입원치료가 필요한 질병 등 부득이한 사유로 중도에 해지하는 것입니다. 만기와 똑같이 기여금과 비과세 혜택을 받습니다.</dd></div>
+        <div class="gl"><dt>3차 모집 · 소급 지급</dt><dd>2027년 1분기에 예정된 세 번째 가입 모집입니다. 이미 가입한 1·2차 가입자에게는 상향된 우대형 기여금을 소급해 지급할 계획이 발표됐습니다.</dd></div>
+      </dl>
+
+      <div class="disclaimer">
+        <h2>안내</h2>
+        <ul>
+          <li>공개된 발표 자료·예산 확정 내용을 바탕으로 한 <b>참고용 계산 결과</b>이며, 실제 금리·기여금·가입 요건은 은행별 상품설명서와 3차 모집 공고에 따라 달라질 수 있습니다.</li>
+          <li>2027년 개편안(일반형 소득요건 폐지, 우대형 15%, 비수도권 중소기업 25%)은 2026년 12월 22일 「2027년 경제정책방향」 발표 내용으로 <b>시행령 개정과 3차 모집 공고 전</b>입니다. 2027년 예산 1조 4,000억 원과 조세특례제한법 개정안 국회 가결(2026.12.2.)은 확정된 내용입니다.</li>
+          <li>입력한 납입액·가입 유형·금리·진단 응답은 서버로 전송되지 않으며 이 기기의 브라우저 저장소(localStorage, 키 <code>bunzero.youthsavings2027.v1</code>)에만 저장됩니다. <a href="privacy.html">이 도구 개인정보처리방침</a>에서 확인하실 수 있습니다.</li>
+          <li>주민등록번호·계좌 비밀번호·계좌번호 같은 민감한 정보는 입력하지 마시기 바랍니다.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       FAQ (탭과 무관하게 아래에 항상 표시)
+       ===================================================================== -->
+  <section class="faq-section" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문 (FAQ)</h2>
+
+    <details class="faq">
+      <summary>2027년 청년미래적금 정부 기여금은 유형별로 얼마입니까?</summary>
+      <p>2027년 개편안 기준으로 <b>일반형 6%</b>(월 최대 3만 원·36개월 108만 원), <b>우대형 15%</b>(월 최대 7만 5,000원·36개월 270만 원), <b>비수도권 중소기업 재직 우대트랙 25%</b>(월 최대 12만 5,000원·36개월 450만 원)입니다. 2026년까지 우대형은 12%(월 최대 6만 원·36개월 216만 원)였습니다. 15%와 25%는 합산되지 않고 하나만 적용됩니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>월 50만 원씩 36개월 납입하면 만기에 얼마를 받습니까?</summary>
+      <p>본인 납입금 금리를 8%로 가정하면 일반형(6%)은 <b>21,383,250원</b>, 우대형(15%)은 <b>23,128,125원</b>, 비수도권 중소기업(25%)은 <b>25,066,875원</b>입니다. 본인 납입금 1,800만 원에 본인 이자 2,220,000원, 정부 기여금과 기여금 이자(기본금리 5%)가 더해진 금액입니다. 실제 금리는 은행별 우대금리 조건에 따라 달라집니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>2027년 청년미래적금의 일반형 소득요건은 사라지나요?</summary>
+      <p>네. 2026년 12월 22일 국무회의 「2027년 경제정책방향」에서 일반형의 개인·가구 소득요건을 폐지하기로 발표했습니다. 다만 직전 3개 과세기간 중 한 번이라도 <b>금융소득종합과세 대상</b>이었던 사람은 가입할 수 없습니다. 이 사항은 예산 확정 이후 시행령·3차 모집 공고를 거쳐 확정됩니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>우대형 15%와 비수도권 중소기업 25%는 누가 받습니까?</summary>
+      <p>우대형은 중소기업 신규 취업자·재직자, 소상공인 등 기존 우대형 소득요건을 유지하며 지급률이 12%에서 15%로 오릅니다. 비수도권 중소기업 재직자는 25% 트랙이 신설됩니다. <b>25% 트랙의 구체적 지역 범위</b>와 본사·사업장·실근무지 판정 기준은 3차 모집 공고에서 정해집니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>3차 모집은 언제 시작합니까?</summary>
+      <p>금융위원회는 3차 모집을 <b>2027년 1분기 중</b>에 진행할 예정이라고 밝혔습니다. 가입심사 체계와 전산 시스템, 조세특례제한법 시행령 개정 등 제도 정비를 마친 뒤 공고되며, 접수 시작일·마감일은 아직 공개되지 않았습니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>이미 가입한 사람도 오른 기여금을 받을 수 있습니까?</summary>
+      <p>금융위원회는 기존 1·2차 가입자에게도 상향된 우대형 기여금(12% → 15%)을 <b>2027년 1분기 중 소급 지급</b>할 계획이라고 밝혔습니다. 소급 대상 납입월, 지급일, 신청 필요 여부, 25% 트랙의 기존 가입자 적용 여부는 아직 공개되지 않았습니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>청년미래적금 이자소득 비과세는 끝까지 유지됩니까?</summary>
+      <p>만기까지 유지하면 납입 원금과 정부기여금에 발생한 이자소득 전부가 비과세됩니다. 다만 <b>일반 중도해지</b>하면 중도해지금리가 적용되고 정부기여금은 지급되지 않으며 이자소득에 세금이 부과됩니다. 사망·해외이주·퇴직·폐업·3개월 이상 입원이 필요한 질병 등 <b>특별중도해지</b> 사유에 해당하면 만기해지와 동일하게 기여금과 비과세 혜택이 유지됩니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>월 납입 한도는 얼마입니까?</summary>
+      <p>매월 최소 <b>1,000원</b>에서 최대 <b>50만 원</b>까지 자유롭게 납입할 수 있으며 연 납입 한도는 600만 원, 계약 기간은 3년(36개월)입니다. 3년 고정금리로 기본금리 5%에 기관별 우대금리 최대 2~3%p가 더해져 최대 7~8% 수준의 금리가 적용됩니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>정부 기여금에도 이자가 붙습니까?</summary>
+      <p>네. 정부 기여금에도 기본금리(5%) 기준 단리 이자가 계산되어 만기에 함께 지급됩니다. 이 계산기는 매월 같은 금액을 납입하고 36개월을 유지하는 조건으로 단리 계산하며, 월 50만 원·금리 8% 기준 일반형 기여금 이자는 83,250원, 우대형 15%는 208,125원, 25%는 346,875원입니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>이 계산기 결과만 믿고 가입해도 됩니까?</summary>
+      <p>아닙니다. 공개된 발표 자료와 예산 확정 내용을 바탕으로 한 <b>참고용 계산 결과</b>이며, 실제 금리·기여금·가입 요건은 은행별 상품설명서와 3차 모집 공고에 따라 달라질 수 있습니다. 2027년 개편 내용 중 일부는 시행령 개정과 공고가 남아 있습니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>입력한 납입액은 서버로 전송됩니까?</summary>
+      <p>아닙니다. 입력한 납입액·가입 유형·금리·진단 응답은 서버로 전송되지 않고 이 기기의 브라우저 저장소(localStorage, 키 <code>bunzero.youthsavings2027.v1</code>)에만 저장됩니다. <a href="privacy.html">개인정보처리방침</a>의 ‘저장값 지우기’로 언제든 삭제할 수 있습니다.</p>
+    </details>
+  </section>
+
+  <section class="about">
+    <h2>이 도구에 대하여</h2>
+    <p><b>2027 청년미래적금 기여금·만기액 계산기</b>는 2027년 1분기 3차 모집에서 달라지는 청년미래적금(일반형 소득요건 폐지·우대형 15%·비수도권 중소기업 25%)과 2026년 현행 기준(일반형 6%·우대형 12%)을 같은 조건에서 비교하고, 월 납입액에 따른 3년 만기 수령액·정부 기여금·비과세 절세액을 계산하는 무료 도구입니다.</p>
+    <p>가입 유형 간이 진단, 3차 모집·기존 가입자 소급·중도해지·특별중도해지 체크리스트, 월 납입액별 정부 기여금 표, 2026 vs 2027 제도 비교표, 괄호로 푼 용어와 FAQ를 함께 담았습니다. 모든 계산과 진단은 이용자의 브라우저 안에서만 이루어지며(서버 전송 0), 회원가입·로그인·설치가 없고 100% 무료입니다.</p>
+    <p class="source">기준 확인일 2026-12-22 · 2026-12-22 국무회의 「2027년 경제정책방향」 · 2026-12-03 금융위원회 청년미래적금 2차 가입기간 운영 결과 · 2026-12-02 국회 본회의 2027년 예산 확정(청년미래적금 1조 4,000억 원) 및 조세특례제한법 개정안(의안 2223419) 가결 · 기본금리 5%·우대 최대 2~3%p(2026-05-29 금융위원회 취급기관별 금리 공시) · 우대형 15%·비수도권 중소기업 25%·일반형 소득요건 폐지·3차 모집 2027년 1분기·기존 가입자 소급 지급은 발표 단계로 시행령 개정과 모집 공고 전입니다.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">도구함</a>
+      <a href="../parental-leave/">육아휴직·출산지원금 계산기</a>
+      <a href="../privacy.html">통합 개인정보처리방침</a>
+      <a href="privacy.html">이 도구 개인정보</a>
+      <a href="../sitemap.xml">사이트맵</a>
+      <a href="https://dreamboat.kr/discover/bunzero-holiday-annual-leave-calculator-tools" target="_blank" rel="noopener noreferrer" aria-label="드림보트 소개 (새 창)">드림보트 소개<span aria-hidden="true"> ↗</span></a>
+      <a href="../COPYRIGHT.txt">저작권 고지</a>
+    </div>
+    <p class="contact"><b>광고·제휴·오류 문의</b> — <a href="mailto:nixt04@naver.com?subject=%5B%EB%AC%B4%EB%A3%8C%20%EB%8F%84%EA%B5%AC%ED%95%A8%5D%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></p>
+    <p class="copy">© 2026 번제로 (번거로움 ZERO) — 일상의 번거로움은 0, 필요한 건 전부 여기. · 공개된 발표 자료·예산 확정 내용 기반 참고용 계산 결과이며, 실제 금리·기여금·가입 요건은 은행 상품설명서와 3차 모집 공고에 따라 달라질 수 있습니다.<br>© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지 · All Rights Reserved</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/pwa/register-sw.js"></script>
+<script src="js/app.js"></script>
+<script>window.goatcounter={path:function(p){return String(p).split('?')[0];}};</script>
+<script data-goatcounter="https://kme17951.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="/assets/analytics.js"></script>
+</body>
+</html>

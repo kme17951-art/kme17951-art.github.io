@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 아이맞이지원금·아동기본수당 계산기 — 첫째 1,000만 원·월 20만 원 | 번제로</title>
+<meta name="description" content="2027 아이맞이지원금·아동기본수당 계산기. 출생예정일과 자녀 순위, 지역(기본·우대), 어린이집 시작월만 고르면 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 이상 1,500만 원, 우대지역 +500만 원)과 아동기본수당(월 20만·우대 30만 원), 0~1세 가정보육 가산금(월 30만 원)의 12개월·24개월 누적액이 바로 계산됩니다. 2026년 기존 제도(첫만남이용권+부모급여+아동수당) 대비 증감, 현금·상품권 구성, 2027년 1~6월생 소급·차액 정산까지. 회원가입 없이 100% 브라우저 로컬 처리.">
+<meta name="keywords" content="2027 아이맞이지원금, 아이맞이지원금, 아동기본수당, 아동수당, 첫만남이용권, 부모급여, 2027 출생아, 2027년 1월 출생아, 소급 적용, 차액 정산, 가정보육 가산금, 월 30만 원, 월 20만 원, 첫째 1000만 원, 둘째 1200만 원, 셋째 1500만 원, 우대지역 500만 원, 지방우대지역, 인구감소지역, 지역사랑상품권, 2027 경제정책방향, 2027 예산, 6조 1337억, 출산지원금, 육아 지원금, 12개월 누적, 24개월 누적, 양육지원급여 개편">
+<meta name="author" content="번제로 (번거로움 ZERO)">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="copyright" content="© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="아이맞이 2027">
+<link rel="canonical" href="https://kme17951-art.github.io/baby-benefit-2027/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="번제로 (번거로움 ZERO)">
+<meta property="og:title" content="2027 아이맞이지원금·아동기본수당 계산기 — 첫째 1,000만 원·월 20만 원 | 번제로">
+<meta property="og:description" content="2027년 1월 이후 출생아부터 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 이상 1,500만 원, 우대지역 +500만)과 아동기본수당(월 20만·우대 30만 원), 가정보육 가산금(월 30만 원)이 적용됩니다. 12개월·24개월 누적액과 2026년 기존 제도 대비 증감, 1~6월생 차액 정산을 바로 계산합니다.">
+<meta property="og:url" content="https://kme17951-art.github.io/baby-benefit-2027/">
+<meta property="og:image" content="https://kme17951-art.github.io/baby-benefit-2027/assets/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 아이맞이지원금·아동기본수당 계산기 — 첫째 1,000만 원·월 20만 원 | 번제로">
+<meta name="twitter:description" content="2027년 1월 출생아부터 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 1,500만, 우대 +500만)과 아동기본수당(월 20만·30만)을 12·24개월 누적액으로 계산합니다.">
+<meta name="twitter:image" content="https://kme17951-art.github.io/baby-benefit-2027/assets/og.png">
+
+<link rel="icon" type="image/png" sizes="64x64" href="assets/pwa/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/icon-192.png">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "👶 2027 아이맞이지원금·아동기본수당 계산기 — 번제로",
+  "url": "https://kme17951-art.github.io/baby-benefit-2027/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "description": "2027년 1월 1일 이후 출생아부터 적용되는 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 이상 1,500만 원, 우대지역 +500만 원)과 아동기본수당(기본 월 20만·우대 월 30만 원, 현금과 지역사랑상품권 절반씩), 0~1세 가정보육 가산금(월 30만 원)을 출생예정일·자녀 순위·지역·어린이집 시작월로 계산하는 무료 도구다. 12개월·24개월 누적액과 2026년 기존 제도(첫만남이용권·부모급여·아동수당) 대비 증감을 나란히 비교하고, 현금·상품권 구성, 2027년 1~6월 출생아 소급·차액 정산, 지급 일정, FAQ를 포함한다. 모든 계산은 브라우저 안에서만 처리한다(서버 전송 0).",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "번제로 (번거로움 ZERO)" },
+  "featureList": [
+    "출생예정일 입력 → 2027년 상반기(차액 정산)·하반기(바로 적용)·2026년 이전(기존 제도) 자동 판정",
+    "자녀 순위(첫째·둘째·셋째 이상) × 지역(기본·우대) 아이맞이지원금",
+    "아동기본수당 월 20만 원(기본)·월 30만 원(우대) — 현금·상품권 절반씩",
+    "0~1세 가정보육 가산금 월 30만 원(어린이집 시작월 반영)",
+    "12개월·24개월 누적액과 2026년 기존 제도(첫만남이용권+부모급여+아동수당) 비교표",
+    "현금 지급분과 지역사랑상품권 지급분 구분",
+    "2027년 1~6월 출생아 소급·차액 정산 일정, 분기 4회 지급 일정",
+    "아이맞이지원금 순위별 금액표, 아동기본수당 월 금액표, 13세까지 장기 비교",
+    "법 개정·우대지역 목록 미확정 고지, 괄호 용어 풀이, FAQ",
+    "결과 복사, 100% 브라우저 로컬 처리, 로그인·회원가입 없음"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "2027년 아이맞이지원금은 얼마입니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "기본지역 기준 첫째 1,000만 원, 둘째 1,200만 원, 셋째 이상 1,500만 원입니다. 우대지역(인구감소지역 등 지방우대지역)은 순위별 금액에 500만 원이 추가되어 첫째 1,500만 원, 둘째 1,700만 원, 셋째 이상 2,000만 원입니다. 출생 후 1년 동안 분기별로 4회 나누어 지급할 예정입니다." } },
+    { "@type": "Question", "name": "아동기본수당은 월 얼마입니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "기본지역은 월 20만 원(현금 10만 원 + 지역사랑상품권 등 10만 원), 우대지역은 월 30만 원(현금 15만 원 + 지역사랑상품권 등 15만 원)입니다. 만 13세 미만 아동에게 13세 생일이 도래하는 달의 전달까지 매월 지급할 예정입니다." } },
+    { "@type": "Question", "name": "0~1세 가정보육 가산금은 얼마입니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "어린이집 등을 이용하지 않고 가정에서 보육하는 0~1세 아동에게 매월 30만 원을 현금으로 추가 지급합니다. 예를 들어 기본지역에서 가정에서 양육하면 아동기본수당 20만 원과 가산금 30만 원을 합쳐 월 최대 50만 원, 우대지역은 월 최대 60만 원을 받게 됩니다." } },
+    { "@type": "Question", "name": "2027년 1~6월에 태어난 아이도 개편된 지원금을 받습니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 국회 의결로 대상이 2027년 1월 1일 이후 출생아까지 확대됐습니다. 1~6월 출생아는 출생 월부터 기존 아동수당·부모급여·첫만남이용권을 우선 지급받고, 2027년 7월 시행 후 개편 급여에서 기존 지급액을 차감한 차액을 일괄 지급받을 예정입니다." } },
+    { "@type": "Question", "name": "2026년에 태어난 아이는 어떤 제도를 받습니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 31일 이전 출생아는 기존 제도가 적용됩니다. 첫만남이용권(첫째 200만·둘째 이상 300만 원), 부모급여(0세 월 100만·1세 월 50만 원), 아동수당(월 10만 원)이 해당되며, 2026년 기준 육아휴직 급여와 함께 계산하려면 육아휴직·출산지원금 계산기(/parental-leave/)를 이용하시기 바랍니다." } },
+    { "@type": "Question", "name": "우대지역은 어디입니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "우대지역은 행정안전부의 지방우대지수 등을 고려하여 구분하며 인구감소지역 등이 포함될 수 있습니다. 다만 정확한 지역 목록과 거주 요건은 아직 발표되지 않았으므로, 보건복지부 사업 공고에서 확인하시기 바랍니다." } },
+    { "@type": "Question", "name": "2027년 1~6월 출생아의 차액 정산은 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "출생 월부터 기존 아동수당·부모급여·첫만남이용권을 우선 지급받고, 7월 이후 개편 급여를 지급할 때 기존에 받은 금액을 차감한 차액을 일괄 지급받는 방식입니다. 이를 위해 관련 예산이 정부안보다 2,389억 원 증액됐습니다. 실제 추가 입금액은 기존 수급 내역에 따라 달라집니다." } },
+    { "@type": "Question", "name": "아이맞이지원금은 한 번에 다 받을 수 있습니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니라 출생 후 1년 동안 3개월마다 총 4회에 걸쳐 현금으로 나누어 지급할 예정입니다. 예를 들어 2027년 7월 출생아는 1회차 2027년 7월, 2회차 10월, 3회차 2028년 1월, 4회차 2028년 4월 순으로 지급받습니다. 실제 지급일은 최종 사업 지침에 따라 달라질 수 있습니다." } },
+    { "@type": "Question", "name": "아동기본수당은 현금으로 다 받을 수 있습니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 아동기본수당은 절반만 현금으로 지급하고 나머지 절반은 지역사랑상품권 등으로 지급합니다. 기본지역은 현금 10만 원과 상품권 10만 원, 우대지역은 현금 15만 원과 상품권 15만 원입니다. 가정보육 가산금 30만 원과 아이맞이지원금은 현금으로 지급됩니다." } },
+    { "@type": "Question", "name": "법이 개정되기 전인데 지금 금액이 확정된 것입니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2027년 예산은 2026년 12월 2일 국회에서 확정됐고, 2027년 7월 시행 예정입니다. 다만 현행 아동수당법 등 관련 법령에는 아직 아동기본수당·아이맞이지원금이라는 명칭이 없으며, 법령 개정과 보건복지부 사업 공고가 남아 있습니다. 우대지역 목록과 신청 방법, 지급 일정은 공고 후 확정됩니다." } },
+    { "@type": "Question", "name": "입력한 정보는 서버로 전송됩니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 입력한 출생예정일·자녀 순위·지역·어린이집 시작월은 서버로 전송되지 않고 이 기기의 브라우저 저장소(localStorage, 키 bunzero.babybenefit2027.v1)에만 저장됩니다. 개인정보처리방침의 ‘저장값 지우기’로 언제든 삭제할 수 있습니다." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../" aria-label="번제로 홈">
+      <img class="brand-mark" src="../assets/logo.svg" alt="" width="30" height="30">
+      <span class="brand-text">번제로<small>번거로움 ZERO</small></span>
+    </a>
+    <nav class="topbar-nav" aria-label="이동">
+      <a href="../">도구함</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">👶 2027 아이맞이지원금·아동기본수당 계산기</span>
+    <h1>2027년에 태어나면,<br><em>아이맞이지원금</em> 얼마일까?</h1>
+    <p class="lead">출생예정일과 자녀 순위, 지역(기본·우대), 어린이집 시작월만 고르면 <b>아이맞이지원금</b>·<b>아동기본수당</b>·<b>0~1세 가정보육 가산금</b>을 합한 <b>12개월·24개월 누적액</b>이 바로 계산됩니다.
+      2026년 기존 제도(첫만남이용권+부모급여+아동수당)와 나란히 비교하고, <b>2027년 1~6월 출생아 차액 정산</b>과 <b>현금·상품권 구성</b>까지 함께 보여 드립니다.</p>
+    <div class="facts" aria-label="도구 요약">
+      <span class="fact">첫째 <b>1,000만 원</b></span>
+      <span class="fact">둘째 <b>1,200만 원</b></span>
+      <span class="fact">셋째 이상 <b>1,500만 원</b></span>
+      <span class="fact">우대지역 <b>+500만 원</b></span>
+      <span class="fact">아동기본수당 <b>월 20만·30만</b></span>
+      <span class="fact">가정보육 <b>+월 30만</b></span>
+      <span class="fact">로그인 <b>없음</b> · 무료</span>
+    </div>
+  </section>
+
+  <section class="status-strip" aria-label="2027년 기준 확정·공고 전 상태">
+    <div class="status-item is-fixed">
+      <span class="st-tag">확정</span>
+      <p><b>2027년 예산 확정</b> — 아이맞이지원금·아동기본수당 관련 예산 <b>6조 1,337억 원</b>(정부안 5조 8,949억 원 + 2,389억 원 증액). 2026년 12월 2일 국회 의결.</p>
+    </div>
+    <div class="status-item is-fixed">
+      <span class="st-tag">확정</span>
+      <p><b>2027년 1월 1일 이후 출생아부터 소급 적용</b> — 2027년 7월 시행 예정. 1~6월 출생아는 기존 아동수당·부모급여·첫만남이용권을 먼저 받고 7월 이후 차액을 일괄 정산합니다.</p>
+    </div>
+    <div class="status-item is-draft">
+      <span class="st-tag">법 개정 · 공고 전</span>
+      <p><b>시행 절차 남음</b> — 현행 아동수당법 등에는 아직 ‘아동기본수당·아이맞이지원금’ 명칭이 없습니다. 법령 개정과 보건복지부 사업 공고가 남아 있으며, 우대지역(지방우대지역) 목록·거주 요건·신청 방법·지급 일정은 공고 전입니다.</p>
+    </div>
+  </section>
+
+  <nav class="mode-tabs" role="tablist" aria-label="메뉴">
+    <button type="button" class="mode-tab" role="tab" id="tab-calc" aria-selected="true" aria-controls="panel-calc" data-tab="calc" data-gc="bb_tab_calc" data-gc-title="탭 → 지원금 계산">
+      👶 지원금 계산
+      <small>12·24개월 누적 · 2026 비교</small>
+    </button>
+    <button type="button" class="mode-tab" role="tab" id="tab-schedule" aria-selected="false" aria-controls="panel-schedule" tabindex="-1" data-tab="schedule" data-gc="bb_tab_schedule" data-gc-title="탭 → 지급 일정·소급 정산">
+      📅 지급 일정·소급 정산
+      <small>현금 vs 상품권 · 1~6월생 정산</small>
+    </button>
+    <button type="button" class="mode-tab" role="tab" id="tab-guide" aria-selected="false" aria-controls="panel-guide" tabindex="-1" data-tab="guide" data-gc="bb_tab_guide" data-gc-title="탭 → 제도 안내·FAQ">
+      📋 제도 안내·FAQ
+      <small>2026 vs 2027 · 용어 · FAQ</small>
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       탭 1 — 👶 지원금 계산
+       ===================================================================== -->
+  <div id="panel-calc" role="tabpanel" aria-labelledby="tab-calc">
+
+    <section class="card step" aria-labelledby="c1-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="c1-title">출생예정일과 자녀 순위·지역만 고르면 누적 지원금이 바로 계산됩니다</h2>
+          <p class="step-sub">2027년 1월 1일 이후 출생아부터 개편 제도가 적용됩니다. 모든 값은 이 기기 브라우저에서만 처리되며 서버로 전송되지 않습니다.</p>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">출생예정일 (또는 출생일) <span>2027년 1월 1일 이후 출생아가 개편 대상입니다</span></p>
+        <div class="amt-row">
+          <div class="amt-input-wrap">
+            <input id="in-birth" type="date" min="2016-01-01" max="2030-12-31" value="2027-01-15" aria-label="출생예정일" data-gc="bb_birth_input" data-gc-title="계산 → 출생예정일 입력">
+          </div>
+        </div>
+        <p class="field-note" id="birth-note">2027년 상반기(1~6월) 출생 — 기존 급여를 먼저 받고 7월 이후 차액을 일괄 정산받는 대상입니다.</p>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">자녀 순위 <span>아이맞이지원금 금액에 반영됩니다</span></p>
+        <div class="seg seg-3" role="group" aria-label="자녀 순위">
+          <button type="button" class="seg-btn" data-rank="1" aria-pressed="true" data-gc="bb_rank_1" data-gc-title="계산 → 첫째">
+            <b>첫째</b>
+            <span>기본 1,000만 원</span>
+          </button>
+          <button type="button" class="seg-btn" data-rank="2" aria-pressed="false" data-gc="bb_rank_2" data-gc-title="계산 → 둘째">
+            <b>둘째</b>
+            <span>기본 1,200만 원</span>
+          </button>
+          <button type="button" class="seg-btn" data-rank="3" aria-pressed="false" data-gc="bb_rank_3" data-gc-title="계산 → 셋째 이상">
+            <b>셋째 이상</b>
+            <span>기본 1,500만 원</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">거주 지역 <span>우대지역(인구감소지역 등 지방우대지역)은 아이맞이지원금 +500만 원·아동기본수당 월 30만 원입니다</span></p>
+        <div class="seg seg-2" role="group" aria-label="거주 지역">
+          <button type="button" class="seg-btn" data-area="base" aria-pressed="true" data-gc="bb_area_base" data-gc-title="계산 → 기본지역">
+            <b>기본지역</b>
+            <span>아동기본수당 월 20만 원(현금 10 + 상품권 10)</span>
+          </button>
+          <button type="button" class="seg-btn" data-area="pref" aria-pressed="false" data-gc="bb_area_pref" data-gc-title="계산 → 우대지역">
+            <b>우대지역</b>
+            <span>아동기본수당 월 30만 원(현금 15 + 상품권 15) · +500만 원</span>
+          </button>
+        </div>
+        <p class="field-note">우대지역은 행정안전부의 지방우대지수 등을 고려해 구분하며 인구감소지역 등이 포함될 수 있습니다. <b>정확한 지역 목록과 거주 요건은 아직 발표되지 않았습니다.</b></p>
+      </div>
+
+      <div class="field-block">
+        <p class="fb-title">어린이집 시작월 <span>0~1세(생후 24개월)까지 어린이집 등을 이용하지 않고 가정에서 보육하면 월 30만 원 가산금(현금)이 추가됩니다</span></p>
+        <div class="seg seg-5" role="group" aria-label="어린이집 시작월">
+          <button type="button" class="seg-btn" data-care="99" aria-pressed="true" data-gc="bb_care_none" data-gc-title="계산 → 가정보육(미이용)">
+            <b>미이용</b><span>가정보육 24개월</span>
+          </button>
+          <button type="button" class="seg-btn" data-care="6" aria-pressed="false" data-gc="bb_care_6" data-gc-title="계산 → 생후 6개월부터">
+            <b>6개월</b><span>가산금 6개월</span>
+          </button>
+          <button type="button" class="seg-btn" data-care="12" aria-pressed="false" data-gc="bb_care_12" data-gc-title="계산 → 생후 12개월부터">
+            <b>12개월</b><span>가산금 12개월</span>
+          </button>
+          <button type="button" class="seg-btn" data-care="18" aria-pressed="false" data-gc="bb_care_18" data-gc-title="계산 → 생후 18개월부터">
+            <b>18개월</b><span>가산금 18개월</span>
+          </button>
+          <button type="button" class="seg-btn" data-care="24" aria-pressed="false" data-gc="bb_care_24" data-gc-title="계산 → 생후 24개월부터">
+            <b>24개월</b><span>가산금 24개월</span>
+          </button>
+        </div>
+        <p class="field-note">‘생후 12개월부터’는 출생 후 12개월까지 가정에서 보육하고 그다음 달부터 어린이집을 이용한다는 뜻으로, 가정보육 가산금은 12개월분만 반영됩니다. 실제 지급 조건은 최종 사업 지침을 확인하시기 바랍니다.</p>
+      </div>
+    </section>
+
+    <section class="card result-card" aria-label="계산 결과">
+      <div class="result-hero" id="calc-hero">
+        <div class="res-badge-row">
+          <span class="rh-label">👶 24개월 누적 지원금 (예상)</span>
+          <span class="rh-label rh-sub" id="res-badge">2027 개편안 · 첫째 · 기본지역</span>
+        </div>
+        <span class="rh-title" id="res-title">출생예정일 2027-01-15 · 첫째 · 기본지역 · 가정보육(미이용)</span>
+        <strong class="rh-amount" id="res-total-24">22,000,000<small>원</small></strong>
+        <p class="rh-oneline" id="res-line">아이맞이지원금 <b>10,000,000원</b> · 아동기본수당 <b>4,800,000원</b> · 가정보육 가산금 <b>7,200,000원</b></p>
+      </div>
+
+      <div class="sum-grid" aria-label="핵심 결과 요약">
+        <div class="sum-tile">
+          <span id="tile-l12">12개월 누적</span>
+          <b id="res-total-12">16,000,000원</b>
+        </div>
+        <div class="sum-tile">
+          <span id="tile-lold">2026 기존 제도 24개월</span>
+          <b id="res-old-24">22,400,000원</b>
+        </div>
+        <div class="sum-tile is-main">
+          <span id="tile-ldiff">2026 대비 증감 (24개월)</span>
+          <b id="res-diff-24">−400,000원</b>
+        </div>
+      </div>
+
+      <div class="bd-list" id="res-breakdown" aria-label="계산식 상세"></div>
+
+      <h3 class="sec-h2" style="margin-top:18px; font-size:15px;">📊 2026 기존 제도 vs 2027 개편안 비교표</h3>
+      <p class="step-sub">같은 자녀 순위·지역·가정보육 조건에서 2026년 기존 제도(첫만남이용권+부모급여+아동수당)와 2027년 개편안을 나란히 비교한 결과입니다.</p>
+      <div class="law-table-wrap is-cards">
+        <table class="law-table compare-table table-cards">
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th class="num">12개월 누적</th>
+              <th class="num">24개월 누적</th>
+              <th class="num">24개월 증감</th>
+            </tr>
+          </thead>
+          <tbody id="compare-body"></tbody>
+        </table>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn accent" id="copy-result" data-gc="bb_copy" data-gc-title="계산 → 결과 복사">결과 복사</button>
+      </div>
+      <p class="res-note" id="res-birth-note">출생예정일 2027-01-15은 2027년 상반기(1~6월) 출생입니다. 출생 월부터 기존 아동수당·부모급여·첫만남이용권을 먼저 받고, 2027년 7월 시행 후 개편 급여에서 기존 지급액을 차감한 차액을 일괄 지급받을 예정입니다.</p>
+      <p class="res-note">계산 기준: 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 이상 1,500만 원, 우대지역 +500만 원) + 아동기본수당(기본 월 20만·우대 월 30만 원) × 개월 수 + 0~1세 가정보육 가산금(월 30만 원, 현금) × 가정보육 개월 수. 2026년 기존 제도는 첫만남이용권(첫째 200만·둘째 이상 300만 원) + 부모급여(0세 월 100만·1세 월 50만 원) + 아동수당(월 10만 원)입니다.</p>
+
+      <div class="tip-box">
+        <h3>⚠️ 확정된 것과 공고를 기다리는 것</h3>
+        <ul>
+          <li><b>확정</b> — 2027년 예산 6조 1,337억 원(2026.12.2. 국회 의결), 2027년 1월 1일 이후 출생아부터 개편 급여 적용(2027년 7월 시행).</li>
+          <li><b>공고 전</b> — 관련 법령 개정(현행 아동수당법에 ‘아동기본수당·아이맞이지원금’ 명칭 없음), 보건복지부 사업 공고, 우대지역(지방우대지역) 목록과 거주 요건, 신청 방법과 지급 일정.</li>
+          <li><b>금액은 정부안 단가</b> 기준이며, 국회 의결 자료는 대상 출생월만 변경했습니다. 실제 지급액은 최종 사업 지침에 따라 달라질 수 있습니다.</li>
+          <li>2026년 12월 31일 이전 출생아는 기존 제도(첫만남이용권·부모급여·아동수당)가 적용됩니다. 육아휴직 급여는 <a href="../parental-leave/">육아휴직·출산지원금 계산기</a>에서 계산하시기 바랍니다.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       탭 2 — 📅 지급 일정·소급 정산
+       ===================================================================== -->
+  <div id="panel-schedule" role="tabpanel" aria-labelledby="tab-schedule" hidden>
+
+    <section class="card" aria-labelledby="s1-title">
+      <h2 class="sec-h2" id="s1-title">📅 출생 후 1년 지급 일정 (입력한 출생예정일 기준)</h2>
+      <p class="step-sub">아이맞이지원금은 출생 후 1년 동안 3개월마다 4회에 걸쳐 현금으로 나누어 지급할 예정입니다. 아래는 입력한 출생예정일로 계산한 예시 일정이며, 실제 지급일은 최종 사업 지침에 따라 달라질 수 있습니다.</p>
+      <ol class="timeline" id="sched-list">
+        <li class="tl-item is-key"><b>1회차 — 2027년 1월</b><span>아이맞이지원금 1/4 · 아동기본수당·가정보육 가산금은 매월 지급</span></li>
+      </ol>
+      <p class="field-note">아동기본수당은 매월 지급되며(현금 절반 + 지역사랑상품권 등 절반), 13세 생일이 도래하는 달의 전달까지 이어집니다. 가정보육 가산금은 0~1세에 해당하는 달마다 현금으로 지급됩니다.</p>
+      <div class="insight">
+        <h3>💵 현금과 상품권은 어떻게 나뉘나요?</h3>
+        <p>아동기본수당은 <b>절반은 현금, 절반은 지역사랑상품권 등</b>으로 지급합니다. <b>아이맞이지원금과 가정보육 가산금은 현금</b>으로 지급합니다. 계산 탭에서 입력한 조건의 현금·상품권 구성은 아래 금액표에서 확인하실 수 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="s2-title">
+      <h2 class="sec-h2" id="s2-title">💵 현금 vs 지역사랑상품권 구성 (24개월 기준)</h2>
+      <p class="step-sub">계산 탭의 현재 조건(자녀 순위·지역·어린이집 시작월)으로 계산한 24개월 누적액의 지급 수단별 구성입니다.</p>
+      <div class="law-table-wrap is-cards">
+        <table class="law-table table-cards">
+          <thead>
+            <tr><th>구분</th><th>지급 방식</th><th class="num">24개월 금액</th></tr>
+          </thead>
+          <tbody id="cash-body"></tbody>
+        </table>
+      </div>
+      <p class="field-note">아동기본수당의 상품권 부분은 지역사랑상품권 등으로 지급할 예정이며, 사용 지역·유효기간 등 세부 조건은 공고에서 확인하시기 바랍니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="s3-title">
+      <h2 class="sec-h2" id="s3-title">🔄 2027년 1~6월 출생아 소급·차액 정산</h2>
+      <p class="step-sub">2027년 7월 시행 예정이지만, 국회 의결로 2027년 1월 1일 이후 출생아까지 대상이 확대됐습니다. 관련 예산은 정부안보다 2,389억 원 증액됐습니다.</p>
+      <ol class="timeline">
+        <li class="tl-item"><b>출생 월 ~ 2027년 6월 — 기존 급여 우선 지급</b><span>기존 아동수당(월 10만 원)·부모급여(0세 월 100만·1세 월 50만 원)·첫만남이용권(첫째 200만·둘째 이상 300만 원)을 기존 방식대로 먼저 신청해 받습니다.</span></li>
+        <li class="tl-item is-key"><b>2027년 7월 — 개편 제도 시행</b><span>아이맞이지원금과 아동기본수당(기본 월 20만·우대 월 30만 원), 0~1세 가정보육 가산금(월 30만 원)이 시행됩니다.</span></li>
+        <li class="tl-item is-key"><b>7월 이후 — 차액 일괄 정산</b><span>개편 급여에서 이미 받은 기존 지급액을 차감한 차액을 일괄 지급합니다. 실제 추가 입금액은 출생 월과 기존 수급 내역에 따라 달라집니다.</span></li>
+        <li class="tl-item"><b>2027년 7월 이후 출생아 — 바로 적용</b><span>출생 월부터 개편 급여를 바로 받습니다. 아이맞이지원금은 출생 후 1년간 분기 4회 지급됩니다.</span></li>
+      </ol>
+      <p class="field-note"><b>중요</b> — 상반기 출생아는 기존 급여 신청을 놓치면 차액 정산이 지연될 수 있으므로, 출생 후 기존 아동수당·부모급여·첫만남이용권 신청을 먼저 해 두시기 바랍니다. 2026년 이전 출생아는 기존 제도만 적용됩니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="s4-title">
+      <h2 class="sec-h2" id="s4-title">📊 아이맞이지원금 순위별 금액</h2>
+      <p class="step-sub">기본지역 기준 금액에 우대지역은 500만 원이 추가됩니다. 출생 후 1년 동안 분기별 4회 현금 지급 예정입니다.</p>
+      <div class="law-table-wrap is-cards">
+        <table class="law-table table-cards">
+          <thead>
+            <tr><th>자녀 순위</th><th class="num">기본지역</th><th class="num">우대지역 (+500만 원)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="ct-title">첫째</td><td class="num" data-label="기본지역">1,000만 원</td><td class="num" data-label="우대지역">1,500만 원</td></tr>
+            <tr><td class="ct-title">둘째</td><td class="num" data-label="기본지역">1,200만 원</td><td class="num" data-label="우대지역">1,700만 원</td></tr>
+            <tr><td class="ct-title">셋째 이상</td><td class="num" data-label="기본지역">1,500만 원</td><td class="num" data-label="우대지역">2,000만 원</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="s5-title">
+      <h2 class="sec-h2" id="s5-title">📊 아동기본수당 월 금액과 가정보육 가산금</h2>
+      <p class="step-sub">아동기본수당은 만 13세 미만 아동에게 13세 생일이 도래하는 달의 전달까지 매월 지급할 예정입니다.</p>
+      <div class="law-table-wrap is-cards">
+        <table class="law-table table-cards">
+          <thead>
+            <tr><th>지역</th><th class="num">아동기본수당 (현금 + 상품권)</th><th class="num">가정보육 가산금 (0~1세)</th><th class="num">가정보육 시 월 합계</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="ct-title">기본지역</td><td class="num" data-label="아동기본수당">월 20만 원 (현금 10 + 상품권 10)</td><td class="num" data-label="가정보육 가산금">월 30만 원 (현금)</td><td class="num" data-label="월 합계">월 50만 원</td></tr>
+            <tr><td class="ct-title">우대지역</td><td class="num" data-label="아동기본수당">월 30만 원 (현금 15 + 상품권 15)</td><td class="num" data-label="가정보육 가산금">월 30만 원 (현금)</td><td class="num" data-label="월 합계">월 60만 원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field-note">어린이집 등을 이용하지 않고 가정에서 보육하는 0~1세 아동에게 월 30만 원을 현금으로 추가 지급합니다. 어린이집을 이용하면 가산금은 지급되지 않습니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="s6-title">
+      <h2 class="sec-h2" id="s6-title">📈 13세까지 장기 비교 (참고)</h2>
+      <p class="step-sub">아동기본수당은 24개월이 지나도 13세까지 이어지므로, 장기 총액은 아래와 같이 달라집니다(출생 월부터 13세 생일 전달까지 156개월 기준).</p>
+      <div class="law-table-wrap is-cards">
+        <table class="law-table table-cards">
+          <thead>
+            <tr><th>구분</th><th class="num">월 금액</th><th class="num">156개월 합계</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="ct-title">2026 기존 아동수당</td><td class="num" data-label="월 금액">월 10만 원</td><td class="num" data-label="156개월 합계">1,560만 원</td></tr>
+            <tr class="is-pick"><td class="ct-title">2027 아동기본수당 (기본지역)</td><td class="num" data-label="월 금액">월 20만 원</td><td class="num" data-label="156개월 합계">3,120만 원</td></tr>
+            <tr><td class="ct-title">2027 아동기본수당 (우대지역)</td><td class="num" data-label="월 금액">월 30만 원</td><td class="num" data-label="156개월 합계">4,680만 원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field-note">2027년 개편안은 부모급여(0~1세)를 아이맞이지원금으로 통합한 구조이므로, 24개월 단기 비교와 13세 장기 비교를 함께 보시기 바랍니다.</p>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       탭 3 — 📋 제도 안내·FAQ
+       ===================================================================== -->
+  <div id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+
+    <section class="card" aria-labelledby="g1-title">
+      <h2 class="sec-h2" id="g1-title">📋 2026 기존 제도 vs 2027 개편안 한눈에</h2>
+      <p class="step-sub">2026년 12월 2일 국회 예산 의결·2026년 12월 22일 「2027년 경제정책방향」 기준입니다.</p>
+      <div class="law-table-wrap is-cards">
+        <table class="law-table table-cards">
+          <thead>
+            <tr><th>항목</th><th>2026년 기존 제도</th><th>2027년 개편안 (2027.1.1. 이후 출생아)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="ct-title">출산·입양 지원</td>
+              <td data-label="2026 기존">첫만남이용권 — 첫째 200만·둘째 이상 300만 원(바우처)</td>
+              <td data-label="2027 개편안">아이맞이지원금 — 첫째 1,000만·둘째 1,200만·셋째 이상 1,500만 원(+우대지역 500만 원), 분기 4회 현금</td>
+            </tr>
+            <tr>
+              <td class="ct-title">0세 양육</td>
+              <td data-label="2026 기존">부모급여 0세 월 100만 원</td>
+              <td data-label="2027 개편안">아동기본수당 월 20만·우대 30만 원 + 가정보육 가산금 월 30만 원</td>
+            </tr>
+            <tr>
+              <td class="ct-title">1세 양육</td>
+              <td data-label="2026 기존">부모급여 1세 월 50만 원</td>
+              <td data-label="2027 개편안">아동기본수당 월 20만·우대 30만 원 + 가정보육 가산금 월 30만 원</td>
+            </tr>
+            <tr>
+              <td class="ct-title">2~12세 양육</td>
+              <td data-label="2026 기존">아동수당 월 10만 원(2017년 이후 출생아, 만 13세 생일 전달까지)</td>
+              <td data-label="2027 개편안">아동기본수당 월 20만·우대 30만 원(현금·상품권 절반씩), 만 13세 미만</td>
+            </tr>
+            <tr>
+              <td class="ct-title">우대지역</td>
+              <td data-label="2026 기존">비수도권·인구감소지역 추가 지원(월 2만 원 범위 등)</td>
+              <td data-label="2027 개편안">아이맞이지원금 +500만 원, 아동기본수당 월 30만 원</td>
+            </tr>
+            <tr>
+              <td class="ct-title">대상 출생아</td>
+              <td data-label="2026 기존">2026년 12월 31일 이전 출생아</td>
+              <td data-label="2027 개편안">2027년 1월 1일 이후 출생아(7월 시행, 1~6월생 차액 정산)</td>
+            </tr>
+            <tr>
+              <td class="ct-title">예산</td>
+              <td data-label="2026 기존">—</td>
+              <td data-label="2027 개편안">2027년 관련 예산 6조 1,337억 원(2026.12.2. 국회 의결)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field-note">2027년 칸은 확정된 예산과 정부안 단가를 바탕으로 한 개편안입니다. 관련 법령 개정과 사업 공고에서 세부 내용이 달라질 수 있습니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="g2-title">
+      <h2 class="sec-h2" id="g2-title">🧭 지급 절차와 준비물</h2>
+      <ol class="timeline">
+        <li class="tl-item is-key"><b>출생 신고</b><span>출생 후 14일 이내에 출생신고를 하고, 신청 전에 주민등록 주소지를 우대지역 여부와 함께 확인합니다.</span></li>
+        <li class="tl-item"><b>기존 급여 신청 (2027년 1~6월 출생아)</b><span>첫만남이용권·부모급여·아동수당을 기존 방식대로 먼저 신청합니다.</span></li>
+        <li class="tl-item is-key"><b>개편 급여 신청 (2027년 7월 이후)</b><span>아이맞이지원금·아동기본수당 신청 방법과 시기는 보건복지부 사업 공고에서 확인합니다. 복지로 온라인 또는 주민등록상 읍·면·동 행정복지센터 방문 신청일 예정입니다.</span></li>
+        <li class="tl-item"><b>지급</b><span>아이맞이지원금은 분기별 4회, 아동기본수당·가정보육 가산금은 매월 지급됩니다.</span></li>
+        <li class="tl-item"><b>변경 신고</b><span>이사·어린이집 입소 등으로 지역이나 보육 형태가 바뀌면 지급액이 달라지므로 변경 사항을 신고하시기 바랍니다.</span></li>
+      </ol>
+      <div class="insight">
+        <h3>🔗 함께 보면 좋은 도구</h3>
+        <ul>
+          <li><a href="../parental-leave/">👶 육아휴직 급여·부모급여·출산지원금 3초 계산기</a> — 2026년 기준 육아휴직 급여(1~3개월 250만·4~6개월 200만·7개월 이후 160만 상한), 6+6 부모함께육아휴직제, 배우자 출산휴가, 첫만남이용권·부모급여·아동수당 총액</li>
+          <li><a href="../baby-checkup/">🍼 아기 예방접종·영유아 건강검진 일정 계산기</a> — 출생 후 필요한 접종·검진 일정</li>
+          <li><a href="../baby-food/">🍼 이유식 월령별 가능·금지 음식 1초 표</a> — 생후 개월 수별 이유식 안내</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="g3-title">
+      <h2 class="sec-h2" id="g3-title">📖 괄호로 푼 용어</h2>
+      <p class="step-sub">출산·양육 지원금에서 자주 나오는 말을 쉬운 말로 정리했습니다.</p>
+      <dl class="glossary-grid">
+        <div class="gl"><dt>아이맞이지원금</dt><dd>기존 첫만남이용권·부모급여를 통합한 출산 지원금입니다. 첫째 1,000만·둘째 1,200만·셋째 이상 1,500만 원(우대지역 +500만 원)을 출생 후 1년간 분기 4회 현금으로 지급할 예정입니다.</dd></div>
+        <div class="gl"><dt>아동기본수당</dt><dd>기존 아동수당을 확대 개편한 양육 지원금입니다. 기본지역 월 20만 원, 우대지역 월 30만 원이며 절반은 현금, 절반은 지역사랑상품권 등으로 지급합니다.</dd></div>
+        <div class="gl"><dt>가정보육 가산금</dt><dd>어린이집 등을 이용하지 않고 가정에서 보육하는 0~1세 아동에게 매월 30만 원을 현금으로 추가 지급하는 금액입니다.</dd></div>
+        <div class="gl"><dt>우대지역 (지방우대지역)</dt><dd>인구감소지역 등 지방우대지수를 고려해 구분하는 지역입니다. 아이맞이지원금 500만 원 추가, 아동기본수당 월 30만 원이 적용됩니다. 정확한 목록은 공고 전입니다.</dd></div>
+        <div class="gl"><dt>기본지역</dt><dd>우대지역을 제외한 나머지 지역입니다. 아이맞이지원금은 순위별 기본 금액, 아동기본수당은 월 20만 원이 적용됩니다.</dd></div>
+        <div class="gl"><dt>첫만남이용권</dt><dd>2026년까지 시행된 출산 지원 바우처입니다. 첫째 200만 원, 둘째 이상 300만 원이며 2027년 개편안에서는 아이맞이지원금으로 통합됩니다.</dd></div>
+        <div class="gl"><dt>부모급여</dt><dd>2026년까지 0세 아동에게 월 100만 원, 1세 아동에게 월 50만 원을 지급한 양육 지원금입니다. 2027년 개편안에서는 아동기본수당·가정보육 가산금으로 바뀝니다.</dd></div>
+        <div class="gl"><dt>아동수당</dt><dd>2026년 기준 월 10만 원(2017년 이후 출생아, 만 13세 생일 전달까지)을 지급한 수당입니다. 2027년 개편안에서는 아동기본수당으로 확대됩니다.</dd></div>
+        <div class="gl"><dt>지역사랑상품권</dt><dd>지역 경제를 살리기 위해 지자체가 발행하는 상품권입니다. 아동기본수당의 절반이 이 상품권 등으로 지급될 예정입니다.</dd></div>
+        <div class="gl"><dt>차액 정산</dt><dd>2027년 1~6월 출생아가 7월 이전에 기존 급여를 먼저 받은 뒤, 개편 급여와의 차이를 7월 이후 일괄 지급받는 절차입니다.</dd></div>
+        <div class="gl"><dt>소급 적용</dt><dd>제도 시행일이 2027년 7월이지만 대상은 2027년 1월 1일 이후 출생아까지 거슬러 적용하는 것을 말합니다.</dd></div>
+        <div class="gl"><dt>양육지원급여 개편</dt><dd>아동수당·부모급여·첫만남이용권으로 나뉘어 있던 지원을 아동기본수당과 아이맞이지원금으로 통합한 2027년 제도 개편입니다.</dd></div>
+      </dl>
+
+      <div class="disclaimer">
+        <h2>안내</h2>
+        <ul>
+          <li>2027년 예산 확정 내용과 「2027년 경제정책방향」 발표를 바탕으로 한 <b>참고용 계산 결과</b>이며, 실제 지급액·지급 일정·신청 방법은 관련 법령 개정과 보건복지부 사업 공고에 따라 달라질 수 있습니다.</li>
+          <li>우대지역(지방우대지역) 목록과 거주 요건, 2027년 1~6월 출생아의 차액 정산 방식은 <b>아직 확정되지 않았습니다</b>.</li>
+          <li>입력한 출생예정일·자녀 순위·지역·어린이집 시작월은 서버로 전송되지 않으며 이 기기의 브라우저 저장소(localStorage, 키 <code>bunzero.babybenefit2027.v1</code>)에만 저장됩니다. <a href="privacy.html">이 도구 개인정보처리방침</a>에서 확인하실 수 있습니다.</li>
+          <li>아이 이름·주민등록번호 같은 민감한 정보는 입력하지 마시기 바랍니다.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       FAQ (탭과 무관하게 아래에 항상 표시)
+       ===================================================================== -->
+  <section class="faq-section" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문 (FAQ)</h2>
+
+    <details class="faq">
+      <summary>2027년 아이맞이지원금은 얼마입니까?</summary>
+      <p>기본지역 기준 <b>첫째 1,000만 원, 둘째 1,200만 원, 셋째 이상 1,500만 원</b>입니다. <b>우대지역</b>(인구감소지역 등 지방우대지역)은 순위별 금액에 500만 원이 추가되어 첫째 1,500만 원, 둘째 1,700만 원, 셋째 이상 2,000만 원입니다. 출생 후 1년 동안 분기별로 4회 나누어 지급할 예정입니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>아동기본수당은 월 얼마입니까?</summary>
+      <p>기본지역은 <b>월 20만 원</b>(현금 10만 원 + 지역사랑상품권 등 10만 원), 우대지역은 <b>월 30만 원</b>(현금 15만 원 + 지역사랑상품권 등 15만 원)입니다. 만 13세 미만 아동에게 13세 생일이 도래하는 달의 전달까지 매월 지급할 예정입니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>0~1세 가정보육 가산금은 얼마입니까?</summary>
+      <p>어린이집 등을 이용하지 않고 가정에서 보육하는 0~1세 아동에게 매월 <b>30만 원</b>을 현금으로 추가 지급합니다. 예를 들어 기본지역에서 가정에서 양육하면 아동기본수당 20만 원과 가산금 30만 원을 합쳐 월 최대 50만 원, 우대지역은 월 최대 60만 원을 받게 됩니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>2027년 1~6월에 태어난 아이도 개편된 지원금을 받습니까?</summary>
+      <p>네. 국회 의결로 대상이 <b>2027년 1월 1일 이후 출생아</b>까지 확대됐습니다. 1~6월 출생아는 출생 월부터 기존 아동수당·부모급여·첫만남이용권을 우선 지급받고, 2027년 7월 시행 후 개편 급여에서 기존 지급액을 차감한 차액을 일괄 지급받을 예정입니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>2026년에 태어난 아이는 어떤 제도를 받습니까?</summary>
+      <p>2026년 12월 31일 이전 출생아는 기존 제도가 적용됩니다. 첫만남이용권(첫째 200만·둘째 이상 300만 원), 부모급여(0세 월 100만·1세 월 50만 원), 아동수당(월 10만 원)이 해당되며, 2026년 기준 육아휴직 급여와 함께 계산하려면 <a href="../parental-leave/">육아휴직·출산지원금 계산기</a>를 이용하시기 바랍니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>우대지역은 어디입니까?</summary>
+      <p>우대지역은 행정안전부의 지방우대지수 등을 고려하여 구분하며 인구감소지역 등이 포함될 수 있습니다. 다만 정확한 지역 목록과 거주 요건은 아직 발표되지 않았으므로, 보건복지부 사업 공고에서 확인하시기 바랍니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>2027년 1~6월 출생아의 차액 정산은 어떻게 되나요?</summary>
+      <p>출생 월부터 기존 아동수당·부모급여·첫만남이용권을 우선 지급받고, 7월 이후 개편 급여를 지급할 때 기존에 받은 금액을 차감한 차액을 일괄 지급받는 방식입니다. 이를 위해 관련 예산이 정부안보다 2,389억 원 증액됐습니다. 실제 추가 입금액은 기존 수급 내역에 따라 달라집니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>아이맞이지원금은 한 번에 다 받을 수 있습니까?</summary>
+      <p>아니라 출생 후 1년 동안 3개월마다 총 4회에 걸쳐 현금으로 나누어 지급할 예정입니다. 예를 들어 2027년 7월 출생아는 1회차 2027년 7월, 2회차 10월, 3회차 2028년 1월, 4회차 2028년 4월 순으로 지급받습니다. 실제 지급일은 최종 사업 지침에 따라 달라질 수 있습니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>아동기본수당은 현금으로 다 받을 수 있습니까?</summary>
+      <p>아닙니다. 아동기본수당은 절반만 현금으로 지급하고 나머지 절반은 지역사랑상품권 등으로 지급합니다. 기본지역은 현금 10만 원과 상품권 10만 원, 우대지역은 현금 15만 원과 상품권 15만 원입니다. 가정보육 가산금 30만 원과 아이맞이지원금은 현금으로 지급됩니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>법이 개정되기 전인데 지금 금액이 확정된 것입니까?</summary>
+      <p>2027년 예산은 2026년 12월 2일 국회에서 확정됐고, 2027년 7월 시행 예정입니다. 다만 현행 아동수당법 등 관련 법령에는 아직 아동기본수당·아이맞이지원금이라는 명칭이 없으며, 법령 개정과 보건복지부 사업 공고가 남아 있습니다. 우대지역 목록과 신청 방법, 지급 일정은 공고 후 확정됩니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>입력한 정보는 서버로 전송됩니까?</summary>
+      <p>아닙니다. 입력한 출생예정일·자녀 순위·지역·어린이집 시작월은 서버로 전송되지 않고 이 기기의 브라우저 저장소(localStorage, 키 <code>bunzero.babybenefit2027.v1</code>)에만 저장됩니다. <a href="privacy.html">개인정보처리방침</a>의 ‘저장값 지우기’로 언제든 삭제할 수 있습니다.</p>
+    </details>
+  </section>
+
+  <section class="about">
+    <h2>이 도구에 대하여</h2>
+    <p><b>2027 아이맞이지원금·아동기본수당 계산기</b>는 2027년 1월 1일 이후 출생아부터 적용되는 양육지원급여 개편(아이맞이지원금·아동기본수당·0~1세 가정보육 가산금)을 12개월·24개월 누적액으로 계산하고, 2026년 기존 제도(첫만남이용권·부모급여·아동수당)와 나란히 비교하는 무료 도구입니다.</p>
+    <p>현금·지역사랑상품권 구성, 2027년 1~6월 출생아 소급·차액 정산, 아이맞이지원금 순위별 금액표, 아동기본수당 월 금액표, 13세까지 장기 비교, 괄호로 푼 용어와 FAQ를 함께 담았습니다. 모든 계산은 이용자의 브라우저 안에서만 이루어지며(서버 전송 0), 회원가입·로그인·설치가 없고 100% 무료입니다.</p>
+    <p class="source">기준 확인일 2026-12-22 · 2026-12-02 국회 본회의 2027년 예산 의결(아이맞이지원금·아동기본수당 관련 예산 6조 1,337억 원, 정부안 대비 2,389억 원 증액) · 보건복지부 2027년 예산 확정 보도자료(2026.12.3.) · 「2027년 경제정책방향」(2026.12.22. 국무회의) · 2026년 12월 31일 이전 출생아는 기존 제도 적용. 관련 법령 개정·사업 공고와 우대지역 목록은 확정 전입니다.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">도구함</a>
+      <a href="../parental-leave/">육아휴직·출산지원금 계산기</a>
+      <a href="../privacy.html">통합 개인정보처리방침</a>
+      <a href="privacy.html">이 도구 개인정보</a>
+      <a href="../sitemap.xml">사이트맵</a>
+      <a href="https://dreamboat.kr/discover/bunzero-holiday-annual-leave-calculator-tools" target="_blank" rel="noopener noreferrer" aria-label="드림보트 소개 (새 창)">드림보트 소개<span aria-hidden="true"> ↗</span></a>
+      <a href="../COPYRIGHT.txt">저작권 고지</a>
+    </div>
+    <p class="contact"><b>광고·제휴·오류 문의</b> — <a href="mailto:nixt04@naver.com?subject=%5B%EB%AC%B4%EB%A3%8C%20%EB%8F%84%EA%B5%AC%ED%95%A8%5D%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></p>
+    <p class="copy">© 2026 번제로 (번거로움 ZERO) — 일상의 번거로움은 0, 필요한 건 전부 여기. · 2027년 예산 확정 내용과 발표 자료 기반 참고용 계산 결과이며, 실제 지급액·지급 일정은 관련 법령 개정과 사업 공고에 따라 달라질 수 있습니다.<br>© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지 · All Rights Reserved</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/pwa/register-sw.js"></script>
+<script src="js/app.js"></script>
+<script>window.goatcounter={path:function(p){return String(p).split('?')[0];}};</script>
+<script data-goatcounter="https://kme17951.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="/assets/analytics.js"></script>
+</body>
+</html>

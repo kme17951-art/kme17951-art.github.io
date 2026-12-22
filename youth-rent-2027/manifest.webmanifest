@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "2027 청년월세 특별지원·월세 세액공제 계산기 — 번제로",
+  "short_name": "청년월세 2027",
+  "description": "2027년 청년월세 특별지원(소득요건 중위소득 100% 이하, 1인 가구 월 154만 → 274만 원, 월 최대 20만 원 × 24개월) 자격 간이 진단과 월세 세액공제 한도 상향(연 1,000만 → 1,400만 원) 2026 vs 2027 세액공제 비교 계산기. 청년 17% 우대 공제율 포함.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["finance", "utilities", "lifestyle"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

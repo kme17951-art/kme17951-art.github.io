@@ -299,8 +299,8 @@
 
       <h3 class="sec-h2" style="margin-top:18px; font-size:15px;">📊 2026년 vs 2027년 비교표</h3>
       <p class="step-sub">같은 급여·나이·피보험기간·근로시간 조건에서 이직 연도와 2027년 상한 기준만 바꾼 결과입니다. 현재 선택한 기준 행이 강조됩니다.</p>
-      <div class="law-table-wrap">
-        <table class="law-table compare-table">
+      <div class="law-table-wrap is-cards">
+        <table class="law-table compare-table table-cards">
           <thead>
             <tr>
               <th>이직 시기 · 기준</th>
@@ -432,8 +432,8 @@
     <section class="card" aria-labelledby="g1-title">
       <h2 class="sec-h2" id="g1-title">📋 소정급여일수 표 (고용보험법 별표 1)</h2>
       <p class="step-sub">이직일 현재 나이와 피보험기간으로 정해집니다. 계산 탭에서 고른 조건의 칸이 노랗게 강조됩니다.</p>
-      <div class="law-table-wrap">
-        <table class="law-table days-table" id="days-table">
+      <div class="law-table-wrap is-cards">
+        <table class="law-table days-table table-cards" id="days-table">
           <thead>
             <tr>
               <th scope="col">구분 (이직일 현재 나이)</th>
@@ -446,20 +446,20 @@
           </thead>
           <tbody>
             <tr>
-              <th scope="row">만 50세 미만</th>
-              <td data-age="under50" data-period="lt1">120일</td>
-              <td data-age="under50" data-period="1to3">150일</td>
-              <td data-age="under50" data-period="3to5">180일</td>
-              <td data-age="under50" data-period="5to10">210일</td>
-              <td data-age="under50" data-period="gte10">240일</td>
+              <th scope="row" class="ct-title">만 50세 미만</th>
+              <td data-age="under50" data-period="lt1" data-label="1년 미만">120일</td>
+              <td data-age="under50" data-period="1to3" data-label="1년 이상 3년 미만">150일</td>
+              <td data-age="under50" data-period="3to5" data-label="3년 이상 5년 미만">180일</td>
+              <td data-age="under50" data-period="5to10" data-label="5년 이상 10년 미만">210일</td>
+              <td data-age="under50" data-period="gte10" data-label="10년 이상">240일</td>
             </tr>
             <tr>
-              <th scope="row">만 50세 이상 · 장애인</th>
-              <td data-age="over50" data-period="lt1">120일</td>
-              <td data-age="over50" data-period="1to3">180일</td>
-              <td data-age="over50" data-period="3to5">210일</td>
-              <td data-age="over50" data-period="5to10">240일</td>
-              <td data-age="over50" data-period="gte10">270일</td>
+              <th scope="row" class="ct-title">만 50세 이상 · 장애인</th>
+              <td data-age="over50" data-period="lt1" data-label="1년 미만">120일</td>
+              <td data-age="over50" data-period="1to3" data-label="1년 이상 3년 미만">180일</td>
+              <td data-age="over50" data-period="3to5" data-label="3년 이상 5년 미만">210일</td>
+              <td data-age="over50" data-period="5to10" data-label="5년 이상 10년 미만">240일</td>
+              <td data-age="over50" data-period="gte10" data-label="10년 이상">270일</td>
             </tr>
           </tbody>
         </table>
