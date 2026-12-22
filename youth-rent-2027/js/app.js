@@ -162,7 +162,7 @@
       next: [
         '<b>거주 요건</b> — 부모와 따로 살며, 부모·2촌 이내 혈족의 집이 아닌 곳에서 임차해야 합니다.',
         '<b>공공임대 제외</b> — 공공임대주택 거주자는 대상에서 제외됩니다.',
-        '<b>다른 지원</b> — 월세 세액공제는 국민주택규모·기준시가 요건을 충족하지 않으면 받을 수 있습니다.'
+        '<b>다른 지원</b> — 월세 세액공제는 국민주택규모·기준시가 요건을 충족하면 별도로 받을 수 있습니다.'
       ]
     },
     age: {
@@ -234,11 +234,9 @@
     }
     var ref = $('check-ref');
     if (ref) {
-      if (S.income > 0) {
-        var ratio = Math.round(S.income / INC_2027 * 100);
-        ref.textContent = '참고: 청년가구 월 소득 ' + won(S.income) + '은 2027년 기준 중위소득 100%(1인 가구 월 ' + won(INC_2027) +
-          ')의 ' + ratio + '% 수준입니다. 월세가 20만 원 이상이면 최대 지원액은 월 20만 원 × 24개월 = ' + won(SUPPORT_MONTHLY * SUPPORT_MONTHS) + '입니다.';
-      }
+      var ratio = Math.round(S.income / INC_2027 * 100);
+      ref.textContent = '참고: 청년가구 월 소득 ' + won(S.income) + '은 2027년 기준 중위소득 100%(1인 가구 월 ' + won(INC_2027) +
+        ')의 ' + ratio + '% 수준입니다. 월세가 20만 원 이상이면 최대 지원액은 월 20만 원 × 24개월 = ' + won(SUPPORT_MONTHLY * SUPPORT_MONTHS) + '입니다.';
     }
   }
 
