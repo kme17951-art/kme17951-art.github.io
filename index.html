@@ -419,6 +419,10 @@
   .paid-note{margin-top:6px; font-size:11.5px; color:#948b7a}
   .copyright{margin-top:8px; font-size:11.5px; color:#948b7a}
 
+  /* 무료 배너교환(link.bal.pe.kr) 하단 슬롯 — 컨테이너 폭 안에서만 표시되고 쿠키·추적을 쓰지 않는다 */
+  .bx-slot{max-width:728px; margin:34px auto 0; text-align:center}
+  .bx-slot [data-bxs]{max-width:100%}
+
   @media (prefers-reduced-motion:reduce){ *{transition:none !important} }
 </style>
 </head>
@@ -1298,6 +1302,13 @@
     </div>
   </section>
 </main>
+
+<!-- 무료 배너교환(link.bal.pe.kr) — 쿠키·추적 없는 하단 배너 슬롯 -->
+<div class="wrap">
+  <div class="bx-slot">
+    <script async src="https://link.bal.pe.kr/e.js" data-work="w4xp4s24fub" data-shape="bar" data-theme="light"></script>
+  </div>
+</div>
 
 <footer>
   <div class="wrap">
