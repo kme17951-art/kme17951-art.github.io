@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "2027 실업급여(구직급여) 계산기 — 번제로",
+  "short_name": "실업급여 2027",
+  "description": "2027년 최저임금 10,700원 기준 구직급여 하한 1일 68,480원, 현행 상한 68,100원 역전, 입법예고 개편안 70,534원을 2026년과 나란히 비교합니다. 월평균 급여·나이·피보험기간으로 1일 구직급여·소정급여일수·총 예상 수령액을 계산하고 수급자격 자가진단까지.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["finance", "productivity", "utilities"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

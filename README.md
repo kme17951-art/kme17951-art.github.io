@@ -2,7 +2,7 @@
 
 > **저작권 보호 고지** — © 2026 번제로 (번거로움 ZERO) · 미니멀페이퍼. All Rights Reserved. 본 사이트의 디자인·소스코드·콘텐츠·문구의 무단 복제, 재배포, 미러링 및 상업적 도용을 금지합니다. ([COPYRIGHT.txt](COPYRIGHT.txt)) 
 
-로그인·설치 없이 브라우저에서 바로 쓰는 한국형 생활 도구 44종. 모든 계산·생성은 이용자 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.
+로그인·설치 없이 브라우저에서 바로 쓰는 한국형 생활 도구 45종. 모든 계산·생성은 이용자 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.
 
 **사이트:** https://kme17951-art.github.io/  
 **브랜드:** 번제로 (번거로움 ZERO) — 일상의 번거로움은 0, 필요한 건 전부 여기. (짧은 표기: 번제로)
@@ -58,6 +58,7 @@
 | ✈️ 해외직구 관부가세·총액 계산기 | https://kme17951-art.github.io/customs-tax/ | 목록통관·일반통관 자동 판정과 면세 한도(미국 목록통관 $200·그 외 $150), 주요 품목별 관세율(의류·신발 13%, 가방·시계·가전·캠핑 8%, 화장품 6.5%, 향수 8%, 영양제 8%, 전자제품 0%, 도서 0%·부가세 면제), 개별소비세(고급 가방·시계 200만원 초과분 20%)·교육세 30%·부가세 10%, USD·JPY·EUR·CNY·GBP 환율 반영 원화 총 결제액, 합산과세 주의, FTA, 개인통관고유부호 2026 기준. 100% 브라우저 로컬 계산. |
 | 📐 평수·마트 가성비 1초 계산기 | https://kme17951-art.github.io/unit-price/ | ㎡↔평 변환(1평 = 3.305785㎡)과 국민평형 프리셋(18·33·59·84·114㎡), 전용면적·공급면적·계약면적 용어 풀이, 마트·쿠팡 상품 3개 단가 비교(100g·100mL·개·매·m당, 가장 저렴·절약율 배지), 정가+기본 할인+추가 쿠폰+적립·카드 청구할인 최종 결제금액·총 절약액·실질 할인율 계산. 100% 브라우저 로컬 계산. |
 | 🎡 사다리타기·룰렛 1초 뽑기 | https://kme17951-art.github.io/ladder-roulette/ | 사다리타기(참가자 2~10명·결과 자동 매칭·경로 단계별 애니메이션·전체 결과표·꽝 자동 채움·5·7·9줄)와 원판 룰렛(선택지 2~12개·4~6바퀴 감속 회전·당첨 강조), 점심·저녁 메뉴·커피 내기·회식 당번 프리셋, 결과 복사. crypto.getRandomValues 무작위 생성, 100% 브라우저 로컬 처리. |
+| 💼 2027 실업급여(구직급여) 계산기 | https://kme17951-art.github.io/unemployment-2027/ | 2027년 최저임금 10,700원 기준 하한 1일 68,480원·2026년 66,048원, 현행 상한 68,100원 역전과 입법예고 개편안 70,534원 비교, 나이·피보험기간별 소정급여일수 120~270일(고용보험법 별표 1), 월평균 급여·1일 소정근로시간(4~8시간) 입력으로 1일 구직급여·총 예상 수령액·2026 대비 차액을 계산, 수급자격 자가진단·신청 절차·FAQ. 100% 브라우저 로컬 처리. |
 
 ## 특징
 
@@ -73,7 +74,7 @@
 
 ## PWA (홈 화면 앱 설치)
 
-포털(`/`)과 각 도구(`/saju-2027/`, `/money-calc/`, `/year-end-2026/`, `/biz-tools/`, `/talk-helper/`, `/holiday-2027/`, `/excel-helper/`, `/silson/`, `/tax-refund/`, `/gyeongjosa/`, `/jeonse-check/`, `/salary-tax/`, `/rental-telecom/`, `/car-tax/`, `/transit-pass/`, `/moving-day/`, `/health-insurance/`, `/sign-maker/`, `/photo-blur/`, `/emergency-numbers/`, `/image-resize/`, `/annual-leave/`, `/qr-maker/`, `/baby-checkup/`, `/baby-fever/`, `/kitchen-guide/`, `/stain-recycle/`, `/baby-food/`, `/gpa-calc/`, `/diet-combo/`, `/travel-pick/`, `/dutch-pay/`, `/pw-gen/`, `/review-writer/`, `/age-dday/`, `/eitc-calc/`, `/pdf-tools/`, `/housing-loan/`, `/customs-tax/`, `/unit-price/`, `/ladder-roulette/`)는 PWA로 설치할 수 있습니다. 앱스토어 결제나 별도 빌드는 필요 없습니다.
+포털(`/`)과 각 도구(`/saju-2027/`, `/money-calc/`, `/year-end-2026/`, `/biz-tools/`, `/talk-helper/`, `/holiday-2027/`, `/excel-helper/`, `/silson/`, `/tax-refund/`, `/gyeongjosa/`, `/jeonse-check/`, `/salary-tax/`, `/rental-telecom/`, `/car-tax/`, `/transit-pass/`, `/moving-day/`, `/health-insurance/`, `/sign-maker/`, `/photo-blur/`, `/emergency-numbers/`, `/image-resize/`, `/annual-leave/`, `/qr-maker/`, `/baby-checkup/`, `/baby-fever/`, `/kitchen-guide/`, `/stain-recycle/`, `/baby-food/`, `/gpa-calc/`, `/diet-combo/`, `/travel-pick/`, `/dutch-pay/`, `/pw-gen/`, `/review-writer/`, `/age-dday/`, `/eitc-calc/`, `/pdf-tools/`, `/housing-loan/`, `/customs-tax/`, `/unit-price/`, `/ladder-roulette/`, `/unemployment-2027/`)는 PWA로 설치할 수 있습니다. 앱스토어 결제나 별도 빌드는 필요 없습니다.
 
 - 매니페스트: 루트 `/manifest.webmanifest`, 각 도구 폴더의 `manifest.webmanifest`(앱별 이름·아이콘·`start_url`)
 - 서비스 워커: 루트 `/sw.js` (네트워크 우선 + 오프라인 캐시 폴백, 버전 변경 시 이전 캐시 자동 삭제)
