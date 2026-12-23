@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "🪪 신분증 사본 워터마크·앞뒷면 합치기 — 번제로",
+  "short_name": "신분증 사본",
+  "description": "신분증 앞·뒷면 사진을 올려 주민번호 뒷자리·주소를 가리고, 제출처·용도 워터마크를 넣어 A4 한 장 실제 크기(85.6×53.98mm)로 인쇄하거나 앞뒷면 세로 병합 JPG·PNG로 저장합니다. 서버 전송 없이 브라우저에서만 처리합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["utilities", "productivity", "photo"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
