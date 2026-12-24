@@ -246,16 +246,30 @@
     return html;
   }
 
+  var MAX_LOAN_MONTHS = 600; /* 50년 — 매우 큰 기간 입력으로 상환 스케줄이 폭주하지 않게 상한을 둡니다 */
+
   function calcLoan() {
     var principal = num('loan-amount');
     var rate = num('loan-rate');
     var months = Math.round(num('loan-months'));
     var method = str('loan-method');
     if (months < 1) months = 1;
+    if (months > MAX_LOAN_MONTHS) {
+      months = MAX_LOAN_MONTHS;
+      var monthsEl = $('loan-months');
+      if (monthsEl) monthsEl.value = String(MAX_LOAN_MONTHS);
+    }
+    var grace = Math.round(num('loan-grace'));
+    if (grace < 0) grace = 0;
+    if (grace > months - 1) {
+      grace = months - 1;
+      var graceEl = $('loan-grace');
+      if (graceEl) graceEl.value = String(grace);
+    }
 
     var r = M.loan({
       principal: principal, annualRatePct: rate, months: months,
-      method: method, graceMonths: num('loan-grace')
+      method: method, graceMonths: grace
     });
     lastLoan = r;
 

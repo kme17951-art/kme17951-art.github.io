@@ -29,12 +29,14 @@
 
   var DIGITS = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
   var SMALL = ['', '십', '백', '천'];
-  var BIG = ['', '만', '억', '조'];
+  var BIG = ['', '만', '억', '조', '경', '해', '자', '양', '구', '간', '정', '재', '극', '항하사', '아승기', '나유타', '불가사의', '무량대수'];
 
   function koreanAmount(n) {
     n = Math.floor(Math.abs(Number(n) || 0));
-    if (n === 0) return '영원정';
-    var s = String(n);
+    if (!isFinite(n) || n === 0) return '영원정';
+    var s;
+    try { s = BigInt(n).toString(); } catch (e) { s = String(n); }
+    if (!/^[0-9]+$/.test(s)) s = String(n);
     var groups = [];
     while (s.length > 0) { groups.push(s.slice(-4)); s = s.slice(0, -4); }
     var out = '';
@@ -47,7 +49,7 @@
         if (!d) continue;
         str += DIGITS[d] + SMALL[g.length - 1 - i];
       }
-      out += str + BIG[gi];
+      out += str + (BIG[gi] || '');
     }
     return out + '원정';
   }

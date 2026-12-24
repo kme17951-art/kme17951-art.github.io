@@ -408,8 +408,8 @@
       </label>
       <label class="field">
         <span>대출기간 (개월 · 갚는 전체 기간)</span>
-        <input id="loan-months" type="number" inputmode="numeric" min="1" step="1" value="12">
-        <small>1년=12 · 3년=36 · 5년=60 · 30년=360</small>
+        <input id="loan-months" type="number" inputmode="numeric" min="1" max="600" step="1" value="12">
+        <small>1년=12 · 3년=36 · 5년=60 · 30년=360 (최대 600개월 = 50년)</small>
       </label>
       <label class="field">
         <span>상환방식 <span class="paren">(원금·이자를 갚는 방법)</span></span>
@@ -423,7 +423,7 @@
       <label class="field">
         <span>거치기간 (개월, 선택 · 원금 없이 이자만)</span>
         <input id="loan-grace" type="number" inputmode="numeric" min="0" step="1" value="0">
-        <small>0이면 거치 없음 · 예: 6이면 앞 6개월은 이자만 냅니다</small>
+        <small>0이면 거치 없음 · 예: 6이면 앞 6개월은 이자만 냅니다 (대출기간보다 짧게)</small>
       </label>
       <label class="field">
         <span>중도상환·인지세 등 부대비용 <span class="paren">(이 계산기에는 미포함)</span></span>

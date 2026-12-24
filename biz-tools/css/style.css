@@ -1130,8 +1130,7 @@ body.modal-open { overflow: hidden; }
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .samples { grid-template-columns: 1fr 1fr; }
   .preview-bar { padding: 12px 14px; }
-  .preview-totals { order: 3; width: 100%; margin-left: 0; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; }
-  .preview-totals { flex-wrap: nowrap; gap: 6px; }
+  .preview-totals { order: 3; width: 100%; margin-left: 0; justify-content: flex-start; gap: 4px 12px; flex-wrap: wrap; }
   .preview-totals i { display: none; }
   .preview-totals span { display: inline; white-space: nowrap; }
   .preview-totals span.total { margin-left: 0; }
