@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>증명사진·여권사진 규격 맞춤 — 3×4·3.5×4.5·5×5cm 크롭·KB 압축·4×6 인화 시트 | 번제로</title>
+<meta name="description" content="증명사진·여권사진 사진을 올려 3×4cm(354×472px)·3.5×4.5cm(413×531px)·5×5cm(591×591px) 규격에 맞게 드래그·확대·회전으로 자르고, 밝기·대비 보정과 배경색 채우기, 얼굴·눈높이 가이드선, 목표 용량(500/200/100/50KB 이하) 자동 맞춤 JPG 저장, 4×6인치·A4 인화용 배치 시트를 만듭니다. 100% 브라우저 처리(서버 전송 0), 회원가입 없이 무료.">
+<meta name="keywords" content="증명사진, 증명사진 만들기, 증명사진 규격, 여권사진, 여권사진 규격, 여권사진 만들기, 반명함, 반명함사진, 3x4 사진, 3.5x4.5 사진, 5x5 사진, 미국 비자 사진, 운전면허 사진, 이력서 사진, 사진 크롭, 사진 자르기, 증명사진 크기, 증명사진 픽셀, 413x531, 354x472, 591x591, 증명사진 300dpi, 증명사진 용량 줄이기, 증명사진 KB, 사진 100KB, 사진 200KB, 사진 50KB, 사진 압축, KB 압축, 증명사진 인화, 증명사진 4x6, 4x6 인화, 인화 시트, 사진 배치, 증명사진 A4, 증명사진 인쇄, 증명사진 배경 흰색, 증명사진 배경제거, 증명사진 밝기, 증명사진 회전, 셀프 증명사진, 무료 증명사진, 정부24 사진, 여권 재발급 사진, 로컬 처리, 서버 전송 없음">
+<meta name="author" content="번제로 (번거로움 ZERO)">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="copyright" content="© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="증명사진">
+<link rel="canonical" href="https://kme17951-art.github.io/id-photo/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="번제로 (번거로움 ZERO)">
+<meta property="og:title" content="증명사진·여권사진 규격 맞춤 — 3×4·3.5×4.5·5×5cm 크롭·KB 압축·4×6 인화 시트 | 번제로">
+<meta property="og:description" content="사진을 올려 규격(3×4·3.5×4.5·5×5cm)에 맞게 자르고, 가이드선·밝기 보정·배경색 채우기·목표 KB(500/200/100/50KB) 자동 맞춤 JPG·4×6/A4 인화 시트까지. 100% 브라우저 처리, 서버 전송 0.">
+<meta property="og:url" content="https://kme17951-art.github.io/id-photo/">
+<meta property="og:image" content="https://kme17951-art.github.io/id-photo/assets/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="증명사진·여권사진 규격 맞춤 — 3×4·3.5×4.5·5×5cm 크롭·KB 압축·4×6 인화 시트 | 번제로">
+<meta name="twitter:description" content="증명사진·여권사진을 규격에 맞게 자르고 100KB 이하로 압축, 4×6 인화 시트까지. 100% 브라우저 처리 · 서버 전송 0 · 무료.">
+<meta name="twitter:image" content="https://kme17951-art.github.io/id-photo/assets/og.png">
+
+<link rel="icon" type="image/png" sizes="64x64" href="assets/pwa/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/icon-192.png">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "📸 증명사진·여권사진 규격 맞춤 — 번제로",
+  "url": "https://kme17951-art.github.io/id-photo/",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "description": "증명사진·여권사진 사진을 브라우저에서만 열어 반명함·이력서 3×4cm(354×472px), 여권·민원·운전면허 3.5×4.5cm(413×531px), 미국 비자 5×5cm(591×591px) 또는 직접 입력한 규격에 맞게 드래그·확대·회전으로 자르고, 정수리~턱 비율·눈높이·어깨 가이드선, 밝기·대비 보정, 배경 단색 채우기, 목표 용량(500/200/100/50KB 이하) 자동 맞춤 JPG 저장, 4×6인치(10×15cm)·A4 인화용 배치 시트(절취선 포함) PNG 저장·인쇄를 지원하는 무료 도구다. 모든 처리는 HTML5 Canvas로 기기 안에서만 이뤄지며 서버로 전송되는 데이터가 없다.",
+  "featureList": [
+    "규격 프리셋 — 반명함·이력서 3×4cm(354×472px), 여권·민원·운전면허 3.5×4.5cm(413×531px), 미국 비자 5×5cm(591×591px), 직접 입력(mm·px)",
+    "예시 인물 일러스트를 Canvas로 직접 그려 사진 없이도 바로 체험 · JPG·PNG·WebP 불러오기·드래그 앤 드롭·Ctrl+V 붙여넣기 · HEIC 안내",
+    "마우스·터치 드래그 위치 이동 · 확대 슬라이더 · 90° 회전 · 좌우 반전 · 밝기·대비 미세 보정",
+    "정수리~턱 비율(여권 3.2~3.6cm)·눈높이·어깨 가이드선 오버레이 토글",
+    "배경 단색 채우기 — 없음 · 흰색 · 연회색 · 연파랑(투명 PNG에 유용)",
+    "목표 용량 선택(제한 없음 / 500KB / 200KB / 100KB / 50KB 이하) — 이진 탐색으로 최대 JPG 품질 자동 산출, 실제 크기(KB)·해상도(px) 표시",
+    "4×6인치(1200×1800px)·A4(2480×3508px) 300dpi 인화용 배치 시트 — 여백·간격 조절, 절취선 토글, 자동 배치 장수 표시, PNG 저장·인쇄",
+    "여권사진 규정 체크리스트 · 100% 브라우저 로컬 처리 · 서버 전송 0 · 로그인 없음"
+  ],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "번제로 (번거로움 ZERO)" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "사진이 서버로 전송되지 않습니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 선택한 사진은 외부 서버로 전송되지 않으며, 현재 기기의 브라우저 안에서만 처리됩니다. 사진 읽기·자르기·회전·보정·저장이 모두 HTML5 Canvas로 이뤄지고 업로드 API나 사진 저장소가 없습니다. 페이지 방문 통계(GoatCounter)만 로드되며 사진 내용은 전송되지 않습니다." } },
+    { "@type": "Question", "name": "어떤 규격을 고를 수 있습니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "반명함·이력서 3×4cm(354×472px), 여권·민원·운전면허 3.5×4.5cm(413×531px), 미국 비자 5×5cm(591×591px) 프리셋과 직접 입력(mm 또는 px)을 지원합니다. 픽셀 규격은 300dpi 기준입니다." } },
+    { "@type": "Question", "name": "용량(KB) 제한은 어떻게 맞춥니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "목표 용량을 500KB·200KB·100KB·50KB 이하 중에서 고르면 JPG 품질을 이진 탐색으로 조절해 제한 이하에서 가장 높은 품질을 찾고, 품질을 최저로 낮춰도 넘으면 해상도를 조금씩 줄여 맞춥니다. 저장 전에 실제 파일 크기(KB)와 해상도(px)를 안내합니다." } },
+    { "@type": "Question", "name": "얼굴 크기와 눈높이 가이드선은 어떻게 봅니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "편집 화면의 가이드선 버튼을 켜면 정수리선·턱선·눈높이선·어깨선이 반투명하게 겹쳐 보입니다. 3.5×4.5cm 여권 규격에서는 정수리에서 턱까지 3.2~3.6cm 구간을 강조해 보여줍니다. 가이드선은 화면에서 보는 안내선이며 저장 파일에는 들어가지 않습니다." } },
+    { "@type": "Question", "name": "배경이 투명한 PNG 사진은 어떻게 됩니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "배경 채우기에서 흰색·연회색·연파랑을 고르면 투명한 부분에 그 색이 채워집니다. 배경 채우기를 끄면 JPG 저장 시 흰색으로 채워지고, PNG 저장과 인화 시트에서는 투명이 유지됩니다." } },
+    { "@type": "Question", "name": "아이폰 HEIC 사진도 됩니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "브라우저가 HEIC를 지원하면(Safari 등) 바로 열립니다. 지원하지 않는 브라우저에서는 열리지 않으므로 아이폰 사진 앱에서 JPG로 변환한 뒤 올리시기 바랍니다." } },
+    { "@type": "Question", "name": "4×6 인화 시트는 편의점이나 포토키오스크에서 그대로 출력할 수 있습니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "인화 시트 PNG를 저장한 뒤 편의점 인화 기기나 사진 인화 앱에서 4×6인치(10×15cm) 용지를 고르고 여백 없음·100% 크기로 출력하시기 바랍니다. A4 용지를 고르면 A4 인화 시트를 저장할 수 있습니다. 기기마다 자동 보정 옵션이 있으므로 자동 보정을 끄고 출력하시기 바랍니다." } },
+    { "@type": "Question", "name": "A4로 인쇄하면 규격 크기가 정확하게 나옵니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "인화 시트는 300dpi 기준 픽셀로 만들어집니다. 인쇄 창에서 용지 크기를 맞추고 배율을 100%(실제 크기)로 고른 뒤 용지에 맞춤을 해제하시기 바랍니다. 브라우저의 PDF 저장을 고르면 같은 크기의 PDF로 보관할 수 있습니다." } },
+    { "@type": "Question", "name": "예시 사진은 실제 사람입니까?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 예시 사진은 Canvas로 직접 그린 가상의 인물 일러스트이며, 사진을 올리기 전에 규격·가이드선·용량 압축·인화 시트를 미리 확인하는 용도입니다." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../" aria-label="번제로 홈">
+      <img class="brand-mark" src="../assets/logo.svg" alt="" width="30" height="30">
+      <span class="brand-text">번제로<small>번거로움 ZERO</small></span>
+    </a>
+    <nav class="topbar-nav" aria-label="이동">
+      <a href="../">도구함</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">📸 증명사진·여권사진 규격 맞춤 · 100% 브라우저 처리</span>
+    <h1>증명사진·여권사진,<br><em>규격·용량·인화까지 3초</em></h1>
+    <p class="lead">사진을 올리고 <b>3×4 · 3.5×4.5 · 5×5cm</b> 규격에 맞게 드래그·확대·회전으로 자른 뒤, <b>목표 용량(KB) 이하로 자동 압축</b>해 저장하고 <b>4×6 인화 시트</b>까지 만듭니다.<br>선택한 사진은 외부 서버로 전송되지 않으며, <b>현재 기기의 브라우저 안에서만</b> 처리됩니다.</p>
+    <div class="trust-badge" role="note">
+      <span class="lock" aria-hidden="true">🔒</span>
+      <span>모든 처리는 기기 안에서만 진행됩니다. 사진은 어디에도 전송되지 않습니다
+        <small>업로드 API 없음 · HTML5 Canvas 로컬 처리 · 저장 시 EXIF 자동 제거 · 로그인 없음</small>
+      </span>
+    </div>
+    <div class="facts" aria-label="도구 요약">
+      <span class="fact">규격 <b>3×4 · 3.5×4.5 · 5×5cm</b></span>
+      <span class="fact">용량 <b>50~500KB 자동</b></span>
+      <span class="fact">인화 <b>4×6 · A4 시트</b></span>
+      <span class="fact">서버 전송 <b>0</b></span>
+      <span class="fact">무료 · 로그인 <b>없음</b></span>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       1) 규격 선택
+       ================================================================ -->
+  <section class="card" id="size-card" aria-labelledby="size-h">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">1</span>
+      <div>
+        <h2 id="size-h">사진 규격 선택</h2>
+        <p class="step-sub">제출처가 요구하는 규격을 고르시기 바랍니다. 픽셀은 <b>300dpi 기준</b>입니다.</p>
+      </div>
+    </div>
+
+    <div class="seg seg-4" role="group" aria-label="사진 규격 프리셋">
+      <button type="button" class="seg-btn" data-preset="3x4" aria-pressed="false" data-gc="idphoto_preset_3x4" data-gc-title="규격 → 3×4cm 반명함"><b>반명함·이력서</b><span>3×4cm · 354×472px</span></button>
+      <button type="button" class="seg-btn" data-preset="passport" aria-pressed="true" data-gc="idphoto_preset_passport" data-gc-title="규격 → 3.5×4.5cm 여권"><b>여권·민원·면허</b><span>3.5×4.5cm · 413×531px</span></button>
+      <button type="button" class="seg-btn" data-preset="usvisa" aria-pressed="false" data-gc="idphoto_preset_usvisa" data-gc-title="규격 → 5×5cm 미국 비자"><b>미국 비자</b><span>5×5cm · 591×591px</span></button>
+      <button type="button" class="seg-btn" data-preset="custom" aria-pressed="false" data-gc="idphoto_preset_custom" data-gc-title="규격 → 직접 입력"><b>직접 입력</b><span>가로·세로 mm 또는 px</span></button>
+    </div>
+
+    <div id="custom-dims" hidden>
+      <div class="custom-dims">
+        <div class="dim-field">
+          <label for="cw-input">가로</label>
+          <input class="num-input" id="cw-input" type="number" inputmode="decimal" min="1" step="0.1" value="3.5">
+          <small id="cw-hint">mm (300dpi 기준 413px)</small>
+        </div>
+        <div class="dim-field">
+          <label for="ch-input">세로</label>
+          <input class="num-input" id="ch-input" type="number" inputmode="decimal" min="1" step="0.1" value="4.5">
+          <small id="ch-hint">mm (300dpi 기준 531px)</small>
+        </div>
+      </div>
+      <div class="dim-unit-row">
+        <div class="seg seg-2" role="group" aria-label="직접 입력 단위" style="max-width:210px">
+          <button type="button" class="seg-btn" data-unit="mm" aria-pressed="true" style="min-height:42px"><b>mm</b><span>밀리미터</span></button>
+          <button type="button" class="seg-btn" data-unit="px" aria-pressed="false" style="min-height:42px"><b>px</b><span>픽셀</span></button>
+        </div>
+        <span class="dim-summary" id="custom-summary">3.5×4.5cm → 413×531px</span>
+      </div>
+      <p class="wm-note">100~2000px 범위로 계산됩니다. mm로 입력하면 300dpi 기준 픽셀로 반올림합니다.</p>
+    </div>
+
+    <p class="dim-summary" id="size-summary" style="display:inline-block; margin-top:12px">여권·민원·운전면허 · 3.5×4.5cm → 413×531px (300dpi)</p>
+  </section>
+
+  <!-- ================================================================
+       2) 사진 올리기
+       ================================================================ -->
+  <section class="card upload-card" id="upload-card" aria-labelledby="upload-h">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">2</span>
+      <div>
+        <h2 id="upload-h">사진 올리기</h2>
+        <p class="step-sub">JPG · PNG · WebP 파일을 고르거나 아래 칸으로 끌어다 놓으시기 바랍니다. <b>예시 사진</b>으로 먼저 체험하실 수도 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="dropzone" id="pick-btn" role="button" tabindex="0" style="width:100%" aria-label="사진 파일 선택 또는 여기로 끌어다 놓기" data-gc="idphoto_pick" data-gc-title="사진 올리기">
+      <span class="dz-icon" aria-hidden="true">📷</span>
+      <span class="dz-main">사진 올리기 — <b>여기를 누르거나 파일을 끌어다 놓기</b></span>
+      <span class="dz-sub">JPG · PNG · WebP · Ctrl+V 붙여넣기 · 세로 사진 자동 방향 보정</span>
+      <span class="dz-btn-row">
+        <span class="btn secondary small">내 사진 고르기</span>
+        <button type="button" class="btn ghost small" id="sample-btn" data-gc="idphoto_sample" data-gc-title="예시 사진으로 미리 보기">예시 사진으로 미리 보기</button>
+      </span>
+    </div>
+    <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,image/*" hidden>
+
+    <p class="dz-note" style="text-align:left">🔒 사진은 서버로 올라가지 않습니다 — 이 브라우저 안에서만 열립니다. 아이폰 HEIC 파일이 열리지 않으면 사진 앱에서 JPG로 변환한 뒤 올리시기 바랍니다.</p>
+
+    <div class="quick-steps" aria-label="사용 순서">
+      <div class="qs"><b>1</b>규격 고르기</div>
+      <div class="qs"><b>2</b>위치·확대 조정</div>
+      <div class="qs"><b>3</b>저장 · 인화 시트</div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       3) 편집 (사진을 올리면 나타남)
+       ================================================================ -->
+  <section class="card editor-card" id="editor-card" hidden aria-labelledby="edit-h">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">3</span>
+      <div>
+        <h2 id="edit-h">얼굴·어깨 가이드에 맞추기</h2>
+        <p class="step-sub">사진을 <b>드래그</b>해 위치를 옮기고, 슬라이더로 확대·밝기·대비를 조절하시기 바랍니다.</p>
+      </div>
+    </div>
+
+    <div class="file-bar">
+      <div class="file-info">
+        <b id="file-name">예시 인물 사진</b>
+        <span id="file-meta">원본 900×1200 · 예시 일러스트</span>
+      </div>
+      <button type="button" class="btn ghost small" id="change-btn" data-gc="idphoto_change" data-gc-title="사진 바꾸기">✕ 사진 바꾸기</button>
+    </div>
+
+    <div class="stage-wrap" id="stage-wrap">
+      <canvas id="preview-canvas" width="413" height="531" aria-label="증명사진 자르기 미리보기"></canvas>
+      <canvas id="guide-canvas" aria-hidden="true"></canvas>
+      <span class="stage-dim-badge" id="stage-dim">413×531</span>
+      <span class="stage-hint" id="stage-hint">드래그로 위치 이동 · 휠로 확대</span>
+    </div>
+
+    <div class="sliders">
+      <div class="slider-box">
+        <div class="slider-top">
+          <label for="zoom-input">확대 <small>사진 크기</small></label>
+          <output class="slider-out" id="zoom-out" for="zoom-input">100%</output>
+        </div>
+        <input type="range" id="zoom-input" min="60" max="300" step="1" value="100" aria-label="확대 비율">
+        <div class="slider-scale"><span>60%</span><span>100%</span><span>300%</span></div>
+      </div>
+      <div class="slider-box">
+        <div class="slider-top">
+          <label for="bright-input">밝기 <small>어두운 사진 보정</small></label>
+          <output class="slider-out" id="bright-out" for="bright-input">0</output>
+        </div>
+        <input type="range" id="bright-input" min="-40" max="40" step="1" value="0" aria-label="밝기 보정">
+        <div class="slider-scale"><span>−40</span><span>0</span><span>+40</span></div>
+      </div>
+      <div class="slider-box">
+        <div class="slider-top">
+          <label for="contrast-input">대비 <small>선명하게</small></label>
+          <output class="slider-out" id="contrast-out" for="contrast-input">0</output>
+        </div>
+        <input type="range" id="contrast-input" min="-40" max="40" step="1" value="0" aria-label="대비 보정">
+        <div class="slider-scale"><span>−40</span><span>0</span><span>+40</span></div>
+      </div>
+      <div class="slider-box">
+        <div class="slider-top">
+          <label>사진 방향 <small>회전·반전</small></label>
+        </div>
+        <div class="edit-tools" style="grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:6px">
+          <button type="button" class="btn ghost small" id="rotate-btn" data-gc="idphoto_rotate" data-gc-title="90° 회전">↻ 90° 회전</button>
+          <button type="button" class="btn ghost small" id="flip-btn" aria-pressed="false" data-gc="idphoto_flip" data-gc-title="좌우 반전">⇄ 좌우 반전</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-block">
+      <p class="tb-title">배경 단색 채우기 <span>투명 PNG 사진에 유용</span></p>
+      <div class="bg-row" role="group" aria-label="배경 채우기">
+        <button type="button" class="bg-swatch" data-bg="none" aria-pressed="true"><i style="background:repeating-conic-gradient(#ccc 0% 25%,#fff 0% 50%) 50%/6px 6px"></i>없음</button>
+        <button type="button" class="bg-swatch" data-bg="white" aria-pressed="false"><i style="background:#ffffff"></i>흰색</button>
+        <button type="button" class="bg-swatch" data-bg="gray" aria-pressed="false"><i style="background:#f1f2f4"></i>연회색</button>
+        <button type="button" class="bg-swatch" data-bg="blue" aria-pressed="false"><i style="background:#dbeafe"></i>연파랑</button>
+      </div>
+    </div>
+
+    <div class="edit-tools">
+      <button type="button" class="btn ghost" id="guide-btn" aria-pressed="true" data-gc="idphoto_guide" data-gc-title="가이드선 토글">📐 가이드선</button>
+      <button type="button" class="btn ghost" id="center-btn" data-gc="idphoto_center" data-gc-title="가운데로 정렬">🎯 가운데로</button>
+      <button type="button" class="btn ghost" id="reset-btn" data-gc="idphoto_reset" data-gc-title="편집 초기화">↺ 처음 상태로</button>
+      <button type="button" class="btn secondary" id="to-save-btn" data-gc="idphoto_goto_save" data-gc-title="저장 단계로 이동">⬇ 저장 단계로 ↓</button>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       4) 제출용 파일 저장
+       ================================================================ -->
+  <section class="card save-card" id="save-card" hidden aria-labelledby="save-h">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">4</span>
+      <div>
+        <h2 id="save-h">제출용 파일 저장 — 목표 용량 자동 맞춤</h2>
+        <p class="step-sub">정부24·채용사이트·여권 재발급 등 제출처의 <b>용량 제한(KB)</b>을 고르면 JPG 품질을 자동으로 맞춥니다.</p>
+      </div>
+    </div>
+
+    <p class="tb-title" id="kb-label">목표 용량 <span>제한 없음은 고화질 JPG 품질 92%</span></p>
+    <div class="seg seg-kb" role="group" aria-labelledby="kb-label">
+      <button type="button" class="seg-btn" data-kb="0" aria-pressed="true" data-gc="idphoto_kb_free" data-gc-title="목표 용량 → 제한 없음"><b>제한 없음</b><span>고화질</span></button>
+      <button type="button" class="seg-btn" data-kb="500" aria-pressed="false" data-gc="idphoto_kb_500" data-gc-title="목표 용량 → 500KB 이하"><b>500KB 이하</b><span>일반 제출</span></button>
+      <button type="button" class="seg-btn" data-kb="200" aria-pressed="false" data-gc="idphoto_kb_200" data-gc-title="목표 용량 → 200KB 이하"><b>200KB 이하</b><span>여권·관공서</span></button>
+      <button type="button" class="seg-btn" data-kb="100" aria-pressed="false" data-gc="idphoto_kb_100" data-gc-title="목표 용량 → 100KB 이하"><b>100KB 이하</b><span>채용·지원서</span></button>
+      <button type="button" class="seg-btn" data-kb="50" aria-pressed="false" data-gc="idphoto_kb_50" data-gc-title="목표 용량 → 50KB 이하"><b>50KB 이하</b><span>최소 용량</span></button>
+    </div>
+
+    <div class="stat-box" aria-live="polite">
+      <div class="stat-line" id="out-stat">
+        <span>해상도 <b id="out-px">413×531px</b></span>
+        <span>예상 용량 <b id="out-kb">계산 중…</b></span>
+        <span id="out-quality">JPG 품질 92%</span>
+        <span class="stat-badge ok" id="out-badge">제한 없음</span>
+      </div>
+      <p class="stat-note" id="out-note">목표 용량을 고르면 JPG 품질을 이진 탐색으로 조절해 제한 이하에서 가장 높은 품질을 찾습니다.</p>
+    </div>
+
+    <div class="save-btns">
+      <button type="button" class="btn primary big" id="dl-jpg" data-gc="idphoto_dl_jpg" data-gc-title="JPG 저장">⬇ JPG 저장 (제출용)</button>
+      <button type="button" class="btn ghost big" id="dl-png" data-gc="idphoto_dl_png" data-gc-title="PNG 저장">⬇ PNG 저장 (무손실)</button>
+    </div>
+    <p class="save-note">저장할 때 캔버스에 결과를 다시 그려 새 파일을 만들므로 촬영 위치(GPS)·기기 정보 같은 <b>EXIF 메타데이터가 자동으로 빠집니다</b>. 가이드선은 저장 파일에 들어가지 않습니다.</p>
+  </section>
+
+  <!-- ================================================================
+       5) 인화용 배치 시트
+       ================================================================ -->
+  <section class="card sheet-card" id="sheet-card" hidden aria-labelledby="sheet-h">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">5</span>
+      <div>
+        <h2 id="sheet-h">인화용 배치 시트 — 편의점·포토키오스크 출력</h2>
+        <p class="step-sub">선택한 규격 사진을 한 장에 최대한 많이 자동으로 배치합니다. <b>4×6인치(10×15cm)</b> 또는 <b>A4</b>를 고르시기 바랍니다.</p>
+      </div>
+    </div>
+
+    <p class="tb-title" id="paper-label">용지 <span>300dpi 기준 픽셀</span></p>
+    <div class="seg seg-2" role="group" aria-labelledby="paper-label">
+      <button type="button" class="seg-btn" data-paper="4x6" aria-pressed="true" data-gc="idphoto_paper_4x6" data-gc-title="용지 → 4×6인치"><b>4×6인치 (10×15cm)</b><span>1200×1800px · 편의점 인화</span></button>
+      <button type="button" class="seg-btn" data-paper="a4" aria-pressed="false" data-gc="idphoto_paper_a4" data-gc-title="용지 → A4"><b>A4 (210×297mm)</b><span>2480×3508px · 가정·사무실</span></button>
+    </div>
+
+    <div class="sliders">
+      <div class="slider-box">
+        <div class="slider-top">
+          <label for="margin-input">여백 <small>종이 가장자리</small></label>
+          <output class="slider-out" id="margin-out" for="margin-input">5mm</output>
+        </div>
+        <input type="range" id="margin-input" min="0" max="15" step="1" value="5" aria-label="시트 여백">
+        <div class="slider-scale"><span>0</span><span>15mm</span></div>
+      </div>
+      <div class="slider-box">
+        <div class="slider-top">
+          <label for="gap-input">간격 <small>사진 사이</small></label>
+          <output class="slider-out" id="gap-out" for="gap-input">3mm</output>
+        </div>
+        <input type="range" id="gap-input" min="0" max="10" step="1" value="3" aria-label="사진 간격">
+        <div class="slider-scale"><span>0</span><span>10mm</span></div>
+      </div>
+    </div>
+
+    <label class="check-line"><input type="checkbox" id="cut-toggle" checked> 절취선 표시 (자르기 편한 점선·구분선)</label>
+
+    <div class="sheet-wrap">
+      <canvas id="sheet-canvas" width="1200" height="1800" aria-label="인화용 배치 시트 미리보기"></canvas>
+    </div>
+    <p class="sheet-info" id="sheet-info">4×6인치 · <b>총 6장</b> (2열 × 3행) · 413×531px</p>
+
+    <div class="sheet-btns">
+      <button type="button" class="btn primary big" id="dl-sheet" data-gc="idphoto_dl_sheet" data-gc-title="인화 시트 PNG 저장">⬇ 시트 PNG 저장 (300dpi)</button>
+      <button type="button" class="btn secondary big" id="print-sheet" data-gc="idphoto_print_sheet" data-gc-title="인화 시트 인쇄">🖨 인쇄하기 (100% 실제 크기)</button>
+    </div>
+    <p class="save-note">인쇄 창에서 용지 크기를 <b>4×6인치(10×15cm)</b> 또는 <b>A4</b>로 고르고, 배율을 <b>100%(실제 크기)</b>로 설정한 뒤 <b>용지에 맞춤을 해제</b>하시기 바랍니다. 편의점 인화 기기에서는 자동 보정을 끄고 여백 없음으로 출력하시기 바랍니다.</p>
+  </section>
+
+  <!-- ================================================================
+       6) 여권사진 규격 체크리스트 (접이식)
+       ================================================================ -->
+  <section class="card" aria-labelledby="passport-h">
+    <h2 id="passport-h" style="margin:0; font-size:17px; font-weight:800; letter-spacing:-.025em">여권사진 규격 체크리스트</h2>
+    <details class="faq" style="margin-top:8px">
+      <summary>외교부 여권사진 규정 핵심 항목 펼치기</summary>
+      <ul class="passport-list">
+        <li><span><b>최근 6개월 이내</b> 촬영한 사진이어야 합니다.</span></li>
+        <li><span><b>흰색 배경</b>에 그림자가 없어야 합니다.</span></li>
+        <li><span>정면을 바라보고 <b>무표정</b>으로 입을 다물고 눈을 뜬 사진이어야 합니다.</span></li>
+        <li><span><b>눈썹과 귀가 보이도록</b> 머리카락을 정리하는 것이 권장됩니다.</span></li>
+        <li><span><b>안경·모자·선글라스·마스크</b>는 착용하지 않습니다(안경은 반사·테 때문에 반려될 수 있습니다).</span></li>
+        <li><span><b>과도한 보정·필터</b>로 얼굴 특징을 바꾸지 않습니다.</span></li>
+        <li><span>3.5×4.5cm 규격에서 <b>정수리에서 턱까지 3.2~3.6cm</b>가 되도록 맞춥니다(가이드선으로 확인).</span></li>
+        <li><span>컬러 고화질(300dpi, 413×531px)로 저장하고, 온라인 제출처의 용량 제한에 맞춰 목표 용량을 고릅니다.</span></li>
+      </ul>
+      <p style="margin-top:10px; font-size:11.5px; color:var(--muted)">외교부·정부24·여권안내 홈페이지의 최신 안내를 함께 확인하시기 바랍니다. 기준일 2026년 12월 24일.</p>
+    </details>
+  </section>
+
+  <section class="card faq-section" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <details class="faq">
+      <summary>사진이 서버로 전송되지 않습니까?</summary>
+      <p>네. 선택한 사진은 외부 서버로 전송되지 않으며, 현재 기기의 브라우저 안에서만 처리됩니다. 사진 읽기·자르기·회전·보정·저장이 모두 <b>HTML5 Canvas</b>로 이뤄지고 업로드 API나 사진 저장소가 없습니다. 페이지 방문 통계(GoatCounter)만 로드되며 사진 내용은 전송되지 않습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>어떤 규격을 고를 수 있습니까?</summary>
+      <p>반명함·이력서 <b>3×4cm(354×472px)</b>, 여권·민원·운전면허 <b>3.5×4.5cm(413×531px)</b>, 미국 비자 <b>5×5cm(591×591px)</b> 프리셋과 <b>직접 입력(mm 또는 px)</b>을 지원합니다. 픽셀 규격은 300dpi 기준입니다.</p>
+    </details>
+    <details class="faq">
+      <summary>용량(KB) 제한은 어떻게 맞춥니까?</summary>
+      <p>목표 용량을 <b>500KB·200KB·100KB·50KB 이하</b> 중에서 고르면 JPG 품질을 <b>이진 탐색</b>으로 조절해 제한 이하에서 가장 높은 품질을 찾고, 품질을 최저로 낮춰도 넘으면 해상도를 조금씩 줄여 맞춥니다. 저장 전에 실제 파일 크기(KB)와 해상도(px)를 안내합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>얼굴 크기와 눈높이 가이드선은 어떻게 봅니까?</summary>
+      <p>편집 화면의 <b>가이드선</b> 버튼을 켜면 정수리선·턱선·눈높이선·어깨선이 반투명하게 겹쳐 보입니다. 3.5×4.5cm 여권 규격에서는 <b>정수리에서 턱까지 3.2~3.6cm</b> 구간을 강조해 보여줍니다. 가이드선은 화면에서 보는 안내선이며 저장 파일에는 들어가지 않습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>배경이 투명한 PNG 사진은 어떻게 됩니까?</summary>
+      <p><b>배경 채우기</b>에서 흰색·연회색·연파랑을 고르면 투명한 부분에 그 색이 채워집니다. 배경 채우기를 끄면 JPG 저장 시 흰색으로 채워지고, PNG 저장과 인화 시트에서는 투명이 유지됩니다.</p>
+    </details>
+    <details class="faq">
+      <summary>아이폰 HEIC 사진도 됩니까?</summary>
+      <p>브라우저가 HEIC를 지원하면(Safari 등) 바로 열립니다. 지원하지 않는 브라우저에서는 열리지 않으므로 아이폰 사진 앱에서 <b>JPG로 변환</b>한 뒤 올리시기 바랍니다.</p>
+    </details>
+    <details class="faq">
+      <summary>4×6 인화 시트는 편의점이나 포토키오스크에서 그대로 출력할 수 있습니까?</summary>
+      <p>인화 시트 PNG를 저장한 뒤 편의점 인화 기기나 사진 인화 앱에서 <b>4×6인치(10×15cm)</b> 용지를 고르고 여백 없음·100% 크기로 출력하시기 바랍니다. A4 용지를 고르면 A4 인화 시트를 저장할 수 있습니다. 기기마다 자동 보정 옵션이 있으므로 자동 보정을 끄고 출력하시기 바랍니다.</p>
+    </details>
+    <details class="faq">
+      <summary>A4로 인쇄하면 규격 크기가 정확하게 나옵니까?</summary>
+      <p>인화 시트는 300dpi 기준 픽셀로 만들어집니다. 인쇄 창에서 용지 크기를 맞추고 배율을 <b>100%(실제 크기)</b>로 고른 뒤 <b>용지에 맞춤을 해제</b>하시기 바랍니다. 브라우저의 PDF 저장을 고르면 같은 크기의 PDF로 보관할 수 있습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>예시 사진은 실제 사람입니까?</summary>
+      <p>아닙니다. 예시 사진은 <b>Canvas로 직접 그린 가상의 인물 일러스트</b>이며, 사진을 올리기 전에 규격·가이드선·용량 압축·인화 시트를 미리 확인하는 용도입니다.</p>
+    </details>
+  </section>
+
+  <section class="card about" aria-labelledby="about-h">
+    <h2 id="about-h">이 도구는 이렇게 처리합니다</h2>
+    <p><b>① 읽기</b> — 파일을 고르면 브라우저 메모리에서만 사진을 열고, EXIF 방향 정보를 반영해 세웁니다. 서버 요청은 0건입니다.</p>
+    <p><b>② 자르기</b> — 고른 규격의 비율(300dpi 픽셀)에 맞춰 드래그·확대·90° 회전·좌우 반전·밝기·대비를 적용하고, 배경색을 채웁니다.</p>
+    <p><b>③ 압축</b> — 목표 용량이 있으면 <code>canvas.toBlob('image/jpeg', q)</code>의 품질 q를 이진 탐색해 제한 이하 최대 품질을 찾습니다. 그래도 넘으면 해상도를 줄입니다.</p>
+    <p><b>④ 인화 시트</b> — 300dpi 기준 4×6인치(1200×1800px) 또는 A4(2480×3508px) 캔버스에 사진을 자동 배치하고 절취선을 그립니다.</p>
+    <p class="source">기술: HTML5 Canvas 2D · Pointer Events(터치·마우스) · 300dpi 환산(1cm = 118.11px) · 클라이언트 사이드 전용. 외부 이미지 처리 서버를 사용하지 않습니다. 기준일 2026년 12월 24일.</p>
+  </section>
+
+  <section class="card rel-card" aria-labelledby="rel-h">
+    <h2 id="rel-h" style="margin:0 0 10px; font-size:17px; font-weight:800; letter-spacing:-.025em">함께 쓰면 좋은 도구</h2>
+    <div class="rel-list">
+      <a class="rel-item" href="../id-copy/">🪪 신분증 사본 워터마크·앞뒷면 합치기 <small>주민번호 가리기·A4 실제 크기 인쇄 (49호)</small></a>
+      <a class="rel-item" href="../photo-blur/">🔒 사진 개인정보 3초 모자이크 <small>얼굴·통장사본·차량번호판 모자이크·블러</small></a>
+      <a class="rel-item" href="../image-resize/">🖼 이미지 용량 줄이기·형식 변환 <small>1MB·500KB·200KB 이하로 자동 맞춤</small></a>
+      <a class="rel-item" href="../sign-maker/">✍️ 투명 배경 싸인·도장 PNG <small>계약서·서류에 넣을 서명·직인</small></a>
+    </div>
+  </section>
+
+  <section class="disclaimer">
+    <h2>참고용 안내 · 책임 한계</h2>
+    <ul>
+      <li>이 도구는 <b>증명사진·여권사진 규격 맞춤을 돕는 무료 편집 도구</b>입니다. 제출처가 요구하는 규격·배경·보정 기준을 보증하지는 않습니다.</li>
+      <li>여권·운전면허·비자 등 공식 제출 전에는 <b>발급 기관의 최신 사진 규정</b>을 확인하시기 바랍니다.</li>
+      <li>원본 사진은 브라우저를 닫으면 메모리에서 사라지지만, <b>내 기기에 있던 원본 파일</b>은 그대로 남습니다. 필요 없는 원본은 직접 정리하시기 바랍니다.</li>
+      <li>문의: <a href="mailto:nixt04@naver.com?subject=%5B%EC%A6%9D%EB%AA%85%EC%82%AC%EC%A7%84%5D%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">도구함</a>
+      <a href="../id-copy/">신분증 사본</a>
+      <a href="../photo-blur/">사진 모자이크</a>
+      <a href="../privacy.html">통합 개인정보처리방침</a>
+      <a href="privacy.html">이 도구 개인정보</a>
+      <a href="../sitemap.xml">사이트맵</a>
+      <a href="../COPYRIGHT.txt">저작권 고지</a>
+    </div>
+    <p class="contact"><b>광고·제휴·오류 문의</b> — <a href="mailto:nixt04@naver.com?subject=%5B%EC%A6%9D%EB%AA%85%EC%82%AC%EC%A7%84%5D%20%EB%AC%B8%EC%9D%98">nixt04@naver.com</a></p>
+    <p class="copy">© 2026 번제로 (번거로움 ZERO) — 일상의 번거로움은 0, 필요한 건 전부 여기. · 사진은 서버로 전송되지 않고 브라우저에서만 처리됩니다.<br>© 번제로 (번거로움 ZERO) · 무단 복제 및 도용 금지 · All Rights Reserved</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="print-area" aria-hidden="true"><img id="print-img" alt=""></div>
+
+<script src="../assets/pwa/register-sw.js"></script>
+<script src="js/app.js"></script>
+<script>window.goatcounter={path:function(p){return String(p).split('?')[0];}};</script>
+<script data-goatcounter="https://kme17951.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="/assets/analytics.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "📸 증명사진·여권사진 규격 맞춤 — 번제로",
+  "short_name": "증명사진",
+  "description": "사진을 올려 3×4·3.5×4.5·5×5cm 규격에 맞게 자르고, 목표 용량(500/200/100/50KB 이하) 자동 맞춤 JPG 저장과 4×6인치·A4 인화용 배치 시트를 만드는 무료 도구입니다. 서버 전송 없이 브라우저에서만 처리합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f4ed",
+  "background_color": "#f7f4ed",
+  "categories": ["utilities", "productivity", "photo"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
