@@ -1,30 +1,30 @@
 {
-  "updated_at": "2026-12-24T11:09:16+09:00",
+  "updated_at": "2026-12-24T15:09:33+09:00",
   "source": "goatcounter",
   "since": "2026-12-18",
   "metric": "도구 페이지 조회수 기준 · 동률이면 포털 클릭수 → 포털 기본 순서",
   "items": [
     {
       "rank": 1,
-      "slug": "money-calc",
-      "href": "money-calc/",
-      "name": "돈 계산기",
-      "emoji": "💰",
-      "cls": "c-money",
-      "gc": "portal_top10_moneycalc",
-      "gc_title": "포털 TOP10 1위 → 한국인 돈 계산기",
-      "views": 6,
-      "clicks": 3
-    },
-    {
-      "rank": 2,
       "slug": "saju-2027",
       "href": "saju-2027/",
       "name": "2027 정미 사주",
       "emoji": "🔮",
       "cls": "c-saju",
       "gc": "portal_top10_saju",
-      "gc_title": "포털 TOP10 2위 → 2027 정미 사주",
+      "gc_title": "포털 TOP10 1위 → 2027 정미 사주",
+      "views": 7,
+      "clicks": 3
+    },
+    {
+      "rank": 2,
+      "slug": "money-calc",
+      "href": "money-calc/",
+      "name": "돈 계산기",
+      "emoji": "💰",
+      "cls": "c-money",
+      "gc": "portal_top10_moneycalc",
+      "gc_title": "포털 TOP10 2위 → 한국인 돈 계산기",
       "views": 6,
       "clicks": 3
     },
