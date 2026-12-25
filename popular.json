@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T20:09:24+09:00",
+  "updated_at": "2026-12-26T03:08:58+09:00",
   "source": "goatcounter",
   "since": "2026-12-18",
   "metric": "도구 페이지 조회수 기준 · 동률이면 포털 클릭수 → 포털 기본 순서",
@@ -25,8 +25,8 @@
       "cls": "c-money",
       "gc": "portal_top10_moneycalc",
       "gc_title": "포털 TOP10 2위 → 한국인 돈 계산기",
-      "views": 6,
-      "clicks": 3
+      "views": 7,
+      "clicks": 4
     },
     {
       "rank": 3,
@@ -54,73 +54,73 @@
     },
     {
       "rank": 5,
-      "slug": "holiday-2027",
-      "href": "holiday-2027/",
-      "name": "2027 황금연휴",
-      "emoji": "🏖️",
-      "cls": "c-holiday",
-      "gc": "portal_top10_holiday",
-      "gc_title": "포털 TOP10 5위 → 2027 황금연휴",
-      "views": 3,
-      "clicks": 1
-    },
-    {
-      "rank": 6,
-      "slug": "travel-pick",
-      "href": "travel-pick/",
-      "name": "여행지 추천",
-      "emoji": "✈️",
-      "cls": "c-travelpick",
-      "gc": "portal_top10_travelpick",
-      "gc_title": "포털 TOP10 6위 → 여행지 추천·기내반입 체크",
-      "views": 2,
-      "clicks": 2
-    },
-    {
-      "rank": 7,
       "slug": "talk-helper",
       "href": "talk-helper/",
       "name": "카톡·문자 생성기",
       "emoji": "💬",
       "cls": "c-talk",
       "gc": "portal_top10_talk",
-      "gc_title": "포털 TOP10 7위 → 카톡·문자 생성기",
-      "views": 2,
+      "gc_title": "포털 TOP10 5위 → 카톡·문자 생성기",
+      "views": 3,
       "clicks": 1
     },
     {
+      "rank": 6,
+      "slug": "holiday-2027",
+      "href": "holiday-2027/",
+      "name": "2027 황금연휴",
+      "emoji": "🏖️",
+      "cls": "c-holiday",
+      "gc": "portal_top10_holiday",
+      "gc_title": "포털 TOP10 6위 → 2027 황금연휴",
+      "views": 3,
+      "clicks": 1
+    },
+    {
+      "rank": 7,
+      "slug": "silson",
+      "href": "silson/",
+      "name": "실손보험 청구",
+      "emoji": "🏥",
+      "cls": "c-silson",
+      "gc": "portal_top10_silson",
+      "gc_title": "포털 TOP10 7위 → 실손보험 청구 도우미",
+      "views": 2,
+      "clicks": 2
+    },
+    {
       "rank": 8,
+      "slug": "travel-pick",
+      "href": "travel-pick/",
+      "name": "여행지 추천",
+      "emoji": "✈️",
+      "cls": "c-travelpick",
+      "gc": "portal_top10_travelpick",
+      "gc_title": "포털 TOP10 8위 → 여행지 추천·기내반입 체크",
+      "views": 2,
+      "clicks": 2
+    },
+    {
+      "rank": 9,
       "slug": "gyeongjosa",
       "href": "gyeongjosa/",
       "name": "경조사비 키트",
       "emoji": "💐",
       "cls": "c-gyeongjo",
       "gc": "portal_top10_gyeongjosa",
-      "gc_title": "포털 TOP10 8위 → 경조사비·봉투·문자 키트",
+      "gc_title": "포털 TOP10 9위 → 경조사비·봉투·문자 키트",
       "views": 2,
       "clicks": 1
     },
     {
-      "rank": 9,
+      "rank": 10,
       "slug": "tax-refund",
       "href": "tax-refund/",
       "name": "진짜 연말정산 환급",
       "emoji": "💸",
       "cls": "c-tax",
       "gc": "portal_top10_taxrefund",
-      "gc_title": "포털 TOP10 9위 → 진짜 연말정산 환급 계산기",
-      "views": 1,
-      "clicks": 1
-    },
-    {
-      "rank": 10,
-      "slug": "dutch-pay",
-      "href": "dutch-pay/",
-      "name": "더치페이 정산",
-      "emoji": "🧾",
-      "cls": "c-dutchpay",
-      "gc": "portal_top10_dutchpay",
-      "gc_title": "포털 TOP10 10위 → 모임 더치페이·회비 1초 정산기",
+      "gc_title": "포털 TOP10 10위 → 진짜 연말정산 환급 계산기",
       "views": 1,
       "clicks": 1
     }
