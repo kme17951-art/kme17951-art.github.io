@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T03:08:58+09:00",
+  "updated_at": "2026-12-27T01:09:11+09:00",
   "source": "goatcounter",
   "since": "2026-12-18",
   "metric": "도구 페이지 조회수 기준 · 동률이면 포털 클릭수 → 포털 기본 순서",
@@ -42,27 +42,27 @@
     },
     {
       "rank": 4,
-      "slug": "salary-tax",
-      "href": "salary-tax/",
-      "name": "연봉 실수령액",
-      "emoji": "💼",
-      "cls": "c-salary",
-      "gc": "portal_top10_salarytax",
-      "gc_title": "포털 TOP10 4위 → 연봉 실수령액·3.3%·부가세 계산기",
-      "views": 3,
-      "clicks": 2
-    },
-    {
-      "rank": 5,
       "slug": "talk-helper",
       "href": "talk-helper/",
       "name": "카톡·문자 생성기",
       "emoji": "💬",
       "cls": "c-talk",
       "gc": "portal_top10_talk",
-      "gc_title": "포털 TOP10 5위 → 카톡·문자 생성기",
-      "views": 3,
+      "gc_title": "포털 TOP10 4위 → 카톡·문자 생성기",
+      "views": 4,
       "clicks": 1
+    },
+    {
+      "rank": 5,
+      "slug": "salary-tax",
+      "href": "salary-tax/",
+      "name": "연봉 실수령액",
+      "emoji": "💼",
+      "cls": "c-salary",
+      "gc": "portal_top10_salarytax",
+      "gc_title": "포털 TOP10 5위 → 연봉 실수령액·3.3%·부가세 계산기",
+      "views": 3,
+      "clicks": 2
     },
     {
       "rank": 6,
