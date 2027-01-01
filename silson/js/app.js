@@ -1136,6 +1136,10 @@
 
   /* ---------- 시작 ---------- */
   function init() {
+    /* 가입 연월은 이번 달까지만 고를 수 있게 한다 (연도가 바뀌어도 상한이 굳지 않도록) */
+    var nowYM = new Date();
+    var ymMax = nowYM.getFullYear() + '-' + (nowYM.getMonth() < 9 ? '0' : '') + (nowYM.getMonth() + 1);
+    $('#join-ym').max = ymMax;
     initCutoff();
     bindEvents();
     renderAll();

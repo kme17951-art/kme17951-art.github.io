@@ -1046,7 +1046,7 @@
 
       ctx.fillStyle = '#A79C87';
       ctx.font = font(13, 500);
-      ctx.fillText('© 2026 미니멀페이퍼', KWX, footY + 82);
+      ctx.fillText('© 2027 미니멀페이퍼', KWX, footY + 82);
 
       if (qrImg) {
         ctx.fillStyle = '#FFFDF6';

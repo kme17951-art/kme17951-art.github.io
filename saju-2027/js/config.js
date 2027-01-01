@@ -15,7 +15,7 @@ window.SAJU_CONFIG = {
     url: 'https://kme17951-art.github.io/saju-2027/',
     domain: 'kme17951-art.github.io/saju-2027',
     year: 2027,
-    copyright: '© 2026 정미 사주'
+    copyright: '© 2027 정미 사주'
   },
 
   /* ---------------------------------------------------------------- ① 유료 리포트 CTA
