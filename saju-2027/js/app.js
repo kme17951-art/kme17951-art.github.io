@@ -884,7 +884,7 @@
     h += thSection('결혼 적기', thP(d.bestTiming) +
       (d.windows.length ? '<div class="tags">' + d.windows.map(function (w) { return '<span class="tag gold">' + w.ageFrom + '~' + w.ageTo + '세 · ' + esc(w.ganzhi) + ' 대운(' + w.yearFrom + '~' + w.yearTo + ')</span>'; }).join('') + '</div>' : ''),
       '대운(大運 · 10년마다 바뀌는 큰 운)의 흐름과 세운(歲運 · 한 해의 운)으로 봅니다.');
-    h += thSection('올해·내년 결혼운', thYears(d.years));
+    h += thSection('2026~2028 결혼운', thYears(d.years));
     h += thSection('부부 갈등 포인트와 처방', thList(d.conflicts) + thBox('처방', d.fix));
     h += thSection('배우자운 조언', thList(d.advice));
     h += thActions(d.actions);

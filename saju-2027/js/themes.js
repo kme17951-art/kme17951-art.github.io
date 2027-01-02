@@ -388,7 +388,8 @@
       else if (hasStar && hap) { kind = 'good'; text = K.yearMarriage.goodHap; }
       else if (hasStar) { kind = 'good'; text = K.yearMarriage.good; }
       else { kind = 'neutral'; text = K.yearMarriage.neutral; }
-      var tag = y === 2026 ? '올해' : (y === 2027 ? '신년·내년' : '내후년');
+      var curY = new Date().getFullYear();
+      var tag = y === curY ? '올해' : (y === curY + 1 ? '내년' : (y === curY - 1 ? '지난해' : ''));
       return { year: y, label: y + ' ' + yp.ganzhi + '년', tag: tag, score: clamp(60 + sc * 4, 35, 95), kind: kind, text: text };
     });
 
